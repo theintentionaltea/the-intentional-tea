@@ -173,3 +173,8 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
   /* The skip link is visually hidden until focused; it must keep its 1x1 box. */
   .sr-only::after { content: none; }
 }
+
+/* Services: the inquiry photo sits in a flex:1 box. Once the columns stack on a phone that box has no height, so the photo vanished. */
+@media (max-width: 767px) { .inquiry-photo { min-height: 220px !important; } }
+/* Home: the bundle mockup is cropped to hide its baked-in title. The desktop crop leaves a sliver of title on a phone. */
+@media (max-width: 767px) { .bundle-crop { margin-top: -27% !important; } }
