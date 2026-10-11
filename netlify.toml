@@ -7,6 +7,17 @@
 
 # The link-in-bio page. /social.html is a poor thing to put in an Instagram bio, and both
 # /connect and /links 404d. The page itself stays where it is; these are the public URLs.
+# /link-in-bio is the address in her bio (Tiara, 2026-10-11). A 200 rewrite, so the URL stays /link-in-bio.
+[[redirects]]
+  from = "/link-in-bio"
+  to = "/social.html"
+  status = 200
+
+[[redirects]]
+  from = "/linkinbio"
+  to = "/link-in-bio"
+  status = 301
+
 [[redirects]]
   from = "/connect"
   to = "/social.html"
