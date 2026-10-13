@@ -1,0 +1,70 @@
+/* Astrology Report intake. The report's own visual system (design_handoff_cosmic_report/README):
+   cream ground, gold used only as structure (frame, rules, stars), charcoal headings, ink body,
+   Cormorant Garamond + Montserrat. Not the pink website palette, on purpose. */
+:root {
+  --cream: #FAF7F2; --card: #FFFDF9; --gold: #B8923D; --gold-pale: #D9BC83; --gold-soft: #E8DCC4;
+  --charcoal: #1A1A2E; --ink: #241810; --muted: #6E5B48; --line: #CDB995; --field: #FBF8F2;
+  --focus: #8A6A28; --err: #8A3324;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 15px/1.6 Montserrat, system-ui, sans-serif; }
+.page { padding: 40px 16px 56px; }
+.card {
+  max-width: 680px; margin: 0 auto; background: var(--card);
+  border: 1px solid var(--gold-pale); outline: 1px solid var(--gold-soft); outline-offset: -9px;
+  padding: 48px clamp(20px, 6vw, 56px) 44px;
+}
+.stars { color: var(--gold); text-align: center; letter-spacing: .6em; font-size: .8rem; }
+.brand { text-align: center; margin: 8px 0 0; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.12; text-align: center; color: var(--charcoal); margin: 14px 0 10px; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); max-width: 46ch; margin: 0 auto 4px; }
+.rule { height: 1px; background: var(--gold-pale); margin: 30px 0 22px; }
+.sec { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 600 .7rem/1 Montserrat, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.sec span { color: var(--gold); letter-spacing: .1em; }
+
+/* every field is the same stack: label, input, hint underneath. Putting hints UNDER the input keeps
+   inputs in a two-column row on the same line whether or not they have a hint (the preview's
+   misalignment came from hints sitting above the input in only one column). */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.field { margin: 18px 0 0; min-width: 0; border: 0; padding: 0; }
+.field > label, legend { display: block; font-size: .88rem; font-weight: 500; color: var(--ink); margin: 0 0 7px; padding: 0; line-height: 1.45; }
+.req { color: var(--gold); }
+input[type=text], input[type=email], input[type=date], input[type=time], textarea {
+  display: block; width: 100%; min-height: 46px; padding: 11px 13px; font: inherit; color: var(--ink);
+  background: var(--field); border: 1px solid var(--line); border-radius: 4px; appearance: none;
+}
+textarea { resize: vertical; min-height: 92px; line-height: 1.55; }
+input::placeholder { color: #9c8a74; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+.hint { margin: 6px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.45; }
+fieldset.field .hint { margin: -2px 0 9px; }
+.invalid { border-color: var(--err) !important; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); font-size: .82rem; color: #3b2c20; cursor: pointer; transition: background .15s, color .15s; }
+.chip input:checked + span { background: var(--charcoal); border-color: var(--charcoal); color: var(--cream); }
+.chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.check { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; margin: 14px 0 0; font-size: .86rem; line-height: 1.5; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--charcoal); }
+
+.err { display: none; margin: 20px 0 0; padding: 11px 14px; border: 1px solid var(--err); color: var(--err); background: #fbf1ee; font-size: .85rem; border-radius: 4px; }
+.err.show { display: block; }
+.btn { display: block; width: 100%; margin: 28px 0 0; padding: 15px; border: 0; border-radius: 3px; background: var(--charcoal); color: var(--cream); font: 600 .78rem/1 Montserrat, sans-serif; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+.btn:hover { background: #2a2a44; }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.small { text-align: center; color: var(--muted); font-size: .78rem; margin: 12px 0 0; }
+
+.done { display: none; text-align: center; padding: 18px 0 6px; }
+.done.show { display: block; }
+.done h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2.2rem; color: var(--charcoal); margin: 8px 0 10px; }
+.done p { max-width: 46ch; margin: 0 auto 12px; color: var(--muted); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.foot { text-align: center; margin: 20px 0 0; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+.foot a { color: var(--muted); text-decoration: none; }
+.foot a:hover { color: var(--focus); }
