@@ -288,7 +288,7 @@ iPad optimized. Compatible with GoodNotes, Notability, and all PDF annotation ap
 
 Most astrology reports do one of two things: they dump every placement into a wall of text you skim once and forget, or they speak in affirmations vague enough to apply to literally anyone. This is neither of those things.
 
-The Intentional Astrology Report is a fully personalized written interpretation of your birth chart, your Human Design, and your current tarot energy — written as a narrative document you can actually live by. Not a list of traits. Not a summary of what your placements mean in general. A specific, synthesized reading of how your chart, your design, and your current energy are operating together — and what that means for your life right now.
+The Intentional Astrology Report is a fully personalized written interpretation of your birth chart and your Human Design — written as a narrative document you can actually live by. Not a list of traits. Not a summary of what your placements mean in general. A specific, synthesized reading of how your chart, your design, and your current energy are operating together — and what that means for your life right now.
 
 The report moves through a deliberate sequence: from your core identity (Big 3, Chart Ruler, inner planets) through how you're designed to operate (Human Design strategy, authority, and profile), into where both systems are pointing at the same thing, and ending with specific insights and at least one action you can take within 48 hours of reading it.
 
