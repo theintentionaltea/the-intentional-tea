@@ -53,23 +53,9 @@
             flex-shrink: 0;
         }
     </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMSTKNWYT7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-PMSTKNWYT7');
-    </script>
-    <!-- Pinterest tag: measures visits and sign-ups that come from pins (tag 2612424572192) -->
-    <script>
-      !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-      pintrk('load', '2612424572192');
-      pintrk('page');
-      pintrk('track', 'pagevisit');
-      pintrk('track', 'lead');
-    </script>
-    <noscript><img height="1" width="1" style="display:none;" alt="" src="https://ct.pinterest.com/v3/?event=init&tid=2612424572192&noscript=1" /></noscript>
+    <script>window.TIT_PIN_EVENTS = ['lead'];</script>
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
 </head>
 <body class="antialiased">
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
