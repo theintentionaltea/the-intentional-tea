@@ -76,7 +76,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $5 PRODUCTS
+## $4 PRODUCTS
 
 ---
 
@@ -112,7 +112,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $8 PRODUCTS
+## $6 PRODUCTS
 
 ---
 
@@ -134,7 +134,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $10 PRODUCTS
+## $5 PRODUCTS
 
 ---
 
@@ -157,7 +157,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $15 PRODUCTS
+## $7 PRODUCTS
 
 ---
 
@@ -195,7 +195,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $20 PRODUCTS
+## $12 PRODUCTS
 
 ---
 
@@ -226,7 +226,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $25 PRODUCTS
+## $15 PRODUCTS
 
 ---
 
@@ -256,7 +256,7 @@ Compatible with GoodNotes, Notability, and all PDF annotation apps.
 
 ---
 
-## $55 PRODUCTS
+## $35 PRODUCTS
 
 ---
 
@@ -279,7 +279,7 @@ iPad optimized. Compatible with GoodNotes, Notability, and all PDF annotation ap
 
 ---
 
-## $111 PRODUCTS
+## $65 PRODUCTS
 
 ---
 
@@ -314,7 +314,7 @@ This report is for self-development and informational purposes only. It is not a
 
 ---
 
-### The Intentional Reset Bundle — $125
+### The Intentional Reset Bundle — $75
 
 The Intentional Astrology Report tells you who you are at the energetic and structural level. The Life Reset gives you the framework to do something with that understanding.
 
@@ -326,7 +326,7 @@ Most people receive a reading, feel seen for a moment, and then don't know what 
 
 ---
 
-### The Full Intentional Collection — $150
+### The Full Intentional Collection — $85
 
 Everything you need to know yourself, understand how you're designed to operate, and build the systems to live from that understanding — in one collection.
 
@@ -362,4 +362,4 @@ This deposit secures your spot for Full Elevation + Ongoing Support. Full scope,
 ---
 
 *THE INTENTIONAL TEA — Product Description Suite · May 2026*
-*One item still needs content before it can be written: Business Planner Templates ($10). All other descriptions are complete and ready for Gumroad.*
+*One item still needs content before it can be written: Business Planner Templates ($5). All other descriptions are complete and ready for Gumroad.*
