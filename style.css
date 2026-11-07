@@ -7,7 +7,7 @@ h1, h2, h3, h4, .serif { font-family: 'Lora', serif; font-weight: 400; letter-sp
 .text-rose { color: #E2C0B9; }
 
 .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #2D2826; }
-.header-link:hover { color: #E2C0B9; }
+.header-link:hover { color: #9B4F4A; }
 
 
 /* Filter / category buttons — used on shop and blog pages */
@@ -47,8 +47,8 @@ a[class*="gumroad-scroll"][class*="bg-"] { border-radius: 4px; }
 div.shadow-2xl { border-radius: 8px; }
 
 /* Mobile nav smooth slide-open — overrides per-page display:none */
-#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease; padding-top: 0 !important; padding-bottom: 0 !important; }
-#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; visibility: hidden; transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s; padding-top: 0 !important; padding-bottom: 0 !important; }
+#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; padding-top: 1rem !important; padding-bottom: 1rem !important; }
 
 html { scroll-behavior: smooth; }
 
@@ -103,6 +103,15 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 .marquee-track { display: flex; width: max-content; animation: marquee-left 40s linear infinite; }
 .marquee-track.reverse { animation-direction: reverse; }
 .marquee-track:hover { animation-play-state: paused; }
+.marquee-wrapper { position: relative; }
+.marquee-wrapper.is-paused .marquee-track { animation-play-state: paused; }
+/* Pause control (WCAG 2.2.2). Injected by a11y.js so every page with a marquee gets it. */
+.marquee-pause { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: #FAF7F2; color: #2D2826; border: 1px solid #2D2826; }
+.marquee-dark .marquee-pause { background: #1a1a1a; color: #fff; border-color: rgba(255,255,255,.7); }
+.marquee-pause svg { width: 12px; height: 12px; fill: currentColor; }
+.marquee-pause .i-play { display: none; }
+.marquee-wrapper.is-paused .marquee-pause .i-play { display: block; }
+.marquee-wrapper.is-paused .marquee-pause .i-pause { display: none; }
 
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -122,8 +131,12 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
    while guaranteeing it for keyboard users. The colour is the brand's dark ink, not a default
    blue, so it reads as part of the design rather than a browser artefact. */
 :focus-visible {
-  outline: 2px solid #1a1a1a;
-  outline-offset: 2px;
+  /* A11y pass Nov 2026: two-tone ring in the brand's own colours. Deep rose (#9B4F4A) is 5.4:1 on cream and
+     white; the blush (#E2C0B9) halo around it is 10.3:1 on the dark bands (#1a1a1a) and dark photo heroes, so the
+     ring shows on any background it crosses. The old single #1a1a1a ring vanished on dark areas. */
+  outline: 2px solid #9B4F4A;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px #E2C0B9;
   border-radius: 2px;
 }
 
@@ -178,3 +191,17 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 @media (max-width: 767px) { .inquiry-photo { min-height: 220px !important; } }
 /* Home: the bundle mockup is cropped to hide its baked-in title. The desktop crop leaves a sliver of title on a phone. */
 @media (max-width: 767px) { .bundle-crop { margin-top: -27% !important; } }
+
+/* Dialogs (a11y.js titDialog): the page behind is inert while one is open. */
+body.dialog-open { overflow: hidden; }
+
+/* Reduced motion: everything that moves is turned off and nothing stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { opacity: 1; animation: none; }
+  .fade-up, .stagger-child, .hero-headline, .hero-btn { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; filter: none !important; }
+  .marquee-track { animation: none; }
+  .marquee-pause { display: none; }
+  article.group, article.group:hover, .group:hover .product-image-container img { transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
