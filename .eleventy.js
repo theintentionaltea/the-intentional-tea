@@ -4,6 +4,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
   // Cookie consent: loads GA + the Pinterest tag only after Accept (every page includes it)
   eleventyConfig.addPassthroughCopy("consent.js");
+  // Shared accessibility helpers: dialogs, marquee pause, new-tab notice
+  eleventyConfig.addPassthroughCopy("a11y.js");
   // Compiled Tailwind, built by `npm run css` before eleventy runs. Replaces the Play CDN.
   eleventyConfig.addPassthroughCopy("tailwind.css");
   eleventyConfig.addPassthroughCopy("netlify");

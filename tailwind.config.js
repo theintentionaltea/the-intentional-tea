@@ -11,6 +11,12 @@ module.exports = {
   content: [
     './*.html',
     './shop/*.html',
+    './blog.njk',
+    './_includes/*.njk',
+    './quote/**/*.html',
+    './onboarding/**/*.html',
+    './deliverables/*.html',
+    './a11y.js',
   ],
   theme: { extend: {} },
   plugins: [],
