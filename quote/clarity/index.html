@@ -14,17 +14,18 @@
 
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to content</a>
 
 <header class="site">
   <div class="in">
-    <nav>
+    <nav aria-label="Main">
       <a href="/" class="header-link">Home</a>
       <a href="/about" class="header-link">About</a>
       <a href="/services" class="header-link" style="color:#9B4F4A;">Services</a>
       <a href="/shop" class="header-link">Shop</a>
       <a href="/resources" class="header-link">Freebies</a>
     </nav>
-    <a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea"></a>
+    <a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea, home"></a>
     <div class="right"></div>
   </div>
 </header>
@@ -41,10 +42,10 @@
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
 
-<main>
+<main id="main-content">
   <div class="done" role="status" aria-live="polite">
     <span class="pill pill-blush">Request received</span>
-    <h2 class="lora-italic">Got it.</h2>
+    <h2 class="lora-italic" tabindex="-1">Got it.</h2>
     <p>Got it. I'll review your answers and follow up within 48 hours with a recommendation and next steps. If you have anything to add in the meantime, reply to the confirmation email.</p>
     <a class="btn" href="/services" style="text-decoration:none;display:inline-block;">Back to the site</a>
   </div>
@@ -125,9 +126,9 @@
         <p class="lede">Your name, your business, and the email you check. I reply within 48 hours.</p>
       </div>
       <div class="fields">
-        <input type="text" name="name" placeholder="Your name" aria-label="Your name" required autocomplete="name">
-        <input type="text" name="business" placeholder="Business name" aria-label="Business name" required autocomplete="organization">
-        <input type="email" name="email" placeholder="Best email to reach you" aria-label="Best email to reach you" required autocomplete="email">
+        <div class="fld"><label class="fld-l" for="f-name">Your name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" placeholder="Your name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
+        <div class="fld"><label class="fld-l" for="f-business">Business name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" placeholder="Business name" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
+        <div class="fld"><label class="fld-l" for="f-email">Best email to reach you <span class="req">(required)</span></label><input type="email" id="f-email" name="email" placeholder="Best email to reach you" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn">Send my request</button>
         <p class="fine">No commitment. No pricing until you have it in writing.</p>
@@ -146,7 +147,7 @@
       <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
     </div>
     <div><p class="brand">The Intentional Tea</p><p class="copy">© 2026 The Intentional Tea</p></div>
-    <div class="r"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/">Home</a></div>
+    <div class="r"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/">Home</a><a href="/accessibility.html">Accessibility</a></div>
   </div>
 </footer>
 

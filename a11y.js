@@ -67,8 +67,13 @@
 
   /* ---------- 2. marquee pause ---------- */
   function addPauseButtons() {
-    Array.prototype.forEach.call(document.querySelectorAll('.marquee-wrapper'), function (w) {
+    Array.prototype.forEach.call(document.querySelectorAll('.marquee-wrapper, .marquee'), function (w) {
       if (w.querySelector('.marquee-pause')) return;
+      // The slogans are decorative and stay hidden from screen readers, but the pause button must not be.
+      if (w.getAttribute('aria-hidden') === 'true') {
+        w.removeAttribute('aria-hidden');
+        Array.prototype.forEach.call(w.querySelectorAll('.marquee-track, .track'), function (t) { t.setAttribute('aria-hidden', 'true'); });
+      }
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'marquee-pause';

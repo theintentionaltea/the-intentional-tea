@@ -33,11 +33,20 @@
     var business = form.querySelector('[name=business]');
     var email = form.querySelector('[name=email]');
     var ok = true;
+    var firstBad = null;
+    var msgs = { name: 'Enter your name.', business: 'Enter your business name.', email: 'Enter an email address I can reply to, like name@example.com.' };
     [name, business, email].forEach(function (f) {
+      var fe = document.getElementById(f.id + '-err');
       f.classList.remove('invalid');
-      if (!f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()))) { f.classList.add('invalid'); ok = false; }
+      f.removeAttribute('aria-invalid');
+      if (fe) { fe.textContent = ''; fe.classList.remove('show'); }
+      if (!f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()))) {
+        f.classList.add('invalid'); f.setAttribute('aria-invalid', 'true'); ok = false;
+        if (fe) { fe.textContent = msgs[f.name] || 'This field is required.'; fe.classList.add('show'); }
+        if (!firstBad) firstBad = f;
+      }
     });
-    if (!ok) { showError('Add your name, business name and a working email so I can reply.'); return; }
+    if (!ok) { showError('Add your name, business name and a working email so I can reply.'); firstBad.focus(); return; }
 
     var payload = {
       kind: form.getAttribute('data-kind'),
@@ -58,7 +67,8 @@
         if (!res.ok || !res.body || !res.body.success) { throw new Error((res.body && res.body.error) || 'send failed'); }
         form.style.display = 'none';
         done.classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0 });
+        var dh = done.querySelector('h2'); if (dh) dh.focus(); // keyboard and screen-reader users land on the confirmation
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = old;
