@@ -656,14 +656,15 @@
         iframe.src = inquiryForms[service] || inquiryForms.operations;
         modal.style.display = 'flex';
         modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        // Real dialog behaviour: focus moves in, Tab stays inside, Escape closes, the page behind is inert.
+        titDialog.open(modal, { initial: '#inquiry-close', onClose: closeInquiryForm });
     }
 
     function closeInquiryForm() {
         const modal = document.getElementById('inquiry-modal');
         modal.style.display = 'none';
         modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
+        titDialog.close(modal); // focus returns to the button that opened it
     }
 
 </script>
@@ -718,14 +719,14 @@
 </script>
 
 <!-- Inquiry Form Modal -->
-<div id="inquiry-modal" style="display:none;position:fixed;inset:0;z-index:9998;align-items:center;justify-content:center;padding:16px 20px;background:rgba(0,0,0,0.70);backdrop-filter:blur(4px);" onclick="if(event.target===this)closeInquiryForm()">
+<div id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title" style="display:none;position:fixed;inset:0;z-index:9998;align-items:center;justify-content:center;padding:16px 20px;background:rgba(0,0,0,0.70);backdrop-filter:blur(4px);" onclick="if(event.target===this)closeInquiryForm()">
     <div style="background:white;width:100%;max-width:780px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 25px 60px -10px rgba(0,0,0,0.4);border-radius:14px;overflow:hidden;" onclick="event.stopPropagation()">
         <div style="background:#1a1a1a;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
             <div>
                 <p style="font-family:'Instrument Sans',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.45em;color:#E2C0B9;font-weight:700;margin:0 0 4px;">The Intentional Tea</p>
-                <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.25em;color:rgba(255,255,255,0.5);font-weight:400;margin:0;">Business Operations · Request a Quote</p>
+                <p id="inquiry-modal-title" style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.25em;color:rgba(255,255,255,0.78);font-weight:400;margin:0;">Business Operations · Request a Quote</p>
             </div>
-            <button onclick="closeInquiryForm()" style="font-family:'Instrument Sans',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.3em;font-weight:700;color:rgba(255,255,255,0.4);background:none;border:none;cursor:pointer;">Close ×</button>
+            <button type="button" id="inquiry-close" onclick="closeInquiryForm()" aria-label="Close the request a quote window" style="font-family:'Instrument Sans',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.3em;font-weight:700;color:#fff;background:none;border:none;cursor:pointer;padding:8px;">Close <span aria-hidden="true">×</span></button>
         </div>
         <iframe
             src="about:blank"

@@ -398,14 +398,15 @@
     </footer>
 
     <!-- Download Gate Modal -->
-    <div id="download-gate" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onclick="if(event.target===this)closeDownloadGate()">
+    <div id="download-gate" role="dialog" aria-modal="true" aria-labelledby="dg-dialog-title dg-product-name" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onclick="if(event.target===this)closeDownloadGate()">
         <div class="bg-[#FAF7F2] max-w-sm w-full p-10 relative shadow-2xl" style="border-radius:16px;">
-            <button onclick="bypassAndDownload()" class="absolute top-5 right-5 text-[10px] uppercase tracking-widest text-[#1a1a1a]/65 hover:text-black transition-colors">Skip ×</button>
+            <button type="button" onclick="bypassAndDownload()" aria-label="Skip the email and download now" class="absolute top-5 right-5 p-2 text-[10px] uppercase tracking-widest text-[#1a1a1a]/65 hover:text-black transition-colors">Skip <span aria-hidden="true">×</span></button>
 
             <div id="dg-form-state">
                 <div class="space-y-3 mb-6">
                     <p style="font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.35em; color: #9B4F4A;">Free Download</p>
                     <h2 class="lora-italic text-2xl text-[#1a1a1a]" id="dg-product-name"></h2>
+                    <span id="dg-dialog-title" class="sr-only">Free download:</span>
                     <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Drop your email for instant access, and we'll send your 20% off code for the shop.</p>
                 </div>
                 <form onsubmit="handleDownloadSubmit(event)" class="space-y-3">
@@ -414,6 +415,7 @@
                     <button type="submit" id="dg-submit-btn" class="w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-white transition-all" style="background:#1a1a1a; border-radius:8px;">Get Instant Access</button>
                 </form>
                 <p class="text-[9px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 font-bold text-center mt-3">No spam. Unsubscribe anytime.</p>
+                <button type="button" onclick="closeDownloadGate()" class="block mx-auto mt-3 p-2 text-[10px] uppercase tracking-widest text-[#1a1a1a]/65 hover:text-black transition-colors underline">Close</button>
             </div>
 
             <div id="dg-success-state" class="hidden text-center space-y-5">
@@ -453,13 +455,13 @@
             const modal = document.getElementById('download-gate');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            titDialog.open(modal, { initial: '#dg-email', onClose: closeDownloadGate });
         }
 
         function closeDownloadGate() {
             document.getElementById('download-gate').classList.add('hidden');
             document.getElementById('download-gate').classList.remove('flex');
-            document.body.style.overflow = 'auto';
+            titDialog.close(document.getElementById('download-gate')); // focus returns to the button that opened it
         }
 
         function bypassAndDownload() {
@@ -497,6 +499,7 @@
                 document.getElementById('dg-download-link').href = _dgUrl;
                 document.getElementById('dg-form-state').classList.add('hidden');
                 document.getElementById('dg-success-state').classList.remove('hidden');
+                document.getElementById('dg-download-link').focus();
             } catch (err) {
                 btn.textContent = label;
                 btn.disabled = false;
