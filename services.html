@@ -20,6 +20,7 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="/tailwind.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/fit-quiz.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap');
 
@@ -113,6 +114,7 @@
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
+    <script src="/fit-quiz.js" defer></script>
 </head>
 <body class="antialiased">
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
@@ -466,6 +468,11 @@
                 <p class="text-sm text-[#2D2826]/70 leading-relaxed font-light">The demand is real, and the infrastructure that scales without requiring you to personally manage every increase hasn't been built yet. That's what closes the gap before the next growth cycle forces the issue.</p>
             </div>
 
+        </div>
+
+        <!-- Find Your Fit: the one trigger for the quiz pop-up (fit-quiz.js). Nothing else on the page changes (her 8 Nov call). -->
+        <div class="text-center" style="margin-top:4rem;">
+            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press inline-block bg-black text-white px-8 py-4 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
         </div>
     </div>
 </section>
