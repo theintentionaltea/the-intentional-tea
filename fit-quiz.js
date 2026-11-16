@@ -99,6 +99,8 @@
   // full-width lines you mark true, not boxes. upright Lora for the large type, Instrument Sans for everything else.
   // Keys: 1-4 mark a statement, Enter goes on, Escape closes (a11y.js titDialog). Words and scoring above unchanged.
 
+  // The last word of a name and its arrow never part (no arrow alone on a line).
+  function named(n) { var i = n.lastIndexOf(' '); return esc(n.slice(0, i + 1)) + '<span class="fq-nw">' + esc(n.slice(i + 1)) + ARROW + '</span>'; }
   var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';
   var BACK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M17 10H4M9 5l-5 5 5 5"/></svg>';
   var TICK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>';
@@ -148,12 +150,12 @@
   function cover(b, desc) {
     return '<div class="fq-pick fq-pick--book"><a class="fq-pick__cover" href="' + b.href + '" tabindex="-1" aria-hidden="true">' +
       '<img src="' + b.img + '" alt="" width="380" height="492" loading="lazy"></a>' +
-      '<div><p class="fq-pick__kind">On your own</p><a class="fq-pick__name" href="' + b.href + '">' + esc(b.name) + ARROW + '</a>' +
+      '<div><p class="fq-pick__kind">On your own</p><a class="fq-pick__name" href="' + b.href + '">' + named(b.name) + '</a>' +
       (desc ? '<p class="fq-pick__desc">' + esc(desc) + '</p>' : '') + '</div></div>';
   }
   function fit(dwy, diy) {
     var sv = SVC[dwy[0]];
-    var left = '<div class="fq-pick"><p class="fq-pick__kind">Done with you</p><a class="fq-pick__name" href="' + sv.href + '" data-close>' + esc(sv.name) + ARROW + '</a>' +
+    var left = '<div class="fq-pick"><p class="fq-pick__kind">Done with you</p><a class="fq-pick__name" href="' + sv.href + '" data-close>' + named(sv.name) + '</a>' +
       (dwy[1] ? '<p class="fq-pick__desc">' + esc(dwy[1]) + '</p>' : '') + '</div>';
     var right = diy[0] ? cover(BOOK[diy[0]], diy[1])
       : '<div class="fq-pick"><p class="fq-pick__kind">On your own</p><p class="fq-pick__desc">' + esc(diy[1]) + '</p></div>';

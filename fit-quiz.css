@@ -281,3 +281,6 @@ html.fq-lock { overflow: hidden; }
 .fq-pick__name { padding: 9px 0; }
 .fq-overlay .fq-display:focus, .fq-overlay .fq-display:focus-visible { outline: none !important; box-shadow: none !important; }
 @media (max-width: 820px) { .fq-main { max-width: none; } }
+.fq-nw { white-space: nowrap; }
+/* Back / Take the check again sit on the content's left edge at every width (the phone rule widened their padding). */
+.fq-foot .fq-btn--ghost { padding: 0 6px; margin-left: -6px; }
