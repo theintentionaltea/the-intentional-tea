@@ -66,7 +66,7 @@ html.fq-lock { overflow: hidden; }
 .fq-side__sub { margin: 24px 0 0; max-width: 30rem; font-size: 17px; line-height: 1.55; color: rgba(250,247,242,0.74); text-wrap: pretty; }
 .fq-side__label { margin: 0 0 18px; font-size: 14px; color: var(--fq-blush); }
 .fq-side__lines { margin-top: 22px; }
-.fq-side__lines p { margin: 0 0 8px; font-size: 17px; line-height: 1.5; color: rgba(250,247,242,0.78); text-wrap: pretty; }
+.fq-side__lines p { margin: 0 0 8px; max-width: 26rem; font-size: 17px; line-height: 1.5; color: rgba(250,247,242,0.78); text-wrap: balance; }
 
 .fq-num {
   margin: 0; font-family: var(--fq-serif); font-weight: 400;
@@ -82,7 +82,7 @@ html.fq-lock { overflow: hidden; }
 .fq-index li.is-done { color: rgba(250,247,242,0.78); }
 .fq-index li.is-now { color: var(--fq-cream); }
 .fq-index li.is-now .fq-index__n { color: var(--fq-blush); }
-.fq-index__c { font-size: 13px; color: var(--fq-blush); }
+.fq-index__c { font-size: 14px; color: var(--fq-blush); }
 .fq-segs { display: none; }
 
 .fq-reading { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgba(250,247,242,0.16); font-size: 14px; line-height: 1.5; color: rgba(250,247,242,0.74); }
@@ -111,7 +111,7 @@ html.fq-lock { overflow: hidden; }
   padding: 30px 4px 30px 0; min-height: 44px;
   background: none; border: 0; border-bottom: 1px solid var(--fq-rule); text-align: left; cursor: pointer; color: var(--fq-ink);
 }
-.fq-door__t { font-family: var(--fq-serif); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; text-wrap: balance; }
+.fq-door__t { font-family: var(--fq-serif); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; text-wrap: pretty; }
 .fq-door svg { width: 26px; height: 26px; flex-shrink: 0; color: var(--fq-rose); transition: transform 200ms cubic-bezier(0.22,1,0.36,1); }
 .fq-door:hover svg { transform: translateX(5px); }
 .fq-door:hover .fq-door__t { color: #000; }
@@ -126,10 +126,10 @@ html.fq-lock { overflow: hidden; }
 }
 .fq-row:last-of-type { border-bottom: 1px solid var(--fq-rule); }
 .fq-row input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.fq-row__k { font-size: 13px; color: var(--fq-soft); font-variant-numeric: tabular-nums; align-self: start; padding-top: 4px; }
+.fq-row__k { font-size: 14px; color: var(--fq-soft); font-variant-numeric: tabular-nums; align-self: start; padding-top: 4px; }
 .fq-row__t { font-size: 19px; line-height: 1.45; color: var(--fq-body); text-wrap: pretty; transition: color 160ms; }
 .fq-row__m { display: inline-flex; align-items: center; gap: 10px; }
-.fq-row__true { font-size: 13px; color: var(--fq-rose); opacity: 0; transform: translateX(4px); transition: opacity 160ms, transform 160ms; }
+.fq-row__true { font-size: 14px; color: var(--fq-rose); opacity: 0; transform: translateX(4px); transition: opacity 160ms, transform 160ms; }
 .fq-row__dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(26,26,26,0.4); display: inline-flex; align-items: center; justify-content: center; color: transparent; transition: background 160ms, border-color 160ms, color 160ms; }
 .fq-row__dot svg { width: 14px; height: 14px; }
 .fq-row:hover .fq-row__dot { border-color: var(--fq-ink); }
@@ -138,7 +138,7 @@ html.fq-lock { overflow: hidden; }
 .fq-row:has(input:checked) .fq-row__dot { background: #000; border-color: #000; color: var(--fq-cream); }
 .fq-row:has(input:checked) .fq-row__true { opacity: 1; transform: none; }
 .fq-row:has(input:focus-visible) { outline: 2px solid var(--fq-rose); outline-offset: 4px; }
-.fq-keys { margin: 18px 0 0; font-size: 13px; color: var(--fq-soft); }
+.fq-keys { margin: 18px 0 0; font-size: 14px; color: var(--fq-soft); }
 
 /* Results */
 .fq-h3 { margin: 52px 0 20px; font-family: var(--fq-serif); font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--fq-ink); }
@@ -150,7 +150,7 @@ html.fq-lock { overflow: hidden; }
 .fq-pick--book { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start; }
 .fq-pick__cover { display: block; outline: 1px solid rgba(0,0,0,0.08); }
 .fq-pick__cover img { display: block; width: 92px; height: auto; }
-.fq-pick__kind { margin: 0 0 6px; font-size: 13px; color: var(--fq-soft); }
+.fq-pick__kind { margin: 0 0 6px; font-size: 14px; color: var(--fq-soft); }
 .fq-pick__name { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; font-family: var(--fq-serif); font-size: 25px; line-height: 1.2; color: var(--fq-ink); text-decoration: none; }
 .fq-pick__name svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--fq-rose); transform: translateY(2px); transition: transform 200ms cubic-bezier(0.22,1,0.36,1); }
 .fq-pick__name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
@@ -284,3 +284,21 @@ html.fq-lock { overflow: hidden; }
 .fq-nw { white-space: nowrap; }
 /* Back / Take the check again sit on the content's left edge at every width (the phone rule widened their padding). */
 .fq-foot .fq-btn--ghost { padding: 0 6px; margin-left: -6px; }
+
+/* 15 Nov review fixes (design-reviewer round 1) */
+/* A soft fade at the foot of the scrolling panel, so a list that runs under the footer reads as continuing. */
+.fq-main { padding-bottom: 40px; }
+.fq-main::after { content: ''; display: block; position: sticky; bottom: 0; height: 40px; margin-top: -40px; background: linear-gradient(rgba(250,247,242,0), var(--fq-cream)); pointer-events: none; }
+/* Short laptop screens (1280x800): less air above the list so check 06 and step 03 come into view. */
+@media (min-width: 821px) and (max-height: 860px) {
+  .fq-panel { padding-top: 64px; }
+  .fq-toc li { padding: 12px 0 13px; }
+  .fq-steps li { padding: 14px 0; }
+  .fq-h3 { margin-top: 36px; }
+}
+/* The two picks as one pair: stacked rows of the same shape, each with room for its name. */
+.fq-picks { grid-template-columns: 1fr; gap: 22px; }
+.fq-pick--book { grid-template-columns: 64px 1fr; gap: 20px; }
+.fq-pick__cover img { width: 64px; }
+/* The section's button keeps the sheet's square corner (the site's button rule rounds it). */
+.fyf__btn { border-radius: 2px !important; }
