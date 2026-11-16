@@ -302,3 +302,6 @@ html.fq-lock { overflow: hidden; }
 .fq-pick__cover img { width: 64px; }
 /* The section's button keeps the sheet's square corner (the site's button rule rounds it). */
 .fyf__btn { border-radius: 2px !important; }
+/* Round 2: the scrolled result never runs under Close on the cream panel. */
+@media (min-width: 821px) { .fq-panel { scroll-padding-top: 88px; } .fq-dialog .fq-close { background: var(--fq-cream); box-shadow: 0 0 0 10px var(--fq-cream); z-index: 3; } }
+@media (max-width: 480px) { .fyf__title { font-size: 38px; } }
