@@ -1,4 +1,4 @@
-// Find Your Fit: the services quiz as a pop-up over the services page (redo 10 Nov 2026; first build 8 Nov).
+// Find Your Fit: the services quiz as a pop-up over the services page (redesign 14 Nov 2026; first build 8 Nov, redo 10 Nov).
 // Words are her Business Diagnostic checks and the approved quiz copy (IntentionalTeaHQ
 // PROJECT-STATE/artifacts/business-quiz/copy.md), kept word for word. Opens from any [data-fit-open] element and
 // from a #find-your-fit link. Uses a11y.js titDialog for focus in, Tab kept inside, Escape, inert page, focus back.
@@ -40,9 +40,7 @@
 
   var SVC = {
     build: { name: 'Full Business Build', href: '#foundation' },
-    hub: { name: 'Custom Operations & Systems Hub', href: '#operations' },
-    // The services page still says "Business Clarity Call"; the quiz copy uses the new name (her 4 Nov call).
-    clarity: { name: 'Business Clarity Consultation', href: '#clarity' }
+    hub: { name: 'Custom Operations & Systems Hub', href: '#operations' }
   };
   var BOOK = {
     iti: { name: 'Idea to Income', href: 'shop/idea-to-income.html', img: 'images/Cover_Idea_to_Income.webp' },
@@ -83,7 +81,7 @@
       diy: ['ofb', ''] },
     { name: 'The Solo Ceiling', lines: ['You’ve tried to fix it alone, more than once, and it hasn’t stuck.', 'Three or more here means start here, whatever your other totals say.'],
       steps: ['If this is your highest pattern, the honest starting point isn’t a worksheet. You’ve already tried the DIY route, so another template won’t move it. What moves it is a second set of eyes on the whole business at once, someone who can see the pattern you’re too close to name.'],
-      dwy: ['clarity', 'One recorded session on your whole business and a written report: what’s working, what isn’t, and what to address first.'],
+      dwy: ['build', 'Done with you, start to finish: your offers, your positioning, the path from finding you to paying you, and the hub that runs it.'],
       diy: [null, 'None on purpose, because another template won’t move this one.'] }
   ];
 
@@ -94,17 +92,19 @@
   };
 
 
-  // ---------- View (redo 10 Nov 2026) ----------
-  // A real pop-up in the site's own pop-up language (the Request a Quote window on this page): a white card on a dimmed
-  // page, a black top strip with the blush label and Close, Lora headings, Instrument Sans text, black buttons.
-  // The page behind stays exactly as it is. Words and scoring above are unchanged.
 
-  var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  var TICK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>';
-  var PHOTO = 'images/Services_Inquiry_Card.webp';
+  // ---------- View (redesign 14 Nov 2026) ----------
+  // A two-panel sheet over the services page: a black panel that carries where you are (the check number set large,
+  // its name, the six checks as a running index) and a cream panel that carries the statements. Statements are
+  // full-width lines you mark true, not boxes. Gilda Display for the large type, Instrument Sans for everything else.
+  // Keys: 1-4 mark a statement, Enter goes on, Escape closes (a11y.js titDialog). Words and scoring above unchanged.
+
+  var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';
+  var BACK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M17 10H4M9 5l-5 5 5 5"/></svg>';
+  var TICK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>';
 
   var state = { screen: 'intro', ticks: [[], [], [], [], [], []] };
-  var overlay, dialog, bar, body, foot, live;
+  var overlay, dialog, side, main, foot;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function count(i) { return state.ticks[i].filter(Boolean).length; }
@@ -125,111 +125,118 @@
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (t) {
       var v = t.nodeValue, o;
-      do { o = v; v = v.replace(GLUE, '$1 '); } while (v !== o);
+      do { o = v; v = v.replace(GLUE, '$1 '); } while (v !== o);
       if (v !== t.nodeValue) t.nodeValue = v;
     });
   }
 
-  function progress(now) {
-    // now: -1 hides the bar, 0-5 = the check on screen, 6 = all done
-    if (now < 0) { bar.hidden = true; return; }
-    bar.hidden = false;
-    bar.innerHTML = CHECKS.map(function (_, i) {
-      return '<span class="' + (i < now ? 'is-done' : i === now ? 'is-now' : '') + '"></span>';
-    }).join('');
+  /* The running index of the six checks, in the black panel. now: -1 none current, 6 all done. */
+  function index(now) {
+    return '<ol class="fq-index" aria-hidden="true">' + CHECKS.map(function (c, i) {
+      var cls = i < now ? 'is-done' : i === now ? 'is-now' : '';
+      var note = i < now ? (count(i) ? count(i) + ' true' : 'none') : '';
+      return '<li class="' + cls + '"><span class="fq-index__n">' + two(i + 1) + '</span><span class="fq-index__t">' + esc(c.name) + '</span>' +
+        (note ? '<span class="fq-index__c">' + note + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  function steps(now) {
+    return '<div class="fq-segs" aria-hidden="true">' + CHECKS.map(function (_, i) {
+      return '<i class="' + (i < now ? 'is-done' : i === now ? 'is-now' : '') + '"></i>';
+    }).join('') + '</div>';
   }
 
   function cover(b, desc) {
-    return '<div class="fq-card fq-card--book"><a class="fq-cover" href="' + b.href + '" tabindex="-1" aria-hidden="true">' +
+    return '<div class="fq-pick fq-pick--book"><a class="fq-pick__cover" href="' + b.href + '" tabindex="-1" aria-hidden="true">' +
       '<img src="' + b.img + '" alt="" width="380" height="492" loading="lazy"></a>' +
-      '<div><p class="fq-kind">On your own</p><a class="fq-name" href="' + b.href + '">' + esc(b.name) + '</a>' +
-      (desc ? '<p class="fq-desc">' + esc(desc) + '</p>' : '') + '</div></div>';
+      '<div><p class="fq-pick__kind">On your own</p><a class="fq-pick__name" href="' + b.href + '">' + esc(b.name) + ARROW + '</a>' +
+      (desc ? '<p class="fq-pick__desc">' + esc(desc) + '</p>' : '') + '</div></div>';
   }
   function fit(dwy, diy) {
     var sv = SVC[dwy[0]];
-    var left = '<div class="fq-card fq-card--svc"><p class="fq-kind">Done with you</p><a class="fq-name" href="' + sv.href + '" data-close>' + esc(sv.name) + '</a>' +
-      (dwy[1] ? '<p class="fq-desc">' + esc(dwy[1]) + '</p>' : '') + '</div>';
+    var left = '<div class="fq-pick"><p class="fq-pick__kind">Done with you</p><a class="fq-pick__name" href="' + sv.href + '" data-close>' + esc(sv.name) + ARROW + '</a>' +
+      (dwy[1] ? '<p class="fq-pick__desc">' + esc(dwy[1]) + '</p>' : '') + '</div>';
     var right = diy[0] ? cover(BOOK[diy[0]], diy[1])
-      : '<div class="fq-card"><p class="fq-kind">On your own</p><p class="fq-desc">' + esc(diy[1]) + '</p></div>';
-    return '<h3 class="fq-h3">The right fit</h3><div class="fq-fit">' + left + right + '</div>';
+      : '<div class="fq-pick"><p class="fq-pick__kind">On your own</p><p class="fq-pick__desc">' + esc(diy[1]) + '</p></div>';
+    return '<h3 class="fq-h3">The right fit</h3><div class="fq-picks">' + left + right + '</div>';
   }
 
   function render(focus) {
-    var s = state.screen, m = '', f = '', mode = '';
+    var s = state.screen, sd = '', m = '', f = '', mode = '';
     if (s === 'intro') {
-      mode = 'intro'; progress(-1);
-      m = '<div class="fq-intro">' +
-        '<div class="fq-photo" aria-hidden="true"><img src="' + PHOTO + '" alt="" width="768" height="512"></div>' +
-        '<div class="fq-intro__text">' +
-        '<span class="pill pill-blush">Find Your Fit</span>' +
-        '<h2 id="fit-title" class="fq-title" tabindex="-1">What does your business need first?</h2>' +
-        '<p class="fq-sub">Six quick checks, about three minutes. Your result names the pattern costing you the most and the right next step, done with you or on your own.</p>' +
-        '<ol class="fq-index">' + CHECKS.map(function (c, i) { return '<li><span>' + two(i + 1) + '</span>' + esc(c.name) + '</li>'; }).join('') + '</ol>' +
-        '</div></div>';
+      mode = 'intro';
+      sd = '<h2 id="fit-title" class="fq-display" tabindex="-1">What does your business need first?</h2>' +
+        '<p class="fq-side__sub">Six quick checks, about three minutes. Your result names the pattern costing you the most and the right next step, done with you or on your own.</p>';
+      m = '<p class="fq-kicker">The six checks</p>' +
+        '<ol class="fq-toc">' + CHECKS.map(function (c, i) {
+          return '<li><span class="fq-toc__n" aria-hidden="true">' + two(i + 1) + '</span><span class="fq-toc__t">' + esc(c.name) + '</span><span class="fq-toc__q">' + esc(c.items[0]) + '</span></li>';
+        }).join('') + '</ol>';
       f = '<span></span><button type="button" class="fq-btn" data-go="where">Start the check ' + ARROW + '</button>';
     } else if (s === 'where') {
-      progress(-1);
-      m = '<p class="fq-label">Find Your Fit</p><h2 id="fit-title" class="fq-title" tabindex="-1">First, where’s your business right now?</h2>' +
-        '<div class="fq-doors">' +
-        '<button type="button" class="fq-door" data-go="idea"><span class="fq-door__n">A</span><span class="fq-door__t">Still an idea, or I’m still in corporate and planning my way out</span>' + ARROW + '</button>' +
-        '<button type="button" class="fq-door" data-go="0"><span class="fq-door__n">B</span><span class="fq-door__t">Up and running, with clients or sales coming in</span>' + ARROW + '</button></div>';
-      f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="intro">Back</button><span></span>';
+      mode = 'where';
+      sd = '<p class="fq-num" aria-hidden="true">00</p><h2 id="fit-title" class="fq-display fq-display--sm" tabindex="-1">First, where’s your business right now?</h2>' + index(-1);
+      m = '<div class="fq-doors">' +
+        '<button type="button" class="fq-door" data-go="idea"><span class="fq-door__t">Still an idea, or I’m still in corporate and planning my way out</span>' + ARROW + '</button>' +
+        '<button type="button" class="fq-door" data-go="0"><span class="fq-door__t">Up and running, with clients or sales coming in</span>' + ARROW + '</button></div>';
+      f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="intro">' + BACK + 'Back</button><span></span>';
     } else if (typeof s === 'number') {
       var c = CHECKS[s];
-      progress(s);
-      m = '<p class="fq-label">Check ' + (s + 1) + ' of 6</p><h2 id="fit-title" class="fq-title" tabindex="-1">' + esc(c.name) + '</h2>' +
-        '<p class="fq-sub">Tick everything that’s true. If none of them are, tap next.</p>' +
-        '<fieldset class="fq-list"><legend class="sr-only">' + esc(c.name) + ': tick everything that’s true</legend>' +
+      mode = 'check';
+      sd = '<p class="fq-num" aria-hidden="true">' + two(s + 1) + '<span>/06</span></p>' +
+        '<h2 id="fit-title" class="fq-display fq-display--sm" tabindex="-1"><span class="sr-only">Check ' + (s + 1) + ' of 6: </span>' + esc(c.name) + '</h2>' +
+        index(s) + steps(s);
+      m = '<p class="fq-kicker">Mark everything that’s true. If none of them are, go on.</p>' +
+        '<fieldset class="fq-list"><legend class="sr-only">' + esc(c.name) + ': mark everything that’s true</legend>' +
         c.items.map(function (t, j) {
           return '<label class="fq-row"><input type="checkbox" data-c="' + s + '" data-i="' + j + '"' + (state.ticks[s][j] ? ' checked' : '') + '>' +
-            '<span class="fq-box" aria-hidden="true">' + TICK + '</span><span class="fq-text">' + esc(t) + '</span></label>';
-        }).join('') + '</fieldset>';
-      f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="' + (s === 0 ? 'where' : s - 1) + '">Back</button>' +
+            '<span class="fq-row__k" aria-hidden="true">' + (j + 1) + '</span>' +
+            '<span class="fq-row__t">' + esc(t) + '</span>' +
+            '<span class="fq-row__m" aria-hidden="true"><span class="fq-row__true">True</span><span class="fq-row__dot">' + TICK + '</span></span></label>';
+        }).join('') + '</fieldset>' +
+        '<p class="fq-keys" aria-hidden="true">Keys 1 to 4 mark a line. Enter goes on.</p>';
+      f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="' + (s === 0 ? 'where' : s - 1) + '">' + BACK + 'Back</button>' +
         (s < 5 ? '<button type="button" class="fq-btn" data-go="' + (s + 1) + '">Next ' + ARROW + '</button>'
                : '<button type="button" class="fq-btn" data-go="result">See my result ' + ARROW + '</button>');
     } else if (s === 'idea') {
-      progress(-1);
+      mode = 'result';
       var b = BOOK.iti;
-      m = '<p class="fq-label">Your result</p><h2 id="fit-title" class="fq-title" tabindex="-1">Start with one page</h2>' +
-        '<div class="fq-lines"><p>The services on this page are built for businesses that already have clients. You’re a step before that, and it’s a step worth taking slowly. Get everything you want to build onto one page first, the someday parts included, and build it in order from there.</p></div>' +
+      sd = '<p class="fq-side__label">Your result</p><h2 id="fit-title" class="fq-display" tabindex="-1">Start with one page</h2>';
+      m = '<div class="fq-lines"><p>The services on this page are built for businesses that already have clients. You’re a step before that, and it’s a step worth taking slowly. Get everything you want to build onto one page first, the someday parts included, and build it in order from there.</p></div>' +
         // [THIN - "Your Whole Business on One Page" (free) is not on the site yet, so its "Get the free page" line waits for it.]
-        '<div class="fq-fit fq-fit--one">' + cover(b, 'The first workbook. It fixes the one sentence for what you sell, and everything downstream of it.') + '</div>' +
+        '<div class="fq-picks fq-picks--one">' + cover(b, 'The first workbook. It fixes the one sentence for what you sell, and everything downstream of it.') + '</div>' +
         '<p class="fq-also">Come back and take the check once your first clients are in.</p>';
       f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="restart">Take the check again</button><span></span>';
     } else if (s === 'result') {
       var sc = score();
-      progress(-1);
+      mode = 'result';
       if (sc.idx < 0) {
-        m = '<p class="fq-label">Your result</p><h2 id="fit-title" class="fq-title" tabindex="-1">Nothing’s loud right now</h2>' +
-          '<div class="fq-lines"><p>No check got more than one tick, so nothing is costing you much right now. Note it and move on. If you want it to stay that way as the business grows, Built to Run is the workbook for the systems side, and the Systems Hub is the done-with-you version.</p></div>' +
+        sd = '<p class="fq-side__label">Your result</p><h2 id="fit-title" class="fq-display" tabindex="-1">Nothing’s loud right now</h2>';
+        m = '<div class="fq-lines"><p>No check got more than one tick, so nothing is costing you much right now. Note it and move on. If you want it to stay that way as the business grows, Built to Run is the workbook for the systems side, and the Systems Hub is the done-with-you version.</p></div>' +
           fit(['hub', ''], ['btr', '']);
       } else {
         var res = RESULTS[sc.idx], n = Math.min(4, sc.counts[sc.idx]), rd = READING[Math.max(2, n)];
         var meter = '<span class="fq-meter" aria-hidden="true">' + [0, 1, 2, 3].map(function (k) { return '<i class="' + (k < n ? 'on' : '') + '"></i>'; }).join('') + '</span>';
         var second = -1;
         sc.counts.forEach(function (v, i) { if (i !== sc.idx && v >= 2 && (second < 0 || v > sc.counts[second])) second = i; });
-        m = '<p class="fq-label">Your result · Check ' + (sc.idx + 1) + ' of 6, ' + esc(CHECKS[sc.idx].name) + '</p>' +
-          '<h2 id="fit-title" class="fq-title" tabindex="-1">' + esc(res.name) + '</h2>' +
-          '<div class="fq-lines">' + res.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
-          '<p class="fq-reading">' + meter + '<span><b>' + rd[0] + ':</b> ' + rd[1] + '</span></p>' +
-          fit(res.dwy, res.diy) +
+        sd = '<p class="fq-side__label">Your result, from check ' + (sc.idx + 1) + ': ' + esc(CHECKS[sc.idx].name) + '</p>' +
+          '<h2 id="fit-title" class="fq-display" tabindex="-1">' + esc(res.name) + '</h2>' +
+          '<div class="fq-side__lines">' + res.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+          '<p class="fq-reading">' + meter + '<span><b>' + rd[0] + ':</b> ' + rd[1] + '</span></p>';
+        m = fit(res.dwy, res.diy) +
           '<h3 class="fq-h3">Where to start</h3><ol class="fq-steps' + (res.steps.length === 1 ? ' is-single' : '') + '">' +
           res.steps.map(function (t, i) { return '<li><span class="fq-steps__n" aria-hidden="true">' + two(i + 1) + '</span><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' +
           (second >= 0 ? '<p class="fq-also">Also showing up: <b>' + esc(RESULTS[second].name) + '</b>. Fixing the loudest one usually makes the next one easier to see.</p>' : '');
       }
       f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="restart">Take the check again</button><span></span>';
     }
-    dialog.setAttribute('data-screen', mode || (typeof s === 'number' ? 'check' : s));
-    body.innerHTML = m;
+    dialog.setAttribute('data-screen', mode);
+    side.innerHTML = sd;
+    main.innerHTML = m;
     foot.innerHTML = f;
-    glue(body); glue(foot);
-    body.classList.remove('is-swapping'); void body.offsetWidth; body.classList.add('is-swapping');
-    body.scrollTop = 0;
-    edge();
-    if (focus !== false) { var h = body.querySelector('#fit-title'); if (h) h.focus(); }
+    glue(side); glue(main); glue(foot);
+    [side, main].forEach(function (el) { el.classList.remove('is-swapping'); void el.offsetWidth; el.classList.add('is-swapping'); });
+    main.scrollTop = 0; side.scrollTop = 0; dialog.querySelector('.fq-scroll').scrollTop = 0;
+    if (focus !== false) { var h = dialog.querySelector('#fit-title'); if (h) h.focus(); }
   }
-
-  function edge() { body.classList.toggle('is-end', body.scrollTop + body.clientHeight >= body.scrollHeight - 2); }
 
   function go(to) {
     if (to === 'restart') { state.ticks = [[], [], [], [], [], []]; to = 'where'; }
@@ -244,15 +251,17 @@
     overlay.hidden = false;
     void overlay.offsetWidth;
     overlay.classList.add('is-open');
+    document.documentElement.classList.add('fq-lock');
     render(false);
     if (window.titDialog) window.titDialog.open(overlay, { initial: '#fit-title', onClose: close });
-    else { var h = body.querySelector('#fit-title'); if (h) h.focus(); }
+    else { var h = dialog.querySelector('#fit-title'); if (h) h.focus(); }
   }
   function close() {
     overlay.classList.remove('is-open');
     overlay.classList.add('is-closing');
+    document.documentElement.classList.remove('fq-lock');
     if (window.titDialog) window.titDialog.close(overlay);
-    closing = setTimeout(function () { overlay.hidden = true; overlay.classList.remove('is-closing'); }, 160);
+    closing = setTimeout(function () { overlay.hidden = true; overlay.classList.remove('is-closing'); }, 200);
     if (location.hash === '#find-your-fit') history.replaceState(null, '', location.pathname + location.search);
   }
 
@@ -263,21 +272,18 @@
     overlay.hidden = true;
     overlay.innerHTML =
       '<div class="fq-dialog" role="dialog" aria-modal="true" aria-labelledby="fit-title">' +
-        '<div class="fq-head">' +
-          '<div><p class="fq-head__brand">The Intentional Tea</p><p class="fq-head__name">Find Your Fit</p></div>' +
-          '<button type="button" class="fq-close" aria-label="Close the Find Your Fit quiz">Close <span aria-hidden="true">×</span></button>' +
-          '<div class="fq-bar" aria-hidden="true" hidden></div>' +
+        '<div class="fq-scroll">' +
+          '<div class="fq-side"></div>' +
+          '<div class="fq-panel"><div class="fq-main"></div></div>' +
         '</div>' +
-        '<div class="fq-body"></div>' +
         '<div class="fq-foot"></div>' +
+        '<button type="button" class="fq-close" aria-label="Close the Find Your Fit quiz"><span>Close</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13"/></svg></button>' +
       '</div>';
     document.body.appendChild(overlay);
     dialog = overlay.querySelector('.fq-dialog');
-    bar = overlay.querySelector('.fq-bar');
-    body = overlay.querySelector('.fq-body');
+    side = overlay.querySelector('.fq-side');
+    main = overlay.querySelector('.fq-main');
     foot = overlay.querySelector('.fq-foot');
-    body.addEventListener('scroll', edge, { passive: true });
-    window.addEventListener('resize', function () { if (!overlay.hidden) edge(); });
 
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) { close(); return; }
@@ -295,6 +301,19 @@
     overlay.addEventListener('change', function (e) {
       var i = e.target;
       if (i.matches('input[data-c]')) state.ticks[+i.dataset.c][+i.dataset.i] = i.checked;
+    });
+    // Keys on a check screen: 1-4 mark a line, Enter goes on (not while a button or link has focus: they take Enter).
+    overlay.addEventListener('keydown', function (e) {
+      if (typeof state.screen !== 'number' || e.altKey || e.ctrlKey || e.metaKey) return;
+      var k = e.key;
+      if (/^[1-4]$/.test(k)) {
+        var box = main.querySelectorAll('input[data-c]')[+k - 1];
+        if (box) { e.preventDefault(); box.checked = !box.checked; box.dispatchEvent(new Event('change', { bubbles: true })); box.focus(); }
+      } else if (k === 'Enter' && !e.target.closest('button, a')) {
+        e.preventDefault();
+        var nx = foot.querySelector('.fq-btn:not(.fq-btn--ghost)');
+        if (nx) nx.click();
+      }
     });
 
     document.addEventListener('click', function (e) {
