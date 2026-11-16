@@ -96,7 +96,7 @@
   // ---------- View (redesign 14 Nov 2026) ----------
   // A two-panel sheet over the services page: a black panel that carries where you are (the check number set large,
   // its name, the six checks as a running index) and a cream panel that carries the statements. Statements are
-  // full-width lines you mark true, not boxes. Gilda Display for the large type, Instrument Sans for everything else.
+  // full-width lines you mark true, not boxes. upright Lora for the large type, Instrument Sans for everything else.
   // Keys: 1-4 mark a statement, Enter goes on, Escape closes (a11y.js titDialog). Words and scoring above unchanged.
 
   var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';

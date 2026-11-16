@@ -38,6 +38,33 @@
   to = "/services"
   status = 301
 
+# The Business Clarity Call is no longer offered (her 14 Nov 2026 call: "we don't need the clarity call anymore").
+# Its quote and onboarding pages stay in the repo for the record; anyone with an old link lands on services,
+# where Find Your Fit is the start-here step. force = true because the files still exist.
+[[redirects]]
+  from = "/quote/clarity"
+  to = "/services#find-your-fit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/quote/clarity/*"
+  to = "/services#find-your-fit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/onboarding/clarity"
+  to = "/services#find-your-fit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/onboarding/clarity/*"
+  to = "/services#find-your-fit"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
