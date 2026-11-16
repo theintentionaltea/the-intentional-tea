@@ -321,3 +321,8 @@ html.fq-lock { overflow: hidden; }
 .fyf__wrap { align-items: start; }
 .fyf__lead { padding-top: 34px; }
 @media (max-width: 900px) { .fyf__lead { padding-top: 0; } }
+/* Round 4: at wide screens the heading never reaches the results list. */
+.fyf__title { font-size: clamp(44px, 5.2vw, 72px); }
+@media (min-width: 901px) { .fyf__wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 80px; } }
+@media (max-width: 480px) { .fyf__title { font-size: 38px; } }
+.fyf-card-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; }
