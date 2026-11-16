@@ -43,9 +43,9 @@
     hub: { name: 'Custom Operations & Systems Hub', href: '#operations' }
   };
   var BOOK = {
-    iti: { name: 'Idea to Income', href: 'shop/idea-to-income.html', img: 'images/Cover_Idea_to_Income.webp' },
-    ofb: { name: 'Open For Business', href: 'shop/open-for-business.html', img: 'images/Cover_Open_For_Business.webp' },
-    btr: { name: 'Built to Run', href: 'shop/built-to-run.html', img: 'images/Cover_Built_to_Run.webp' }
+    iti: { name: 'Idea to Income', href: 'shop/idea-to-income.html', img: 'images/Cover_Idea_to_Income.webp', desc: 'A brand workbook that leaves you with a one-page brief and a cheatsheet.' },
+    ofb: { name: 'Open For Business', href: 'shop/open-for-business.html', img: 'images/Cover_Open_For_Business.webp', desc: 'A business build workbook with the pricing math, legal checklist and launch plan.' },
+    btr: { name: 'Built to Run', href: 'shop/built-to-run.html', img: 'images/Cover_Built_to_Run.webp', desc: 'An operations workbook that gets the business off your memory and onto documented systems.' }
   };
 
   var RESULTS = [
@@ -151,7 +151,7 @@
     return '<div class="fq-pick fq-pick--book"><a class="fq-pick__cover" href="' + b.href + '" tabindex="-1" aria-hidden="true">' +
       '<img src="' + b.img + '" alt="" width="380" height="492" loading="lazy"></a>' +
       '<div><p class="fq-pick__kind">On your own</p><a class="fq-pick__name" href="' + b.href + '">' + named(b.name) + '</a>' +
-      (desc ? '<p class="fq-pick__desc">' + esc(desc) + '</p>' : '') + '</div></div>';
+      ((desc || b.desc) ? '<p class="fq-pick__desc">' + esc(desc || b.desc) + '</p>' : '') + '</div></div>';
   }
   function fit(dwy, diy) {
     var sv = SVC[dwy[0]];

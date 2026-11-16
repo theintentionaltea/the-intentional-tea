@@ -305,3 +305,15 @@ html.fq-lock { overflow: hidden; }
 /* Round 2: the scrolled result never runs under Close on the cream panel. */
 @media (min-width: 821px) { .fq-panel { scroll-padding-top: 88px; } .fq-dialog .fq-close { background: var(--fq-cream); box-shadow: 0 0 0 10px var(--fq-cream); z-index: 3; } }
 @media (max-width: 480px) { .fyf__title { font-size: 38px; } }
+
+/* 15 Nov round 3: the bottom list shows the six RESULTS (copywriter strings, editor checked), not a third copy of the checks. */
+.fyf__label { margin: 0 0 18px; font-size: 14px; color: #E2C0B9; }
+.fyf__results .fyf__checks li { align-items: start; padding: 18px 0; }
+.fyf__results .fyf__n { padding-top: 3px; }
+.fyf__c { display: block; }
+.fyf__d { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: rgba(250,247,242,0.7); text-wrap: pretty; }
+/* Offer cards: the quiz as a quiet text link beside Request a Quote (replaces Coming Soon, her 4 Oct call). */
+.fyf-card-link { min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; color: #2D2826; }
+.fyf-card-link span { color: #1a1a1a; text-decoration: underline; text-decoration-color: #9B4F4A; text-underline-offset: 4px; }
+.fyf-card-link:hover span { text-decoration-thickness: 2px; }
+.fyf-card-link:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 4px; }

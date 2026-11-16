@@ -293,7 +293,7 @@
                         <p class="lora-italic text-sm" style="color: #9B4F4A;">A Notion hub built around how your business runs.</p>
                         <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the owner whose business is clear but running on chaos: the client list in a notes app, the content calendar in your head, the numbers nowhere. You tell me what you run on. I build you one Notion hub with exactly the pieces you need and none you don't, then walk you through it on a recorded call. Your hub is yours. You're the only one in it.</p>
 
-                        <button type="button" aria-disabled="true" disabled data-cc-live="openInquiryForm('operations')" class="inline-block bg-[#2D2826]/10 text-[#2D2826]/65 px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold cursor-default select-none" style="border-radius:8px;">Coming Soon</button>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/operations" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
@@ -316,7 +316,7 @@
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Full Business Build</h3>
                         <p class="lora-italic text-sm" style="color: #9B4F4A;">Done-with-you business setup, start to finish.</p>
                         <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the owner who wants the whole thing. We start with the plan, so you know what gets built and in what order. Then we build it together: your offers, your positioning, the path a customer takes from finding you to paying you, and the Notion hub that runs it. Done with you, not for you. If your business needs a website, that can be part of this, quoted on its own.</p>
-                        <button type="button" aria-disabled="true" disabled data-cc-live="openInquiryForm('build')" class="inline-block bg-[#2D2826]/10 text-[#2D2826]/65 px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold cursor-default select-none" style="border-radius:8px;">Coming Soon</button>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/build" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
@@ -551,14 +551,17 @@
             <p class="fyf__line">Six quick checks, about three minutes. Your result names the pattern costing you the most and where to start, done with you or on your own.</p>
             <button type="button" data-fit-open aria-haspopup="dialog" class="fyf__btn btn-press">Find Your Fit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
         </div>
-        <ol class="fyf__checks" aria-label="The six checks">
-            <li><span class="fyf__n" aria-hidden="true">01</span><span class="fyf__c">Your offer</span></li>
-            <li><span class="fyf__n" aria-hidden="true">02</span><span class="fyf__c">Getting to paid</span></li>
-            <li><span class="fyf__n" aria-hidden="true">03</span><span class="fyf__c">How the work gets done</span></li>
-            <li><span class="fyf__n" aria-hidden="true">04</span><span class="fyf__c">Your numbers</span></li>
-            <li><span class="fyf__n" aria-hidden="true">05</span><span class="fyf__c">Being found</span></li>
-            <li><span class="fyf__n" aria-hidden="true">06</span><span class="fyf__c">Fixing it alone</span></li>
-        </ol>
+        <div class="fyf__results">
+            <p class="fyf__label" id="fyf-results">The six results</p>
+            <ol class="fyf__checks" aria-labelledby="fyf-results">
+                <li><span class="fyf__n" aria-hidden="true">01</span><span><span class="fyf__c">The Undefined Offer</span><span class="fyf__d">You can’t land on one sentence for what you sell.</span></span></li>
+                <li><span class="fyf__n" aria-hidden="true">02</span><span><span class="fyf__c">The Never-Launched Launch</span><span class="fyf__d">Things get built, then sit. No path from ready to paid.</span></span></li>
+                <li><span class="fyf__n" aria-hidden="true">03</span><span><span class="fyf__c">The One‑Person Pipeline</span><span class="fyf__d">Nothing’s written down, so nothing can be handed off.</span></span></li>
+                <li><span class="fyf__n" aria-hidden="true">04</span><span><span class="fyf__c">The Silent Spreadsheet</span><span class="fyf__d">No numbers, so every decision is a guess.</span></span></li>
+                <li><span class="fyf__n" aria-hidden="true">05</span><span><span class="fyf__c">The Invisible Business</span><span class="fyf__d">The work is good and nobody outside your circle knows.</span></span></li>
+                <li><span class="fyf__n" aria-hidden="true">06</span><span><span class="fyf__c">The Solo Ceiling</span><span class="fyf__d">You’ve tried to fix it alone, more than once, and it hasn’t stuck.</span></span></li>
+            </ol>
+        </div>
     </div>
 </section>
 
