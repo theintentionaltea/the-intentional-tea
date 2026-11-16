@@ -326,3 +326,4 @@ html.fq-lock { overflow: hidden; }
 @media (min-width: 901px) { .fyf__wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 80px; } }
 @media (max-width: 480px) { .fyf__title { font-size: 38px; } }
 .fyf-card-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; }
+.fyf-card-link { gap: 0.3em; flex-wrap: wrap; }
