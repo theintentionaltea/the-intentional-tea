@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap');
 
         :root {
             --cream: #FAF7F2;
@@ -41,10 +41,10 @@
 
         body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
 
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
-        .playfair-italic { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
+        .playfair-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
         .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
+        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         /* Cards */
@@ -71,14 +71,9 @@
         .reveal.d4.visible { animation-delay: 0.32s; }
 
         /* Pills */
-        .pill {
-            display: inline-flex; align-items: center;
-            padding: 9px 20px; border-radius: 100px;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
-        }
-        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill-blush { color: #9B4F4A; }
+        .pill-dark  { color: #E2C0B9; }
 
         /* Blurred orbs */
         .blur-orb {
@@ -105,18 +100,13 @@
 
         /* Large ghost number on philosophy cards */
         .philo-num {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 5rem;
+            display: block;
+            font-family: 'Lora', serif;
+            font-size: 2.25rem;
             line-height: 1;
-            color: rgba(226,192,185,0.35);
+            color: #9B4F4A;
             font-weight: 400;
-            letter-spacing: 0.02em;
-            position: absolute;
-            top: -8px;
-            right: 16px;
-            pointer-events: none;
-            user-select: none;
+            margin-bottom: 14px;
         }
 
         /* Credential tag */
@@ -207,9 +197,6 @@
         <section class="relative bg-black overflow-hidden py-28">
 
             <!-- Blurred orb decorations -->
-            <div class="blur-orb w-[480px] h-[480px] -top-32 -left-32" style="background:rgba(226,192,185,0.07);"></div>
-            <div class="blur-orb w-[320px] h-[320px] bottom-0 right-0" style="background:rgba(226,192,185,0.05);"></div>
-
             <!-- Content -->
             <div class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center">
                 <div class="hero-btn mb-8">
@@ -222,22 +209,7 @@
         </section>
 
         <!-- MARQUEE: DARK -->
-        <div class="marquee-wrapper marquee-dark" aria-hidden="true">
-            <div class="marquee-track">
-                <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Personal &amp; Professional</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Personal &amp; Professional</span><span class="marquee-sep"></span>
-            </div>
-        </div>
+        
 
         <!-- ═══════════════════════════════════ -->
         <!-- 02 · FOUNDER BIO -->
@@ -251,11 +223,6 @@
                         <div class="overflow-hidden aspect-[3/4]" style="border-radius:var(--radius);">
                             <img loading="lazy" src="images/Founder_Portrait.webp" alt="Tiara Stewart, Founder of The Intentional Tea" class="w-full h-full object-cover object-top">
                         </div>
-                        <!-- Floating card overlaid bottom-right -->
-                        <div class="card-static absolute -bottom-5 -right-5 p-5 max-w-[195px] hidden md:block">
-                            <p class="label-text mb-2" style="color:#9B4F4A;">10+ Years</p>
-                            <p class="text-[11px] text-[#2D2826]/80 font-light leading-relaxed">Certified Project Manager. Operations Specialist. Web Designer.</p>
-                        </div>
                     </div>
 
                     <!-- Bio text side -->
@@ -266,12 +233,6 @@
                             <p>Hey, I'm Tiara, but everyone calls me T! I'm a Certified Project Manager, business operations specialist, and web designer, but I also create digital planning products, study astrology, and love to write.</p>
                             <p>Before I founded The Intentional Tea, I spent 10+ years in tech and operations. When I was laid off in 2024, it turned out to be the opening I didn't know I needed. That season gave me room to get intentional about my own life first, then build the professional life I wanted from there.</p>
                             <p>I built this brand to bring together everything I know: the operational systems and structures I used to run enterprise programs, and the personal tools I used to put my own life back together. One side is for business owners who need their backend to match how big they're thinking. The other is for anyone building a personal practice with real intention behind it.</p>
-                        </div>
-                        <!-- Credential tags -->
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="cred-tag">Certified Project Manager</span>
-                            <span class="cred-tag">Web Designer</span>
-                            <span class="cred-tag">Operations Specialist</span>
                         </div>
                     </div>
 
@@ -298,7 +259,7 @@
 
                     <!-- Pillar 01 -->
                     <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d1">
-                        <span class="philo-num" aria-hidden="true">01</span>
+                        <span class="philo-num" aria-hidden="true">1</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Alignment over effort</p>
                             <h3 class="lora-italic text-xl text-[#1a1a1a] leading-[1.3]">Build structure around the way you work now.</h3>
@@ -308,7 +269,7 @@
 
                     <!-- Pillar 02 -->
                     <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d2">
-                        <span class="philo-num" aria-hidden="true">02</span>
+                        <span class="philo-num" aria-hidden="true">2</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Systems create freedom</p>
                             <h3 class="lora-italic text-xl text-[#1a1a1a] leading-[1.3]">Written-down systems give you room to breathe.</h3>
@@ -318,7 +279,7 @@
 
                     <!-- Pillar 03 -->
                     <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d3">
-                        <span class="philo-num" aria-hidden="true">03</span>
+                        <span class="philo-num" aria-hidden="true">3</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Business and life</p>
                             <h3 class="lora-italic text-xl text-[#1a1a1a] leading-[1.3]">Your business and your life run on the same calendar.</h3>
@@ -350,13 +311,7 @@
                     <!-- Business Operations -->
                     <div class="card p-10 flex flex-col gap-6 reveal d1">
                         <div>
-                            <div class="w-10 h-10 flex items-center justify-center mb-5" style="background:rgba(226,192,185,0.12); border-radius:10px; border:1px solid rgba(226,192,185,0.3);">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="7" width="20" height="14" rx="2"/>
-                                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-                                </svg>
-                            </div>
-                            <p class="label-text mb-2" style="color:#9B4F4A;">For Business Owners</p>
+<p class="label-text mb-2" style="color:#9B4F4A;">For Business Owners</p>
                             <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-3 leading-[1.25]">Business Operations</h3>
                             <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">For small business owners who have the thing and need the structure around it. A custom Notion hub built around how the business runs, or the full build, done with you.</p>
                         </div>
@@ -378,12 +333,7 @@
                     <!-- Intentional Living -->
                     <div class="card p-10 flex flex-col gap-6 reveal d2">
                         <div>
-                            <div class="w-10 h-10 flex items-center justify-center mb-5" style="background:rgba(226,192,185,0.12); border-radius:10px; border:1px solid rgba(226,192,185,0.3);">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                                </svg>
-                            </div>
-                            <p class="label-text mb-2" style="color:#9B4F4A;">For Your Life</p>
+<p class="label-text mb-2" style="color:#9B4F4A;">For Your Life</p>
                             <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-3 leading-[1.25]">Intentional Living</h3>
                             <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Digital planners, sticker books and self-paced tools for running your days with intention, made to be used every week.</p>
                         </div>
@@ -417,13 +367,7 @@
             <div class="max-w-7xl mx-auto">
                 <div class="grid md:grid-cols-2">
                     <div class="p-10 md:p-14 space-y-5">
-                        <div class="w-10 h-10 border border-[#C99B92]/35 flex items-center justify-center" style="border-radius:10px;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                            </svg>
-                        </div>
-                        <div class="space-y-2">
+<div class="space-y-2">
                             <p class="label-text" style="color: #C99B92;">Mailing List</p>
                             <h2 class="lora text-3xl md:text-4xl text-white leading-[1.25]">Get 20% off your first order.</h2>
                         </div>

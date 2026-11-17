@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../style.css">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap');
 
         :root {
             --cream: #FAF7F2;
@@ -41,21 +41,16 @@
 
         body { background-color: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
 
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
         .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
-        .baskerville { font-family: 'Libre Baskerville', serif; font-style: italic; font-weight: 400; letter-spacing: 0.04em; }
+        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
+        .baskerville { font-family: 'Libre Baskerville', serif; font-style: normal; font-weight: 400; letter-spacing: 0.04em; }
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         /* Pills */
-        .pill {
-            display: inline-flex; align-items: center;
-            padding: 9px 20px; border-radius: 100px;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
-        }
-        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill-blush { color: #9B4F4A; }
+        .pill-dark  { color: #E2C0B9; }
 
         /* Card flat — for business + extras product cards */
         .card-flat {
@@ -131,11 +126,10 @@
 
         /* In-card category pill */
         .card-category-pill {
-            display: inline-flex; align-items: center;
-            padding: 4px 10px; border-radius: 100px;
+            display: inline-block; padding: 0;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em;
-            background: rgba(226,192,185,0.14); border: 1px solid rgba(226,192,185,0.35); color: #9B4F4A;
+            font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
+            color: #9B4F4A;
         }
 
         /* Free badge — absolute-positioned inside image container */
@@ -147,7 +141,7 @@
         }
 
         /* Price styling */
-        .price-serif { font-family: 'Lora', serif; font-style: italic; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
+        .price-serif { font-family: 'Lora', serif; font-style: normal; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
         .price-serif.price-free { color: #9B4F4A; }
         .price-serif.price-lg { font-size: 1.75rem; }
 
@@ -270,7 +264,7 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:1.25rem; padding-top:0.5rem;">
         <span class="card-category-pill self-start">Business Build</span>
-        <h1 class="lora-italic" style="font-size:2rem; line-height:1.25; margin:0;">Open For Business</h1>
+        <h1 class="lora-italic" style="font-size:2.25rem; line-height:1.2; margin:0; text-align:left; letter-spacing:-0.015em;">Open For Business</h1>
         <p style="line-height:1.8; opacity:0.8; margin:0;">Your offer is settled and you can describe it in a sentence. What's missing is everything between someone hearing about you and someone paying you. This business build workbook builds that path, with the pricing math, the legal checklist, and the launch plan attached.</p>
         <div style="padding:1.25rem 0; border-top:1px solid rgba(0,0,0,0.06); border-bottom:1px solid rgba(0,0,0,0.06);">
           <span class="price-serif" style="font-size:1.6rem;">$19.00</span>
@@ -408,10 +402,10 @@
 
         /* ─── Modals ─── */
         var policyContent = {
-            terms: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
-            refund: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
-            privacy: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
-            disclaimer: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
+            terms: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
+            refund: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
+            privacy: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
+            disclaimer: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
         };
 
         var _policyTrigger = null;

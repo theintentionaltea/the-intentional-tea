@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap');
 
         :root {
             --cream: #FAF7F2;
@@ -41,21 +41,16 @@
 
         body { background-color: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
 
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
         .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
-        .baskerville { font-family: 'Libre Baskerville', serif; font-style: italic; font-weight: 400; letter-spacing: 0.04em; }
+        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
+        .baskerville { font-family: 'Libre Baskerville', serif; font-style: normal; font-weight: 400; letter-spacing: 0.04em; }
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         /* Pills */
-        .pill {
-            display: inline-flex; align-items: center;
-            padding: 9px 20px; border-radius: 100px;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
-        }
-        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill-blush { color: #9B4F4A; }
+        .pill-dark  { color: #E2C0B9; }
 
         /* Card flat — for business + extras product cards */
         .card-flat {
@@ -131,11 +126,10 @@
 
         /* In-card category pill */
         .card-category-pill {
-            display: inline-flex; align-items: center;
-            padding: 4px 10px; border-radius: 100px;
+            display: inline-block; padding: 0;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em;
-            background: rgba(226,192,185,0.14); border: 1px solid rgba(226,192,185,0.35); color: #9B4F4A;
+            font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
+            color: #9B4F4A;
         }
 
         /* Free badge — absolute-positioned inside image container */
@@ -147,7 +141,7 @@
         }
 
         /* Price styling */
-        .price-serif { font-family: 'Lora', serif; font-style: italic; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
+        .price-serif { font-family: 'Lora', serif; font-style: normal; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
         .price-serif.price-free { color: #9B4F4A; }
         .price-serif.price-lg { font-size: 1.75rem; }
 
@@ -261,37 +255,14 @@
                     Planners, workbooks<br>
                     <span style="color:#E2C0B9;">and sticker books.</span>
                 </h1>
-                <p class="hero-btn text-[11px] text-white/60 uppercase tracking-[0.4em] font-light pt-1">Digital downloads for GoodNotes, Notability and any PDF app.</p>
+                <p class="hero-btn text-base md:text-lg text-white/70 font-light pt-1">Digital downloads for GoodNotes, Notability and any PDF app.</p>
             </div>
         </section>
 
         <!-- ═══════════════════════════════════════ -->
         <!-- 02 · MARQUEE                           -->
         <!-- ═══════════════════════════════════════ -->
-        <div class="marquee-wrapper marquee-dark" aria-hidden="true">
-            <div class="marquee-track">
-                <span class="marquee-item">Digital Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Intentional Living</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Life Reset</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Astrology Report</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Financial Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Digital Stickers</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Business Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Planner Templates</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Sticker Books</span><span class="marquee-sep"></span>
-                <span class="marquee-item">The Collection</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Digital Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Intentional Living</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Life Reset</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Astrology Report</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Financial Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Digital Stickers</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Business Planning</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Planner Templates</span><span class="marquee-sep"></span>
-                <span class="marquee-item">Sticker Books</span><span class="marquee-sep"></span>
-                <span class="marquee-item">The Collection</span><span class="marquee-sep"></span>
-            </div>
-        </div>
+        
 
         <!-- ═══════════════════════════════════════ -->
         <!-- 03 · FILTER BAR                        -->
@@ -619,7 +590,7 @@
                         <div class="p-4 flex flex-col flex-1 gap-2">
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug">The Warm Neutral Sticker Book</h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
-                                <span style="font-family:'Lora',serif; font-style:italic; font-size:0.85rem;">$6</span>
+                                <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$6</span>
                                 <a href="https://intentionaltea.gumroad.com/l/petpmt" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get →</a>
                             </div>
                         </div>
@@ -633,7 +604,7 @@
                         <div class="p-4 flex flex-col flex-1 gap-2">
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug">The Dark Sticker Book</h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
-                                <span style="font-family:'Lora',serif; font-style:italic; font-size:0.85rem;">$4</span>
+                                <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$4</span>
                                 <a href="https://intentionaltea.gumroad.com/l/qmehoo" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get →</a>
                             </div>
                         </div>
@@ -647,7 +618,7 @@
                         <div class="p-4 flex flex-col flex-1 gap-2">
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug">The Pastel Sticker Book</h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
-                                <span style="font-family:'Lora',serif; font-style:italic; font-size:0.85rem;">$4</span>
+                                <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$4</span>
                                 <a href="https://intentionaltea.gumroad.com/l/icurnz" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get →</a>
                             </div>
                         </div>
@@ -676,9 +647,6 @@
             <div class="max-w-5xl mx-auto">
                 <div class="grid md:grid-cols-2 gap-px bg-white/10">
                     <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center gap-4">
-                        <div class="w-12 h-12 border border-[#C99B92]/40 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        </div>
                         <h2 class="lora text-2xl md:text-3xl text-white leading-[1.25]">Get 20% off your first order.</h2>
                         <p class="text-sm text-white/60 font-light leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
                     </div>
@@ -810,10 +778,10 @@
 
         /* ─── Modals ─── */
         var policyContent = {
-            terms: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
-            refund: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
-            privacy: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
-            disclaimer: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
+            terms: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
+            refund: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
+            privacy: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
+            disclaimer: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
         };
 
         var _policyTrigger = null;

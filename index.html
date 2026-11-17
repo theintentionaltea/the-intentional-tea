@@ -22,7 +22,7 @@
     <script src="https://gumroad.com/js/gumroad.js"></script>
     <link rel="stylesheet" href="style.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap');
 
         :root {
             --cream: #FAF7F2;
@@ -36,9 +36,9 @@
         }
 
         body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; }
+        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
         .lora { font-family: 'Lora', serif; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; }
+        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         .card {
@@ -60,14 +60,9 @@
         .reveal.d3.visible { animation-delay: 0.24s; }
         .reveal.d4.visible { animation-delay: 0.32s; }
 
-        .pill {
-            display: inline-flex; align-items: center;
-            padding: 9px 20px; border-radius: 100px;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
-        }
-        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill-blush { color: #9B4F4A; }
+        .pill-dark  { color: #E2C0B9; }
 
         .arrow-hidden { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
         .group:hover .arrow-hidden { opacity: 1; transform: translateX(0); }
@@ -147,9 +142,9 @@
 
 <main id="main-content">
 
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <!-- 01 · HERO -->
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <section class="relative bg-black" style="min-height:72vh; display:flex; flex-direction:column; justify-content:center;">
     <img width="1920" height="1080" src="images/Hero_Home.jpg" alt="Strategic workspace" class="absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0" style="background:linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);"></div>
@@ -170,37 +165,9 @@
 
 </section>
 
-<!-- Spacer to clear overlapping cards   dark so no cream gap shows under the hero -->
-<div style="background:#1a1a1a;">
-    <div class="marquee-wrapper marquee-dark" aria-hidden="true">
-        <div class="marquee-track">
-            <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Business Operations</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Business Operations</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
-            <span class="marquee-item">Business Operations</span><span class="marquee-sep"></span>
-        </div>
-    </div>
-</div>
-
-
-
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <!-- 05 · WORKBOOKS   The self-guided path -->
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <section class="bg-[#FAF7F2] pt-24 pb-16 px-6">
     <div class="max-w-5xl mx-auto space-y-12">
 
@@ -279,9 +246,9 @@
     </div>
 </section>
 
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <!-- 06 · SERVICES   teaser -->
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <section class="bg-white py-24 px-6">
     <div class="max-w-5xl mx-auto space-y-10 reveal">
 
@@ -294,17 +261,12 @@
         <div class="grid md:grid-cols-3 gap-5 items-stretch">
 
             <a href="services.html#find-your-fit" aria-haspopup="dialog" class="group card flex flex-col reveal d1" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
-                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="258" height="268" loading="lazy" src="images/Service_Clarity.png" alt="An open notebook with a pen resting on the page" class="w-full h-full object-cover" style="opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
+                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#EDE8E3;">
+                    <img width="258" height="268" loading="lazy" src="images/Service_Clarity.png" alt="An open notebook with a pen resting on the page" class="w-full h-full object-cover" style="opacity:1; transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
-                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 34 34" fill="none" class="flex-shrink-0">
-                      <circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/>
-                      <line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/>
-                      <line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/>
-                      <line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
-                    </svg><span>Start Here</span></p>
+                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><span>Start Here</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Find Your Fit</h3>
                     <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Six quick checks that name the pattern costing you the most and the right next step.</p>
                     <ul class="mt-1 space-y-1.5">
@@ -320,16 +282,12 @@
             </a>
 
             <a href="services.html#operations" class="group card flex flex-col reveal d2" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
-                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="277" height="231" loading="lazy" src="images/Service_Operations.png" alt="A mug beside an open notebook and a pen" class="w-full h-full object-cover" style="opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
+                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#EDE8E3;">
+                    <img width="277" height="231" loading="lazy" src="images/Service_Operations.png" alt="A mug beside an open notebook and a pen" class="w-full h-full object-cover" style="opacity:1; transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
-                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 34 34" fill="none" class="flex-shrink-0">
-                      <circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/>
-                      <circle cx="17" cy="17" r="3" fill="#1a1a1a"/>
-                      <circle cx="29" cy="17" r="3" fill="#C99B92"/>
-                    </svg><span>Systems</span></p>
+                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><span>Systems</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Custom Operations &amp; Systems Hub</h3>
                     <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">A Notion hub built around how your business runs, with a recorded walkthrough so it becomes where you work.</p>
                     <ul class="mt-1 space-y-1.5">
@@ -345,18 +303,12 @@
             </a>
 
             <a href="services.html#foundation" class="group card flex flex-col reveal d3" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
-                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="274" height="231" loading="lazy" src="images/Service_Foundation.png" alt="Dried stems casting a soft shadow on a pale wall" class="w-full h-full object-cover" style="object-position:center 32%; opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
+                <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#EDE8E3;">
+                    <img width="274" height="231" loading="lazy" src="images/Service_Foundation.png" alt="Dried stems casting a soft shadow on a pale wall" class="w-full h-full object-cover" style="object-position:center 32%; opacity:1; transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
-                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 40 34" fill="none" class="flex-shrink-0">
-                      <rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/>
-                      <line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/>
-                      <circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/>
-                      <circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/>
-                      <circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/>
-                    </svg><span>The Full Build</span></p>
+                    <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><span>The Full Build</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Full Business Build</h3>
                     <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Done-with-you business setup, start to finish: the plan, your offers and positioning, and the hub that runs it.</p>
                     <ul class="mt-1 space-y-1.5">
@@ -380,9 +332,9 @@
     </div>
 </section>
 
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <!-- 07 · LIFE PRODUCTS -->
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <section class="bg-[#FAF7F2] py-16 px-6">
     <div class="max-w-5xl mx-auto space-y-12">
         <div class="text-center space-y-5 reveal">
@@ -431,16 +383,13 @@
     </div>
 </section>
 
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <!-- 07 · NEWSLETTER -->
-<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
 <section style="background:#1a1a1a;">
     <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2">
             <div class="p-10 md:p-14 flex flex-col justify-center gap-4">
-                <div class="w-12 h-12 border border-[#C99B92]/35 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </div>
                 <h2 class="lora text-3xl md:text-4xl text-white leading-[1.25]">Get 20% off your first order.</h2>
                 <p class="text-sm text-white/60 font-light leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
             </div>
@@ -534,10 +483,10 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     const policyContent = {
-        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
-        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">All sales are final. Digital products cannot be returned once delivered, and service payments (calls, deposits, milestones and balances) are non-refundable.</p>`,
-        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`,
-        disclaimer: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Disclaimers</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;margin-bottom:1rem;"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p style="font-size:0.875rem;line-height:1.75;color:#666;"><strong>Results:</strong> The frameworks provided are based on my experience in Instructional Design and professional systems. Results in personal development and productivity vary based on individual circumstances and application.</p>`
+        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
+        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">All sales are final. Digital products cannot be returned once delivered, and service payments (calls, deposits, milestones and balances) are non-refundable.</p>`,
+        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`,
+        disclaimer: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Disclaimers</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;margin-bottom:1rem;"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p style="font-size:0.875rem;line-height:1.75;color:#666;"><strong>Results:</strong> The frameworks provided are based on my experience in Instructional Design and professional systems. Results in personal development and productivity vary based on individual circumstances and application.</p>`
     };
 
     let _policyTrigger = null;
