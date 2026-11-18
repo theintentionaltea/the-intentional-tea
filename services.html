@@ -85,9 +85,8 @@
         .service-num { font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.3em; color: #9B4F4A; text-transform: uppercase; }
 
         /* Process steps */
-        .step-circle { display: block; margin: 0 0 14px; }
-        .step-badge { display: block; font-family: 'Lora', serif; font-size: 44px; line-height: 1; font-weight: 400; color: #9B4F4A; letter-spacing: -0.02em; }
-        .step-col { border-top: 1px solid rgba(26,26,26,0.14); padding-top: 22px; }
+        .step-circle { width: 84px; height: 84px; border-radius: 50%; background: white; border: 1px solid rgba(201,155,146,0.4); display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto; box-shadow: var(--shadow-card); }
+        .step-badge { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #E2C0B9; color: #1A1A1A; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
         /* FAQ */
         .faq-item { border-bottom: 1px solid rgba(26,26,26,0.08); }
@@ -158,6 +157,9 @@
 <!-- HERO -->
 <!-- ══════════════════════════════════════ -->
 <section class="relative overflow-hidden text-center bg-black py-28">
+    <div class="blur-orb w-80 h-80 -top-20 right-0" style="background:rgba(226,192,185,0.06);"></div>
+    <div class="blur-orb w-56 h-56 bottom-0 -left-10" style="background:rgba(226,192,185,0.04);"></div>
+
     <div class="relative z-10 max-w-3xl mx-auto px-6 space-y-6">
         <span class="pill pill-dark hero-btn inline-block">Business Operations</span>
         <h1 class="hero-headline playfair text-[2.4rem] md:text-6xl lg:text-7xl text-white leading-[1.1]">
@@ -172,7 +174,22 @@
 </section>
 
 <!-- MARQUEE -->
-
+<div class="marquee-wrapper marquee-dark" aria-hidden="true">
+    <div class="marquee-track">
+        <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Business Operations</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Intentional by Design</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Structure That Works</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Front End to Fulfillment</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Built to Last</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Alignment &amp; Fit</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Business Operations</span><span class="marquee-sep"></span>
+    </div>
+</div>
 
 <!-- ══════════════════════════════════════ -->
 <!-- MY APPROACH — two column -->
@@ -184,12 +201,72 @@
         </div>
         <div class="space-y-6">
             <span class="pill pill-blush">The Approach</span>
-            <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">I come in once<br>the business already works.</h2>
+            <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">Your business already works.<br>Let's make it run.</h2>
             <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">Every business I work with has already done the hard part: it exists, and it has clients. What it brings me is the next question, what to write down and what to automate, so the business can grow without the founder being the system.</p>
             <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">I start with the goal and what already exists, find the gaps, then build in the order the business needs.</p>
         </div>
     </div>
 </section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- THE FRAMEWORK -->
+<!-- ══════════════════════════════════════ -->
+<section class="bg-[#FAF7F2] py-24 px-6">
+    <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center space-y-4 mb-14">
+            <span class="pill pill-blush">How We Work</span>
+            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Intentional growth requires intentional systems.</h2>
+            <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:520px;">The framework behind every workbook and every service engagement.</p>
+        </div>
+        <div class="relative">
+            <div class="hidden md:block absolute h-px bg-[#E2C0B9]/35" style="top:36px; left:12.5%; right:12.5%;"></div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 relative z-10">
+                <div class="flex flex-col items-center text-center space-y-5 reveal d1">
+                    <div class="step-circle">
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="15" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="9" stroke="#C99B92" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">01</span>
+                    </div>
+                    <div>
+                        <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Clarify</h3>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Understand the vision, the gaps, and what to address first.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-5 reveal d2">
+                    <div class="step-circle">
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><rect x="4" y="18" width="12" height="12" rx="1" fill="#E2C0B9"/><rect x="13" y="8" width="12" height="12" rx="1" fill="#C99B92"/><rect x="21" y="2" width="8" height="8" rx="1" stroke="#1a1a1a" stroke-width="1.6"/></svg>
+                        <span class="step-badge">02</span>
+                    </div>
+                    <div>
+                        <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Build</h3>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Create the foundation: website, systems, tools, structure.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-5 reveal d3">
+                    <div class="step-circle">
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><path d="M8 8a11 11 0 1 1 -3 14" stroke="#E2C0B9" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 17l1-6 6 2Z" fill="#C99B92"/><circle cx="17" cy="17" r="1.8" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">03</span>
+                    </div>
+                    <div>
+                        <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Systemize</h3>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Turn processes into repeatable, documented workflows.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-5 reveal d4">
+                    <div class="step-circle">
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><path d="M4 28l10-10 6 4 10-14" stroke="#E2C0B9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8l8-1-1 8Z" fill="#C99B92"/><circle cx="4" cy="28" r="1.8" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">04</span>
+                    </div>
+                    <div>
+                        <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Optimize</h3>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Improve, iterate, and scale with sustainable infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 
 <!-- ══════════════════════════════════════ -->
 <!-- THE FOUR SERVICES -->
@@ -268,38 +345,44 @@
             <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:480px;">Every build follows the same four steps, whatever its size.</p>
         </div>
 
+                    <svg width="32" height="32" viewBox="0 0 34 34" fill="none" style="opacity:0.75;"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg>
         <div class="relative">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-10 relative z-10">
-                <div class="step-col flex flex-col items-start text-left reveal d1">
+                <div class="flex flex-col items-center text-center space-y-5 reveal d1">
                     <div class="step-circle">
-                        <span class="step-badge">1</span>
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="15" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="9" stroke="#C99B92" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">01</span>
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Plan</h3>
                         <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Intake form, strategy session, written recommendations.</p>
                     </div>
                 </div>
-                <div class="step-col flex flex-col items-start text-left reveal d2">
+                <div class="flex flex-col items-center text-center space-y-5 reveal d2">
                     <div class="step-circle">
-                        <span class="step-badge">2</span>
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><rect x="4" y="18" width="12" height="12" rx="1" fill="#E2C0B9"/><rect x="13" y="8" width="12" height="12" rx="1" fill="#C99B92"/><rect x="21" y="2" width="8" height="8" rx="1" stroke="#1a1a1a" stroke-width="1.6"/></svg>
+                        <span class="step-badge">02</span>
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Build</h3>
                         <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Active build with milestone check-ins at agreed intervals.</p>
                     </div>
                 </div>
-                <div class="step-col flex flex-col items-start text-left reveal d3">
+                <div class="flex flex-col items-center text-center space-y-5 reveal d3">
                     <div class="step-circle">
-                        <span class="step-badge">3</span>
+                        <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><path d="M2 17c5-9 25-9 30 0c-5 9-25 9-30 0Z" stroke="#E2C0B9" stroke-width="2" fill="none"/><circle cx="17" cy="17" r="5" fill="#C99B92"/><circle cx="17" cy="17" r="1.8" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">03</span>
+                    <svg width="32" height="28" viewBox="0 0 40 34" fill="none" style="opacity:0.75;"><rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/><line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/></svg>
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Review</h3>
                         <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Client review round and revisions before anything goes live.</p>
                     </div>
                 </div>
-                <div class="step-col flex flex-col items-start text-left reveal d4">
+                <div class="flex flex-col items-center text-center space-y-5 reveal d4">
                     <div class="step-circle">
-                        <span class="step-badge">4</span>
+                        <svg width="28" height="28" viewBox="0 0 38 34" fill="none"><rect x="2" y="9" width="15" height="17" rx="1" stroke="#E2C0B9" stroke-width="2"/><line x1="20" y1="17" x2="31" y2="17" stroke="#C99B92" stroke-width="2" stroke-linecap="round"/><path d="M27 12l5 5-5 5" stroke="#C99B92" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="17.5" r="1.8" fill="#1a1a1a"/></svg>
+                        <span class="step-badge">04</span>
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Handoff</h3>
@@ -328,6 +411,7 @@
             <div class="hidden md:block absolute top-2 bottom-2 w-px bg-[#E2C0B9]" style="left:33.333%;"></div>
             <div class="hidden md:block absolute top-2 bottom-2 w-px bg-[#E2C0B9]" style="left:66.666%;"></div>
 
+            <div class="hidden md:block absolute h-px bg-[#E2C0B9]/35" style="top:42px; left:12.5%; right:12.5%;"></div>
             <!-- 01 Momentum -->
             <div class="py-2 md:pr-10 border-b border-[#E2C0B9] md:border-b-0 pb-10 md:pb-0 mb-10 md:mb-0">
                 <p class="label-text mt-5 mb-0" style="color: #9B4F4A;">Clients, no system</p>
@@ -389,6 +473,12 @@
     <div class="max-w-3xl mx-auto space-y-10 reveal">
         <div class="text-center space-y-3">
             <span class="pill pill-blush">FAQ</span>
+                <svg width="52" height="34" viewBox="0 0 52 34" fill="none">
+                    <path d="M2 30a24 24 0 0 1 48 0" stroke="#E2C0B9" stroke-width="2"/>
+                    <path d="M2 30a24 24 0 0 1 34-22" stroke="#C99B92" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="26" y1="30" x2="38" y2="14" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="26" cy="30" r="2.4" fill="#1a1a1a"/>
+                </svg>
             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Questions before you reach out.</h2>
         </div>
         <div>
@@ -396,6 +486,11 @@
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
                     <span class="lora text-base text-[#1a1a1a] text-left pr-6">Do I need to know which service I need before reaching out?</span>
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                    <circle cx="17" cy="17" r="15" stroke="#E2C0B9" stroke-width="2"/>
+                    <path d="M22 12l-3.2 8.2L11 23l3.2-8.2Z" fill="#C99B92"/>
+                    <circle cx="17" cy="17" r="1.8" fill="#1a1a1a"/>
+                </svg>
                 </button>
                 <div class="faq-answer">
                     <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#1a1a1a;text-decoration:underline;text-decoration-color:#9B4F4A;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks name the pattern costing you the most and point you to the right next step. You don't need to arrive with a plan.</p>
@@ -403,6 +498,12 @@
             </div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <svg width="46" height="34" viewBox="0 0 46 34" fill="none">
+                    <rect x="2" y="20" width="8" height="12" rx="1" fill="#E2C0B9"/>
+                    <rect x="14" y="12" width="8" height="20" rx="1" fill="#E2C0B9"/>
+                    <rect x="26" y="4" width="8" height="28" rx="1" fill="#C99B92"/>
+                    <path d="M2 6l14 8 12-10 14 4" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
                     <span class="lora text-base text-[#1a1a1a] text-left pr-6">How long does a build take?</span>
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>

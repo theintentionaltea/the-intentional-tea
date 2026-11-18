@@ -204,7 +204,22 @@
         <!-- ═══════════════════════════════════════ -->
         <!-- MARQUEE                                -->
         <!-- ═══════════════════════════════════════ -->
-        
+        <div class="marquee-wrapper marquee-dark" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">Free Download</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Instant Access</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Intentional Living</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Free Download</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Start Here</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Digital Planning</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Free Download</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Instant Access</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Intentional Living</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Free Download</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Start Here</span><span class="marquee-sep"></span>
+                <span class="marquee-item">Digital Planning</span><span class="marquee-sep"></span>
+            </div>
+        </div>
 
         <!-- ═══════════════════════════════════════ -->
         <!-- INTRO COPY                             -->
@@ -340,6 +355,9 @@
                         <p class="text-sm text-white/60 font-light leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
                     </div>
                     <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center space-y-4">
+                        <div class="w-12 h-12 border border-[#C99B92]/40 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </div>
                         <form onsubmit="handleNewsletterSubmit(event)" class="space-y-3">
                             <label for="newsletter-email-resources" class="sr-only">Email address</label>
                             <input id="newsletter-email-resources" type="email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/20 py-3 px-5 text-[10px] text-white outline-none uppercase tracking-widest placeholder:text-white/30 focus:border-[#C99B92] transition-colors">
@@ -397,7 +415,10 @@
             </div>
 
             <div id="dg-success-state" class="hidden text-center space-y-5">
-<div class="space-y-2">
+                <div class="w-12 h-12 flex items-center justify-center mx-auto" style="border-radius:50%; border:1px solid rgba(201,155,146,0.35);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="space-y-2">
                     <h2 class="lora-italic text-2xl text-[#1a1a1a]">You're in.</h2>
                     <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Check your inbox for your 20% off code. Your download is ready below.</p>
                 </div>
