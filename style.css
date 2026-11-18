@@ -209,3 +209,6 @@ body.dialog-open { overflow: hidden; }
 /* Type rhythm (17 Nov): balanced headings, no orphaned last words */
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
+
+/* Icon box sizes missing from the compiled Tailwind build (17 Nov restore) */
+.w-10{width:2.5rem}.h-10{height:2.5rem}.w-12{width:3rem}.h-12{height:3rem}
