@@ -25,7 +25,7 @@ h1, h2, h3 { text-wrap: balance; font-weight: 400; }
 p { text-wrap: pretty; }
 .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
 .lora-italic { font-family: 'Lora', serif; font-style: normal; letter-spacing: -0.01em; }
-.label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
+.label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
 .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; color: var(--rose, #9B4F4A); }
 .pill-blush { color: #9B4F4A; }
 .pill-dark { color: #E2C0B9; }

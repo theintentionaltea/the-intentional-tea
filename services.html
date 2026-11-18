@@ -40,7 +40,7 @@
         .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
         .lora { font-family: 'Lora', serif; }
         .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
-        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
+        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
 
         /* Cards */
         .card { background: white; border-radius: var(--radius); box-shadow: var(--shadow-card); transition: box-shadow 0.3s, transform 0.3s; }
@@ -276,11 +276,36 @@
 
         <div class="text-center space-y-3 mb-14 reveal">
             <span class="pill pill-blush">The Offers</span>
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Two ways to work together.</h2>
+            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Three ways to work together.</h2>
             <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:420px;">Every engagement starts with a deposit to lock the spot, an intake form, and a kickoff call.</p>
         </div>
 
         <div class="space-y-5">
+
+            <!-- 01 Business Audit (her 17 Nov call: her first service; the product-finding clarity call stays gone) -->
+            <div id="audit" class="reveal" style="border-radius:var(--radius); overflow:hidden; background:white; box-shadow:var(--shadow-card);">
+                <div class="flex items-center justify-between px-8 py-4" style="background:rgba(226,192,185,0.1); border-bottom:1px solid rgba(226,192,185,0.2);">
+                    <p class="label-text" style="color:#9B4F4A;">Start Here</p>
+                    <svg width="32" height="32" viewBox="0 0 34 34" fill="none" style="opacity:0.75;"><circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/><line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="svc-row"><div class="svc-photo"><img width="768" height="512" loading="lazy" src="images/Service_Clarity.png" alt=""></div>
+                <div class="p-8 md:p-10 grid md:grid-cols-[3fr_2fr] gap-10 items-start">
+                    <div class="space-y-4">
+                        <h3 class="lora-italic text-3xl text-[#1a1a1a]">Business Audit</h3>
+                        <p class="lora-italic text-sm" style="color: #9B4F4A;">A written audit of where your business stands.</p>
+                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the business owner who has the pieces but not the picture. We go through your business together on one call: what is working, what has stalled, what you have been too close to see. Then you get a written audit you keep: where you stand, what to change, and what to do first.</p>
+
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/clarity" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
+                    </div>
+                    <div class="space-y-2 md:pt-2">
+                        <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">One recorded call, working through your business together</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A written audit within days of the call</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">Your fee credits toward a Full Business Build</span></div>
+                    </div>
+                </div>
+                </div>
+            </div>
 
             <!-- 02 Custom Operations & Systems Hub -->
             <div id="operations" class="reveal" style="border-radius:var(--radius); overflow:hidden; background:white; box-shadow:var(--shadow-card);">
@@ -288,6 +313,7 @@
                     <p class="label-text" style="color:#9B4F4A;">Systems</p>
                     <svg width="32" height="32" viewBox="0 0 34 34" fill="none" style="opacity:0.75;"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg>
                 </div>
+                <div class="svc-row"><div class="svc-photo"><img width="768" height="512" loading="lazy" src="images/Service_Operations.png" alt=""></div>
                 <div class="p-8 md:p-10 grid md:grid-cols-[3fr_2fr] gap-10 items-start">
                     <div class="space-y-4">
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Custom Operations &amp;&nbsp;Systems&nbsp;Hub</h3>
@@ -304,6 +330,7 @@
                         <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A handoff guide and a 30-day check-in</span></div>
                     </div>
                 </div>
+                </div>
             </div>
 
             <!-- 03 Full Business Build -->
@@ -312,6 +339,7 @@
                     <p class="label-text" style="color:#9B4F4A;">The Full Build</p>
                     <svg width="32" height="28" viewBox="0 0 40 34" fill="none" style="opacity:0.75;"><rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/><line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/></svg>
                 </div>
+                <div class="svc-row"><div class="svc-photo"><img width="768" height="512" loading="lazy" src="images/Service_Foundation.png" alt=""></div>
                 <div class="p-8 md:p-10 grid md:grid-cols-[3fr_2fr] gap-10 items-start">
                     <div class="space-y-4">
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Full Business Build</h3>
@@ -326,6 +354,7 @@
                         <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A client portal for the length of the project</span></div>
                         <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">Website available as an add-on, quoted separately</span></div>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -545,23 +574,25 @@
 <!-- ══════════════════════════════════════ -->
 <!-- FIND YOUR FIT (14 Nov): replaces the Clarity Call section, its photo and copy (her 14 Nov call). Words: the approved 10 Nov strings. -->
 <!-- ══════════════════════════════════════ -->
-<section id="contact" class="fyf" aria-labelledby="fyf-title">
-    <div class="fyf__wrap">
-        <div class="fyf__lead">
-            <h2 id="fyf-title" class="fyf__title">Find the right next&nbsp;step for&nbsp;your&nbsp;business.</h2>
-            <p class="fyf__line">Six quick checks, about three minutes. Your result names the pattern costing you the most and where to start, done with you or on your own.</p>
-            <button type="button" data-fit-open aria-haspopup="dialog" class="fyf__btn btn-press">Find Your Fit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
-        </div>
-        <div class="fyf__results">
-            <p class="fyf__label" id="fyf-results">The six results</p>
-            <ol class="fyf__checks" aria-labelledby="fyf-results">
-                <li><span class="fyf__n" aria-hidden="true">01</span><span><span class="fyf__c">The Undefined Offer</span><span class="fyf__d">You can’t land on one sentence for what you sell.</span></span></li>
-                <li><span class="fyf__n" aria-hidden="true">02</span><span><span class="fyf__c">The Never-Launched&nbsp;Launch</span><span class="fyf__d">Things get built, then sit. No path from ready to paid.</span></span></li>
-                <li><span class="fyf__n" aria-hidden="true">03</span><span><span class="fyf__c">The One‑Person Pipeline</span><span class="fyf__d">Nothing’s written down, so nothing can be handed off.</span></span></li>
-                <li><span class="fyf__n" aria-hidden="true">04</span><span><span class="fyf__c">The Silent Spreadsheet</span><span class="fyf__d">No numbers, so every decision is a guess.</span></span></li>
-                <li><span class="fyf__n" aria-hidden="true">05</span><span><span class="fyf__c">The Invisible Business</span><span class="fyf__d">The work is good and nobody outside your&nbsp;circle knows.</span></span></li>
-                <li><span class="fyf__n" aria-hidden="true">06</span><span><span class="fyf__c">The Solo Ceiling</span><span class="fyf__d">You’ve tried to fix it alone, more than once, and it hasn’t stuck.</span></span></li>
-            </ol>
+<section id="contact" class="relative overflow-hidden" style="background:#1a1a1a;">
+    <div class="max-w-6xl mx-auto px-6 py-24 relative z-10 reveal">
+        <div class="grid md:grid-cols-2 gap-16 items-stretch">
+            <div class="space-y-6 self-center">
+                <span class="pill pill-dark">Find Your Fit</span>
+                <h2 class="lora-italic text-3xl md:text-4xl text-white leading-[1.2]">Ready to build the structure your business needs?</h2>
+                <p class="text-sm text-white/60 font-light leading-relaxed">Not sure which service is right? Take Find Your Fit. It points you to where to start, done with you or on your own.</p>
+                <div class="space-y-3 pt-4">
+                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">Six quick checks</span></div>
+                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">About three minutes</span></div>
+                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">No commitment required to reach out</span></div>
+                </div>
+            </div>
+            <div class="card-flat p-3 flex flex-col justify-between gap-3" style="min-height:420px;">
+                <div style="overflow:hidden; border-radius:6px; flex:1; min-height:0; position:relative;">
+                    <img width="768" height="512" loading="lazy" src="images/Services_Inquiry_Card.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+                </div>
+                <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press block w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-center text-black bg-[#E2C0B9] hover:bg-black hover:text-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+            </div>
         </div>
     </div>
 </section>

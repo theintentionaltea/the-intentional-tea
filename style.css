@@ -70,7 +70,7 @@ body { opacity: 0; animation: fadeIn 0.4s ease forwards; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
 /* Pills — defined here so pages without inline styles (e.g. blog) get them */
-.pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+.pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; }
 .pill-blush { color: #9B4F4A; }
 .pill-dark  { color: #E2C0B9; }
 
@@ -212,3 +212,7 @@ p, li { text-wrap: pretty; }
 
 /* Icon box sizes missing from the compiled Tailwind build (17 Nov restore) */
 .w-10{width:2.5rem}.h-10{height:2.5rem}.w-12{width:3rem}.h-12{height:3rem}
+
+/* Services offer cards: photo column (17 Nov) */
+.svc-row>.svc-photo{height:220px;overflow:hidden}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:768px){.svc-row{display:grid;grid-template-columns:300px 1fr}.svc-row>.svc-photo{height:auto}}
