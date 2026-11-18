@@ -15,7 +15,7 @@
 | 4537478323 | Essential Planning Templates | Digital Planner Templates Bundle | Essential Life Planning Templates for GoodNotes Notability PDF |
 | 4537492644 | Business Planning Templates | Digital Business Planner Templates | Small Business Planning Bundle for Entrepreneurs GoodNotes PDF |
 | 4537490204 | Pastel Stickers | Digital Planner Stickers Pastel Rainbow | 1100+ PNG Stickers for GoodNotes Notability iPad Planner |
-| 4537476175 | Black & Gray Stickers | Digital Planner Stickers Black Gray Minimal | PNG Stickers for GoodNotes Notability Monochrome iPad |
+| 4537476175 | Black & Gray Stickers | Digital Planner Stickers in Black and Gray, 570 GoodNotes Stickers, Minimalist Transparent PNG Sticker Book (matches HQ docs/sales/ETSY-SEO-CHECK.md, 18 Nov) |
 | 4537477133 | Warm Neutral Stickers | Digital Planner Stickers Warm Neutral Aesthetic | PNG Stickers for GoodNotes Notability Boho iPad |
 | 4537482017 | The Intentional Reset Bundle | Intentional Living Bundle Digital | Life Reset Workbook and Astrology Report Self-Improvement PDF Bundle |
 | 4537482697 | The Intentional Collection | Complete Intentional Living Bundle Digital | Life Planner Astrology Report Life Reset Workbook Collection PDF |
