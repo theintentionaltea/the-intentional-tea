@@ -575,24 +575,46 @@
 <!-- FIND YOUR FIT (14 Nov): replaces the Clarity Call section, its photo and copy (her 14 Nov call). Words: the approved 10 Nov strings. -->
 <!-- ══════════════════════════════════════ -->
 <section id="contact" class="relative overflow-hidden" style="background:#1a1a1a;">
+    <div class="blur-orb w-80 h-80 -top-20 -right-20" style="background:rgba(226,192,185,0.06);"></div>
+    <div class="blur-orb w-56 h-56 -bottom-10 -left-10" style="background:rgba(226,192,185,0.04);"></div>
+
     <div class="max-w-6xl mx-auto px-6 py-24 relative z-10 reveal">
         <div class="grid md:grid-cols-2 gap-16 items-stretch">
-            <div class="space-y-6 self-center">
-                <span class="pill pill-dark">Find Your Fit</span>
+
+            <!-- Left: copy -->
+            <div class="space-y-6 self-start md:sticky md:top-28">
+                <span class="pill pill-dark">Start the Conversation</span>
                 <h2 class="lora-italic text-3xl md:text-4xl text-white leading-[1.2]">Ready to build the structure your business needs?</h2>
-                <p class="text-sm text-white/60 font-light leading-relaxed">Not sure which service is right? Take Find Your Fit. It points you to where to start, done with you or on your own.</p>
+                <p class="text-sm text-white/60 font-light leading-relaxed">Fill in the form and I'll follow up within 48 hours. If you're not sure which service is right, say so, that's exactly what the intake is for.</p>
                 <div class="space-y-3 pt-4">
-                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">Six quick checks</span></div>
-                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">About three minutes</span></div>
-                    <div class="flex items-center gap-3"><div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div><span class="text-[15px] text-white/60 font-light">No commitment required to reach out</span></div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
+                        <span class="text-[15px] text-white/60 font-light">Response within 48 hours</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
+                        <span class="text-[15px] text-white/60 font-light">No commitment required to reach out</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
+                        <span class="text-[15px] text-white/60 font-light">The Business Audit fee comes off a Build booked within 90 days</span>
+                    </div>
                 </div>
             </div>
-            <div class="card-flat p-3 flex flex-col justify-between gap-3" style="min-height:420px;">
+
+            <!-- Right: CTA to open Notion form -->
+            <div class="card-flat p-3 flex flex-col justify-between gap-3">
+
                 <div style="overflow:hidden; border-radius:6px; flex:1; min-height:0; position:relative;">
-                    <img width="768" height="512" loading="lazy" src="images/Services_Inquiry_Card.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
+                    <img loading="lazy" src="images/Services_Inquiry_Card.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
                 </div>
+
                 <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press block w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-center text-black bg-[#E2C0B9] hover:bg-black hover:text-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+
+                <a href="/downloads/the-intentional-tea-services-guide.pdf" download class="block w-full py-3 text-[10px] uppercase tracking-[0.3em] font-bold text-center text-black/60 hover:text-black transition-colors duration-300" style="text-decoration:none;">Or download the services &amp; pricing guide</a>
+
             </div>
+
         </div>
     </div>
 </section>
