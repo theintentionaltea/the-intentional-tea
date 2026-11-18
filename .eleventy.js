@@ -81,6 +81,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("postDate", (dateStr) => {
     const d = dateStr instanceof Date ? dateStr : new Date(dateStr + "T12:00:00");
     return new Intl.DateTimeFormat("en-US", {
+      timeZone: "UTC",
       year: "numeric",
       month: "long",
       day: "numeric",
