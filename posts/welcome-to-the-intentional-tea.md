@@ -1,5 +1,5 @@
 ---
-title: Welcome to the Ecosystem
+title: Welcome to The Intentional Tea
 date: 2026-05-24
 description: "An introduction to The Intentional Tea: what it is, what it isn't, and why it exists."
 category: Foundation
