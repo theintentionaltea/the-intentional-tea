@@ -42,18 +42,6 @@
 # Its quote and onboarding pages stay in the repo for the record; anyone with an old link lands on services,
 # where Find Your Fit is the start-here step. force = true because the files still exist.
 [[redirects]]
-  from = "/quote/clarity"
-  to = "/services#find-your-fit"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/quote/clarity/*"
-  to = "/services#find-your-fit"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/onboarding/clarity"
   to = "/services#find-your-fit"
   status = 301
@@ -64,6 +52,22 @@
   to = "/services#find-your-fit"
   status = 301
   force = true
+
+# No blog on the site (her 17 Nov call: long form is Substack). Old blog addresses go to the home page.
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/"
+  status = 301
 
 [[headers]]
   for = "/*"

@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /blog
-Disallow: /blog/
 Disallow: /deliverables/
 Disallow: /thank-you-newsletter.html
 Disallow: /thank-you-booking.html

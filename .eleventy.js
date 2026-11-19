@@ -10,7 +10,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("fit-quiz.css");
   // Compiled Tailwind, built by `npm run css` before eleventy runs. Replaces the Play CDN.
   eleventyConfig.addPassthroughCopy("tailwind.css");
-  eleventyConfig.addPassthroughCopy("netlify");
+  // netlify/ is NOT copied: Netlify bundles functions from the repo. Copying it published the function source (19 Nov audit B6).
 
   // Static HTML pages — copy flat to _site root, skip template processing
   const staticPages = [
