@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Astrology Report Intake | The Intentional Tea</title>
+<meta name="description" content="The intake for your Intentional Astrology Report: your birth data and what you want the report to focus on.">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/intake/astrology/astro-intake.css">
+</head>
+<body>
+<main class="page" id="main">
+  <div class="card">
+    <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+    <p class="brand">The Intentional Tea</p>
+    <h1>Your Astrology Report<br>begins here</h1>
+    <p class="sub">This report is built entirely from what you tell me here. The more specific you are, the more specific your report gets. It takes about 5 minutes.</p>
+
+    <form id="astro-form" novalidate>
+      <!-- honeypot: real people never see or fill this -->
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="rule" aria-hidden="true"></div>
+      <h2 class="sec"><span>01</span> Your birth data</h2>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+          <p class="hint" id="email-hint">Where your report will be delivered</p>
+        </div>
+        <div class="field">
+          <label for="dob">Birth date <span class="req" aria-hidden="true">*</span></label>
+          <input id="dob" name="dob" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tob">Birth time</label>
+          <input id="tob" name="tob" type="time" aria-describedby="tob-hint">
+          <p class="hint" id="tob-hint">As exact as possible. Check your birth certificate if you have it.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pob">Birth place <span class="req" aria-hidden="true">*</span></label>
+        <input id="pob" name="pob" type="text" required aria-describedby="pob-hint" placeholder="City, state or province, country">
+        <p class="hint" id="pob-hint">The city you were born in, not where you live now</p>
+      </div>
+
+      <fieldset class="field">
+        <legend>How confident are you in that birth time? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="timeConfidence" value="Exact" required><span>Exact</span></label>
+          <label class="chip"><input type="radio" name="timeConfidence" value="Approximate"><span>Approximate</span></label>
+          <label class="chip"><input type="radio" name="timeConfidence" value="I don't know it"><span>I don't know it</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="hd">Do you know your Human Design?</label>
+        <textarea id="hd" name="hd" rows="2" aria-describedby="hd-hint"></textarea>
+        <p class="hint" id="hd-hint">If yes, list your Type, Strategy, Authority and Profile. If not, leave it blank and I'll pull it for you.</p>
+      </div>
+
+      <div class="rule" aria-hidden="true"></div>
+      <h2 class="sec"><span>02</span> What you want from it</h2>
+
+      <fieldset class="field">
+        <legend>Which area of your life do you most need this report to focus on? <span class="req" aria-hidden="true">*</span></legend>
+        <p class="hint">Pick one, or up to two</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="focus" value="Career & Purpose"><span>Career &amp; Purpose</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Relationships & Love"><span>Relationships &amp; Love</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Money & Abundance"><span>Money &amp; Abundance</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Home & Family"><span>Home &amp; Family</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Health & Body"><span>Health &amp; Body</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Creativity & Expression"><span>Creativity &amp; Expression</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="Spiritual Growth"><span>Spiritual Growth</span></label>
+          <label class="chip"><input type="checkbox" name="focus" value="I'm not sure — give me the general picture"><span>I'm not sure, give me the general picture</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="season">In a sentence or two, what season of life are you in right now? <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="season" name="season" rows="3" required></textarea>
+      </div>
+      <div class="field">
+        <label for="question">What's the one question you keep circling back to that you want this report to help you answer? <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="question" name="question" rows="3" required></textarea>
+      </div>
+      <div class="field">
+        <label for="pattern">What's a pattern you're tired of repeating? <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="pattern" name="pattern" rows="3" required></textarea>
+      </div>
+      <div class="field">
+        <label for="decision">Is there a decision you've been sitting on? What is it? <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="decision" name="decision" rows="3" required></textarea>
+      </div>
+
+      <fieldset class="field">
+        <legend>How direct do you want this report to be? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="tone" value="Gentle & encouraging" required><span>Gentle &amp; encouraging</span></label>
+          <label class="chip"><input type="radio" name="tone" value="Balanced"><span>Balanced</span></label>
+          <label class="chip"><input type="radio" name="tone" value="Tell me the truth — no cushioning"><span>Tell me the truth, no cushioning</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="extra">Anything else you want me to know before I build this?</label>
+        <textarea id="extra" name="extra" rows="3"></textarea>
+      </div>
+
+      <div class="rule" aria-hidden="true"></div>
+      <h2 class="sec"><span>03</span> Before you go</h2>
+
+      <label class="check"><input type="checkbox" name="accurate" required><span>I confirm the birth data above is accurate to the best of my knowledge</span></label>
+      <label class="check"><input type="checkbox" name="disclaimer" required><span>I understand this report is for self-reflection and personal growth, not professional medical, legal, or financial advice</span></label>
+
+      <p class="err" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn">Send my intake</button>
+      <p class="small">You'll get a confirmation email right away. Your report arrives within 5 to 7 business days.</p>
+    </form>
+
+    <div class="done" role="status" aria-live="polite" tabindex="-1">
+      <div class="stars" aria-hidden="true">✦</div>
+      <h2>It's in.</h2>
+      <p>Your intake came through and your report is in the queue. A confirmation is on its way to your inbox, and your report arrives as a PDF within 5 to 7 business days.</p>
+      <p>Questions? Reply to that email, or write to theintentionaltea@gmail.com.</p>
+    </div>
+  </div>
+  <p class="foot"><a href="/">theintentionaltea.com</a></p>
+</main>
+<script src="/intake/astrology/astro-intake.js"></script>
+</body>
+</html>
