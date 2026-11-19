@@ -21,6 +21,8 @@ module.exports = function(eleventyConfig) {
     "social.html",
     "resources.html",
     "404.html",
+    "preview-home-b.html",
+    "preview-home-c.html",
     "thank-you-newsletter.html",
     "thank-you-booking.html",
     // Legal pages. These were NOT in this list, so eleventy turned each into its own folder and

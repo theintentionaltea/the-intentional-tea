@@ -1,0 +1,634 @@
+{
+ "coverMeta": {
+  "calendar": {
+   "w": 520,
+   "h": 673
+  },
+  "financial": {
+   "w": 520,
+   "h": 673
+  },
+  "life-reset": {
+   "w": 520,
+   "h": 673
+  },
+  "idea-to-income": {
+   "w": 520,
+   "h": 672
+  },
+  "built-to-run": {
+   "w": 520,
+   "h": 672
+  },
+  "diagnostic": {
+   "w": 520,
+   "h": 672
+  },
+  "starter-kit": {
+   "w": 520,
+   "h": 736
+  },
+  "essential-stickers": {
+   "w": 520,
+   "h": 745
+  }
+ },
+ "inside": {
+  "calendar-life-planner": [
+   {
+    "src": "images/preview/inside/calendar-life-planner-1.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Monthly spread January"
+   },
+   {
+    "src": "images/preview/inside/calendar-life-planner-2.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Weekly spread week 1"
+   },
+   {
+    "src": "images/preview/inside/calendar-life-planner-3.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Year at a glance"
+   },
+   {
+    "src": "images/preview/inside/calendar-life-planner-4.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Index hyperlinked tabs"
+   },
+   {
+    "src": "images/preview/inside/calendar-life-planner-5.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Year calendar"
+   },
+   {
+    "src": "images/preview/inside/calendar-life-planner-6.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Habit tracker January"
+   }
+  ],
+  "intentional-financial-planner": [
+   {
+    "src": "images/preview/inside/intentional-financial-planner-1.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Monthly budget January"
+   },
+   {
+    "src": "images/preview/inside/intentional-financial-planner-2.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Monthly budget planner 12-month overview"
+   },
+   {
+    "src": "images/preview/inside/intentional-financial-planner-3.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "No-spend challenge"
+   },
+   {
+    "src": "images/preview/inside/intentional-financial-planner-4.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Motivational savings jar"
+   },
+   {
+    "src": "images/preview/inside/intentional-financial-planner-5.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "5000 savings challenge"
+   },
+   {
+    "src": "images/preview/inside/intentional-financial-planner-6.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "10000 savings challenge"
+   }
+  ],
+  "the-intentional-life-reset": [
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-1.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Wheel of Life"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-2.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Celebration Jar"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-3.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Alignment Map"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-4.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Clearing the Blocks"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-5.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Flip the Script"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-life-reset-6.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Vision Board Bingo"
+   }
+  ],
+  "the-intentional-astrology-report": [
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Birth Chart chart wheel"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Core of You Big 3"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Placements at a Glance table"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Human Design"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Key Takeaways"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-astrology-report-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Alignment Map"
+   }
+  ],
+  "astrology-basics-booklet": [
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Zodiac Signs reference table"
+   },
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Planets reference table"
+   },
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Houses reference table"
+   },
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Symbols Glyphs reference table"
+   },
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Contents"
+   },
+   {
+    "src": "images/preview/inside/astrology-basics-booklet-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Aspects reference table"
+   }
+  ],
+  "essential-planning-templates": [
+   {
+    "src": "images/preview/inside/essential-planning-templates-1.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Habit Tracker"
+   },
+   {
+    "src": "images/preview/inside/essential-planning-templates-2.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Self-Care Checklist"
+   },
+   {
+    "src": "images/preview/inside/essential-planning-templates-3.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Daily Planner"
+   },
+   {
+    "src": "images/preview/inside/essential-planning-templates-4.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Weekly Planner"
+   },
+   {
+    "src": "images/preview/inside/essential-planning-templates-5.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Monthly Planner"
+   },
+   {
+    "src": "images/preview/inside/essential-planning-templates-6.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "To-Do List"
+   }
+  ],
+  "business-planning-templates": [
+   {
+    "src": "images/preview/inside/business-planning-templates-1.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Business Budget"
+   },
+   {
+    "src": "images/preview/inside/business-planning-templates-2.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Sales Tracker"
+   },
+   {
+    "src": "images/preview/inside/business-planning-templates-3.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Order Form"
+   },
+   {
+    "src": "images/preview/inside/business-planning-templates-4.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Shipping Tracker"
+   },
+   {
+    "src": "images/preview/inside/business-planning-templates-5.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Supplier Contact List"
+   },
+   {
+    "src": "images/preview/inside/business-planning-templates-6.webp",
+    "w": 720,
+    "h": 1019,
+    "alt": "Ads Tracker"
+   }
+  ],
+  "idea-to-income": [
+   {
+    "src": "images/preview/inside/idea-to-income-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Client Profile"
+   },
+   {
+    "src": "images/preview/inside/idea-to-income-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Purpose Statement"
+   },
+   {
+    "src": "images/preview/inside/idea-to-income-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Brand Promise"
+   },
+   {
+    "src": "images/preview/inside/idea-to-income-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Brand Words"
+   },
+   {
+    "src": "images/preview/inside/idea-to-income-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Brand Personality"
+   },
+   {
+    "src": "images/preview/inside/idea-to-income-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "What Sets You Apart"
+   }
+  ],
+  "open-for-business": [
+   {
+    "src": "images/preview/inside/open-for-business-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Offer Menu"
+   },
+   {
+    "src": "images/preview/inside/open-for-business-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Pricing That Holds"
+   },
+   {
+    "src": "images/preview/inside/open-for-business-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Revenue Map"
+   },
+   {
+    "src": "images/preview/inside/open-for-business-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Launch Roadmap"
+   },
+   {
+    "src": "images/preview/inside/open-for-business-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Path From Stranger to Customer"
+   },
+   {
+    "src": "images/preview/inside/open-for-business-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your 90-Day Plan"
+   }
+  ],
+  "built-to-run": [
+   {
+    "src": "images/preview/inside/built-to-run-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Systems Audit"
+   },
+   {
+    "src": "images/preview/inside/built-to-run-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Client Lifecycle"
+   },
+   {
+    "src": "images/preview/inside/built-to-run-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The SOP"
+   },
+   {
+    "src": "images/preview/inside/built-to-run-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "If You Disappeared for Two Weeks"
+   },
+   {
+    "src": "images/preview/inside/built-to-run-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Automating the Repetitive Stuff"
+   },
+   {
+    "src": "images/preview/inside/built-to-run-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Automation Tracker"
+   }
+  ],
+  "the-warm-neutral-sticker-book": [
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-1.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Planner kit dark brown"
+   },
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-2.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Planner kit taupe"
+   },
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-3.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Widgets frames checklist mood mixe"
+   },
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-4.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Textures swatches brush strokes"
+   },
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-5.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Numbers + handwritten months days"
+   },
+   {
+    "src": "images/preview/inside/the-warm-neutral-sticker-book-6.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Watercolour blobs"
+   }
+  ],
+  "the-pastel-sticker-book": [
+   {
+    "src": "images/preview/inside/the-pastel-sticker-book-1.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Planner kit pastel"
+   },
+   {
+    "src": "images/preview/inside/the-pastel-sticker-book-2.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Star flags + tabs"
+   },
+   {
+    "src": "images/preview/inside/the-pastel-sticker-book-3.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Shapes circles flowers badges"
+   },
+   {
+    "src": "images/preview/inside/the-pastel-sticker-book-4.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Pocket tabs"
+   },
+   {
+    "src": "images/preview/inside/the-pastel-sticker-book-5.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Banner + washi strips"
+   }
+  ],
+  "the-dark-sticker-book": [
+   {
+    "src": "images/preview/inside/the-dark-sticker-book-1.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Planner kit greyblack"
+   },
+   {
+    "src": "images/preview/inside/the-dark-sticker-book-2.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Star flags + tabs grey"
+   },
+   {
+    "src": "images/preview/inside/the-dark-sticker-book-3.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Shapes stars hearts"
+   },
+   {
+    "src": "images/preview/inside/the-dark-sticker-book-4.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Pocket tabs grey"
+   },
+   {
+    "src": "images/preview/inside/the-dark-sticker-book-5.webp",
+    "w": 720,
+    "h": 1018,
+    "alt": "Banner + washi strips grey"
+   }
+  ],
+  "the-intentional-business-build": [
+   {
+    "src": "images/preview/inside/the-intentional-business-build-1.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Whats Inside 00 01"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-business-build-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Client Profile"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-business-build-3.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Offer Menu"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-business-build-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Systems Audit"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-business-build-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Order and Why"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-business-build-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Purpose Statement"
+   }
+  ],
+  "the-intentional-reset-bundle": [
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-1.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Wheel of Life"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Birth Chart chart wheel"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-3.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Celebration Jar"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-4.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Core of You Big 3"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-5.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Alignment Map"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-reset-bundle-6.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Placements at a Glance table"
+   }
+  ],
+  "the-intentional-collection": [
+   {
+    "src": "images/preview/inside/the-intentional-collection-1.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Wheel of Life"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-collection-2.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "Your Birth Chart chart wheel"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-collection-3.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Monthly spread January"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-collection-4.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Celebration Jar"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-collection-5.webp",
+    "w": 720,
+    "h": 931,
+    "alt": "The Core of You Big 3"
+   },
+   {
+    "src": "images/preview/inside/the-intentional-collection-6.webp",
+    "w": 720,
+    "h": 932,
+    "alt": "Weekly spread week 1"
+   }
+  ]
+ }
+}
