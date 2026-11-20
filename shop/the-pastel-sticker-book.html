@@ -317,17 +317,10 @@
                 <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
                 <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>
                 <a href="/disclaimer.html" class="hover:text-black transition-colors">Disclaimer</a>
+                <a href="/accessibility.html" class="hover:text-black transition-colors">Accessibility</a>
             </div>
         </div>
     </footer>
-
-    <!-- Policy Modal -->
-    <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/40 backdrop-blur-sm" onclick="closeModal()">
-        <div class="bg-white max-w-2xl w-full max-h-[80vh] overflow-y-auto p-12 relative shadow-2xl" onclick="event.stopPropagation()">
-            <button id="policy-modal-close" aria-label="Close dialog" onclick="closeModal()" class="absolute top-6 right-6 text-[10px] uppercase tracking-widest text-gray-400 hover:text-black">Close <span aria-hidden="true">[x]</span></button>
-            <div id="modal-content"></div>
-        </div>
-    </div>
 
     <script>
         /* ─── Newsletter ─── */
@@ -410,46 +403,6 @@
                 updateSectionVisibility();
             });
         });
-
-        /* ─── Modals ─── */
-        var policyContent = {
-            terms: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
-            refund: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
-            privacy: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
-            disclaimer: '<h2 id="policy-modal-title" class="serif text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on this site, including the Amazon Storefront, are affiliate links, meaning I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
-        };
-
-        var _policyTrigger = null;
-    function _policyKeydown(e) {
-        if (e.key === 'Escape') { closeModal(); return; }
-        if (e.key === 'Tab') {
-            var modal = document.getElementById('policy-modal');
-            var focusable = Array.from(modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(el){ return !el.disabled; });
-            if (!focusable.length) return;
-            var first = focusable[0]; var last = focusable[focusable.length - 1];
-            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
-            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
-        }
-    }
-    function openModal(type) {
-        _policyTrigger = document.activeElement;
-        var modal = document.getElementById('policy-modal');
-        document.getElementById('modal-content').innerHTML = policyContent[type];
-        modal.style.display = 'flex';
-        if (modal.classList) { modal.classList.remove('hidden'); }
-        document.body.style.overflow = 'hidden';
-        document.addEventListener('keydown', _policyKeydown);
-        var closeBtn = document.getElementById('policy-modal-close');
-        if (closeBtn) closeBtn.focus();
-    }
-    function closeModal() {
-        var modal = document.getElementById('policy-modal');
-        modal.style.display = 'none';
-        if (modal.classList) { modal.classList.add('hidden'); }
-        document.body.style.overflow = 'auto';
-        document.removeEventListener('keydown', _policyKeydown);
-        if (_policyTrigger) { _policyTrigger.focus(); _policyTrigger = null; }
-    }
 
         /* ─── Make product images clickable (triggers same Gumroad link as "Get It") ─── */
         document.querySelectorAll('.product-card').forEach(function(card) {

@@ -212,46 +212,15 @@
             <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/65">The Intentional Tea</p>
             <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
         </div>
-        <div class="flex justify-center md:justify-end gap-4 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
             <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
             <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
             <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>
+            <a href="/disclaimer.html" class="hover:text-black transition-colors">Disclaimer</a>
+            <a href="/accessibility.html" class="hover:text-black transition-colors">Accessibility</a>
         </div>
     </div>
 </footer>
-
-<!-- Policy modal -->
-<div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/40 backdrop-blur-sm" onclick="closePolicyModal()">
-    <div class="bg-white max-w-2xl w-full max-h-[80vh] overflow-y-auto p-12 relative shadow-2xl" onclick="event.stopPropagation()">
-        <button id="policy-modal-close" onclick="closePolicyModal()" aria-label="Close dialog" class="absolute top-6 right-6 text-[10px] uppercase tracking-widest text-gray-400 hover:text-black">Close <span aria-hidden="true">&#215;</span></button>
-        <div id="policy-modal-content"></div>
-    </div>
-</div>
-
-<script>
-    const policyContent = {
-        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
-        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>`,
-        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style: normal;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`,
-    };
-
-    function openPolicyModal(type) {
-        const modal = document.getElementById('policy-modal');
-        document.getElementById('policy-modal-content').innerHTML = policyContent[type];
-        modal.style.display = 'flex';
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closePolicyModal() {
-        const modal = document.getElementById('policy-modal');
-        modal.style.display = 'none';
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePolicyModal(); });
-</script>
 
 <script src="/events.js" defer></script>
 </body>
