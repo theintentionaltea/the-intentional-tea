@@ -110,7 +110,7 @@ exports.handler = async (event) => {
   // from Netlify once this is live.
 
   const answersHtml = answers.map(({ q, a }) =>
-    `<p style="margin:18px 0 4px;font-family:'Lora',Georgia,serif;font-style:italic;font-size:17px;color:#1A1A1A;">${esc(q)}</p>` +
+    `<p style="margin:18px 0 4px;font-family:'Lora',Georgia,serif;font-style:normal;font-size:17px;color:#1A1A1A;">${esc(q)}</p>` +
     `<p style="margin:0;font-family:'Instrument Sans',Arial,sans-serif;font-size:14.5px;line-height:1.7;color:#2D2826;">${a ? nl(a) : '<span style="color:#9B4F4A;">(left blank)</span>'}</p>`
   ).join('');
 
@@ -137,18 +137,18 @@ exports.handler = async (event) => {
 <tr><td align="center" style="padding:0 0 22px;"><a href="https://theintentionaltea.com" style="font-family:${SERIF};font-size:15px;letter-spacing:0.28em;text-transform:uppercase;color:#1A1A1A;text-decoration:none;">The Intentional Tea</a></td></tr>
 <tr><td style="background:#FFFFFF;border-radius:14px;padding:40px 44px;">${inner}</td></tr>
 <tr><td align="center" style="background:#1A1A1A;border-radius:14px;margin-top:18px;padding:26px 40px;">
-  <p style="margin:0 0 8px;font-family:${SERIF};font-style:italic;font-size:20px;color:#FFFFFF;">The Intentional Tea</p>
-  <p style="margin:0;font-family:${SANS};font-size:9px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:#E2C0B9;">Business Operations &middot; <a href="https://theintentionaltea.com/services" style="color:#E2C0B9;">theintentionaltea.com</a></p>
+  <p style="margin:0 0 8px;font-family:${SERIF};font-style:normal;font-size:20px;color:#FFFFFF;">The Intentional Tea</p>
+  <p style="margin:0;font-family:${SANS};font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#E2C0B9;">Business Operations &middot; <a href="https://theintentionaltea.com/services" style="color:#E2C0B9;">theintentionaltea.com</a></p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 
-  const eyebrow = (t) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr><td style="background:rgba(226,192,185,0.18);border:1px solid rgba(226,192,185,0.45);border-radius:100px;padding:6px 14px;font-family:${SANS};font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#9B4F4A;">${esc(t)}</td></tr></table>`;
-  const h1 = (t) => `<h1 style="margin:0 0 22px;font-family:${SERIF};font-style:italic;font-weight:400;font-size:34px;line-height:1.15;letter-spacing:0.02em;color:#1A1A1A;">${t}</h1>`;
+  const eyebrow = (t) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr><td style="background:rgba(226,192,185,0.18);border:1px solid rgba(226,192,185,0.45);border-radius:100px;padding:6px 14px;font-family:${SANS};font-size:11px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#9B4F4A;">${esc(t)}</td></tr></table>`;
+  const h1 = (t) => `<h1 style="margin:0 0 22px;font-family:${SERIF};font-style:normal;font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-0.01em;color:#1A1A1A;">${t}</h1>`;
   const p = (t) => `<p style="margin:0 0 18px;font-family:${SANS};font-size:15px;line-height:1.75;color:#2D2826;">${t}</p>`;
 
   const tiaraHtml = shell(eyebrow(kind === 'quote' ? 'New quote request' : 'New onboarding intake') +
     h1(`${esc(business)}<br><span style="color:#9B4F4A;">${esc(serviceName)}</span>`) +
-    p(`<strong>${esc(name)}</strong> · <a href="mailto:${esc(email)}" style="color:#9B4F4A;">${esc(email)}</a><br><span style="font-size:12px;color:#6b625c;">${submitted.toUTCString()} · ${result.notion ? 'Saved to Notion' : 'Not saved to Notion (' + esc(result.notionError || 'not configured') + ')'}</span>`) +
+    p(`<strong>${esc(name)}</strong> · <a href="mailto:${esc(email)}" style="color:#9B4F4A;">${esc(email)}</a><br><span style="font-size:12px;color:#6E675C;">${submitted.toUTCString()} · ${result.notion ? 'Saved to Notion' : 'Not saved to Notion (' + esc(result.notionError || 'not configured') + ')'}</span>`) +
     answersHtml);
 
   // ---- 2. Brevo contact ---------------------------------------------------------------------

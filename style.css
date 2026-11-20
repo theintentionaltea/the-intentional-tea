@@ -209,7 +209,7 @@ p, li { text-wrap: pretty; }
 
 
 /* Services offer cards: photo column (17 Nov) */
-.svc-row>.svc-photo{height:220px;overflow:hidden}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-row>.svc-photo{height:220px;overflow:hidden}.svc-photo picture{display:block;width:100%;height:100%}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media (min-width:768px){.svc-row{display:grid;grid-template-columns:300px 1fr}.svc-row>.svc-photo{height:auto}}
 
 

@@ -1,10 +1,10 @@
-/* Astrology Report intake. The report's own visual system (design_handoff_cosmic_report/README):
-   cream ground, gold used only as structure (frame, rules, stars), charcoal headings, ink body,
-   Lora + Instrument Sans, the website's fonts (her 19 Nov call). Not the pink website palette, on purpose. */
+/* Astrology Report intake. Layout from the report's own system (frame, rules, stars); type and colours from the website
+   (IntentionalTeaHQ/docs/design-system/TYPE-SPEC-SURFACES.md, 19 Nov 2026): Lora headings, Instrument Sans body, cream +
+   blush + ink. Her ChatGPT photo suite supplies the header picture (20 Nov). */
 :root {
-  --cream: #FAF7F2; --card: #FFFDF9; --gold: #B8923D; --gold-pale: #D9BC83; --gold-soft: #E8DCC4;
-  --charcoal: #1A1A2E; --ink: #241810; --muted: #6E5B48; --line: #CDB995; --field: #FBF8F2;
-  --focus: #8A6A28; --err: #8A3324;
+  --cream: #FAF7F2; --card: #FFFFFF; --gold: #9B4F4A; --gold-pale: #E2C0B9; --gold-soft: rgba(226,192,185,.45);
+  --charcoal: #1A1A1A; --ink: #2D2826; --muted: #6E675C; --line: #D4B5AF; --field: #FBF8F2;
+  --focus: #9B4F4A; --err: #8A3324;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -16,11 +16,11 @@ body { margin: 0; background: var(--cream); color: var(--ink); font: 400 15px/1.
   padding: 48px clamp(20px, 6vw, 56px) 44px;
 }
 .stars { color: var(--gold); text-align: center; letter-spacing: .6em; font-size: .8rem; }
-.brand { text-align: center; margin: 8px 0 0; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+.brand { text-align: center; margin: 8px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
 h1 { font-family: "Lora", Georgia, serif; font-weight: 500; font-size: clamp(1.75rem, 5.4vw, 2.25rem); line-height: 1.18; letter-spacing: -0.01em; text-align: center; color: var(--charcoal); margin: 14px 0 10px; text-wrap: balance; }
 .sub { text-align: center; color: var(--muted); max-width: 46ch; margin: 0 auto 4px; }
 .rule { height: 1px; background: var(--gold-pale); margin: 30px 0 22px; }
-.sec { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 600 .75rem/1 "Instrument Sans", sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.sec { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 700 12px/1 "Instrument Sans", Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
 .sec span { color: var(--gold); letter-spacing: .1em; }
 
 /* every field is the same stack: label, input, hint underneath. Putting hints UNDER the input keeps
@@ -70,3 +70,8 @@ fieldset.field .hint { margin: -2px 0 9px; }
 .foot { text-align: center; margin: 20px 0 0; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
 .foot a { color: var(--muted); text-decoration: none; }
 .foot a:hover { color: var(--focus); }
+
+/* Header photo from her ChatGPT suite (20 Nov 2026), inside the frame. */
+.ph { margin: -16px -8px 28px; border-radius: 4px; overflow: hidden; aspect-ratio: 27 / 14; background: #EDE8E3; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 560px) { .ph { margin: -20px -4px 22px; } }
