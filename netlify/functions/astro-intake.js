@@ -53,7 +53,7 @@ exports.handler = async (event) => {
     return json(400, { error: 'Add your name, a working email, your birth date and your birth place.', fix: true });
   }
   if (a.name.length > 120 || a.pob.length > 200 || (a.tob && !/^\d{2}:\d{2}$/.test(a.tob))) {
-    return json(400, { error: 'One of your birth details is not in a form I can read. Check it and send again.', fix: true });
+    return json(400, { error: "One of your birth details isn't in a form I can read. Check it and send again.", fix: true });
   }
   // The two "Before you go" ticks are stored as ticked in Notion, so they must really have been ticked.
   if (d.accurate !== true || d.disclaimer !== true) {

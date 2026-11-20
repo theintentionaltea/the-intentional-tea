@@ -21,7 +21,7 @@ exports.handler = async (event) => {
   if (g.response) return g.response;
 
   const email = cleanEmail(g.data.email);
-  if (!email) return json(400, { error: 'That email does not look right. Check it and try again.', fix: true });
+  if (!email) return json(400, { error: "That email doesn't look right. Check it and try again.", fix: true });
 
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
