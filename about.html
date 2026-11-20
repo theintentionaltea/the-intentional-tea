@@ -99,6 +99,11 @@
         #mobile-nav { display: none; flex-direction: column; }
         #mobile-nav.active { display: flex; }
 
+        /* The three rules: a photo from her suite on top of each, no boxed card (20 Nov, audit D5) */
+        .philo-ph { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #EDE8E3; }
+        .philo-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .philo .philo-num { margin-bottom: 0; }
+
         /* Large ghost number on philosophy cards */
         .philo-num {
             display: block;
@@ -214,8 +219,6 @@
                 </h1>
             </div>
         </section>
-            <div class="blur-orb w-[480px] h-[480px] -top-32 -left-32" style="background:rgba(226,192,185,0.07);"></div>
-            <div class="blur-orb w-[320px] h-[320px] bottom-0 right-0" style="background:rgba(226,192,185,0.05);"></div>
 
 
         <!-- MARQUEE: DARK -->
@@ -248,6 +251,11 @@
                         <div class="overflow-hidden aspect-[3/4]" style="border-radius:var(--radius);">
                             <img loading="lazy" src="images/Founder_Portrait.webp" alt="Tiara Stewart, Founder of The Intentional Tea" class="w-full h-full object-cover object-top">
                         </div>
+                        <!-- 10+ Years card on the portrait corner (20 Nov: it used to hang off the right edge of the page) -->
+                        <div class="card-static absolute -bottom-6 -right-6 p-5 max-w-[210px] hidden md:block">
+                            <p class="label-text mb-2" style="color:#9B4F4A;">10+ Years</p>
+                            <p class="text-[11px] text-[#2D2826]/80 font-light leading-relaxed">In corporate sales enablement and instructional design, before The Intentional Tea.</p>
+                        </div>
                     </div>
 
                     <!-- Bio text side -->
@@ -258,11 +266,6 @@
                             <p>Hey, I'm Tiara, but everyone calls me T! I'm a Certified Project Manager, business operations specialist, and web designer, but I also create digital planning products, study astrology, and love to write.</p>
                             <p>Before I founded The Intentional Tea, I spent 10+ years in tech and operations. When I was laid off in 2024, honestly, it felt like a blessing in disguise (even though the timing couldn't have been more inconvenient). That season gave me room to get intentional about my own life first, then build the professional life I wanted from there.</p>
                             <p>I built this brand to bring together everything I know: the operational systems and structures I used to run enterprise programs, and the planners and tools I built for my own life during that season. Everything here is for one person: someone building her own business who wants the rest of her life to run with the same intention.</p>
-                        <!-- Floating card overlaid bottom-right -->
-                        <div class="card-static absolute -bottom-5 -right-5 p-5 max-w-[195px] hidden md:block">
-                            <p class="label-text mb-2" style="color:#9B4F4A;">10+ Years</p>
-                            <p class="text-[11px] text-[#2D2826]/80 font-light leading-relaxed">In corporate sales enablement and instructional design, before The Intentional Tea.</p>
-                        </div>
                         </div>
                     </div>
 
@@ -285,10 +288,11 @@
                 </div>
 
                 <!-- Three pillars -->
-                <div class="grid md:grid-cols-3 gap-6">
+                <div class="grid md:grid-cols-3 gap-10 md:gap-8">
 
                     <!-- Pillar 01 -->
-                    <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d1">
+                    <div class="philo space-y-5 reveal d1">
+                        <div class="philo-ph"><img src="images/suite/value-alignment.webp" width="720" height="540" loading="lazy" alt="A stack of books with a candle and reading glasses"></div>
                         <span class="philo-num" aria-hidden="true">1</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Alignment</p>
@@ -298,7 +302,8 @@
                     </div>
 
                     <!-- Pillar 02 -->
-                    <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d2">
+                    <div class="philo space-y-5 reveal d2">
+                        <div class="philo-ph"><img src="images/suite/value-systems.webp" width="720" height="540" loading="lazy" alt="A desk with open notebooks and a laptop"></div>
                         <span class="philo-num" aria-hidden="true">2</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Systems</p>
@@ -308,7 +313,8 @@
                     </div>
 
                     <!-- Pillar 03 -->
-                    <div class="card-flat p-8 relative overflow-hidden space-y-5 reveal d3">
+                    <div class="philo space-y-5 reveal d3">
+                        <div class="philo-ph"><img src="images/suite/value-life.webp" width="720" height="540" loading="lazy" alt="A mug resting on a stack of books"></div>
                         <span class="philo-num" aria-hidden="true">3</span>
                         <div class="space-y-3">
                             <p class="label-text" style="color:#9B4F4A;">Business and life</p>
