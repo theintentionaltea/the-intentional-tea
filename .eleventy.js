@@ -59,6 +59,8 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy('robots.txt');
   eleventyConfig.addPassthroughCopy('sitemap.xml');
+  // llms.txt: plain-text summary for AI assistants (what she sells, who for, prices, main pages)
+  eleventyConfig.addPassthroughCopy('llms.txt');
 
   // the intake pages load these; without them the forms render unstyled and inert
   eleventyConfig.addPassthroughCopy('intake');
