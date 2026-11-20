@@ -582,6 +582,7 @@
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='Play';b.setAttribute('aria-label','Play the film');b.setAttribute('aria-pressed','true');}
 b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='Pause';b.setAttribute('aria-label','Pause the film');b.setAttribute('aria-pressed','false');}else{v.pause();b.textContent='Play';b.setAttribute('aria-label','Play the film');b.setAttribute('aria-pressed','true');}});})();
 </script>
+<script src="/events.js" defer></script>
 </body>
 </html>
 

@@ -6,6 +6,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("consent.js");
   // Shared accessibility helpers: dialogs, marquee pause, new-tab notice
   eleventyConfig.addPassthroughCopy("a11y.js");
+  // Conversion events (GA4 + Pinterest), consent-gated: a no-op until the visitor clicks Accept
+  eleventyConfig.addPassthroughCopy("events.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.css");
   // Compiled Tailwind, built by `npm run css` before eleventy runs. Replaces the Play CDN.
