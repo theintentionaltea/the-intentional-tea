@@ -3,12 +3,14 @@
 // target (a banner alone doesn't help if the tags load first). The choice is kept in localStorage.
 // A page that needs an extra Pinterest event (thank-you pages) sets window.TIT_PIN_EVENTS before this file.
 // The privacy page can reopen the choice with titConsent.reset().
+// A browser sending the Global Privacy Control signal is treated as Decline: no banner, no tags (privacy policy, 20 Nov 2026).
 (function () {
   var KEY = 'tit-consent';
   var GA_ID = 'G-PMSTKNWYT7';
   var PIN_ID = '2612424572192';
 
-  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function gpc() { try { return navigator.globalPrivacyControl === true; } catch (e) { return false; } }
+  function read() { if (gpc()) return 'no'; try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   function loadTags() {
@@ -37,7 +39,8 @@
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie choice');
     box.innerHTML =
-      '<p>This site uses cookies to see which pages and pins bring people here. Nothing loads until you say yes. ' +
+      '<p>This site can use Google Analytics and the Pinterest tag to see which pages and pins bring people here. ' +
+      'Nothing loads until you say yes, and you can change your mind any time. ' +
       '<a href="/privacy.html">Privacy policy</a></p>' +
       '<div class="tit-c-btns"><button type="button" data-c="no">Decline</button>' +
       '<button type="button" data-c="yes" class="tit-c-yes">Accept</button></div>';
@@ -68,7 +71,8 @@
     else document.body.insertBefore(box, document.body.firstChild);
   }
 
-  window.titConsent = { reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} banner(); } };
+  // With GPC on, the stored choice is cleared but the banner stays away: the signal already says no.
+  window.titConsent = { reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} if (!gpc()) banner(); } };
 
   var choice = read();
   if (choice === 'yes') loadTags();
