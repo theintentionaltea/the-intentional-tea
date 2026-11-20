@@ -39,6 +39,7 @@
   ];
 
   var SVC = {
+    audit: { name: 'Business Audit', href: '#audit' },
     build: { name: 'Full Business Build', href: '#foundation' },
     hub: { name: 'Custom Operations & Systems Hub', href: '#operations' }
   };
@@ -55,8 +56,8 @@
         'Look at your last five sales and find what they had in common. That’s closer to your real offer than whatever’s on your website right now.'],
       dwy: ['build', 'We build your offers and positioning together, then the path a customer takes from finding you to paying you.'],
       diy: ['iti', 'It fixes the sentence, and everything downstream of it.'] },
-    { name: 'The Never-Launched Launch', lines: ['Things get built, then sit. No path from ready to paid.', 'You need a path to sell, not another idea.'],
-      steps: ['Pick a date in the next two weeks and tell one person outside your own head. Without a real date, a launch stays a hope indefinitely.',
+    { name: 'The Never-Launched Launch', lines: ['Things get built, then sit. No path from ready to paid.', 'You need a launch date and a path to sell.'],
+      steps: ['Pick a date in the next two weeks and tell one person outside your own head, because a date someone else knows about is harder to move.',
         'Write down the three touchpoints between someone finding you and paying you. If you can’t name all three, that’s the gap costing you sales right now.',
         'Write the sentence you’d send to announce it. If you can’t write the sentence, the date isn’t real yet.'],
       dwy: ['build', 'We map and build the path from someone hearing about you to paying you, and the hub that runs it.'],
@@ -68,20 +69,20 @@
       dwy: ['hub', 'One Notion hub built around how your business runs, with a recorded walkthrough, so the steps live somewhere other than your head.'],
       diy: ['btr', ''] },
     { name: 'The Silent Spreadsheet', lines: ['No numbers, so every decision is a guess.', 'You need to see your numbers before you can act on them.'],
-      steps: ['Pull last month’s numbers this week, income and expenses, even roughly. Precision comes later. The point is breaking the habit of not looking.',
+      steps: ['Pull last month’s income and expenses this week, even roughly, so you’re looking at real numbers before you try to make them precise.',
         'List every tool you’re paying for and what it costs. You’ll find at least one thing worth cutting before you finish the list.',
-        'Put one date on your calendar, ninety days out, for a real look at what happened. That single scheduled review is worth more than a system you never open.'],
+        'Put one date on your calendar, ninety days out, for a real look at what happened, and keep it even if nothing else is set up by then.'],
       dwy: ['hub', 'Your money sits in the same hub as your clients and projects, so you see it every week without digging.'],
       diy: ['ofb', ''] },
-    { name: 'The Invisible Business', lines: ['The work is good and nobody outside your circle knows.', 'You need a channel you control, not only word of mouth.'],
+    { name: 'The Invisible Business', lines: ['The work is good and nobody outside your circle knows.', 'You need a channel you control alongside word of mouth.'],
       steps: ['Write down where your last ten clients came from. If eight of them are referrals, that’s your only channel, and it isn’t one you control.',
-        'Pick the one place your client already spends time and show up there twice a week for a month. One place consistently beats five places occasionally.',
+        'Pick the one place your client already spends time and show up there twice a week for a month, before you add a second place.',
         'Ask three past clients how they’d describe what you do. Their words travel further than yours, because they’re the words being used when someone recommends you.'],
       dwy: ['build', 'Your positioning and the path from finding you to paying you, built together, so new clients can reach you without a referral.'],
       diy: ['ofb', ''] },
     { name: 'The Solo Ceiling', lines: ['You’ve tried to fix it alone, more than once, and it hasn’t stuck.', 'Three or more here means start here, whatever your other totals say.'],
-      steps: ['If this is your highest pattern, the honest starting point isn’t a worksheet. You’ve already tried the DIY route, so another template won’t move it. What moves it is a second set of eyes on the whole business at once, someone who can see the pattern you’re too close to name.'],
-      dwy: ['build', 'Done with you, start to finish: your offers, your positioning, the path from finding you to paying you, and the hub that runs it.'],
+      steps: ['If this is your highest pattern, start with a second set of eyes on the whole business at once, someone who can see the pattern you’re too close to name. You’ve already tried the DIY route, so another template won’t move it.'],
+      dwy: ['audit', 'One recorded call through the whole business, then a written audit you keep.'],
       diy: [null, 'None on purpose, because another template won’t move this one.'] }
   ];
 
@@ -167,7 +168,7 @@
     if (s === 'intro') {
       mode = 'intro';
       sd = '<h2 id="fit-title" class="fq-display" tabindex="-1">What does your business need first?</h2>' +
-        '<p class="fq-side__sub">Six quick checks, about three minutes. Your result names the pattern costing you the most and the right next step, done with you or on your own.</p>';
+        '<p class="fq-side__sub">Six quick checks, about three minutes. Your result names the pattern showing up most in your business and the right next step, done with you or on your own.</p>';
       m = '<p class="fq-kicker">The six checks</p>' +
         '<ol class="fq-toc">' + CHECKS.map(function (c, i) {
           return '<li><span class="fq-toc__n" aria-hidden="true">' + two(i + 1) + '</span><span class="fq-toc__t">' + esc(c.name) + '</span><span class="fq-toc__q">' + esc(c.items[0]) + '</span></li>';
