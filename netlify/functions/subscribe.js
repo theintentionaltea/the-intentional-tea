@@ -1,42 +1,32 @@
 // Newsletter / freebie signup -> Brevo contact.
 //
-// Called by handleNewsletterSubmit and handleDownloadSubmit. Both send { email, listId: 7 },
-// where 7 is the "Intentional Tea — Digital Products" list the welcome automation watches.
+// Called by handleNewsletterSubmit and handleDownloadSubmit. Every signup goes to list 7, the
+// "Intentional Tea — Digital Products" list the welcome automation watches. The list is fixed here:
+// the browser used to choose it (listId in the body), which let anyone add an address to the client
+// or lead lists. Joining list 7 starts the welcome email to the typed address, so the form guard
+// (netlify/lib/form-guard.js: origin, honeypot, signed time trap, email check) runs first and
+// nothing reaches Brevo unless every check passes.
 //
 // This used to return 200 whenever Brevo was reached, even if Brevo rejected the call, and the
 // browser swallows every error and shows the thank-you page regardless. A signup could fail
-// completely and look identical to a success. It now reports what actually happened.
+// completely and look identical to a success. It reports what actually happened, without passing
+// Brevo's own error text or any environment detail back to the browser.
+
+const { gate, cleanEmail, json } = require('../lib/form-guard');
+
+const NEWSLETTER_LIST = 7;
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
-  }
+  const g = gate(event, 'subscribe', { maxBytes: 2048 });
+  if (g.response) return g.response;
 
-  let email, listId;
-  try {
-    ({ email, listId } = JSON.parse(event.body));
-  } catch {
-    return { statusCode: 400, body: 'Invalid request body' };
-  }
-
-  if (!email) {
-    return { statusCode: 400, body: 'Email is required' };
-  }
+  const email = cleanEmail(g.data.email);
+  if (!email) return json(400, { error: 'That email does not look right. Check it and try again.', fix: true });
 
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
-    // Names only, never values. Enough to tell "not set at all" apart from "set under a different
-    // name" or "set but not scoped to functions".
-    const seen = Object.keys(process.env).filter((k) => /BREVO|SENDINBLUE/i.test(k));
-    return {
-      statusCode: 500,
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        error: 'BREVO_API_KEY is not visible to this function',
-        matchingEnvNames: seen,
-        envCount: Object.keys(process.env).length,
-      }),
-    };
+    console.error(JSON.stringify({ form: 'subscribe', error: 'BREVO_API_KEY not set' }));
+    return json(500, { error: 'Signup is not set up' });
   }
 
   try {
@@ -49,23 +39,18 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         email,
-        listIds: [listId || 7],
+        listIds: [NEWSLETTER_LIST],
         updateEnabled: true,
       }),
     });
 
     // 201 = created, 204 = updated. Anything else is a real failure and must not read as success.
-    if (res.status === 201 || res.status === 204) {
-      return { statusCode: 200, body: JSON.stringify({ success: true }) };
-    }
+    if (res.status === 201 || res.status === 204) return json(200, { success: true });
 
-    const detail = await res.text();
-    return {
-      statusCode: 502,
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ error: 'Brevo rejected the request', status: res.status, detail: detail.slice(0, 300) }),
-    };
+    console.error(JSON.stringify({ form: 'subscribe', brevo: res.status }));
+    return json(502, { error: 'Signup did not go through' });
   } catch (err) {
-    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+    console.error(JSON.stringify({ form: 'subscribe', error: err.name }));
+    return json(500, { error: 'Signup did not go through' });
   }
 };

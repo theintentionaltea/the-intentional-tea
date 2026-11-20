@@ -15,8 +15,11 @@
 //      Secret: set one, and put the same value in Netlify as CAL_WEBHOOK_SECRET
 //   2. Netlify env: BREVO_API_KEY (already set), CAL_WEBHOOK_SECRET (new)
 //
-// Without CAL_WEBHOOK_SECRET the signature check is skipped and a warning is returned in the
-// response body, so an unsigned setup is obvious rather than silent.
+// Without CAL_WEBHOOK_SECRET the function now REFUSES every call (503). It used to skip the
+// signature check and carry on, which let anyone who found the URL add an address to the Clients
+// list and have a branded confirmation sent to it. The secret is set in Netlify production
+// (handoff, Oct 2026), so real bookings are unaffected. Brevo's error text is logged as a status
+// code only and never returned.
 
 const crypto = require('crypto');
 
@@ -51,19 +54,23 @@ exports.handler = async (event) => {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return { statusCode: 500, body: JSON.stringify({ error: 'BREVO_API_KEY not set' }) };
 
-  const raw = event.body || '';
+  const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
   const notes = [];
 
-  // Cal.com signs the body with the webhook secret. Verify when one is configured.
+  // Cal.com signs the body with the webhook secret. No secret, no entry.
   const secret = process.env.CAL_WEBHOOK_SECRET;
-  if (secret) {
-    const sent = event.headers['x-cal-signature-256'] || event.headers['X-Cal-Signature-256'] || '';
-    const expected = crypto.createHmac('sha256', secret).update(raw).digest('hex');
-    const ok = sent.length === expected.length &&
-      crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(expected));
-    if (!ok) return { statusCode: 401, body: JSON.stringify({ error: 'bad signature' }) };
-  } else {
-    notes.push('CAL_WEBHOOK_SECRET is not set, so the signature was not verified');
+  if (!secret) {
+    console.error(JSON.stringify({ fn: 'cal-booking', error: 'CAL_WEBHOOK_SECRET not set; call refused' }));
+    return { statusCode: 503, body: JSON.stringify({ error: 'webhook not configured' }) };
+  }
+  const hdrs = event.headers || {};
+  const sigKey = Object.keys(hdrs).find((k) => k.toLowerCase() === 'x-cal-signature-256');
+  const sent = Buffer.from(String((sigKey && hdrs[sigKey]) || '').trim().toLowerCase(), 'utf8');
+  const expected = Buffer.from(crypto.createHmac('sha256', secret).update(raw).digest('hex'), 'utf8');
+  // Compare byte lengths, not string lengths: a multi-byte character of the same string length used
+  // to make timingSafeEqual throw, and the function crashed instead of answering 401.
+  if (sent.length !== expected.length || !crypto.timingSafeEqual(sent, expected)) {
+    return { statusCode: 401, body: JSON.stringify({ error: 'bad signature' }) };
   }
 
   let body;
@@ -109,8 +116,8 @@ exports.handler = async (event) => {
   }, apiKey);
 
   if (![201, 204].includes(contact.status)) {
-    const detail = await contact.text();
-    return { statusCode: 502, body: JSON.stringify({ error: 'brevo contact failed', status: contact.status, detail: detail.slice(0, 300), notes }) };
+    console.error(JSON.stringify({ fn: 'cal-booking', brevoContact: contact.status }));
+    return { statusCode: 502, body: JSON.stringify({ error: 'brevo contact failed', status: contact.status, notes }) };
   }
 
   // 2. The branded confirmation, if this event type has one.
@@ -138,8 +145,8 @@ exports.handler = async (event) => {
   }, apiKey);
 
   if (send.status !== 201) {
-    const detail = await send.text();
-    return { statusCode: 502, body: JSON.stringify({ error: 'brevo send failed', status: send.status, detail: detail.slice(0, 300), notes }) };
+    console.error(JSON.stringify({ fn: 'cal-booking', brevoSend: send.status, templateId }));
+    return { statusCode: 502, body: JSON.stringify({ error: 'brevo send failed', status: send.status, notes }) };
   }
 
   const { messageId } = await send.json().catch(() => ({}));

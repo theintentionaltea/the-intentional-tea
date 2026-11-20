@@ -13,8 +13,16 @@
 //   NOTION_TOKEN             internal integration token (secret_...)
 //   NOTION_QUOTE_DB          Client Intake database id
 //   NOTION_ONBOARDING_DB     Client Onboarding database id
+//
+// Spam guard: netlify/lib/form-guard.js runs first (origin, honeypot, signed time trap, length caps,
+// email check, link caps). Nothing is written to Notion or Brevo, and no email goes to the typed
+// address, unless every check passes. Error text from Notion or Brevo is logged as a status code
+// only and never returned to the browser.
+
+const { gate, cleanEmail, oneLine, para, hasLink, linkCheck, json, quietOk, logDrop } = require('../lib/form-guard');
 
 const SERVICES = {
+  audit: 'Business Audit',
   clarity: 'Business Clarity Call',
   operations: 'Custom Operations & Systems Hub',
   build: 'Full Business Build',
@@ -24,25 +32,35 @@ const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const nl = (s) => esc(s).replace(/\n/g, '<br>');
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
-
-  let data;
-  try { data = JSON.parse(event.body); } catch { return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body' }) }; }
-
-  // Honeypot: bots fill the hidden "website" field.
-  if (data.website) return { statusCode: 200, body: JSON.stringify({ success: true }) };
+  // Origin, size (the longest real form is 17 questions), honeypot and the time trap.
+  const g = gate(event, 'intake', { maxBytes: 120 * 1024 });
+  if (g.response) return g.response;
+  const data = g.data;
 
   const kind = data.kind === 'onboarding' ? 'onboarding' : 'quote';
-  const service = SERVICES[data.service] ? data.service : 'clarity';
+  if (!Object.prototype.hasOwnProperty.call(SERVICES, data.service)) return json(400, { error: 'Unknown form' });
+  const service = data.service;
   const serviceName = SERVICES[service];
-  const name = String(data.name || '').trim().slice(0, 200);
-  const business = String(data.business || '').trim().slice(0, 200);
-  const email = String(data.email || '').trim().slice(0, 200);
-  const answers = Array.isArray(data.answers) ? data.answers.slice(0, 40).map((a) => ({ q: String(a.q || '').slice(0, 300), a: String(a.a || '').slice(0, 5000) })) : [];
-
-  if (!name || !business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    return { statusCode: 400, body: JSON.stringify({ error: 'Name, business and a valid email are required' }) };
+  const name = oneLine(data.name);
+  const business = oneLine(data.business);
+  const email = cleanEmail(data.email);
+  if (!name || !business || !email) {
+    return json(400, { error: 'Add your name, business name and a working email so I can reply.', fix: true });
   }
+  if (name.length > 120 || business.length > 160) {
+    return json(400, { error: 'Your name or business name is longer than the form takes. Shorten it and send again.', fix: true });
+  }
+  // A link in a name field is a bot, not a person. (A business can fairly be called "www.x.com",
+  // so only a full http(s) link or link markup counts there.)
+  if (hasLink(name) || /https?:\/\/|<a\s|\[url/i.test(business)) { logDrop('intake', 'link-in-name'); return quietOk(); }
+
+  const answers = Array.isArray(data.answers)
+    ? data.answers.slice(0, 40).filter((a) => a && typeof a === 'object').map((a) => ({ q: oneLine(a.q).slice(0, 300), a: para(a.a, 5000) }))
+    : [];
+  // "Where does the business live online?" can fairly hold a site and five profiles, so six a field.
+  const links = linkCheck(answers.map((x) => x.a), { perField: 6, total: 12 });
+  if (links && links.quiet) { logDrop('intake', links.reason); return quietOk(); }
+  if (links) return json(400, { error: 'One of your answers has more links than this form takes (six at most). Trim it and send again.', fix: true });
 
   const result = { success: false, notion: false, emailed: false };
   const submitted = new Date();
@@ -77,9 +95,9 @@ exports.handler = async (event) => {
         body: JSON.stringify(body),
       });
       result.notion = r.ok;
-      if (!r.ok) result.notionError = (await r.text()).slice(0, 300);
+      if (!r.ok) result.notionError = 'Notion ' + r.status;
     } catch (err) {
-      result.notionError = err.message;
+      result.notionError = 'Notion unreachable';
     }
   }
 
@@ -166,12 +184,9 @@ exports.handler = async (event) => {
       });
       // 201 created, 204 updated. Anything else must not read as success.
       result.contact = r.status === 201 || r.status === 204;
-      if (!result.contact) {
-        const detail = await r.text();
-        result.contactError = r.status + ' ' + detail.slice(0, 200);
-      }
+      if (!result.contact) result.contactError = 'Brevo contact ' + r.status;
     } catch (err) {
-      result.contactError = err.message;
+      result.contactError = 'Brevo unreachable';
     }
   }
 
@@ -216,10 +231,14 @@ exports.handler = async (event) => {
       result.emailed = a.ok && b.ok;
       if (!result.emailed) result.emailError = 'tiara=' + a.status + ' client=' + b.status;
     } catch (err) {
-      result.emailError = err.message;
+      result.emailError = 'Brevo unreachable';
     }
   }
 
   result.success = result.notion || result.emailed;
-  return { statusCode: result.success ? 200 : 500, body: JSON.stringify(result) };
+  // Status codes only in the log; the browser gets success or a plain failure, nothing else.
+  if (!result.success || result.notionError || result.contactError || result.emailError) {
+    console.error(JSON.stringify({ form: 'intake', kind, notion: result.notionError || 'ok', contact: result.contactError || 'ok', email: result.emailError || 'ok' }));
+  }
+  return result.success ? json(200, { success: true }) : json(500, { error: 'Could not save or send the request' });
 };
