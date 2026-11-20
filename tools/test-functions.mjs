@@ -1,0 +1,410 @@
+// tools/test-functions.mjs: runs every Netlify function handler in node with fetch and env mocked.
+// Nothing leaves this computer: global fetch is replaced, so no Brevo, Notion or Cal.com call is made
+// and no email is sent. Checks that real submissions reach the right endpoint with the right list,
+// database or template, that spam cases are dropped before anything is sent, and that no response
+// or log line carries a secret.
+//
+//   node tools/test-functions.mjs            (from the repo root; exit code 1 on any failure)
+//
+// tools/** is ignored by .eleventy.js, so this file and its output are never published.
+
+import { createRequire } from 'node:module';
+import crypto from 'node:crypto';
+
+const require = createRequire(import.meta.url);
+const fn = (name) => require(`../netlify/functions/${name}.js`).handler;
+const guard = require('../netlify/lib/form-guard.js');
+
+// ---- environment ---------------------------------------------------------------------------------
+const ENV = {
+  BREVO_API_KEY: 'test-brevo-key-0123456789',
+  NOTION_TOKEN: 'secret_test-notion-token',
+  NOTION_QUOTE_DB: 'db-quote-0001',
+  NOTION_ONBOARDING_DB: 'db-onboarding-0002',
+  NOTION_ASTRO_DB: 'db-astro-0003',
+  CAL_WEBHOOK_SECRET: 'test-cal-secret-abcdef',
+};
+const SECRETS = [ENV.BREVO_API_KEY, ENV.NOTION_TOKEN, ENV.CAL_WEBHOOK_SECRET];
+function setEnv(over = {}) {
+  for (const k of [...Object.keys(ENV), 'FORM_GUARD_SECRET', 'NETLIFY_DEV', 'URL', 'DEPLOY_PRIME_URL', 'DEPLOY_URL', 'INTAKE_TO_EMAIL', 'INTAKE_FROM_EMAIL']) delete process.env[k];
+  Object.assign(process.env, ENV, over);
+  for (const [k, v] of Object.entries(over)) if (v === undefined) delete process.env[k];
+}
+
+// ---- fetch mock ----------------------------------------------------------------------------------
+let calls = [];
+let responder = null; // (url, init) => { status, body } to override the defaults
+const resp = (status, body) => new Response(body == null ? null : (typeof body === 'string' ? body : JSON.stringify(body)), { status, headers: { 'content-type': 'application/json' } });
+globalThis.fetch = async (url, init = {}) => {
+  const call = { url: String(url), method: init.method || 'GET', body: init.body ? JSON.parse(init.body) : null, headers: init.headers || {} };
+  calls.push(call);
+  if (responder) { const r = responder(call); if (r) return resp(r.status, r.body); }
+  if (call.url === 'https://api.brevo.com/v3/contacts' && call.method === 'POST') return resp(201, { id: 1 });
+  if (call.url === 'https://api.brevo.com/v3/smtp/email') return resp(201, { messageId: '<mock@brevo>' });
+  if (call.url === 'https://api.notion.com/v1/pages') return resp(200, { id: 'page-1' });
+  if (/^https:\/\/api\.brevo\.com\/v3\/contacts\/lists\/9\/contacts/.test(call.url)) return resp(200, { contacts: [] });
+  if (/^https:\/\/api\.brevo\.com\/v3\/contacts\//.test(call.url) && call.method === 'PUT') return resp(204, null);
+  return resp(404, { error: 'unmocked ' + call.url });
+};
+
+// ---- console capture (logs must carry no secret) -------------------------------------------------
+const logs = [];
+const realLog = console.log, realErr = console.error;
+console.log = (...a) => logs.push(a.join(' '));
+console.error = (...a) => logs.push(a.join(' '));
+
+// ---- helpers --------------------------------------------------------------------------------------
+const SITE = 'https://theintentionaltea.com';
+const goodToken = () => guard.issueToken(Date.now() - 10_000);
+function post(path, data, { origin = SITE, referer, host = 'theintentionaltea.com', raw, headers = {} } = {}) {
+  const h = { host, 'content-type': 'application/json', ...headers };
+  if (origin) h.origin = origin;
+  if (referer) h.referer = referer;
+  return { httpMethod: 'POST', headers: h, body: raw != null ? raw : JSON.stringify(data), rawUrl: `https://${host}/.netlify/functions/${path}`, isBase64Encoded: false };
+}
+const results = [];
+let currentGroup = '';
+async function test(name, body) {
+  calls = []; responder = null; setEnv();
+  const logStart = logs.length;
+  let ok = true, why = '';
+  try { await body(); } catch (e) { ok = false; why = e.message; }
+  const newLogs = logs.slice(logStart).join('\n');
+  for (const s of SECRETS) if (newLogs.includes(s)) { ok = false; why += ` | secret in log`; }
+  results.push({ group: currentGroup, name, ok, why });
+}
+function expect(cond, msg) { if (!cond) throw new Error(msg); }
+function noSecrets(r) { for (const s of SECRETS) expect(!String(r.body).includes(s), 'secret in response body'); }
+const body = (r) => { try { return JSON.parse(r.body); } catch { return {}; } };
+const sent = () => calls.filter((c) => c.url === 'https://api.brevo.com/v3/smtp/email');
+const brevoContacts = () => calls.filter((c) => c.url === 'https://api.brevo.com/v3/contacts');
+const notionPages = () => calls.filter((c) => c.url === 'https://api.notion.com/v1/pages');
+
+// ====================================================================================================
+currentGroup = 'form-token';
+const formToken = fn('form-token');
+await test('GET returns a signed token, no-store', async () => {
+  const r = await formToken({ httpMethod: 'GET', headers: {} });
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  expect(/^v1\.\d{10}\.[A-Za-z0-9_-]{43}$/.test(body(r).token), 'token shape ' + body(r).token);
+  expect(r.headers['cache-control'] === 'no-store', 'cache header');
+  expect(guard.checkToken(body(r).token) === 'too-fast', 'a fresh token must be too fast');
+  expect(guard.checkToken(body(r).token, Date.now() + 4000) === 'ok', 'same token ok 4 s later');
+});
+await test('POST refused (405)', async () => { const r = await formToken({ httpMethod: 'POST', headers: {} }); expect(r.statusCode === 405, 'status ' + r.statusCode); });
+await test('no key at all -> 503, no env names in body', async () => {
+  setEnv({ BREVO_API_KEY: undefined });
+  const r = await formToken({ httpMethod: 'GET', headers: {} });
+  expect(r.statusCode === 503, 'status ' + r.statusCode); expect(!/BREVO|env/i.test(r.body), 'env leak ' + r.body);
+});
+await test('FORM_GUARD_SECRET takes over from the derived key', async () => {
+  setEnv({ FORM_GUARD_SECRET: 'x'.repeat(32) });
+  const t = guard.issueToken(Date.now() - 10_000);
+  expect(guard.checkToken(t) === 'ok', 'own key ok');
+  setEnv(); expect(guard.checkToken(t) === 'bad-token', 'derived key must refuse a token from the other key');
+});
+await test('token over 2 h old refused, under 2 h accepted', async () => {
+  expect(guard.checkToken(guard.issueToken(Date.now() - 2 * 3600e3 - 5000)) === 'too-old', 'old');
+  expect(guard.checkToken(guard.issueToken(Date.now() - 2 * 3600e3 + 60e3)) === 'ok', '1h59');
+});
+await test('token from the future refused', async () => { expect(guard.checkToken(guard.issueToken(Date.now() + 5 * 60e3)) === 'bad-token', 'future'); });
+
+// ====================================================================================================
+currentGroup = 'subscribe';
+const subscribe = fn('subscribe');
+await test('valid signup -> Brevo contacts, list 7 only', async () => {
+  const r = await subscribe(post('subscribe', { email: '  Reader@Example.COM ', website: '', _t: goodToken() }));
+  expect(r.statusCode === 200 && body(r).success === true, 'status ' + r.statusCode + ' ' + r.body);
+  expect(calls.length === 1 && brevoContacts().length === 1, 'calls ' + calls.length);
+  const c = brevoContacts()[0];
+  expect(JSON.stringify(c.body.listIds) === '[7]', 'lists ' + JSON.stringify(c.body.listIds));
+  expect(c.body.email === 'reader@example.com', 'email ' + c.body.email);
+  expect(c.headers['api-key'] === ENV.BREVO_API_KEY, 'api key header');
+});
+await test('browser asks for list 10 -> still list 7', async () => {
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', listId: 10, _t: goodToken() }));
+  expect(r.statusCode === 200, 'status'); expect(JSON.stringify(brevoContacts()[0].body.listIds) === '[7]', 'lists');
+});
+const dropped = async (r, status = 200) => { expect(r.statusCode === status, 'status ' + r.statusCode + ' ' + r.body); expect(calls.length === 0, 'calls made: ' + calls.length); noSecrets(r); };
+await test('honeypot filled -> quiet 200, nothing sent', async () => { const r = await subscribe(post('subscribe', { email: 'bot@example.com', website: 'http://spam', _t: goodToken() })); await dropped(r); expect(body(r).success === true, 'looks like success'); });
+await test('no token -> quiet 200, nothing sent', async () => dropped(await subscribe(post('subscribe', { email: 'bot@example.com' }))));
+await test('token under 3 s -> quiet 200, nothing sent', async () => dropped(await subscribe(post('subscribe', { email: 'bot@example.com', _t: guard.issueToken() }))));
+await test('token over 2 h -> quiet 200, nothing sent', async () => dropped(await subscribe(post('subscribe', { email: 'bot@example.com', _t: guard.issueToken(Date.now() - 3 * 3600e3) }))));
+await test('forged token (time changed, old signature) -> quiet 200', async () => {
+  const [v, t, s] = goodToken().split('.');
+  await dropped(await subscribe(post('subscribe', { email: 'bot@example.com', _t: `${v}.${Number(t) - 100}.${s}` })));
+});
+await test('token signed with another key -> quiet 200', async () => {
+  const t = String(Math.floor(Date.now() / 1000) - 10);
+  const s = crypto.createHmac('sha256', 'guess').update(`v1.${t}`).digest('base64url');
+  await dropped(await subscribe(post('subscribe', { email: 'bot@example.com', _t: `v1.${t}.${s}` })));
+});
+await test('another website posting -> 403, nothing sent', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://evil.example' })), 403));
+await test('no Origin and no Referer -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: null })), 403));
+await test('Origin "null" -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'null', referer: SITE + '/' })), 403));
+await test('http (not https) origin -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'http://theintentionaltea.com' })), 403));
+await test('look-alike host theintentionaltea.com.evil.example -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://theintentionaltea.com.evil.example' })), 403));
+await test('Referer only, from her site -> accepted', async () => {
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: null, referer: SITE + '/resources' }));
+  expect(r.statusCode === 200 && brevoContacts().length === 1, 'status ' + r.statusCode);
+});
+await test('www host -> accepted', async () => { const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://www.theintentionaltea.com' })); expect(r.statusCode === 200 && calls.length === 1, 'status ' + r.statusCode); });
+await test('deploy preview posting to itself -> accepted', async () => {
+  const h = 'deploy-preview-12--the-site.netlify.app';
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://' + h, host: h }));
+  expect(r.statusCode === 200 && calls.length === 1, 'status ' + r.statusCode);
+});
+await test("someone else's netlify.app site -> 403", async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://attacker.netlify.app', host: 'theintentionaltea.com' })), 403));
+await test('localhost only under netlify dev', async () => {
+  const ev = () => post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'http://localhost:8888', host: 'localhost:8888' });
+  let r = await subscribe(ev()); expect(r.statusCode === 403, 'prod must refuse localhost, got ' + r.statusCode);
+  setEnv({ NETLIFY_DEV: 'true' }); calls = [];
+  r = await subscribe(ev()); expect(r.statusCode === 200 && calls.length === 1, 'dev should accept, got ' + r.statusCode);
+});
+for (const bad of ['a@b', 'not-an-email', 'x@y.c', 'a..b@example.com', '.a@example.com', 'a@example.com\r\nbcc: v@x.com', 'a b@example.com', '<a@example.com>', 'a@-example.com', 'a'.repeat(65) + '@example.com']) {
+  await test(`bad email ${JSON.stringify(bad).slice(0, 40)} -> 400, nothing sent`, async () => dropped(await subscribe(post('subscribe', { email: bad, _t: goodToken() })), 400));
+}
+await test('body over 2 KB -> 413, nothing sent', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken(), pad: 'x'.repeat(3000) })), 413));
+await test('not JSON -> 400', async () => dropped(await subscribe(post('subscribe', null, { raw: 'email=a@example.com' })), 400));
+await test('GET -> 405', async () => { const r = await subscribe({ httpMethod: 'GET', headers: {} }); expect(r.statusCode === 405, 'status ' + r.statusCode); expect(calls.length === 0, 'calls'); });
+await test('Brevo refuses -> 502, no Brevo text or key in the response', async () => {
+  responder = (c) => (c.url.endsWith('/contacts') ? { status: 400, body: { code: 'invalid_parameter', message: 'secret detail ' + ENV.BREVO_API_KEY } } : null);
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
+  expect(r.statusCode === 502, 'status ' + r.statusCode); noSecrets(r); expect(!r.body.includes('secret detail'), 'brevo text leaked');
+});
+await test('BREVO_API_KEY missing -> 503, no env names', async () => {
+  setEnv({ BREVO_API_KEY: undefined });
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: 'v1.1700000000.' + 'a'.repeat(43) }));
+  expect(r.statusCode === 503, 'status ' + r.statusCode); expect(!/BREVO|matchingEnvNames|envCount/.test(r.body), 'env leak ' + r.body); expect(calls.length === 0, 'calls');
+});
+
+// ====================================================================================================
+currentGroup = 'intake (quote + onboarding)';
+const intake = fn('intake');
+const qa = (n = 3) => Array.from({ length: n }, (_, i) => ({ q: `Question ${i + 1}`, a: `Answer ${i + 1}` }));
+const intakeBody = (over = {}) => ({ kind: 'quote', service: 'build', serviceName: 'Full Business Build', name: 'Jane Doe', business: 'Doe Snow Cones', email: 'jane@example.com', answers: qa(), website: '', page: '/quote/build/', _t: goodToken(), ...over });
+await test('quote (build) -> Notion quote DB + Brevo list 10 + Tiara copy + template 16', async () => {
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 200 && body(r).success === true, 'status ' + r.statusCode + ' ' + r.body);
+  expect(Object.keys(body(r)).join() === 'success', 'response carries only success: ' + r.body);
+  const n = notionPages(); expect(n.length === 1, 'notion calls ' + n.length);
+  expect(n[0].body.parent.database_id === ENV.NOTION_QUOTE_DB, 'db ' + n[0].body.parent.database_id);
+  expect(n[0].body.properties.Service.select.name === 'Full Business Build', 'service ' + n[0].body.properties.Service.select.name);
+  expect(n[0].headers.Authorization === `Bearer ${ENV.NOTION_TOKEN}`, 'notion auth');
+  const c = brevoContacts(); expect(c.length === 1 && JSON.stringify(c[0].body.listIds) === '[10]', 'contact list ' + JSON.stringify(c[0] && c[0].body.listIds));
+  expect(c[0].body.attributes.FIRSTNAME === 'Jane' && c[0].body.attributes.BUSINESS === 'Doe Snow Cones', 'attributes');
+  const s = sent(); expect(s.length === 2, 'emails ' + s.length);
+  expect(s.some((x) => x.body.to[0].email === 'theintentionaltea@gmail.com' && /Quote request: Doe Snow Cones · Full Business Build/.test(x.body.subject)), 'Tiara copy');
+  expect(s.some((x) => x.body.to[0].email === 'jane@example.com' && x.body.templateId === 16), 'client template 16');
+  // the contact is written before the emails (template 16 merges contact attributes)
+  const iContact = calls.findIndex((x) => x.url.endsWith('/v3/contacts')); const iMail = calls.findIndex((x) => x.url.endsWith('/smtp/email'));
+  expect(iContact < iMail, 'contact must come before the emails');
+});
+await test('quote (Business Audit, data-service "audit") -> filed as Business Audit', async () => {
+  const r = await intake(post('intake', intakeBody({ service: 'audit', serviceName: 'Business Audit' })));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  expect(notionPages()[0].body.properties.Service.select.name === 'Business Audit', 'service ' + notionPages()[0].body.properties.Service.select.name);
+  expect(sent().some((x) => /· Business Audit$/.test(x.body.subject || '')), 'subject names the audit');
+});
+await test('onboarding (operations) -> Notion onboarding DB + Brevo list 9 + template 38', async () => {
+  const r = await intake(post('intake', intakeBody({ kind: 'onboarding', service: 'operations' })));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  expect(notionPages()[0].body.parent.database_id === ENV.NOTION_ONBOARDING_DB, 'db');
+  expect(JSON.stringify(brevoContacts()[0].body.listIds) === '[9]', 'list');
+  const cl = sent().find((x) => x.body.templateId === 38); expect(cl && cl.body.params.SERVICE === 'Custom Operations & Systems Hub' && cl.body.to[0].email === 'jane@example.com', 'template 38');
+});
+await test('six links in one answer (a site + five profiles) -> accepted', async () => {
+  const links = ['https://a.com', 'https://instagram.com/a', 'https://tiktok.com/@a', 'www.facebook.com/a', 'https://etsy.com/shop/a', 'https://pinterest.com/a'].join(' ');
+  const r = await intake(post('intake', intakeBody({ kind: 'onboarding', answers: [{ q: 'Where does the business live online?', a: links }] })));
+  expect(r.statusCode === 200 && sent().length === 2, 'status ' + r.statusCode);
+});
+await test('honeypot -> quiet 200, nothing sent', async () => dropped(await intake(post('intake', intakeBody({ website: 'x' })))));
+await test('no token -> quiet 200, nothing sent', async () => dropped(await intake(post('intake', intakeBody({ _t: undefined })))));
+await test('under 3 s -> quiet 200, nothing sent', async () => dropped(await intake(post('intake', intakeBody({ _t: guard.issueToken() })))));
+await test('foreign origin -> 403, nothing sent', async () => dropped(await intake(post('intake', intakeBody(), { origin: 'https://evil.example' })), 403));
+await test('link in the name -> quiet 200, nothing sent', async () => dropped(await intake(post('intake', intakeBody({ name: 'Win big http://spam.example' })))));
+await test('http link in the business name -> quiet 200', async () => dropped(await intake(post('intake', intakeBody({ business: 'https://spam.example' })))));
+await test('"www.x.com" as a business name -> accepted', async () => { const r = await intake(post('intake', intakeBody({ business: 'www.DoeSnowCones.com' }))); expect(r.statusCode === 200 && sent().length === 2, 'status ' + r.statusCode); });
+await test('<a href> markup in an answer -> quiet 200', async () => dropped(await intake(post('intake', intakeBody({ answers: [{ q: 'Q', a: 'cheap <a href="http://x">pills</a>' }] })))));
+await test('[url=] markup in an answer -> quiet 200', async () => dropped(await intake(post('intake', intakeBody({ answers: [{ q: 'Q', a: '[url=http://x]pills[/url]' }] })))));
+await test('seven links in one answer -> 400 with a fixable message, nothing sent', async () => {
+  const r = await intake(post('intake', intakeBody({ answers: [{ q: 'Q', a: Array.from({ length: 7 }, (_, i) => `https://s${i}.example`).join(' ') }] })));
+  await dropped(r, 400); expect(body(r).fix === true && /six at most/.test(body(r).error), 'message ' + r.body);
+});
+await test('thirteen links across answers -> 400, nothing sent', async () => {
+  const six = Array.from({ length: 6 }, (_, i) => `https://s${i}.example`).join(' ');
+  await dropped(await intake(post('intake', intakeBody({ answers: [{ q: 'A', a: six }, { q: 'B', a: six }, { q: 'C', a: 'https://one.example' }] }))), 400);
+});
+await test('unknown service -> 400', async () => dropped(await intake(post('intake', intakeBody({ service: 'pwn' }))), 400));
+await test('service "__proto__" -> 400', async () => dropped(await intake(post('intake', intakeBody({ service: '__proto__' }))), 400));
+await test('name over 120 characters -> 400', async () => dropped(await intake(post('intake', intakeBody({ name: 'J'.repeat(130) }))), 400));
+await test('bad email -> 400, nothing sent', async () => dropped(await intake(post('intake', intakeBody({ email: 'jane@localhost' }))), 400));
+await test('missing business -> 400', async () => dropped(await intake(post('intake', intakeBody({ business: '   ' }))), 400));
+await test('body over 120 KB -> 413', async () => dropped(await intake(post('intake', intakeBody({ answers: [{ q: 'Q', a: 'x'.repeat(130 * 1024) }] }))), 413));
+await test('line breaks in the name never reach a subject or a "to" name', async () => {
+  const r = await intake(post('intake', intakeBody({ name: 'Jane\r\nBcc: victim@example.com', business: 'Doe\nCo' })));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  for (const s of sent()) { expect(!/[\r\n]/.test(s.body.subject || ''), 'CR/LF in subject'); for (const t of s.body.to) expect(!/[\r\n]/.test(t.name || ''), 'CR/LF in to.name'); }
+});
+await test('HTML in answers is escaped in Tiara\'s copy', async () => {
+  await intake(post('intake', intakeBody({ answers: [{ q: '<b>Q</b>', a: '<script>alert(1)</script>' }] })));
+  const t = sent().find((x) => x.body.to[0].email === 'theintentionaltea@gmail.com');
+  expect(t && !t.body.htmlContent.includes('<script>') && t.body.htmlContent.includes('&lt;script&gt;'), 'escaping');
+});
+await test('Notion fails -> still 200 (emails out), Notion text never in the response', async () => {
+  responder = (c) => (c.url.includes('notion') ? { status: 400, body: { message: 'Could not find database with ID: db-quote-0001. ' + ENV.NOTION_TOKEN } } : null);
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 200 && r.body === '{"success":true}', 'response ' + r.body); noSecrets(r);
+  const t = sent().find((x) => x.body.to[0].email === 'theintentionaltea@gmail.com');
+  expect(t && /Not saved to Notion \(Notion 400\)/.test(t.body.htmlContent), 'Tiara sees the status code');
+  expect(!t.body.htmlContent.includes(ENV.NOTION_TOKEN), 'token in Tiara copy');
+});
+await test('everything fails -> 500 with a plain message only', async () => {
+  responder = () => ({ status: 500, body: { message: 'internal ' + ENV.BREVO_API_KEY } });
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 500, 'status ' + r.statusCode); noSecrets(r); expect(!/notionError|contactError|emailError|internal/.test(r.body), 'detail leaked ' + r.body);
+});
+
+// ====================================================================================================
+currentGroup = 'astro-intake';
+const astro = fn('astro-intake');
+const astroBody = (over = {}) => ({
+  name: 'Ada Lovelace', email: 'ada@example.com', dob: '1990-04-12', tob: '14:30', pob: 'Austin, Texas, USA', timeConfidence: 'Exact', hd: 'Projector',
+  focus: ['Career & Purpose'], season: 'A season of change.', question: 'Where next?', pattern: 'Overworking.', decision: 'Leaving my job.', tone: 'Balanced', extra: '',
+  accurate: true, disclaimer: true, website: '', page: '/intake/astrology/', _t: goodToken(), ...over,
+});
+await test('valid intake -> Notion astrology DB + Tiara copy + client confirmation', async () => {
+  const r = await astro(post('astro-intake', astroBody()));
+  expect(r.statusCode === 200 && r.body === '{"success":true}', 'response ' + r.statusCode + ' ' + r.body);
+  const n = notionPages(); expect(n.length === 1 && n[0].body.parent.database_id === ENV.NOTION_ASTRO_DB, 'db');
+  expect(n[0].body.properties['Before You Go'].checkbox === true && n[0].body.properties.Disclaimer.checkbox === true, 'ticks');
+  expect(n[0].body.properties['Date of Birth'].date.start === '1990-04-12', 'dob');
+  const s = sent(); expect(s.length === 2, 'emails ' + s.length);
+  const client = s.find((x) => x.body.to[0].email === 'ada@example.com');
+  expect(client && client.body.replyTo.email === 'theintentionaltea@gmail.com', 'client email + reply-to');
+  expect(/'Lora'/.test(client.body.htmlContent) && /'Instrument Sans'/.test(client.body.htmlContent), 'Lora + Instrument Sans');
+  expect(!/Cormorant|Montserrat|font-style:italic/.test(client.body.htmlContent), 'old fonts or italic in the email');
+  expect(brevoContacts().length === 0, 'astrology intake adds no marketing contact');
+});
+await test('ticks not sent -> 400, nothing saved', async () => dropped(await astro(post('astro-intake', astroBody({ accurate: undefined, disclaimer: undefined }))), 400));
+await test('ticks sent as the string "true" -> 400', async () => dropped(await astro(post('astro-intake', astroBody({ accurate: 'true' }))), 400));
+// Either "Before you go" tick missing on its own is refused too (compliance audit 4.3: Notion stores both as ticked).
+await test('accuracy tick missing, disclaimer ticked -> 400, nothing saved', async () => {
+  const r = await astro(post('astro-intake', astroBody({ accurate: undefined })));
+  await dropped(r, 400); expect(body(r).fix === true && /Tick both boxes/.test(body(r).error), 'message ' + r.body);
+});
+await test('disclaimer tick missing, accuracy ticked -> 400, nothing saved', async () => dropped(await astro(post('astro-intake', astroBody({ disclaimer: undefined }))), 400));
+await test('ticks sent as false -> 400, nothing saved', async () => dropped(await astro(post('astro-intake', astroBody({ accurate: false, disclaimer: false }))), 400));
+await test('impossible birth date 1990-02-30 -> 400', async () => dropped(await astro(post('astro-intake', astroBody({ dob: '1990-02-30' }))), 400));
+await test('birth date in the future -> 400', async () => dropped(await astro(post('astro-intake', astroBody({ dob: '2099-01-01' }))), 400));
+await test('birth time "25:99pm" -> 400', async () => dropped(await astro(post('astro-intake', astroBody({ tob: '25:99pm' }))), 400));
+await test('no birth time -> accepted', async () => { const r = await astro(post('astro-intake', astroBody({ tob: '' }))); expect(r.statusCode === 200, 'status ' + r.statusCode); });
+await test('honeypot -> quiet 200, nothing sent', async () => dropped(await astro(post('astro-intake', astroBody({ website: 'x' })))));
+await test('under 3 s -> quiet 200, nothing sent', async () => dropped(await astro(post('astro-intake', astroBody({ _t: guard.issueToken() })))));
+await test('foreign origin -> 403, nothing sent', async () => dropped(await astro(post('astro-intake', astroBody(), { origin: 'https://evil.example' })), 403));
+await test('link in birth place -> quiet 200', async () => dropped(await astro(post('astro-intake', astroBody({ pob: 'www.spam.example' })))));
+await test('four links in one answer -> 400, nothing sent', async () => dropped(await astro(post('astro-intake', astroBody({ season: 'https://a.x https://b.x https://c.x https://d.x' }))), 400));
+await test('bad email -> 400', async () => dropped(await astro(post('astro-intake', astroBody({ email: 'ada@@example.com' }))), 400));
+await test('body over 60 KB -> 413', async () => dropped(await astro(post('astro-intake', astroBody({ extra: 'x'.repeat(70 * 1024) }))), 413));
+
+// ====================================================================================================
+currentGroup = 'cal-booking';
+const cal = fn('cal-booking');
+const calPayload = (slug = 'planning-call', trigger = 'BOOKING_CREATED') => JSON.stringify({
+  triggerEvent: trigger,
+  payload: { eventType: { slug }, startTime: '2026-12-02T16:00:00Z', attendees: [{ email: 'Client@Example.com', name: 'Cam Client', timeZone: 'America/Chicago' }], metadata: { videoCallUrl: 'https://meet.google.com/abc-defg-hij' } },
+});
+const calEvent = (raw, sig, { headerName = 'x-cal-signature-256', base64 = false } = {}) => ({
+  httpMethod: 'POST', headers: { [headerName]: sig, 'content-type': 'application/json' },
+  body: base64 ? Buffer.from(raw).toString('base64') : raw, isBase64Encoded: base64,
+});
+const sig = (raw, secret = ENV.CAL_WEBHOOK_SECRET) => crypto.createHmac('sha256', secret).update(raw).digest('hex');
+await test('signed planning-call booking -> Brevo list 9, then template 24 with the Meet link', async () => {
+  const raw = calPayload();
+  const r = await cal(calEvent(raw, sig(raw)));
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const c = brevoContacts(); expect(c.length === 1 && JSON.stringify(c[0].body.listIds) === '[9]' && c[0].body.email === 'client@example.com', 'contact');
+  expect(c[0].body.attributes.CALL_AT === '2026-12-02', 'CALL_AT ' + c[0].body.attributes.CALL_AT);
+  const s = sent(); expect(s.length === 1 && s[0].body.templateId === 24 && s[0].body.params.MEETING_LINK === 'https://meet.google.com/abc-defg-hij', 'template 24');
+});
+await test('hub-check-in -> template 41; walkthrough -> template 40', async () => {
+  let raw = calPayload('hub-check-in'); await cal(calEvent(raw, sig(raw))); expect(sent()[0].body.templateId === 41, 'hub');
+  calls = []; raw = calPayload('walkthrough'); await cal(calEvent(raw, sig(raw))); expect(sent()[0].body.templateId === 40, 'walkthrough');
+});
+await test('wrong signature -> 401, nothing sent', async () => { const raw = calPayload(); const r = await cal(calEvent(raw, sig(raw, 'other-secret'))); expect(r.statusCode === 401 && calls.length === 0, 'status ' + r.statusCode); });
+await test('no signature -> 401, nothing sent', async () => { const r = await cal(calEvent(calPayload(), '')); expect(r.statusCode === 401 && calls.length === 0, 'status ' + r.statusCode); });
+await test('multi-byte signature of the right length -> 401, no crash', async () => {
+  const r = await cal(calEvent(calPayload(), 'é'.repeat(64))); expect(r.statusCode === 401 && calls.length === 0, 'status ' + r.statusCode);
+});
+await test('CAL_WEBHOOK_SECRET not set -> 503, nothing sent (was an open relay)', async () => {
+  setEnv({ CAL_WEBHOOK_SECRET: undefined }); const raw = calPayload();
+  const r = await cal(calEvent(raw, sig(raw))); expect(r.statusCode === 503 && calls.length === 0, 'status ' + r.statusCode);
+});
+await test('header sent as X-Cal-Signature-256 -> accepted', async () => { const raw = calPayload(); const r = await cal(calEvent(raw, sig(raw), { headerName: 'X-Cal-Signature-256' })); expect(r.statusCode === 200 && sent().length === 1, 'status ' + r.statusCode); });
+await test('base64 body, signed over the decoded JSON -> accepted', async () => { const raw = calPayload(); const r = await cal(calEvent(raw, sig(raw), { base64: true })); expect(r.statusCode === 200 && sent().length === 1, 'status ' + r.statusCode); });
+await test('BOOKING_CANCELLED -> 200 skipped, nothing sent', async () => { const raw = calPayload('planning-call', 'BOOKING_CANCELLED'); const r = await cal(calEvent(raw, sig(raw))); expect(r.statusCode === 200 && calls.length === 0, 'status ' + r.statusCode); });
+await test('unmapped slug (30min) -> contact saved, no email', async () => { const raw = calPayload('30min'); const r = await cal(calEvent(raw, sig(raw))); expect(r.statusCode === 200 && brevoContacts().length === 1 && sent().length === 0, 'status ' + r.statusCode); });
+await test('Brevo refuses the contact -> 502, no Brevo text in the response', async () => {
+  responder = (c) => (c.url.endsWith('/contacts') ? { status: 401, body: { message: 'Key not found', code: 'unauthorized' } } : null);
+  const raw = calPayload(); const r = await cal(calEvent(raw, sig(raw)));
+  expect(r.statusCode === 502 && !r.body.includes('Key not found') && sent().length === 0, 'status ' + r.statusCode + ' ' + r.body);
+});
+
+// ====================================================================================================
+currentGroup = 'scheduled-reminders';
+const reminders = fn('scheduled-reminders');
+const day = (n) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const fixture = [
+  { email: 'tomorrow@example.com', attributes: { FIRSTNAME: 'T', CALL_AT: day(1), CALL_DATE: 'Thursday' } },
+  { email: 'reminded@example.com', attributes: { CALL_AT: day(1), REMINDED_AT: day(0) } },
+  { email: 'report@example.com', attributes: { REPORT_SENT_AT: day(-14) } },
+  { email: 'checkin@example.com', attributes: { CHECK_IN_AT: day(0) } },
+  { email: 'blocked@example.com', emailBlacklisted: true, attributes: { CALL_AT: day(1) } },
+  { email: 'garbage@example.com', attributes: { REPORT_SENT_AT: '14th of never', CHECK_IN_AT: 'soon' } },
+];
+await test('daily run: reminder (20), two-week follow-up (22), 30-day check-in (29), each marked; skips done, blocked and bad dates', async () => {
+  responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: fixture } } : null);
+  const r = await reminders({});
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const byTo = Object.fromEntries(sent().map((s) => [s.body.to[0].email, s.body.templateId]));
+  expect(byTo['tomorrow@example.com'] === 20 && byTo['report@example.com'] === 22 && byTo['checkin@example.com'] === 29, 'templates ' + JSON.stringify(byTo));
+  expect(Object.keys(byTo).length === 3, 'only three sends, got ' + Object.keys(byTo).join());
+  const puts = calls.filter((c) => c.method === 'PUT');
+  expect(puts.length === 3 && puts.some((p) => p.url.endsWith('tomorrow%40example.com') && p.body.attributes.REMINDED_AT === day(0)), 'marks ' + puts.length);
+  expect(calls[0].url.endsWith('contacts/lists/9/contacts?limit=100&offset=0'), 'reads the Clients list (9)');
+});
+await test('a failed send is reported (207) and not marked; the rest still go', async () => {
+  responder = (c) => {
+    if (/lists\/9\/contacts/.test(c.url)) return { status: 200, body: { contacts: fixture } };
+    if (c.url.endsWith('/smtp/email') && c.body.to[0].email === 'report@example.com') return { status: 400, body: { message: 'bad' } };
+    return null;
+  };
+  const r = await reminders({});
+  expect(r.statusCode === 207, 'status ' + r.statusCode);
+  const puts = calls.filter((c) => c.method === 'PUT');
+  expect(puts.length === 2 && !puts.some((p) => p.url.includes('report%40example.com')), 'failed one must not be marked');
+});
+await test('pages past 100 contacts', async () => {
+  const many = Array.from({ length: 100 }, (_, i) => ({ email: `c${i}@example.com`, attributes: {} }));
+  responder = (c) => (/offset=0$/.test(c.url) ? { status: 200, body: { contacts: many } } : /offset=100$/.test(c.url) ? { status: 200, body: { contacts: fixture.slice(0, 1) } } : null);
+  const r = await reminders({});
+  expect(r.statusCode === 200 && calls.some((c) => /offset=100$/.test(c.url)) && body(r).scanned === 101, 'scanned ' + body(r).scanned);
+});
+await test('a retry the same day sends nothing twice', async () => {
+  const marked = fixture.map((c) => ({ ...c, attributes: { ...c.attributes, REMINDED_AT: day(0), FOLLOWED_UP_AT: day(0), CHECKED_IN_AT: day(0) } }));
+  responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: marked } } : null);
+  await reminders({}); expect(sent().length === 0, 'sent ' + sent().length);
+});
+
+// ---- report ------------------------------------------------------------------------------------------
+console.log = realLog; console.error = realErr;
+let fails = 0, group = '';
+for (const r of results) {
+  if (r.group !== group) { group = r.group; realLog(`\n${group}`); }
+  realLog(`  ${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok ? '' : '  <- ' + r.why}`);
+  if (!r.ok) fails++;
+}
+const leaked = logs.filter((l) => SECRETS.some((s) => l.includes(s)));
+realLog(`\n${results.length - fails}/${results.length} passed${fails ? `, ${fails} FAILED` : ''}. Log lines captured: ${logs.length}; lines carrying a secret: ${leaked.length}.`);
+realLog(`Run ${new Date().toISOString()} on node ${process.version}; fetch mocked, no network, no email sent.`);
+process.exitCode = fails || leaked.length ? 1 : 0;
