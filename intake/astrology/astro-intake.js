@@ -36,15 +36,24 @@
       website: val('website'), page: location.pathname
     };
     btn.disabled = true; var old = btn.textContent; btn.textContent = 'Sending';
-    fetch('/.netlify/functions/astro-intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    // The spam guard's time token (/form-guard.js). It waits out the 3-second floor if need be.
+    (window.titGuard ? window.titGuard.token() : Promise.reject(new Error('no guard')))
+      .then(function (t) {
+        payload._t = t;
+        return fetch('/.netlify/functions/astro-intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
-        if (!res.ok || !res.body || !res.body.success) throw new Error((res.body && res.body.error) || 'send failed');
+        if (!res.ok || !res.body || !res.body.success) {
+          var e = new Error((res.body && res.body.error) || 'send failed');
+          e.fix = !!(res.body && res.body.fix); // a message the sender can act on
+          throw e;
+        }
         form.style.display = 'none'; done.classList.add('show'); done.focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
       })
-      .catch(function () {
+      .catch(function (e) {
         btn.disabled = false; btn.textContent = old;
-        fail('Something went wrong sending this. Your answers are still here, so try once more. If it keeps happening, email theintentionaltea@gmail.com.');
+        fail(e && e.fix ? e.message : 'Something went wrong sending this. Your answers are still here, so try once more. If it keeps happening, email theintentionaltea@gmail.com.');
       });
   });
 })();

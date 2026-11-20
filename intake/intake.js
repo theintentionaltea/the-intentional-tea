@@ -61,18 +61,27 @@
     };
 
     btn.disabled = true; var old = btn.textContent; btn.textContent = 'Sending';
-    fetch('/.netlify/functions/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    // The spam guard's time token (/form-guard.js). It waits out the 3-second floor if need be.
+    (window.titGuard ? window.titGuard.token() : Promise.reject(new Error('no guard')))
+      .then(function (t) {
+        payload._t = t;
+        return fetch('/.netlify/functions/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
-        if (!res.ok || !res.body || !res.body.success) { throw new Error((res.body && res.body.error) || 'send failed'); }
+        if (!res.ok || !res.body || !res.body.success) {
+          var e = new Error((res.body && res.body.error) || 'send failed');
+          e.fix = !!(res.body && res.body.fix); // a message the sender can act on (too many links, a missing field)
+          throw e;
+        }
         form.style.display = 'none';
         done.classList.add('show');
         window.scrollTo({ top: 0 });
         var dh = done.querySelector('h2'); if (dh) dh.focus(); // keyboard and screen-reader users land on the confirmation
       })
-      .catch(function () {
+      .catch(function (e) {
         btn.disabled = false; btn.textContent = old;
-        showError('That did not go through. Try once more, or email your answers to theintentionaltea@gmail.com and I will take it from there.');
+        showError(e && e.fix ? e.message : 'That did not go through. Try once more, or email your answers to theintentionaltea@gmail.com and I will take it from there.');
       });
   });
 })();

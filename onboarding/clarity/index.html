@@ -50,7 +50,7 @@
     <a class="btn" href="/services" style="text-decoration:none;display:inline-block;">Back to the site</a>
   </div>
 
-  <form data-kind="onboarding" data-service="clarity" data-service-name="Business Clarity Call" novalidate>
+  <form data-guard data-kind="onboarding" data-service="clarity" data-service-name="Business Clarity Call" novalidate>
     <div class="intro">
       <span class="pill pill-blush">Business Audit</span>
       <h2 class="lora-italic">The more you give me here, the further we get on the call.</h2>
@@ -172,7 +172,7 @@
     <section class="band">
       <div>
         <h3 class="lora-italic">Where I reply.</h3>
-        <p class="lede">So I know who this is from. Your answers go straight to me, nowhere else.</p>
+        <p class="lede">So I know who this is from. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>.</p>
       </div>
       <div class="fields">
         <div class="fld"><label class="fld-l" for="f-name">Your name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" placeholder="Your name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
@@ -200,6 +200,7 @@
   </div>
 </footer>
 
+<script src="/form-guard.js"></script>
 <script src="/intake/intake.js"></script>
 </body>
 </html>
