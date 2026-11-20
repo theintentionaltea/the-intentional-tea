@@ -72,6 +72,7 @@ fieldset.field .hint { margin: -2px 0 9px; }
 .foot a:hover { color: var(--focus); }
 
 /* Header photo from her ChatGPT suite (20 Nov 2026), inside the frame. */
-.ph { margin: -16px -8px 28px; border-radius: 4px; overflow: hidden; aspect-ratio: 27 / 14; background: #EDE8E3; }
+/* Framed, not full width: the photo is a 4x enlargement of a small original, so it stays at 360 px wide or less (20 Nov). */
+.ph { margin: 0 auto 28px; width: 100%; max-width: 360px; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: #EDE8E3; }
 .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 560px) { .ph { margin: -20px -4px 22px; } }
+@media (max-width: 560px) { .ph { margin: 0 auto 22px; max-width: 300px; } }
