@@ -36,6 +36,8 @@ module.exports = function(eleventyConfig) {
     "terms.html",
     "refunds.html",
     "disclaimer.html",
+    // Accessibility statement (20 Nov 2026), flat like the other legal pages so /accessibility.html resolves
+    "accessibility.html",
   ];
   staticPages.forEach((page) => {
     eleventyConfig.addPassthroughCopy(page);

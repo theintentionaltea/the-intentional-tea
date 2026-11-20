@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility | The Intentional Tea</title>
+    <meta name="description" content="How The Intentional Tea aims to make this site usable for everyone, what is in place, the known gaps, and how to report a problem.">
+    <link rel="canonical" href="https://theintentionaltea.com/accessibility.html">
+    <meta property="og:title" content="Accessibility | The Intentional Tea">
+    <meta property="og:description" content="How The Intentional Tea aims to make this site usable for everyone, what is in place, the known gaps, and how to report a problem.">
+    <meta property="og:url" content="https://theintentionaltea.com/accessibility.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
+    <script src="/a11y.js" defer></script>
+    <style>
+        :root { --ground:#FAF7F2; --ink:#2D2826; --rule:rgba(45,40,38,0.12); --soft:rgba(45,40,38,0.82); }
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--ground);color:var(--ink);font-family:'Jost',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:300;line-height:1.8;}
+        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        .sr-only:focus{position:absolute;width:auto;height:auto;margin:0;clip:auto;top:1rem;left:1rem;z-index:9999;background:#000;color:#fff;padding:.5rem 1rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+        .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+        header{border-bottom:1px solid var(--rule);padding:26px 0}
+        header a{font-family:'Lora',serif;font-style: normal;font-size:1.25rem;color:var(--ink);text-decoration:none}
+        main{padding:52px 0 76px}
+        h1{font-family:'Lora',serif;font-style: normal;font-weight:400;font-size:2.125rem;margin:0 0 10px;line-height:1.2}
+        h2{font-family:'Lora',serif;font-weight:500;font-size:1.0625rem;margin:40px 0 12px;letter-spacing:.01em}
+        main p{font-size:.9375rem;color:var(--soft);margin:0 0 16px}
+        main ul{margin:0 0 20px;padding-left:20px}
+        main li{font-size:.9375rem;color:var(--soft);margin-bottom:9px}
+        main a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+        strong{font-weight:500;color:var(--ink)}
+        .updated{font-size:.6875rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(45,40,38,0.75);margin:0 0 40px}
+        footer{border-top:1px solid var(--rule);padding:26px 0 46px;font-size:.8125rem}
+        footer nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
+        footer a{color:#2D2826;text-decoration:none}footer p a{text-decoration:underline;text-underline-offset:3px}
+        footer a:hover{color:var(--ink)}
+        footer p{color:rgba(45,40,38,0.75);margin:0}
+        a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
+</head>
+<body>
+<a href="#main-content" class="sr-only">Skip to content</a>
+<header><div class="wrap"><a href="/">The Intentional Tea</a></div></header>
+<main id="main-content"><div class="wrap">
+    <h1>Accessibility</h1>
+    <p class="updated">Last updated 20 November 2026</p>
+    <p>The Intentional Tea wants everyone to be able to use this site. The aim is to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA.</p>
+    <h2>What is in place</h2>
+    <ul>
+      <li>Pages use headings and landmarks.</li>
+      <li>Images carry descriptions.</li>
+      <li>Pages with a menu have a skip link.</li>
+      <li>The site works with a keyboard and shows where focus is.</li>
+      <li>Pop-up windows keep keyboard focus inside, close with Escape, and take you back to where you were.</li>
+      <li>Text can be enlarged.</li>
+      <li>Moving banners can be paused, and movement is switched off when your device is set to reduce motion.</li>
+      <li>The cookie notice is the first thing a keyboard user reaches after the skip link.</li>
+    </ul>
+    <h2>Known gaps</h2>
+    <p>The planners and workbooks are PDFs designed for tablets and printing. They are not tagged for screen readers. If you cannot use a product in the format offered, write to me and I will find another way for you to use it.</p>
+    <h2>Tell me about a problem</h2>
+    <p>Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> with the page and what went wrong. I reply within 5 business days.</p>
+</div></main>
+<footer><div class="wrap">
+    <nav aria-label="Policies">
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/refunds.html">Refunds</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+        <a href="/accessibility.html" aria-current="page">Accessibility</a>
+        <a href="/">Home</a>
+    </nav>
+    <p>&copy; 2026 The Intentional Tea &middot; <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></p>
+</div></footer>
+<script src="/events.js" defer></script>
+</body>
+</html>
