@@ -68,9 +68,9 @@ h2 { font-family: 'Lora', serif; font-weight: 400; font-style: normal; letter-sp
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
 /* Pills — defined here so pages without inline styles (e.g. blog) get them */
-.pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; }
-.pill-blush { color: #9B4F4A; }
-.pill-dark  { color: #E2C0B9; }
+.pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; }
+.pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
+.pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
 
 /* Hero staggered entrance */
 /* (19 Nov) The hero headline and buttons show at once (they were the LCP element and started invisible). */
@@ -296,3 +296,7 @@ main ul[style*="padding-left:1.1rem"] { list-style: disc; opacity: 1 !important;
 main p[style*="opacity:0.85"], main span[style*="opacity:0.75"] { opacity: 1 !important; }
 /* F15: footer social icons are 44px tap targets */
 footer a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+
+/* her dark photo ground (20 Nov, her look back): service photos sit on near-black at 0.62, like the live home cards */
+.svc-photo{position:relative;background:#141210;border-right:2px solid #C99B92}.svc-photo img{opacity:.62;filter:saturate(.88)}.svc-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,18,16,.58) 0%,rgba(20,18,16,.34) 45%,rgba(20,18,16,.76) 100%)}
+@media (max-width:767px){.svc-photo{border-right:0;border-bottom:2px solid #C99B92}}

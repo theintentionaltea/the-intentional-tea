@@ -49,9 +49,9 @@
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
 
         /* Pills */
-        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
-        .pill-blush { color: #9B4F4A; }
-        .pill-dark  { color: #E2C0B9; }
+        .pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
+        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
 
         /* Card flat — for business + extras product cards */
         .card-flat {
@@ -127,10 +127,11 @@
 
         /* In-card category pill */
         .card-category-pill {
-            display: inline-block; padding: 0;
+            display: inline-flex; align-items: center;
+            padding: 5px 12px; border-radius: 100px;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
-            color: #9B4F4A;
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+            background: rgba(226,192,185,0.14); border: 1px solid rgba(226,192,185,0.35); color: #9B4F4A;
         }
 
         /* Free badge — absolute-positioned inside image container */
