@@ -180,3 +180,18 @@ footer .r a:hover { color: #000; }
 
 /* header logo: the LABEL lockup (brand kit, 20 Nov); never under 260 px wide */
 .tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}
+
+/* Her Notion forms on the site (20 Nov): tools/build-notion-forms.mjs */
+.f-notion { padding-top: 72px; }
+@media (max-width: 767px) { .f-notion { padding-top: 40px; } main { padding: 0 16px 72px; } }
+.req { font-family: 'Instrument Sans', sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: none; font-weight: 400; color: var(--blush-deep); }
+.band .req { color: var(--blush); }
+input[type=date], input[type=time] { width: 100%; font: inherit; color: var(--text); background: var(--cream); border: 1px solid rgba(26,26,26,0.12); border-radius: 4px; padding: 12px 15px; }
+.fld-err { display: none; font-size: 13px; color: var(--blush-deep); }
+.fld-err.show { display: block; }
+.invalid { border-color: var(--blush-deep) !important; }
+.band .q { padding: 0; border: 0; gap: 6px; }
+label.tick { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; cursor: pointer; color: var(--text); }
+label.tick input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1A1A1A; }
+.fhero .ph.ph-sm { max-width: 360px; aspect-ratio: 4 / 3; }
+@media (max-width: 767px) { .fhero .ph.ph-sm { max-width: none; } }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request a Quote · Full Business Build | The Intentional Tea</title>
+  <title>Full Business Build · Request a Quote | The Intentional Tea</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Request a quote for the Full Business Build. Done-with-you business setup, start to finish.">
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -13,17 +13,15 @@
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
-
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
-
 <header class="site">
   <div class="in">
     <nav aria-label="Main">
       <a href="/" class="header-link">Home</a>
       <a href="/about" class="header-link">About</a>
-      <a href="/services" class="header-link" style="color:#9B4F4A;">Services</a>
+      <a href="/services" class="header-link" style="color:#9B4F4A;" aria-current="page">Services</a>
       <a href="/shop" class="header-link">Shop</a>
       <a href="/resources" class="header-link">Freebies</a>
     </nav>
@@ -35,9 +33,9 @@
 <section class="fhero">
   <div class="in">
     <div class="txt">
-      <span class="pill pill-blush"><span class="eb-long">Business Operations · </span>Request a Quote</span>
-      <h1 class="playfair">Request a quote for the<br>Full Business <em>Build.</em></h1>
-      <p class="sub">Done-with-you business setup, start to finish. No pricing on this page: every service is quoted from your answers.</p>
+      <span class="pill pill-dark">Request a Quote</span>
+      <h1 class="playfair">Full Business <em>Build.</em></h1>
+      <p class="sub">Thanks for your interest. Fill this out and I’ll follow up within 48 hours with next steps.</p>
     </div>
     <figure class="ph"><img src="/images/suite/form-build.webp" width="800" height="1000" alt="Clay vases of different sizes grouped on a stone floor" fetchpriority="high"></figure>
   </div>
@@ -53,95 +51,68 @@
     <a class="btn" href="/services" style="text-decoration:none;display:inline-block;">Back to the site</a>
   </div>
 
-  <form data-guard data-kind="quote" data-service="build" data-service-name="Full Business Build" novalidate>
-    <div class="intro">
-      <span class="pill pill-blush">Full Business Build</span>
-      <h2 class="lora-italic">A few questions, then I take it from here.</h2>
-      <p>Thanks for your interest. Fill this out and I'll follow up by email with next steps.</p>
-    </div>
+  <form class="f-notion" data-guard data-kind="quote" data-service="build" data-service-name="Full Business Build" novalidate>
     <div class="stack">
-      
     <section class="card">
-      <div class="strip"><p class="label-text">1 / The business</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/><line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="strip"><p class="label-text">1 / 2</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/><line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg></div>
       <div class="body">
-        <h3 class="lora-italic">About the business.</h3>
-        
         <div class="q" data-q="Tell me about your business.">
           <label class="main" for="q1">Tell me about your business.</label>
-          <p class="help">What do you do, who do you serve, and how long have you been operating?</p>
-          <input type="text" id="q1" name="q1">
+          <textarea id="q1" name="q1" rows="5"></textarea>
         </div>
         <div class="q" data-q="Where is the business right now?">
           <span class="main" id="q2-l">Where is the business right now?</span>
-          
-          <div class="choices" role="radiogroup" aria-labelledby="q2-l"><label class="choice"><input type="radio" name="q2" value="An idea, not launched"><span>An idea, not launched</span></label><label class="choice"><input type="radio" name="q2" value="Launched, first clients came from people I know"><span>Launched, first clients came from people I know</span></label><label class="choice"><input type="radio" name="q2" value="Running and busy, but it all runs through me"><span>Running and busy, but it all runs through me</span></label><label class="choice"><input type="radio" name="q2" value="Established and rebuilding"><span>Established and rebuilding</span></label></div>
+          <div class="choices" role="radiogroup" aria-labelledby="q2-l"><label class="choice"><input type="radio" name="q2" value="An idea: not launched"><span>An idea: not launched</span></label><label class="choice"><input type="radio" name="q2" value="Launched: first clients came from people I know"><span>Launched: first clients came from people I know</span></label><label class="choice"><input type="radio" name="q2" value="Running and busy but it all runs through me"><span>Running and busy but it all runs through me</span></label><label class="choice"><input type="radio" name="q2" value="Established and rebuilding"><span>Established and rebuilding</span></label></div>
         </div>
         <div class="q" data-q="What do you want to be true a year from now?">
           <label class="main" for="q3">What do you want to be true a year from now?</label>
-          <p class="help">Plain words, no pitch.</p>
           <textarea id="q3" name="q3" rows="5"></textarea>
         </div>
-      </div>
-    </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">2 / Right now</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">Where things stand.</h3>
-        
         <div class="q" data-q="How are customers finding you and reaching out right now?">
           <label class="main" for="q4">How are customers finding you and reaching out right now?</label>
-          <p class="help">Text, DM, referral, Google, social. Be as specific as you can.</p>
-          <input type="text" id="q4" name="q4">
+          <textarea id="q4" name="q4" rows="5"></textarea>
         </div>
         <div class="q" data-q="What tools are you using right now?">
           <label class="main" for="q5">What tools are you using right now?</label>
-          <p class="help">Google Drive, Square, QuickBooks, Notion, Canva, a notes app, a spreadsheet, anything at all.</p>
-          <input type="text" id="q5" name="q5">
-        </div>
-        <div class="q" data-q="Do you have a website?">
-          <span class="main" id="q6-l">Do you have a website?</span>
-          
-          <div class="choices" role="radiogroup" aria-labelledby="q6-l"><label class="choice"><input type="radio" name="q6" value="Yes, I have one"><span>Yes, I have one</span></label><label class="choice"><input type="radio" name="q6" value="No, and I want one as part of this"><span>No, and I want one as part of this</span></label><label class="choice"><input type="radio" name="q6" value="No, and I'm not sure I need one"><span>No, and I'm not sure I need one</span></label></div>
-        </div>
-        <div class="q" data-q="What's the most frustrating or time-consuming part of running the business right now?">
-          <label class="main" for="q7">What's the most frustrating or time-consuming part of running the business right now?</label>
-          <p class="help">Be as honest as you want. This is how I figure out where to focus first.</p>
-          <textarea id="q7" name="q7" rows="5"></textarea>
+          <p class="help" id="q5-h">e.g., Squarespace, Wix, WordPress, Shopify, or none yet</p>
+          <input type="text" id="q5" name="q5" aria-describedby="q5-h">
         </div>
       </div>
     </section>
     <section class="card">
-      <div class="strip"><p class="label-text">3 / The build</p><svg width="30" height="26" viewBox="0 0 40 34" fill="none"><rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/><line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/></svg></div>
+      <div class="strip"><p class="label-text">2 / 2</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg></div>
       <div class="body">
-        <h3 class="lora-italic">Scope and how we work.</h3>
-        
+        <div class="q" data-q="Do you have a website?">
+          <span class="main" id="q6-l">Do you have a website?</span>
+          <div class="choices" role="radiogroup" aria-labelledby="q6-l"><label class="choice"><input type="radio" name="q6" value="Yes I have one"><span>Yes I have one</span></label><label class="choice"><input type="radio" name="q6" value="No and I want one as part of this"><span>No and I want one as part of this</span></label><label class="choice"><input type="radio" name="q6" value="No and I'm not sure I need one"><span>No and I'm not sure I need one</span></label></div>
+        </div>
+        <div class="q" data-q="Do you have lists that should move into the hub, or tools it should connect to?">
+          <label class="main" for="q7">Do you have lists that should move into the hub, or tools it should connect to?</label>
+          <textarea id="q7" name="q7" rows="5"></textarea>
+        </div>
+        <div class="q" data-q="What's the most frustrating or time-consuming part of running the business right now?">
+          <label class="main" for="q8">What's the most frustrating or time-consuming part of running the business right now?</label>
+          <textarea id="q8" name="q8" rows="5"></textarea>
+        </div>
         <div class="q" data-q="Is this one business, or more than one?">
-          <label class="main" for="q8">Is this one business, or more than one?</label>
-          <p class="help">If more than one, name them and say whether they share a backend.</p>
-          <input type="text" id="q8" name="q8">
+          <label class="main" for="q9">Is this one business, or more than one?</label>
+          <input type="text" id="q9" name="q9">
         </div>
         <div class="q" data-q="How involved do you want to be?">
-          <span class="main" id="q9-l">How involved do you want to be?</span>
-          <p class="help">The build is done with you, so your input shapes every part of it.</p>
-          <div class="choices" role="radiogroup" aria-labelledby="q9-l"><label class="choice"><input type="radio" name="q9" value="Weekly working sessions"><span>Weekly working sessions</span></label><label class="choice"><input type="radio" name="q9" value="A check-in at each phase"><span>A check-in at each phase</span></label><label class="choice"><input type="radio" name="q9" value="As little as possible, tell me what you need from me"><span>As little as possible, tell me what you need from me</span></label></div>
-        </div>
-        <div class="q" data-q="How did you hear about this?">
-          <label class="main" for="q10">How did you hear about this?</label>
-          
-          <input type="text" id="q10" name="q10">
+          <span class="main" id="q10-l">How involved do you want to be?</span>
+          <div class="choices" role="radiogroup" aria-labelledby="q10-l"><label class="choice"><input type="radio" name="q10" value="Weekly working sessions"><span>Weekly working sessions</span></label><label class="choice"><input type="radio" name="q10" value="A check-in at each phase"><span>A check-in at each phase</span></label><label class="choice"><input type="radio" name="q10" value="As little as possible: tell me what you need from me"><span>As little as possible: tell me what you need from me</span></label></div>
         </div>
       </div>
     </section>
-      
     <section class="band">
       <div>
-        <h3 class="lora-italic">Where I reply.</h3>
         <p class="lede">Your name, your business and the email you check, so my reply reaches you. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>.</p>
       </div>
       <div class="fields">
-        <div class="fld"><label class="fld-l" for="f-name">Your name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" placeholder="Your name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
-        <div class="fld"><label class="fld-l" for="f-business">Business name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" placeholder="Business name" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
-        <div class="fld"><label class="fld-l" for="f-email">Best email to reach you <span class="req">(required)</span></label><input type="email" id="f-email" name="email" placeholder="Best email to reach you" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
+        <div class="fld"><label class="fld-l" for="f-name">Name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
+        <div class="fld"><label class="fld-l" for="f-business">Business Name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
+        <div class="fld"><label class="fld-l" for="f-email">Email <span class="req">(required)</span></label><input type="email" id="f-email" name="email" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
+        <div class="fld q" data-q="How did you hear about this?"><label class="fld-l" for="q-heard">How did you hear about this?</label><input type="text" id="q-heard" name="heard"></div>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn">Send my request</button>
         <p class="fine">Sending this commits you to nothing, and any price comes to you in writing.</p>

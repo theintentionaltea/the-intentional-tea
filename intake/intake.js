@@ -47,6 +47,9 @@
       }
     });
     if (!ok) { showError('Add your name, business name and a working email so I can reply.'); firstBad.focus(); return; }
+    // Questions the Notion form marks required (data-required on the .q)
+    var empty = Array.prototype.filter.call(form.querySelectorAll('.q[data-required]'), function (q) { var f = q.querySelector('textarea, input[type=text]'); return f && !f.value.trim(); });
+    if (empty.length) { var f0 = empty[0].querySelector('textarea, input[type=text]'); f0.classList.add('invalid'); f0.setAttribute('aria-invalid', 'true'); showError('Answer the questions marked required.'); f0.focus(); return; }
 
     var payload = {
       kind: form.getAttribute('data-kind'),
