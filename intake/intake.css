@@ -173,3 +173,6 @@ footer .r a:hover { color: #000; }
   .fhero h1 { font-size: clamp(32px, 9vw, 40px); }
   .fhero .sub { font-size: 16px; }
 }
+
+/* the quote eyebrow keeps to one line on phones (design review 20 Nov, F11) */
+@media (max-width: 480px) { .eb-long { display: none; } }

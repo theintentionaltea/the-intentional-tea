@@ -113,8 +113,8 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .marquee-item { display: inline-block; padding: 0 2rem; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.26em; white-space: nowrap; }
-.marquee-dark .marquee-item { color: rgba(255,255,255,0.62); }
-.marquee-cream .marquee-item { color: rgba(45,40,38,0.75); }
+.marquee-dark .marquee-item { color: #fff; }
+.marquee-cream .marquee-item { color: #2D2826; }
 .marquee-sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #C99B92; vertical-align: middle; margin: 0 0.5rem; }
 
 /* ==============================
@@ -252,7 +252,7 @@ p, li { text-wrap: pretty; }
 .pp-peek-grid img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid rgba(0,0,0,.07); border-radius: 2px; box-shadow: 0 10px 30px -18px rgba(45,40,38,.35); }
 @media (max-width: 640px) {
   .pp-grid { gap: 1.75rem !important; margin-top: 1.25rem !important; }
-  .pp-cover { width: 66%; justify-self: center; }
+  .pp-cover { width: 100%; max-width: 420px; justify-self: center; }
   .pp-info > .pp-desc { order: 5; }
   .pp-info > .pp-note { order: 6; }
   .pp-peek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -272,7 +272,8 @@ p, li { text-wrap: pretty; }
    (shop had 30 and 36 side by side); one display heading a page carries the page's main offer. Lora 400 upright. */
 h2.text-3xl, h2.text-2xl.md\:text-3xl { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
 @media (min-width: 768px) { h2.text-3xl, h2.text-2xl.md\:text-3xl { font-size: 40px; line-height: 1.12; } }
-h2.display-h2 { font-size: clamp(40px, 5.4vw, 72px) !important; line-height: 1.04 !important; letter-spacing: -0.025em; font-weight: 500; }
+h2.display-h2 { font-size: 30px !important; line-height: 1.2 !important; letter-spacing: -0.01em; font-weight: 400; }
+@media (min-width: 768px) { h2.display-h2 { font-size: 40px !important; line-height: 1.12 !important; } }
 /* M2 (20 Nov 2026): shop card names open the product page */
 .card-title-link { color: inherit; text-decoration: none; }
 .card-title-link:hover, .card-title-link:focus-visible { color: #9B4F4A; text-decoration: underline; text-underline-offset: 3px; }
@@ -280,8 +281,18 @@ h2.display-h2 { font-size: clamp(40px, 5.4vw, 72px) !important; line-height: 1.0
 /* D6 (20 Nov 2026): product pages show the products team's website set. The main image is the shop cover (square, whole);
    "Inside" is the 16:9 set, two across on laptops, one across on phones so the words in each image stay readable. */
 .pp-cover { border: 0 !important; border-radius: 12px !important; box-shadow: 0 18px 40px -22px rgba(45,40,38,.45); }
-.pp-peek-grid.pp-set { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.pp-peek-grid.pp-set { grid-template-columns: 1fr; gap: 18px; max-width: 760px; margin: 0 auto; }
+@media (min-width: 1024px) { .pp-peek-grid.pp-set { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: none; } }
 .pp-peek-grid.pp-set img { border: 0; border-radius: 10px; background: #EDE8E3; box-shadow: 0 14px 34px -22px rgba(45,40,38,.45); }
-@media (max-width: 640px) { .pp-peek-grid.pp-set { grid-template-columns: 1fr; gap: 14px; } }
+
 /* an odd last image in the Inside set runs the full width instead of leaving a gap */
-.pp-peek-grid.pp-set img:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 760px; justify-self: center; }
+@media (min-width: 1024px) { .pp-peek-grid.pp-set img:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 11px); justify-self: center; } }
+
+/* F5 (design review 20 Nov): no grey reading text (her 23 May call). Secondary text keeps its size, not a faded colour. */
+.text-\[\#2D2826\]\/65, .text-\[\#2D2826\]\/75, .text-\[\#2D2826\]\/80 { color: #2D2826 !important; }
+.pp-desc, .pp-note, .pp-peek h2 { opacity: 1 !important; color: #2D2826; }
+main section > a[href$="shop.html"] { opacity: 1 !important; }
+main ul[style*="padding-left:1.1rem"] { list-style: disc; opacity: 1 !important; }
+main p[style*="opacity:0.85"], main span[style*="opacity:0.75"] { opacity: 1 !important; }
+/* F15: footer social icons are 44px tap targets */
+footer a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
