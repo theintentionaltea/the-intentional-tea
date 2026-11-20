@@ -87,7 +87,7 @@
   ];
 
   var READING = {
-    2: ['A soft spot', 'worth watching, not worth reorganizing around this quarter.'],
+    2: ['A soft spot', 'worth watching this quarter, without reorganizing around it.'],
     3: ['Costing you weekly', 'this is taking time or money from you every week, whether or not you can see it.'],
     4: ['The constraint', 'whatever else you scored, this is the thing everything else is working around.']
   };
