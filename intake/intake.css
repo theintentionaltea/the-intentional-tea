@@ -36,10 +36,10 @@ header.site .in { max-width: 1280px; margin: 0 auto; padding: 16px 24px; display
 header.site nav { display: flex; gap: 24px; }
 .header-link { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none; transition: color 0.3s; }
 .header-link:hover { color: var(--blush-deep); }
-header.site img { height: 34px; width: auto; display: block; }
+header.site img { height: 38px; width: auto; display: block; max-width: none; }
 header.site .right { display: flex; justify-content: flex-end; }
 @media (max-width: 900px) { header.site nav { display: none; } header.site .in { grid-template-columns: 1fr auto 1fr; } }
-@media (min-width: 768px) { header.site img { height: 46px; } }
+@media (min-width: 768px) { header.site img { height: 48px; } }
 
 /* Hero: the home page hero */
 .hero { position: relative; background: #000; min-height: 56vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
