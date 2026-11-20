@@ -300,3 +300,6 @@ footer a[aria-label] { display: inline-flex; align-items: center; justify-conten
 /* her dark photo ground (20 Nov, her look back): service photos sit on near-black at 0.62, like the live home cards */
 .svc-photo{position:relative;background:#141210;border-right:2px solid #C99B92}.svc-photo img{opacity:.62;filter:saturate(.88)}.svc-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,18,16,.58) 0%,rgba(20,18,16,.34) 45%,rgba(20,18,16,.76) 100%)}
 @media (max-width:767px){.svc-photo{border-right:0;border-bottom:2px solid #C99B92}}
+
+/* header logo: the LABEL lockup (brand kit, 20 Nov); never under 260 px wide */
+.tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}
