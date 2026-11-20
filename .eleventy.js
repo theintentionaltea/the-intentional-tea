@@ -6,6 +6,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("consent.js");
   // Shared accessibility helpers: dialogs, marquee pause, new-tab notice
   eleventyConfig.addPassthroughCopy("a11y.js");
+  // Conversion events (GA4 + Pinterest), consent-gated: a no-op until the visitor clicks Accept
+  eleventyConfig.addPassthroughCopy("events.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.css");
   // The browser half of the form spam guard (time-trap token); every page with a sign-up or intake form loads it
@@ -59,6 +61,8 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy('robots.txt');
   eleventyConfig.addPassthroughCopy('sitemap.xml');
+  // llms.txt: plain-text summary for AI assistants (what she sells, who for, prices, main pages)
+  eleventyConfig.addPassthroughCopy('llms.txt');
 
   // the intake pages load these; without them the forms render unstyled and inert
   eleventyConfig.addPassthroughCopy('intake');
