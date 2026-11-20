@@ -2,6 +2,8 @@ module.exports = function(eleventyConfig) {
   // Static assets
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("style.css");
+  // Self-hosted Lora + Instrument Sans (fonts.css, the woff2 files, OFL.txt). Every page links /fonts/fonts.css; no Google Fonts.
+  eleventyConfig.addPassthroughCopy("fonts");
   // Cookie consent: loads GA + the Pinterest tag only after Accept (every page includes it)
   eleventyConfig.addPassthroughCopy("consent.js");
   // Shared accessibility helpers: dialogs, marquee pause, new-tab notice
