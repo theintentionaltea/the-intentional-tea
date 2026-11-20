@@ -135,6 +135,7 @@
 
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
+    <script src="/form-guard.js" defer></script>
     <script src="/a11y.js" defer></script>
 </head>
 <body class="antialiased">
@@ -261,12 +262,13 @@
     <div class="lib-mail">
         <h2>20% off your first order.</h2>
         <p>An email when something new comes out</p>
-        <form onsubmit="return handleNewsletterSubmit(event)">
+        <form data-guard onsubmit="return handleNewsletterSubmit(event)">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <label for="lib-email" class="sr-only">Your email address</label>
             <input id="lib-email" name="EMAIL" type="email" placeholder="Your email address" required aria-label="Email address">
             <button type="submit">Join the list</button>
         </form>
-        <small>No spam. Unsubscribe anytime.</small>
+        <small style="font-size:12px;letter-spacing:0;text-transform:none;line-height:1.6;">I'll email you when something new is in the shop or free on the site, a couple of times a month. Unsubscribe any time. <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">Privacy</a></small>
     </div>
 
     <p class="lib-foot">
@@ -292,7 +294,7 @@
             var res = await fetch('/.netlify/functions/subscribe', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email, listId: 7 })
+                body: JSON.stringify({ email: email, website: (form.querySelector('[name=website]') || {}).value || '', _t: await window.titGuard.token() })
             });
             if (!res.ok) throw new Error('signup failed');
             window.location.href = '/thank-you-newsletter.html';

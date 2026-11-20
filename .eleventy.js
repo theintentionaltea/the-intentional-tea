@@ -8,6 +8,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("a11y.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.css");
+  // The browser half of the form spam guard (time-trap token); every page with a sign-up or intake form loads it
+  eleventyConfig.addPassthroughCopy("form-guard.js");
   // Compiled Tailwind, built by `npm run css` before eleventy runs. Replaces the Play CDN.
   eleventyConfig.addPassthroughCopy("tailwind.css");
   // netlify/ is NOT copied: Netlify bundles functions from the repo. Copying it published the function source (19 Nov audit B6).
@@ -78,6 +80,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("content-audit/**");
   eleventyConfig.ignores.add("products/**");
   eleventyConfig.ignores.add("node_modules/**");
+  // Repo tools and their output (tools/test-functions.mjs and its log) are never published
+  eleventyConfig.ignores.add("tools/**");
 
   // Date filter for post display
   eleventyConfig.addFilter("postDate", (dateStr) => {
