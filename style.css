@@ -5,12 +5,12 @@ h1, h2, h3, h4, .serif { font-family: 'Lora', serif; font-weight: 400; letter-sp
 .bg-rose { background-color: #E2C0B9; }
 .text-rose { color: #E2C0B9; }
 
-.header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #2D2826; }
+.header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: #2D2826; }
 .header-link:hover { color: #9B4F4A; }
 
 
 /* Filter / category buttons — used on shop and blog pages */
-.filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
+.filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
 .filter-btn:hover { border-color: #C99B92; color: #9B4F4A; }
 .filter-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
 
@@ -112,7 +112,7 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.marquee-item { display: inline-block; padding: 0 2rem; font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35em; white-space: nowrap; }
+.marquee-item { display: inline-block; padding: 0 2rem; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.26em; white-space: nowrap; }
 .marquee-dark .marquee-item { color: rgba(255,255,255,0.62); }
 .marquee-cream .marquee-item { color: rgba(45,40,38,0.75); }
 .marquee-sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #C99B92; vertical-align: middle; margin: 0 0.5rem; }
@@ -219,7 +219,7 @@ p, li { text-wrap: pretty; }
 /* D7: content shows at once; no fade-up or blur reveal on scroll */
 .fade-up, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; filter: none !important; }
 /* P7: reading text at 400, not light (her 23 May call: no faint grey text) */
-.font-light { font-weight: 400; }
+.font-normal { font-weight: 400; }
 /* D1/D9: the real covers in the shop and freebie heroes */
 .pv-covers { display: flex; justify-content: center; align-items: flex-end; gap: 18px; max-width: 980px; margin: 56px auto 0; padding: 0 24px; }
 .pv-covers img { width: 18%; max-width: 172px; height: auto; border-radius: 3px; box-shadow: 0 22px 44px -14px rgba(0,0,0,.6); background: #FAF7F2; }
@@ -247,7 +247,7 @@ p, li { text-wrap: pretty; }
 }
 /* M3 + D6: product pages. Phones see the name, price and button before the description; real inside pages below */
 .pp-peek { margin: 4rem auto 0; padding-top: 3rem; border-top: 1px solid rgba(0,0,0,.06); }
-.pp-peek h2 { font-family: 'Instrument Sans', sans-serif; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; opacity: .8; margin: 0 0 1.5rem; text-align: center; }
+.pp-peek h2 { font-family: 'Instrument Sans', sans-serif; font-size: .78rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: .8; margin: 0 0 1.5rem; text-align: center; }
 .pp-peek-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .pp-peek-grid img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid rgba(0,0,0,.07); border-radius: 2px; box-shadow: 0 10px 30px -18px rgba(45,40,38,.35); }
 @media (max-width: 640px) {
@@ -262,7 +262,7 @@ p, li { text-wrap: pretty; }
   html body #tit-consent { left: 8px; right: 8px; bottom: 8px; padding: 10px 12px; gap: 8px 10px; font-size: 12.5px; line-height: 1.4; border-radius: 10px; }
   html body #tit-consent p { flex: 1 1 100%; }
   html body #tit-consent .tit-c-btns { width: 100%; }
-  html body #tit-consent button { flex: 1; padding: 8px 12px; font-size: 11px; }
+  html body #tit-consent button { flex: 1; padding: 8px 12px; font-size: 12px; }
 }
 /* P6: more ways back in from the 404 page */
 .pv-404-links { display: flex; justify-content: center; gap: 24px; margin-top: 28px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }

@@ -61,12 +61,12 @@
         .reveal.d4.visible { animation-delay: 0.32s; }
 
         /* Pill labels */
-        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
         .pill-blush { color: #9B4F4A; }
         .pill-dark  { color: #E2C0B9; }
 
         /* Nav */
-        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
+        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: #1a1a1a; }
         .header-link:hover { color: #E2C0B9; }
         #mobile-nav { display: none; flex-direction: column; }
         #mobile-nav.active { display: flex; }
@@ -80,14 +80,14 @@
         .bullet-dash-dark { display: block; width: 14px; height: 1px; background: #E2C0B9; margin-top: 10px; flex-shrink: 0; }
 
         /* Price pill */
-        .price-tag { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 100px; background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.3); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #9B4F4A; font-family: 'Instrument Sans', sans-serif; }
+        .price-tag { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 100px; background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.3); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #9B4F4A; font-family: 'Instrument Sans', sans-serif; }
 
         /* Service section number badge */
-        .service-num { font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.3em; color: #9B4F4A; text-transform: uppercase; }
+        .service-num { font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #9B4F4A; text-transform: uppercase; }
 
         /* Process steps */
         .step-circle { width: 84px; height: 84px; border-radius: 50%; background: white; border: 1px solid rgba(201,155,146,0.4); display: flex; align-items: center; justify-content: center; position: relative; margin: 0 auto; box-shadow: var(--shadow-card); }
-        .step-badge { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #E2C0B9; color: #1A1A1A; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .step-badge { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #E2C0B9; color: #1A1A1A; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 
         /* FAQ */
         .faq-item { border-bottom: 1px solid rgba(26,26,26,0.08); }
@@ -126,24 +126,24 @@
 <!-- HEADER -->
 <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
+        <nav class="hidden xl:flex flex-1 justify-start space-x-6">
             <a href="index.html" class="header-link">Home</a>
             <a href="about.html" class="header-link">About</a>
             <a href="services.html" class="header-link" style="color:#9B4F4A;">Services</a>
             <a href="shop.html" class="header-link">Shop</a>
             <a href="resources.html" class="header-link">Freebies</a>
         </nav>
-        <div class="xl:hidden w-1/3">
+        <div class="xl:hidden flex-1">
             <button onclick="const n=document.getElementById('mobile-nav');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="header-link flex items-center gap-2">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 Menu
             </button>
         </div>
-        <div class="w-1/3 xl:w-1/5 flex justify-center">
-            <a href="index.html"><img width="1250" height="250" src="images/Logo_Main.png" alt="The Intentional Tea" class="h-8 md:h-12 w-auto object-contain"></a>
+        <div class="flex-initial min-w-0 flex justify-center mx-3">
+            <a href="index.html"><img width="809" height="112" src="images/logo/header-lockup.png" alt="The Intentional Tea" class="h-[26px] sm:h-8 md:h-11 w-auto max-w-full object-contain"></a>
         </div>
-        <div class="w-1/3 xl:w-2/5 flex justify-end">
-            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press hidden lg:inline-block bg-black text-white px-6 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+        <div class="flex-1 flex justify-end">
+            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press hidden lg:inline-block bg-black text-white px-6 py-3 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
         </div>
     </div>
     <nav id="mobile-nav" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
@@ -169,10 +169,10 @@
         <h1 class="hero-headline playfair text-[2.4rem] md:text-6xl lg:text-7xl text-white leading-[1.1]">
             Your <span style="color:#E2C0B9;">operations</span>,<br>set up with you.
         </h1>
-        <p class="hero-btn text-base md:text-lg text-white/70 font-light max-w-xl mx-auto leading-relaxed">A Business Audit, a Notion hub or the full build, for owners whose business already has clients.</p>
+        <p class="hero-btn text-base md:text-lg text-white/70 font-normal max-w-xl mx-auto leading-relaxed">A Business Audit, a Notion hub or the full build, for owners whose business already has clients.</p>
         <!-- Hero action (14 Nov): Find Your Fit is the one next step; the Clarity Call is no longer offered (her 14 Nov call). -->
         <div class="hero-btn flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-4">
-            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press inline-block bg-[#E2C0B9] text-black px-12 py-5 text-[11px] uppercase tracking-[0.3em] font-bold hover:bg-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press inline-block bg-[#E2C0B9] text-black px-12 py-5 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
         </div>
     </div>
 </section>
@@ -206,8 +206,8 @@
         <div class="space-y-6">
             <span class="pill pill-blush">The Approach</span>
             <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">Your business already works.<br>Let's make it run.</h2>
-            <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">I work with businesses that have already done the hard part: they exist, and they have clients. Together we work out what to write down and what to automate, so each new client doesn't add one more thing for you to remember.</p>
-            <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">I start with the goal and what already exists, find the gaps, then build in the order the business needs.</p>
+            <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">I work with businesses that have already done the hard part: they exist, and they have clients. Together we work out what to write down and what to automate, so each new client doesn't add one more thing for you to remember.</p>
+            <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">I start with the goal and what already exists, find the gaps, then build in the order the business needs.</p>
         </div>
     </div>
 </section>
@@ -220,7 +220,7 @@
         <div class="text-center space-y-4 mb-14">
             <span class="pill pill-blush">How We Work</span>
             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Intentional growth requires intentional systems.</h2>
-            <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:520px;">The framework behind every workbook and every service engagement.</p>
+            <p class="text-sm text-[#2D2826]/75 mx-auto font-normal leading-relaxed" style="max-width:520px;">The framework behind every workbook and every service engagement.</p>
         </div>
         <div class="relative">
             <div class="hidden md:block absolute h-px bg-[#E2C0B9]/35" style="top:36px; left:12.5%; right:12.5%;"></div>
@@ -232,7 +232,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Clarify</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Understand the vision, the gaps, and what to address first.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">Understand the vision, the gaps, and what to address first.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d2">
@@ -242,7 +242,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Build</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Create the foundation: website, systems, tools, structure.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">Create the foundation: website, systems, tools, structure.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d3">
@@ -252,7 +252,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Systemize</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Turn processes into repeatable, documented workflows.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">Turn processes into repeatable, documented workflows.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d4">
@@ -262,7 +262,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-2xl text-[#1a1a1a] mb-2">Optimize</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">Improve, iterate, and scale with sustainable infrastructure.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">Improve, iterate, and scale with sustainable infrastructure.</p>
                     </div>
                 </div>
             </div>
@@ -281,7 +281,7 @@
         <div class="text-center space-y-3 mb-14 reveal">
             <span class="pill pill-blush">The Offers</span>
             <h2 class="lora-italic display-h2 text-3xl md:text-4xl text-[#1a1a1a]">Three ways to work together.</h2>
-            <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:420px;">Each one starts with a quote request and an intake form, so I know your business before our first call.</p>
+            <p class="text-sm text-[#2D2826]/75 mx-auto font-normal leading-relaxed" style="max-width:420px;">Each one starts with a quote request and an intake form, so I know your business before our first call.</p>
         </div>
 
         <div class="space-y-5">
@@ -297,15 +297,15 @@
                     <div class="space-y-4">
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Business Audit</h3>
                         <p class="lora-italic text-sm" style="color: #9B4F4A;">A written audit of where your business stands.</p>
-                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the owner who has the pieces of a business and wants to see how they fit together. We go through the whole business on one recorded call, including the parts you've been too close to see, and then you get a written audit to keep, with what to change first at the top.</p>
+                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">For the owner who has the pieces of a business and wants to see how they fit together. We go through the whole business on one recorded call, including the parts you've been too close to see, and then you get a written audit to keep, with what to change first at the top.</p>
 
-                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/clarity" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/clarity" class="btn-press inline-block bg-black text-white px-8 py-3 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">One recorded call, working through your business together</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A written audit 5 to 7 days after the call</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">Your fee credits toward a Full Business Build</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">One recorded call, working through your business together</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A written audit 5 to 7 days after the call</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">Your fee credits toward a Full Business Build</span></div>
                     </div>
                 </div>
                 </div>
@@ -322,16 +322,16 @@
                     <div class="space-y-4">
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Custom Operations &amp;&nbsp;Systems&nbsp;Hub</h3>
                         <p class="lora-italic text-sm" style="color: #9B4F4A;">A Notion hub built around how your business runs.</p>
-                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the owner whose offer is clear and whose client list lives in a notes app, with the content plan kept in their head. You tell me what the business runs on, and I build one Notion hub around it, then walk you through it on a recorded call. The hub is yours to keep after the handoff.</p>
+                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">For the owner whose offer is clear and whose client list lives in a notes app, with the content plan kept in their head. You tell me what the business runs on, and I build one Notion hub around it, then walk you through it on a recorded call. The hub is yours to keep after the handoff.</p>
 
-                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/operations" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/operations" class="btn-press inline-block bg-black text-white px-8 py-3 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A short intake and one planning call to map what you need</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A custom Notion hub assembled for your business: clients, content, money, projects</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A recorded setup walkthrough</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A handoff guide and a 30-day check-in</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A short intake and one planning call to map what you need</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A custom Notion hub assembled for your business: clients, content, money, projects</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A recorded setup walkthrough</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A handoff guide and a 30-day check-in</span></div>
                     </div>
                 </div>
                 </div>
@@ -348,15 +348,15 @@
                     <div class="space-y-4">
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Full Business Build</h3>
                         <p class="lora-italic text-sm" style="color: #9B4F4A;">Done-with-you business setup, start to finish.</p>
-                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-light">For the owner who wants the whole business set up at once, we start with the plan, so you know what gets built and in what order. Then we build it together: your offers, your positioning, the path a customer takes from finding you to paying you, and the Notion hub that runs it. If your business needs a website, that can be part of this, quoted on its own.</p>
-                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/build" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
+                        <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">For the owner who wants the whole business set up at once, we start with the plan, so you know what gets built and in what order. Then we build it together: your offers, your positioning, the path a customer takes from finding you to paying you, and the Notion hub that runs it. If your business needs a website, that can be part of this, quoted on its own.</p>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2"><a href="/quote/build" class="btn-press inline-block bg-black text-white px-8 py-3 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;min-height:44px;display:inline-flex;align-items:center;">Request a Quote</a><button type="button" data-fit-open aria-haspopup="dialog" class="fyf-card-link">Not sure which one? <span>Find Your Fit</span></button></div>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/65 mb-4">What's included</p>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A done-with-you brand and offer build</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">Everything in the Custom Operations &amp; Systems Hub</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">A client portal for the length of the project</span></div>
-                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-light">Website available as an add-on, quoted separately</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A done-with-you brand and offer build</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">Everything in the Custom Operations &amp; Systems Hub</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">A client portal for the length of the project</span></div>
+                        <div class="bullet-line"><span class="bullet-dash"></span><span class="text-sm text-[#2D2826]/80 font-normal">Website available as an add-on, quoted separately</span></div>
                     </div>
                 </div>
                 </div>
@@ -374,7 +374,7 @@
         <div class="text-center space-y-3 mb-14">
             <span class="pill pill-blush">The Process</span>
             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">How every engagement runs.</h2>
-            <p class="text-sm text-[#2D2826]/75 mx-auto font-light leading-relaxed" style="max-width:480px;">The steps are the same for a single hub and for the full build.</p>
+            <p class="text-sm text-[#2D2826]/75 mx-auto font-normal leading-relaxed" style="max-width:480px;">The steps are the same for a single hub and for the full build.</p>
         </div>
 
         <div class="relative">
@@ -386,7 +386,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Plan</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">After the intake form and a strategy session, you get my written recommendations for what to build first.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">After the intake form and a strategy session, you get my written recommendations for what to build first.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d2">
@@ -396,7 +396,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Build</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">I build in stages, and we check in at each milestone we agreed on.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">I build in stages, and we check in at each milestone we agreed on.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d3">
@@ -407,7 +407,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Review</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">You review everything and ask for changes before anything goes live.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">You review everything and ask for changes before anything goes live.</p>
                     </div>
                 </div>
                 <div class="flex flex-col items-center text-center space-y-5 reveal d4">
@@ -417,7 +417,7 @@
                     </div>
                     <div>
                         <h3 class="lora-italic text-xl text-[#1a1a1a] mb-2">Handoff</h3>
-                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-light">You get a recorded walkthrough and the written documentation, then a check-in 30 days later.</p>
+                        <p class="text-sm text-[#2D2826]/75 leading-relaxed font-normal">You get a recorded walkthrough and the written documentation, then a check-in 30 days later.</p>
                     </div>
                 </div>
             </div>
@@ -452,7 +452,7 @@
                 </svg>
                 <p class="label-text mt-5 mb-0" style="color: #9B4F4A;">Clients, no system</p>
                 <h3 class="lora-italic text-xl text-[#1a1a1a] leading-snug mt-3 mb-3">You have clients, and the backend is still catching up with&nbsp;them.</h3>
-                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-light">You built it from scratch and people pay you for it. What's missing is the written-down process and the automations that let it run without you holding every piece together.</p>
+                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-normal">You built it from scratch and people pay you for it. What's missing is the written-down process and the automations that let it run without you holding every piece together.</p>
             </div>
 
             <!-- 02 Direction -->
@@ -464,7 +464,7 @@
                 </svg>
                 <p class="label-text mt-5 mb-0" style="color: #9B4F4A;">Goals that slip</p>
                 <h3 class="lora-italic text-xl text-[#1a1a1a] leading-snug mt-3 mb-3">Your week fills up before the plan gets a&nbsp;turn.</h3>
-                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-light">The goals have been clear for a while, and they still slip, because every task depends on you remembering it. A hub that holds your projects, content and money in one place keeps them moving.</p>
+                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-normal">The goals have been clear for a while, and they still slip, because every task depends on you remembering it. A hub that holds your projects, content and money in one place keeps them moving.</p>
             </div>
 
             <!-- 03 Scale -->
@@ -477,14 +477,14 @@
                 </svg>
                 <p class="label-text mt-5 mb-0" style="color: #9B4F4A;">Outgrowing you</p>
                 <h3 class="lora-italic text-xl text-[#1a1a1a] leading-snug mt-3 mb-3">The work is growing faster than you can keep track&nbsp;of.</h3>
-                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-light">Every new client adds more for you to track by hand, so the system is worth building before your next busy season starts.</p>
+                <p class="text-sm text-[#2D2826]/70 leading-relaxed font-normal">Every new client adds more for you to track by hand, so the system is worth building before your next busy season starts.</p>
             </div>
 
         </div>
 
         <!-- Find Your Fit: the one trigger for the quiz pop-up (fit-quiz.js). Nothing else on the page changes (her 8 Nov call). -->
         <div class="text-center" style="margin-top:4rem;">
-            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press inline-block bg-black text-white px-8 py-4 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+            <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press inline-block bg-black text-white px-8 py-4 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
         </div>
     </div>
 </section>
@@ -506,7 +506,7 @@
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#1a1a1a;text-decoration:underline;text-decoration-color:#9B4F4A;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks, about three minutes, point you to the right next step. You don't need to arrive with a plan.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#1a1a1a;text-decoration:underline;text-decoration-color:#9B4F4A;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks, about three minutes, point you to the right next step. You don't need to arrive with a plan.</p>
                 </div>
             </div>
             <div class="faq-item">
@@ -515,7 +515,7 @@
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Timeline is scoped at intake for the Custom Operations &amp; Systems Hub and the Full Business Build, and it's confirmed before the deposit.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Timeline is scoped at intake for the Custom Operations &amp; Systems Hub and the Full Business Build, and it's confirmed before the deposit.</p>
                 </div>
             </div>
             <div class="faq-item">
@@ -524,7 +524,7 @@
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">You need an existing business and time for the intake form and the kickoff call. I don't need brand assets upfront.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">You need an existing business and time for the intake form and the kickoff call. I don't need brand assets upfront.</p>
                 </div>
             </div>
             <div class="faq-item">
@@ -533,7 +533,7 @@
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">I don't limit it by industry. What matters is that you have a business with clients and a need for structure it doesn't have yet.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">I don't limit it by industry. What matters is that you have a business with clients and a need for structure it doesn't have yet.</p>
                 </div>
             </div>
             <div class="faq-item">
@@ -542,7 +542,7 @@
                     <svg class="faq-chevron w-4 h-4 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">A deposit locks your spot. The Custom Operations &amp; Systems Hub and the Full Business Build use a milestone-based payment schedule.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">A deposit locks your spot. The Custom Operations &amp; Systems Hub and the Full Business Build use a milestone-based payment schedule.</p>
                 </div>
             </div>
         </div>
@@ -563,19 +563,19 @@
             <div class="space-y-6 self-start md:sticky md:top-28">
                 <span class="pill pill-dark">Start the Conversation</span>
                 <h2 class="lora-italic text-3xl md:text-4xl text-white leading-[1.2]">Let's build the structure your business needs.</h2>
-                <p class="text-sm text-white/60 font-light leading-relaxed">Take Find Your Fit to see which service matches where your business is, then request a quote for that one. If you're still not sure, say so in the quote form and I'll help you choose.</p>
+                <p class="text-sm text-white/60 font-normal leading-relaxed">Take Find Your Fit to see which service matches where your business is, then request a quote for that one. If you're still not sure, say so in the quote form and I'll help you choose.</p>
                 <div class="space-y-3 pt-4">
                     <div class="flex items-center gap-3">
                         <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
-                        <span class="text-[15px] text-white/60 font-light">Six quick checks, about three minutes</span>
+                        <span class="text-[15px] text-white/60 font-normal">Six quick checks, about three minutes</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
-                        <span class="text-[15px] text-white/60 font-light">No commitment required to reach out</span>
+                        <span class="text-[15px] text-white/60 font-normal">No commitment required to reach out</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-4 h-px bg-[#E2C0B9] flex-shrink-0"></div>
-                        <span class="text-[15px] text-white/60 font-light">The Business Audit fee comes off a Full Business Build</span>
+                        <span class="text-[15px] text-white/60 font-normal">The Business Audit fee comes off a Full Business Build</span>
                     </div>
                 </div>
             </div>
@@ -587,7 +587,7 @@
                     <img loading="lazy" src="images/Services_Inquiry_Card.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;">
                 </div>
 
-                <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press block w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-center text-black bg-[#E2C0B9] hover:bg-black hover:text-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
+                <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press block w-full py-4 text-[12px] uppercase tracking-[0.26em] font-bold text-center text-black bg-[#E2C0B9] hover:bg-black hover:text-white transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
             </div>
 
         </div>
@@ -604,10 +604,10 @@
             <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         </div>
         <div>
-            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
-            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
+            <p class="text-[12px] uppercase tracking-[0.26em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+            <p class="text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
         </div>
-        <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
             <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
             <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
             <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>

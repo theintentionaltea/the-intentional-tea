@@ -49,7 +49,7 @@
         .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
 
         /* Pills */
-        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
         .pill-blush { color: #9B4F4A; }
         .pill-dark  { color: #E2C0B9; }
 
@@ -129,7 +129,7 @@
         .card-category-pill {
             display: inline-block; padding: 0;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
             color: #9B4F4A;
         }
 
@@ -137,7 +137,7 @@
         .badge-free {
             position: absolute; top: 10px; left: 10px; z-index: 2;
             background: #1a1a1a; color: white;
-            font-family: 'Instrument Sans', sans-serif; font-size: 8px; font-weight: 700;
+            font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700;
             text-transform: uppercase; letter-spacing: 0.2em; padding: 4px 10px; border-radius: 4px;
         }
 
@@ -174,11 +174,11 @@
         .btn-press:active { transform: scale(0.97); }
 
         /* Header */
-        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; }
+        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; }
         .header-link:hover { color: #E2C0B9; }
 
         /* Filter btn — already in style.css but redeclared for clarity */
-        .filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
+        .filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
         .filter-btn:hover { border-color: #C99B92; color: #9B4F4A; }
         .filter-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
 
@@ -210,14 +210,14 @@
     <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10" role="banner">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-            <div class="xl:hidden w-1/3">
+            <div class="xl:hidden flex-1">
                 <button onclick="toggleMenu()" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="header-link flex items-center gap-2">
                     <svg class="pointer-events-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                     <span class="pointer-events-none">Menu</span>
                 </button>
             </div>
 
-            <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
+            <nav class="hidden xl:flex flex-1 justify-start space-x-6">
                 <a href="index.html" class="header-link">Home</a>
                 <a href="about.html" class="header-link">About</a>
                 <a href="services.html" class="header-link">Services</a>
@@ -225,11 +225,11 @@
                 <a href="resources.html" class="header-link">Freebies</a>
             </nav>
 
-            <div class="w-1/3 xl:w-1/5 flex justify-center">
-                <a href="index.html"><img width="1250" height="250" src="images/Logo_Main.png" alt="The Intentional Tea Logo" class="h-8 md:h-12 w-auto object-contain"></a>
+            <div class="flex-initial min-w-0 flex justify-center mx-3">
+                <a href="index.html"><img width="809" height="112" src="images/logo/header-lockup.png" alt="The Intentional Tea" class="h-[26px] sm:h-8 md:h-11 w-auto max-w-full object-contain"></a>
             </div>
 
-            <div class="w-1/3 xl:w-2/5 flex justify-end space-x-6 items-center">
+            <div class="flex-1 flex justify-end space-x-6 items-center">
 
                 <a href="https://gumroad.com/checkout" class="gumroad-scroll flex items-center space-x-2 group">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-rose transition-colors"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -258,7 +258,7 @@
                 <h1 class="hero-headline playfair text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05]">
                     Planners, workbooks<br>and sticker books.
                 </h1>
-                <p class="hero-btn text-base md:text-lg text-white/70 font-light pt-1">Digital downloads for GoodNotes, Notability and any PDF app.</p>
+                <p class="hero-btn text-base md:text-lg text-white/70 font-normal pt-1">Digital downloads for GoodNotes, Notability and any PDF app.</p>
             </div>
             <div class="pv-covers">
                 <img src="images/preview/covers/calendar.webp" width="520" height="673" alt="The Intentional Calendar &amp; Life Planner cover">
@@ -321,7 +321,7 @@
                 <div class="space-y-3 reveal">
                     <span class="pill pill-blush">Bundles</span>
                     <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Bundles, priced below their parts.</h2>
-                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-lg">Bundles are already discounted, so the INTENTIONAL20 code doesn't apply to them.</p>
+                    <p class="text-sm text-[#2D2826]/75 font-normal leading-relaxed max-w-lg">Bundles are already discounted, so the INTENTIONAL20 code doesn't apply to them.</p>
                 </div>
 
                 <!-- 4-column bundle grid -->
@@ -335,10 +335,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Business Bundle</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/the-intentional-business-build.html" class="card-title-link">The Intentional Business Build</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">All three business workbooks, from naming it to running it.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">All three business workbooks, from naming it to running it.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$42</span>
-                                <a href="https://intentionaltea.gumroad.com/l/yonbmp" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
+                                <a href="https://intentionaltea.gumroad.com/l/yonbmp" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
                                     Get It <span class="arrow-hidden">&#x2192;</span>
                                 </a>
                             </div>
@@ -353,10 +353,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Bundle</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/the-intentional-reset-bundle.html" class="card-title-link">The Intentional Reset Bundle</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">The Life Reset and the Astrology Report, bought together.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">The Life Reset and the Astrology Report, bought together.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$75</span>
-                                <a href="https://intentionaltea.gumroad.com/l/ikpnn" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">Get It <span class="arrow-hidden">&#x2192;</span></a>
+                                <a href="https://intentionaltea.gumroad.com/l/ikpnn" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">Get It <span class="arrow-hidden">&#x2192;</span></a>
                             </div>
                         </div>
                     </article>
@@ -369,10 +369,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Full Collection</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/the-intentional-collection.html" class="card-title-link">The Intentional Collection</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">The Reset Bundle plus the Calendar &amp; Life Planner.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">The Reset Bundle plus the Calendar &amp; Life Planner.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$80</span>
-                                <a href="https://intentionaltea.gumroad.com/l/adpnw" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">Get It <span class="arrow-hidden">&#x2192;</span></a>
+                                <a href="https://intentionaltea.gumroad.com/l/adpnw" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">Get It <span class="arrow-hidden">&#x2192;</span></a>
                             </div>
                         </div>
                     </article>
@@ -391,7 +391,7 @@
                 <div class="space-y-3 reveal">
                     <span class="pill pill-blush">For Your Business</span>
                     <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Three workbooks for the business side.</h2>
-                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-md">Guided workbooks you write in, for founders running a business and a life at the same time.</p>
+                    <p class="text-sm text-[#2D2826]/75 font-normal leading-relaxed max-w-md">Guided workbooks you write in, for founders running a business and a life at the same time.</p>
                 </div>
 
                 <!-- 3-column workbook grid (the Business Build card lives in Bundles) -->
@@ -407,10 +407,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Brand Clarity</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/idea-to-income.html" class="card-title-link">Idea to Income</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">A guided workbook for taking your idea out of your head and turning it into a clear, structured brand you're ready to launch.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">A guided workbook for taking your idea out of your head and turning it into a clear, structured brand you're ready to launch.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$19</span>
-                                <a href="https://intentionaltea.gumroad.com/l/ftobds" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
+                                <a href="https://intentionaltea.gumroad.com/l/ftobds" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
                                     Get It <span class="arrow-hidden">&#x2192;</span>
                                 </a>
                             </div>
@@ -425,10 +425,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Business Build</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/open-for-business.html" class="card-title-link">Open For Business</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">A guided workbook for creating, pricing, and launching your offer and landing your first paying customers.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">A guided workbook for creating, pricing, and launching your offer and landing your first paying customers.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$19</span>
-                                <a href="https://intentionaltea.gumroad.com/l/ojxxr" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
+                                <a href="https://intentionaltea.gumroad.com/l/ojxxr" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
                                     Get It <span class="arrow-hidden">&#x2192;</span>
                                 </a>
                             </div>
@@ -443,10 +443,10 @@
                         <div class="p-5 flex flex-col flex-1 gap-3">
                             <span class="card-category-pill self-start">Operations</span>
                             <h3 class="lora-italic text-base text-[#1a1a1a] leading-snug"><a href="shop/built-to-run.html" class="card-title-link">Built to Run</a></h3>
-                            <p class="text-xs text-[#2D2826]/80 font-light leading-relaxed flex-1">A guided workbook for building the complete backend that keeps your business running without you.</p>
+                            <p class="text-xs text-[#2D2826]/80 font-normal leading-relaxed flex-1">A guided workbook for building the complete backend that keeps your business running without you.</p>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$19</span>
-                                <a href="https://intentionaltea.gumroad.com/l/drcbjz" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
+                                <a href="https://intentionaltea.gumroad.com/l/drcbjz" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors flex items-center gap-1">
                                     Get It <span class="arrow-hidden">&#x2192;</span>
                                 </a>
                             </div>
@@ -467,7 +467,7 @@
                 <div class="space-y-3 reveal">
                     <span class="pill pill-blush">Digital Planning</span>
                     <h2 class="lora-italic text-3xl text-[#1a1a1a]">Planners, templates and the Life Reset.</h2>
-                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-md">Undated planners and single-page templates for GoodNotes, plus the Life Reset and both astrology products.</p>
+                    <p class="text-sm text-[#2D2826]/75 font-normal leading-relaxed max-w-md">Undated planners and single-page templates for GoodNotes, plus the Life Reset and both astrology products.</p>
                 </div>
 
                 <!-- 2-row grid of 4 -->
@@ -483,7 +483,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/calendar-life-planner.html" class="card-title-link">Intentional Calendar &amp; Life Planner</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$10</span>
-                                <a href="https://intentionaltea.gumroad.com/l/fjkybc" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/fjkybc" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -498,7 +498,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/intentional-financial-planner.html" class="card-title-link">Intentional Financial Planner</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$8</span>
-                                <a href="https://intentionaltea.gumroad.com/l/hjjskb" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/hjjskb" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -513,7 +513,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/the-intentional-life-reset.html" class="card-title-link">The Intentional Life Reset</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$35</span>
-                                <a href="https://intentionaltea.gumroad.com/l/kqmktr" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/kqmktr" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -528,7 +528,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/the-intentional-astrology-report.html" class="card-title-link">The Intentional Astrology Report</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$65</span>
-                                <a href="https://intentionaltea.gumroad.com/l/grjtk" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/grjtk" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -543,7 +543,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/essential-planning-templates.html" class="card-title-link">Essential Planning Templates</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$5</span>
-                                <a href="https://intentionaltea.gumroad.com/l/yjgmjo" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/yjgmjo" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -558,7 +558,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/business-planning-templates.html" class="card-title-link">Business Planning Templates</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$5</span>
-                                <a href="https://intentionaltea.gumroad.com/l/mcgxqk" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/mcgxqk" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -573,7 +573,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/astrology-basics-booklet.html" class="card-title-link">Astrology Basics Booklet</a></h3>
                             <div class="flex justify-between items-center pt-3 border-t border-black/6 mt-auto">
                                 <span class="price-serif">$5</span>
-                                <a href="https://intentionaltea.gumroad.com/l/zsqgf" class="gumroad-scroll text-[9px] uppercase tracking-[0.3em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
+                                <a href="https://intentionaltea.gumroad.com/l/zsqgf" class="gumroad-scroll text-[12px] uppercase tracking-[0.24em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It &#x2192;</a>
                             </div>
                         </div>
                     </article>
@@ -592,7 +592,7 @@
                 <div class="space-y-3 reveal">
                     <span class="pill pill-blush">Digital Stickers</span>
                     <h2 class="lora-italic text-3xl text-[#1a1a1a]">Digital sticker books.</h2>
-                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-sm">Three sticker books for digital planners: 996 warm neutrals, 570 pastels and 570 in grays and blacks. Each comes as a sticker-book PDF, individual PNGs and the full sheets. The Essential Sticker Book, 283 budget stickers, is free on the Freebies page.</p>
+                    <p class="text-sm text-[#2D2826]/75 font-normal leading-relaxed max-w-sm">Three sticker books for digital planners: 996 warm neutrals, 570 pastels and 570 in grays and blacks. Each comes as a sticker-book PDF, individual PNGs and the full sheets. The Essential Sticker Book, 283 budget stickers, is free on the Freebies page.</p>
                 </div>
 
                 <!-- 4-column compact sticker grid -->
@@ -607,7 +607,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/the-warm-neutral-sticker-book.html" class="card-title-link">The Warm Neutral Sticker Book</a></h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
                                 <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$5</span>
-                                <a href="https://intentionaltea.gumroad.com/l/petpmt" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
+                                <a href="https://intentionaltea.gumroad.com/l/petpmt" class="gumroad-scroll text-[12px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
                             </div>
                         </div>
                     </article>
@@ -621,7 +621,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/the-dark-sticker-book.html" class="card-title-link">The Dark Sticker Book</a></h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
                                 <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$3</span>
-                                <a href="https://intentionaltea.gumroad.com/l/qmehoo" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
+                                <a href="https://intentionaltea.gumroad.com/l/qmehoo" class="gumroad-scroll text-[12px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
                             </div>
                         </div>
                     </article>
@@ -635,7 +635,7 @@
                             <h3 class="lora-italic text-sm text-[#1a1a1a] leading-snug"><a href="shop/the-pastel-sticker-book.html" class="card-title-link">The Pastel Sticker Book</a></h3>
                             <div class="flex justify-between items-center pt-2 border-t border-black/6 mt-auto">
                                 <span style="font-family:'Lora',serif; font-style: normal; font-size:0.85rem;">$3</span>
-                                <a href="https://intentionaltea.gumroad.com/l/icurnz" class="gumroad-scroll text-[8px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
+                                <a href="https://intentionaltea.gumroad.com/l/icurnz" class="gumroad-scroll text-[12px] uppercase tracking-[0.25em] font-bold text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors">Get It →</a>
                             </div>
                         </div>
                     </article>
@@ -651,8 +651,8 @@
             <div class="max-w-4xl mx-auto text-center space-y-6 reveal">
                 <span class="pill pill-blush">Business Operations</span>
                 <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.15]">Your business is already running.<br>Let's build the structure around it.</h2>
-                <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed max-w-xl mx-auto">Start with Find Your Fit, six quick checks that point you to the right next step, done with you or on your own. From there, we scope the work together.</p>
-                <a href="services.html" class="btn-press inline-block bg-[#1a1a1a] text-white px-10 py-3.5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#C99B92] transition-all duration-300" style="border-radius:8px;">See Business Operations</a>
+                <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed max-w-xl mx-auto">Start with Find Your Fit, six quick checks that point you to the right next step, done with you or on your own. From there, we scope the work together.</p>
+                <a href="services.html" class="btn-press inline-block bg-[#1a1a1a] text-white px-10 py-3.5 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#C99B92] transition-all duration-300" style="border-radius:8px;">See Business Operations</a>
             </div>
         </section>
 
@@ -664,7 +664,7 @@
                 <div class="grid md:grid-cols-2 gap-px bg-white/10">
                     <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center gap-4">
                         <h2 class="lora text-2xl md:text-3xl text-white leading-[1.25]">Get 20% off your first order.</h2>
-                        <p class="text-sm text-white/60 font-light leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
+                        <p class="text-sm text-white/60 font-normal leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
                     </div>
                     <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center space-y-4">
                         <form data-guard onsubmit="handleNewsletterSubmit(event)" class="space-y-3">
@@ -673,8 +673,8 @@
                         <div class="w-12 h-12 border border-[#C99B92]/40 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         </div>
-                            <input id="newsletter-email-shop" type="email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/20 py-3 px-5 text-[10px] text-white outline-none uppercase tracking-widest placeholder:text-white/30 focus:border-[#C99B92] transition-colors">
-                            <button type="submit" class="w-full bg-[#C99B92] text-[#1A1A1A] py-4 text-[10px] uppercase tracking-[0.35em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all">Join the List</button>
+                            <input id="newsletter-email-shop" type="email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/20 py-3 px-5 text-[12px] text-white outline-none uppercase tracking-widest placeholder:text-white/30 focus:border-[#C99B92] transition-colors">
+                            <button type="submit" class="w-full bg-[#C99B92] text-[#1A1A1A] py-4 text-[12px] uppercase tracking-[0.26em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all">Join the List</button>
                         </form>
                         <p class="text-xs leading-relaxed text-center" style="color:rgba(255,255,255,0.72);">I'll email you when something new is in the shop or free on the site, a couple of times a month. Unsubscribe any time. <a href="/privacy.html" class="underline" style="color:#E2C0B9;">Privacy</a></p>
                     </div>
@@ -694,10 +694,10 @@
                 <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
             </div>
             <div class="text-center">
-                <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
-                <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
+                <p class="text-[12px] uppercase tracking-[0.26em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+                <p class="text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
             </div>
-            <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
                 <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
                 <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
                 <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>

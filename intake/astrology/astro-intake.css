@@ -67,7 +67,7 @@ fieldset.field .hint { margin: -2px 0 9px; }
 .done h2 { font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 1.9rem; letter-spacing: -0.01em; color: var(--charcoal); margin: 8px 0 10px; }
 .done p { max-width: 46ch; margin: 0 auto 12px; color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.foot { text-align: center; margin: 20px 0 0; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+.foot { text-align: center; margin: 20px 0 0; font-size: 0.75rem; letter-spacing: .2em; text-transform: uppercase; }
 .foot a { color: var(--muted); text-decoration: none; }
 .foot a:hover { color: var(--focus); }
 
