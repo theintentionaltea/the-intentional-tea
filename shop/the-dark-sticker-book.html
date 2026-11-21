@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="../style.css">
 
     <style>
+        
 
         :root {
             --cream: #FAF7F2;
@@ -42,14 +43,19 @@
 
         body { background-color: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
 
-        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
+        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
         .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
-        .baskerville { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: 0.04em; }
-        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
+        .baskerville { font-family: 'Libre Baskerville', serif; font-style: italic; font-weight: 400; letter-spacing: 0.04em; }
+        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         /* Pills */
-        .pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill {
+            display: inline-flex; align-items: center;
+            padding: 9px 20px; border-radius: 100px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
+        }
         .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
         .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
 
@@ -128,9 +134,9 @@
         /* In-card category pill */
         .card-category-pill {
             display: inline-flex; align-items: center;
-            padding: 5px 12px; border-radius: 100px;
+            padding: 4px 10px; border-radius: 100px;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em;
             background: rgba(226,192,185,0.14); border: 1px solid rgba(226,192,185,0.35); color: #9B4F4A;
         }
 
@@ -138,12 +144,12 @@
         .badge-free {
             position: absolute; top: 10px; left: 10px; z-index: 2;
             background: #1a1a1a; color: white;
-            font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700;
+            font-family: 'Instrument Sans', sans-serif; font-size: 8px; font-weight: 700;
             text-transform: uppercase; letter-spacing: 0.2em; padding: 4px 10px; border-radius: 4px;
         }
 
         /* Price styling */
-        .price-serif { font-family: 'Lora', serif; font-style: normal; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
+        .price-serif { font-family: 'Lora', serif; font-style: italic; font-weight: 400; font-size: 1.2rem; color: #1a1a1a; }
         .price-serif.price-free { color: #9B4F4A; }
         .price-serif.price-lg { font-size: 1.75rem; }
 
@@ -175,11 +181,11 @@
         .btn-press:active { transform: scale(0.97); }
 
         /* Header */
-        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; }
+        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; }
         .header-link:hover { color: #E2C0B9; }
 
         /* Filter btn — already in style.css but redeclared for clarity */
-        .filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
+        .filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
         .filter-btn:hover { border-color: #C99B92; color: #9B4F4A; }
         .filter-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
 
@@ -267,7 +273,7 @@
     <a href="../shop.html" style="font-size:0.75rem; letter-spacing:0.24em; text-transform:uppercase; opacity:0.75;">&#8592; Back to the shop</a>
     <div class="pp-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:3rem; align-items:start; margin-top:2.5rem;">
       <div class="pp-cover" style="border:1px solid rgba(0,0,0,0.06); border-radius:2px; overflow:hidden;">
-        <img src="../images/shop/dark-stickers-g01.webp" alt="The Dark Sticker Book" width="1200" height="675" fetchpriority="high" style="width:100%; height:auto; display:block;">
+        <img src="../images/Dark_Planner_Stickers.png" alt="The Dark Sticker Book" fetchpriority="high" style="width:100%; height:auto; display:block;">
       </div>
       <div class="pp-info" style="display:flex; flex-direction:column; gap:1.25rem; padding-top:0.5rem;">
         <span class="card-category-pill self-start">Digital product</span>
