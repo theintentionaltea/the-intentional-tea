@@ -75,3 +75,198 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# No product pages on the site (her 20 Nov ~7:20pm call): each old product page address opens its Gumroad checkout,
+# the same link the shop card uses, so pins and saved links keep working.
+[[redirects]]
+  from = "/shop/astrology-basics-booklet"
+  to = "https://intentionaltea.gumroad.com/l/zsqgf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/astrology-basics-booklet.html"
+  to = "https://intentionaltea.gumroad.com/l/zsqgf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/built-to-run"
+  to = "https://intentionaltea.gumroad.com/l/drcbjz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/built-to-run.html"
+  to = "https://intentionaltea.gumroad.com/l/drcbjz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/business-planning-templates"
+  to = "https://intentionaltea.gumroad.com/l/mcgxqk"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/business-planning-templates.html"
+  to = "https://intentionaltea.gumroad.com/l/mcgxqk"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/calendar-life-planner"
+  to = "https://intentionaltea.gumroad.com/l/fjkybc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/calendar-life-planner.html"
+  to = "https://intentionaltea.gumroad.com/l/fjkybc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/essential-planning-templates"
+  to = "https://intentionaltea.gumroad.com/l/yjgmjo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/essential-planning-templates.html"
+  to = "https://intentionaltea.gumroad.com/l/yjgmjo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/idea-to-income"
+  to = "https://intentionaltea.gumroad.com/l/ftobds"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/idea-to-income.html"
+  to = "https://intentionaltea.gumroad.com/l/ftobds"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/intentional-financial-planner"
+  to = "https://intentionaltea.gumroad.com/l/hjjskb"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/intentional-financial-planner.html"
+  to = "https://intentionaltea.gumroad.com/l/hjjskb"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/open-for-business"
+  to = "https://intentionaltea.gumroad.com/l/ojxxr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/open-for-business.html"
+  to = "https://intentionaltea.gumroad.com/l/ojxxr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-dark-sticker-book"
+  to = "https://intentionaltea.gumroad.com/l/qmehoo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-dark-sticker-book.html"
+  to = "https://intentionaltea.gumroad.com/l/qmehoo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-astrology-report"
+  to = "https://intentionaltea.gumroad.com/l/grjtk"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-astrology-report.html"
+  to = "https://intentionaltea.gumroad.com/l/grjtk"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-business-build"
+  to = "https://intentionaltea.gumroad.com/l/yonbmp"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-business-build.html"
+  to = "https://intentionaltea.gumroad.com/l/yonbmp"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-collection"
+  to = "https://intentionaltea.gumroad.com/l/adpnw"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-collection.html"
+  to = "https://intentionaltea.gumroad.com/l/adpnw"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-life-reset"
+  to = "https://intentionaltea.gumroad.com/l/kqmktr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-life-reset.html"
+  to = "https://intentionaltea.gumroad.com/l/kqmktr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-reset-bundle"
+  to = "https://intentionaltea.gumroad.com/l/ikpnn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-intentional-reset-bundle.html"
+  to = "https://intentionaltea.gumroad.com/l/ikpnn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-pastel-sticker-book"
+  to = "https://intentionaltea.gumroad.com/l/icurnz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-pastel-sticker-book.html"
+  to = "https://intentionaltea.gumroad.com/l/icurnz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-warm-neutral-sticker-book"
+  to = "https://intentionaltea.gumroad.com/l/petpmt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/the-warm-neutral-sticker-book.html"
+  to = "https://intentionaltea.gumroad.com/l/petpmt"
+  status = 301
+  force = true
+

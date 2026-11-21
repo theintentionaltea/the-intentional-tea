@@ -207,3 +207,16 @@ h2:not(.playfair), h3:not(.playfair) { font-style: normal !important; letter-spa
 /* an odd last image in the Inside set runs the full width instead of leaving a gap */
 @media (min-width: 1024px) { .pp-peek-grid.pp-set img:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 11px); justify-self: center; } }
 
+/* her 20 Nov ~7:15pm and ~7:25pm calls: card names and prices in the new upright font, same size */
+p.lora-italic:not([style]), span.lora-italic, .price-serif, .lib-card .cprice { font-style: normal !important; }
+/* page header titles in the new upright font at the same size; only the home hero keeps its face (.hero-keep) */
+h1.playfair:not(.hero-keep) { font-family: 'Lora', serif !important; font-style: normal !important; font-weight: 500 !important; }
+h1:not(.hero-keep):not(.playfair) { font-style: normal !important; }
+/* "Start here. On us." and any other Playfair subheading: the new upright font, same size (her 20 Nov ~7:30pm call) */
+h2.playfair, h3.playfair { font-family: 'Lora', serif !important; font-style: normal !important; font-weight: 400 !important; }
+/* no orphan words, no ragged two-line titles (her 20 Nov ~7:30pm call) */
+h1:not(.hero-keep), h2, h3, .lib-card .cname, p.lora-italic:not([style]) { text-wrap: balance; }
+/* Services offer cards carry her suite photos, lightened like the home service photos (her 17 Nov night call: "services needs all 3 + imagery"; 20 Nov ~7:45pm) */
+.svc-row>.svc-photo{height:220px;overflow:hidden;position:relative;background:#141210}.svc-photo picture{display:block;width:100%;height:100%}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.94;filter:saturate(.95)}
+.svc-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,18,16,.16) 0%,rgba(20,18,16,.04) 45%,rgba(20,18,16,.24) 100%)}
+@media (min-width:768px){.svc-row{display:grid;grid-template-columns:300px 1fr}.svc-row>.svc-photo{height:auto}}
