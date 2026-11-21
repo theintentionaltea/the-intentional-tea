@@ -116,7 +116,7 @@ const FORMS = [
 
 // Astrology: the Notion form, with the names astro-intake.js and the function already read.
 const ASTRO = {
-  dir: 'intake/astrology', nav: 'shop', title: 'The Intentional Astrology Report — Intake Form', eyebrow: 'Intake Form', h1: ['The Intentional Astrology', 'Report.'],
+  dir: 'intake/astrology', nav: 'shop', title: 'The Intentional Astrology Report · Intake Form', eyebrow: 'Intake Form', h1: ['The Intentional Astrology', 'Report.'],
   desc: 'This report is built entirely from what you tell us here. The more specific you are, the more specific your report gets. Takes about 5 minutes.',
   meta: 'The intake for your Intentional Astrology Report: your birth data and what you want the report to focus on.',
   q: [
@@ -125,13 +125,15 @@ const ASTRO = {
     { n: 'dob', q: 'Birth Date', t: 'date', req: true },
     { n: 'tob', q: 'Birth Time', help: 'As exact as possible, AM or PM. Check your birth certificate if you have it.', t: 'time' },
     { n: 'pob', q: 'Birth Place', help: 'City and State or Country', t: 'short', req: true },
-    { n: 'hd', q: 'Do You Know Your Human Design?', help: 'If yes, list your Type, Strategy, Authority, and Profile below. If no, just leave this blank — we’ll pull it for you.', t: 'long', rows: 3 },
-    { n: 'focus', q: 'Which area of your life do you most need this report to focus on?', t: 'check', req: true, o: ['Career & Purpose', 'Relationships & Love', 'Money & Abundance', 'Home & Family', 'Health & Body', 'Creativity & Expression', 'Spiritual Growth', "I'm not sure — give me the general picture"] },
+    { n: 'hd', q: 'Do You Know Your Human Design?', help: 'If yes, list your Type, Strategy, Authority, and Profile below. If no, just leave this blank: we’ll pull it for you.', t: 'long', rows: 3 },
+    // help line: the limit astro-intake.js and the function enforce (site words, editor-passed 20 Nov). Em dashes stay out of
+    // visible text (her 22 May call); value= keeps the Notion string the function checks.
+    { n: 'focus', q: 'Which area of your life do you most need this report to focus on?', help: 'Pick one, or up to two', t: 'check', req: true, o: ['Career & Purpose', 'Relationships & Love', 'Money & Abundance', 'Home & Family', 'Health & Body', 'Creativity & Expression', 'Spiritual Growth', ["I'm not sure — give me the general picture", "I'm not sure, give me the general picture"]] },
     { n: 'season', q: 'In a sentence or two, what season of life are you in right now?', t: 'long', rows: 3, req: true },
     { n: 'question', q: 'What’s the one question you keep circling back to that you want this report to help you answer?', t: 'long', req: true },
     { n: 'pattern', q: 'What’s a pattern you’re tired of repeating?', t: 'long', req: true },
     { n: 'decision', q: 'Is there a decision you’ve been sitting on? What is it?', t: 'long', req: true },
-    { n: 'tone', q: 'How direct do you want this report to be?', t: 'radio', req: true, o: ['Gentle & encouraging', 'Balanced', 'Tell me the truth — no cushioning'] },
+    { n: 'tone', q: 'How direct do you want this report to be?', t: 'radio', req: true, o: ['Gentle & encouraging', 'Balanced', ['Tell me the truth — no cushioning', 'Tell me the truth, no cushioning']] },
     { n: 'timeConfidence', q: 'How confident are you in that time?', t: 'radio', req: true, o: ['Exact', 'Approximate', "I don't know it"] },
     { n: 'extra', q: 'Anything else you want us to know before we build this?', t: 'long', rows: 3 },
     // Notion shows these two as ticks titled "Before You Go" and "Disclaimer"; the sentence beside each tick is the site's (editor-passed 20 Nov).
@@ -152,7 +154,7 @@ function qBlock(x, astro) {
   const open = `        <div class="q"${dq}>`;
   if (x.t === 'radio' || x.t === 'check') {
     const type = x.t === 'radio' ? 'radio' : 'checkbox';
-    const opts = x.o.map((o) => `<label class="choice"><input type="${type}" name="${name}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('');
+    const opts = x.o.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<label class="choice"><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`; }).join('');
     return `${open}\n          <span class="main" id="${id}-l">${esc(x.q)}${req}</span>${help}\n          <div class="choices" role="${x.t === 'radio' ? 'radiogroup' : 'group'}" aria-labelledby="${id}-l"${desc}>${opts}</div>\n        </div>`;
   }
   if (x.t === 'tick') {
@@ -224,8 +226,8 @@ const written = [];
 for (const f of FORMS) {
   const file = `${R}/${f.dir}/index.html`; const old = fs.readFileSync(file, 'utf8');
   const photo = old.match(/<figure class="ph">[\s\S]*?<\/figure>/)[0];
-  const done = old.match(/<div class="done"[\s\S]*?<\/div>/)[0];
-  const lede = old.match(/<p class="lede">[\s\S]*?<\/p>/)[0];
+  const done = old.match(/<div class="done"[\s\S]*?<\/div>/)[0].replace('<p>Got it. ', '<p>');
+  const lede = old.match(/<p class="lede">[\s\S]*?<\/p>/)[0].replace('So I know who this is from. ', '');
   const btn = old.match(/<button type="submit" class="btn">[^<]*<\/button>/)[0];
   const fine = old.match(/<p class="fine">[^<]*<\/p>/)[0];
   uid = 0;
@@ -274,11 +276,11 @@ ${FOOTER}
 { // astrology
   const f = ASTRO; const file = `${R}/${f.dir}/index.html`; const old = fs.readFileSync(file, 'utf8');
   const photo = '<figure class="ph ph-sm"><img src="/images/suite/form-astro.webp" width="720" height="540" alt="A desk with an open journal and a laptop in warm light" fetchpriority="high"></figure>';
-  const notice = old.match(/<p class="notice">[\s\S]*?<\/p>/)[0].replace('class="notice"', 'class="lede"').replace('<a href="/privacy.html">', '<a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">');
-  const doneOld = old.match(/<div class="done"[\s\S]*?<\/div>\s*<\/div>/)[0];
-  const doneInner = doneOld.match(/<h2>[\s\S]*?<\/p>\s*<p>[\s\S]*?<\/p>/)[0].replace('<h2>', '<h2 class="lora-italic">');
-  const done = `<div class="done" role="status" aria-live="polite" tabindex="-1">\n    <span class="pill pill-blush">Intake received</span>\n    ${doneInner}\n    <a class="btn" href="/shop" style="text-decoration:none;display:inline-block;">Back to the site</a>\n  </div>`;
-  const small = old.match(/<p class="small">[^<]*<\/p>/)[0].replace('class="small"', 'class="fine"');
+  // the site's editor-passed astrology words (privacy notice, confirmation, delivery line), kept as they were on the 20 Nov page
+  const notice = '<p class="lede">Your privacy. Your birth details and answers are used only to write your report. They are stored in my private Notion workspace and emailed to me, handled by the services listed in the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>, kept for 12 months after delivery, and then deleted. They are never sold or used for marketing. Share only what you are comfortable sharing. You can ask for a copy or for deletion any time at theintentionaltea@gmail.com.</p>';
+  const done = `<div class="done" role="status" aria-live="polite" tabindex="-1">\n    <span class="pill pill-blush">Intake received</span>\n    <h2 class="lora-italic">It's in.</h2>\n    <p>Your intake came through and your report is in the queue. A confirmation is on its way to your inbox, and your report arrives as a PDF within 5 to 7 business days.</p>\n    <p>Questions? Reply to that email, or write to theintentionaltea@gmail.com.</p>\n    <a class="btn" href="/shop" style="text-decoration:none;display:inline-block;">Back to the site</a>\n  </div>`;
+  const small = '<p class="fine">You\'ll get a confirmation email right away. Your report arrives within 5 to 7 business days.</p>';
+  void old;
   const html = head(f) + header(f.nav) + '\n\n' + hero(f, photo) + '\n\n' + MARQUEE + `
 
 <main id="main-content">
