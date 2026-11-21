@@ -27,7 +27,16 @@
     <script src="https://gumroad.com/js/gumroad.js" defer></script>
     <link rel="stylesheet" href="style.css">
 
-    <style>
+    
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
+    <script src="/form-guard.js" defer></script>
+    <script src="/a11y.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
+
+<style>
+        /* fonts: /fonts/fonts.css (self-hosted) */
 
         :root {
             --cream: #FAF7F2;
@@ -39,15 +48,20 @@
 
         body { background-color: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
 
-        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
+        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
         .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
 
-        .pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill {
+            display: inline-flex; align-items: center;
+            padding: 9px 20px; border-radius: 100px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
+        }
         .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
         .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
 
-        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; }
+        .header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; }
         .header-link:hover { color: #E2C0B9; }
         .header-link.active { color: #9B4F4A; }
 
@@ -80,8 +94,8 @@
             overflow: hidden; position: relative;
         }
         .resource-img img {
-            width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;
-            padding: 0;
+            width: 100%; height: 100%; object-fit: contain;
+            padding: 2rem;
             transition: transform 0.7s ease;
         }
         .resource-card:hover .resource-img img { transform: scale(1.04); }
@@ -96,24 +110,23 @@
         }
 
         .resource-bullet {
-            font-size: 12px; color: #2D2826; opacity: 0.7;
+            font-size: 11px; color: #2D2826; opacity: 0.7;
             font-family: 'Instrument Sans', sans-serif; font-weight: 400;
             line-height: 1.6;
             padding-left: 1rem; position: relative;
         }
         .resource-bullet::before {
-            content: '';
-            width: 4px; height: 4px; border-radius: 50%; background: #9B4F4A; top: 0.6em;
+            content: '—';
             position: absolute; left: 0;
-            color: #9B4F4A;
+            color: #9B4F4A; font-size: 9px; top: 1px;
         }
 
         .btn-primary {
             display: inline-flex; align-items: center; gap: 8px;
             background: #1a1a1a; color: white;
             padding: 12px 28px;
-            font-family: 'Instrument Sans', sans-serif; font-size: 12px;
-            font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em;
+            font-family: 'Instrument Sans', sans-serif; font-size: 9px;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em;
             border-radius: 8px; transition: background 0.25s ease, color 0.25s ease;
             align-self: flex-start;
         }
@@ -139,12 +152,6 @@
             content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.08);
         }
     </style>
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/form-guard.js" defer></script>
-    <script src="/a11y.js" defer></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
 </head>
 <body class="antialiased">
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
@@ -196,16 +203,11 @@
         <!-- ═══════════════════════════════════════ -->
         <section class="bg-black py-28 px-6 text-center">
             <div class="max-w-2xl mx-auto space-y-5">
-                <span class="pill pill-dark">Free Resources</span>
                 <h1 class="playfair text-5xl md:text-6xl text-white leading-[1.08]">
-                    Free stickers, ebooks<br>and a backend check.
+                    Know where you are.<br>
+                    <span style="color:#E2C0B9;">Build from there.</span>
                 </h1>
-                <p class="text-base md:text-lg text-white/70 font-normal pt-1">Free tools from The Intentional Tea.</p>
-            </div>
-            <div class="pv-covers pv-covers--3">
-                <img src="images/preview/covers/essential-stickers.webp" width="520" height="745" alt="A page from The Essential Sticker Book">
-                <img src="images/preview/covers/starter-kit.webp" width="520" height="736" alt="The Intentional Starter Kit cover">
-                <img src="images/preview/covers/diagnostic.webp" width="520" height="672" alt="Backend Diagnostic Check cover">
+                <p class="text-[11px] text-white/60 uppercase tracking-[0.4em] font-light pt-1">Free tools from The Intentional Tea.</p>
             </div>
         </section>
 
@@ -234,8 +236,8 @@
         <!-- ═══════════════════════════════════════ -->
         <section class="bg-[#FAF7F2] py-14 px-6">
             <div class="max-w-2xl mx-auto text-center space-y-4 reveal">
-                <h2 class="playfair text-4xl md:text-5xl text-[#1a1a1a] leading-[1.1]">Three free downloads to start with.</h2>
-                <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed">Each one is free with your email, and your 20% off code for the shop comes with it.</p>
+                <h2 class="playfair text-4xl md:text-5xl text-[#1a1a1a] leading-[1.1]">Start here. On us.</h2>
+                <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Free tools to start building a life and business that fits.</p>
             </div>
         </section>
 
@@ -253,12 +255,13 @@
                             <span class="pill pill-blush">Free Tool</span>
                             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.1]">Backend Diagnostic<br>Check</h2>
                         </div>
-                        <p class="text-sm text-[#2D2826]/70 font-normal leading-relaxed">A 17-page self-check: six patterns, four checks each, answered for the last ninety days, with a result that tells you which workbook to open next.</p>
+                        <p class="text-sm text-[#2D2826]/70 font-light leading-relaxed">A quick audit to pinpoint exactly where your backend is leaking time and money, before you invest in fixing anything. Know what's off before you start building around it.</p>
 
                         <div class="space-y-2">
-                            <p class="text-[12px] uppercase tracking-[0.24em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
-                            <p class="resource-bullet">Six pattern pages, each with where to start</p>
-                            <p class="resource-bullet">A results tally with a reading guide, and a worksheet for your one fix this week</p>
+                            <p class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
+                            <p class="resource-bullet">Audit five backend areas every business needs to get right</p>
+                            <p class="resource-bullet">See what a functioning operation looks like in practice</p>
+                            <p class="resource-bullet">Leave with a prioritized list of where to focus first</p>
                         </div>
 
                         <button onclick="openDownloadGate('Backend Diagnostic Check', 'https://intentionaltea.gumroad.com/l/snpesd')" class="btn-primary btn-press">
@@ -277,21 +280,20 @@
             <div class="max-w-5xl mx-auto reveal d2">
                 <article class="resource-card reverse">
                     <div class="resource-img">
-                        <img width="800" height="800" loading="lazy" src="images/shop/starter-kit.webp" alt="The Intentional Starter Kit, a free ebook bundle">
+                        <img width="800" height="800" loading="lazy" src="images/shop/starter-kit.webp" alt="The Intentional Starter Kit — free ebook bundle">
                     </div>
                     <div class="resource-body">
                         <div class="space-y-2">
                             <span class="pill pill-blush">Free Bundle</span>
                             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.1]">The Intentional<br>Starter Kit</h2>
                         </div>
-                        <p class="text-sm text-[#2D2826]/70 font-normal leading-relaxed">Three short ebooks on manifesting, journaling and daily rituals, plus a Start Here guide, free to download.</p>
+                        <p class="text-sm text-[#2D2826]/70 font-light leading-relaxed">Three ebooks to start building your intentional life: structure for your mornings, your weeks, and the version of yourself you're working toward. Free. No strings.</p>
 
                         <div class="space-y-2">
-                            <p class="text-[12px] uppercase tracking-[0.24em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
-                            <p class="resource-bullet">Manifesting with Intention (9 pages): from wanting something to building toward it</p>
-                            <p class="resource-bullet">Journaling with Intention (10 pages): how to make the practice yours</p>
-                            <p class="resource-bullet">Rituals Over Rigidity (10 pages): a daily rhythm that holds when life doesn't cooperate</p>
-                            <p class="resource-bullet">Start Here (4 pages): which one to open first</p>
+                            <p class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
+                            <p class="resource-bullet">Build a morning routine with a framework designed to hold</p>
+                            <p class="resource-bullet">Use the journaling guide to move from overwhelm to clarity</p>
+                            <p class="resource-bullet">Reset weekly with a ritual tied to what matters</p>
                         </div>
 
                         <button onclick="openDownloadGate('The Intentional Starter Kit', 'https://intentionaltea.gumroad.com/l/viiwtz')" class="btn-primary btn-press">
@@ -310,18 +312,18 @@
             <div class="max-w-5xl mx-auto reveal d3">
                 <article class="resource-card">
                     <div class="resource-img">
-                        <img width="1200" height="675" loading="lazy" style="object-fit:contain; background:#d3c8c1;" src="images/shop/essential-stickers-g01.webp" alt="The Essential Sticker Book, free">
+                        <img loading="lazy" src="images/Free_Planner_Stickers.png" alt="The Essential Sticker Book, free">
                     </div>
                     <div class="resource-body">
                         <div class="space-y-2">
                             <span class="pill pill-blush">Free Download</span>
                             <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.1]">The Essential<br>Sticker Book</h2>
                         </div>
-                        <p class="text-sm text-[#2D2826]/70 font-normal leading-relaxed">283 budget and planner stickers on 5 sheets, free, for GoodNotes, Notability, or any planner app. Weekly spending, no-spend months, bill-due stamps, savings goals, and the dates, days, and icons that go on any page.</p>
+                        <p class="text-sm text-[#2D2826]/70 font-light leading-relaxed">283 budget and planner stickers on 5 sheets, free, for GoodNotes, Notability, or any planner app. Weekly spending, no-spend months, bill-due stamps, savings goals, and the dates, days, and icons that go on any page.</p>
 
                         <div class="space-y-2">
-                            <p class="text-[12px] uppercase tracking-[0.24em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
-                            <p class="resource-bullet">283 stickers on 5 sheets</p>
+                            <p class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
+                            <p class="resource-bullet">283 stickers on 5 sheets, counted</p>
                             <p class="resource-bullet">Ships three ways: sticker-book PDF, every sticker as its own PNG, and the full sheets</p>
                             <p class="resource-bullet">Start your digital planning setup the same day</p>
                         </div>
@@ -341,11 +343,11 @@
         <section class="bg-white py-16 px-6 border-t border-black/8">
             <div class="max-w-2xl mx-auto text-center space-y-5 reveal">
                 <div class="divider-line">
-                    <span class="text-[12px] uppercase tracking-[0.24em] font-bold text-[#2D2826]/65">The Shop</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-[#2D2826]/65">Ready for more?</span>
                 </div>
                 <h2 class="lora-italic text-3xl text-[#1a1a1a]">Explore the full collection.</h2>
-                <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed">Planners, sticker books and business workbooks, each one a download you can use today.</p>
-                <a href="shop.html" class="btn-primary btn-press mx-auto">
+                <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Planners, workbooks, and tools for every part of your intention, from daily structure to full business builds.</p>
+                <a class='btn-primary btn-press mx-auto' href='/shop'>
                     Visit the Shop
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -359,20 +361,20 @@
             <div class="max-w-5xl mx-auto">
                 <div class="grid md:grid-cols-2 gap-px bg-white/10">
                     <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center gap-4">
-                        <h2 class="lora text-3xl md:text-4xl text-white leading-[1.25]">Get 20% off any single product.</h2>
-                        <p class="text-sm text-white/60 font-normal leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
-                    </div>
-                    <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center space-y-4">
                         <div class="w-12 h-12 border border-[#C99B92]/40 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         </div>
+                        <h2 class="lora text-3xl md:text-4xl text-white leading-[1.25]">Get 20% off any single product.</h2>
+                        <p class="text-sm text-white/60 font-light leading-relaxed">New products, updates, and resources. Straight to your inbox.</p>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-10 md:p-14 flex flex-col justify-center space-y-4">
                         <form data-guard onsubmit="handleNewsletterSubmit(event)" class="space-y-3">
-                            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                             <label for="newsletter-email-resources" class="sr-only">Email address</label>
-                            <input id="newsletter-email-resources" type="email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/20 py-3 px-5 text-[12px] text-white outline-none uppercase tracking-widest placeholder:text-white/70 focus:border-[#C99B92] transition-colors">
-                            <button type="submit" class="w-full bg-[#C99B92] text-[#1A1A1A] py-4 text-[12px] uppercase tracking-[0.26em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all">Join the List</button>
+                            <input id="newsletter-email-resources" type="email" required placeholder="YOUR EMAIL ADDRESS" aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/20 py-3 px-5 text-[10px] text-white outline-none uppercase tracking-widest placeholder:text-white/30 focus:border-[#C99B92] transition-colors">
+                            <button type="submit" class="w-full bg-[#C99B92] text-[#1A1A1A] py-4 text-[10px] uppercase tracking-[0.35em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all">Join the List</button>
                         </form>
-                        <p class="text-xs leading-relaxed text-center" style="color:rgba(255,255,255,0.72);">I'll email you when something new is in the shop or free on the site, a couple of times a month. Unsubscribe any time. <a href="/privacy.html" class="underline" style="color:#E2C0B9;">Privacy</a></p>
+                        <p class="text-[9px] uppercase tracking-[0.2em] text-white/70 font-bold text-center">No spam. Unsubscribe anytime.</p>
                     </div>
                 </div>
             </div>
@@ -384,45 +386,43 @@
     <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
             <div class="flex items-center justify-center md:justify-start gap-5">
-                <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-                <a href="https://www.pinterest.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Pinterest" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
-                <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-                <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+                <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+                <a href="https://www.pinterest.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Pinterest" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+                <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+                <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
             </div>
             <div class="text-center">
-                <img src="images/logo/footer-seal.png" width="224" height="224" alt="The Intentional Tea" style="width:96px;height:96px;display:block;margin:0 auto 6px;">
-                <p class="text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a] mt-1">© 2026 The Intentional Tea</p>
+                <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+                <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
             </div>
-            <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]">
-                <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
-                <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
-                <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>
-                <a href="/disclaimer.html" class="hover:text-black transition-colors">Disclaimer</a>
-                <a href="/accessibility.html" class="hover:text-black transition-colors">Accessibility</a>
+            <div class="flex justify-center md:justify-end gap-5 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+                <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
+                <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
+                <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
+                <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
+            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
             </div>
         </div>
     </footer>
 
     <!-- Download Gate Modal -->
-    <div id="download-gate" role="dialog" aria-modal="true" aria-labelledby="dg-dialog-title dg-product-name" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onclick="if(event.target===this)closeDownloadGate()">
+    <div id="download-gate" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/50 backdrop-blur-sm" onclick="if(event.target===this)closeDownloadGate()">
         <div class="bg-[#FAF7F2] max-w-sm w-full p-10 relative shadow-2xl" style="border-radius:16px;">
-            <button type="button" onclick="bypassAndDownload()" aria-label="Skip the email and download now" class="absolute top-5 right-5 p-2 text-[12px] uppercase tracking-widest text-[#1a1a1a] hover:text-black transition-colors">Skip <span aria-hidden="true">×</span></button>
+            <button onclick="bypassAndDownload()" class="absolute top-5 right-5 text-[10px] uppercase tracking-widest text-[#1a1a1a]/65 hover:text-black transition-colors">Skip ×</button>
 
             <div id="dg-form-state">
                 <div class="space-y-3 mb-6">
-                    <p style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.26em; color: #9B4F4A;">Free Download</p>
+                    <p style="font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.35em; color: #9B4F4A;">Free Download</p>
                     <h2 class="lora-italic text-2xl text-[#1a1a1a]" id="dg-product-name"></h2>
-                    <span id="dg-dialog-title" class="sr-only">Free download:</span>
-                    <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed">Drop your email for instant access. You'll also get your 20% off code and join the newsletter, a couple of emails a month.</p>
+                    <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Drop your email for instant access, and we'll send your 20% off code for the shop.</p>
                 </div>
                 <form data-guard onsubmit="handleDownloadSubmit(event)" class="space-y-3">
                     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                     <label for="dg-email" class="sr-only">Email address</label>
-                    <input id="dg-email" type="email" aria-label="Email address for your free download" placeholder="YOUR EMAIL ADDRESS" required class="w-full bg-white border border-black/10 py-3 px-4 text-[12px] text-[#1a1a1a] outline-none uppercase tracking-widest placeholder:text-[#1a1a1a] focus:border-[#C99B92] transition-colors" style="border-radius:8px;">
-                    <button type="submit" id="dg-submit-btn" class="w-full py-4 text-[12px] uppercase tracking-[0.26em] font-bold text-white transition-all" style="background:#1a1a1a; border-radius:8px;">Get Instant Access</button>
+                    <input id="dg-email" type="email" aria-label="Email address for your free download" placeholder="YOUR EMAIL ADDRESS" required class="w-full bg-white border border-black/10 py-3 px-4 text-[10px] text-[#1a1a1a] outline-none uppercase tracking-widest placeholder:text-[#1a1a1a]/65 focus:border-[#C99B92] transition-colors" style="border-radius:8px;">
+                    <button type="submit" id="dg-submit-btn" class="w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-white transition-all" style="background:#1a1a1a; border-radius:8px;">Get Instant Access</button>
                 </form>
-                <p class="text-xs leading-relaxed text-center mt-3" style="color:rgba(26,26,26,0.72);">Unsubscribe any time. <a href="/privacy.html" class="underline" style="color:#9B4F4A;">Privacy</a></p>
-                <button type="button" onclick="closeDownloadGate()" class="block mx-auto mt-3 p-2 text-[12px] uppercase tracking-widest text-[#1a1a1a] hover:text-black transition-colors underline">Close</button>
+                <p class="text-[9px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 font-bold text-center mt-3">No spam. Unsubscribe anytime.</p>
             </div>
 
             <div id="dg-success-state" class="hidden text-center space-y-5">
@@ -431,10 +431,18 @@
                 </div>
                 <div class="space-y-2">
                     <h2 class="lora-italic text-2xl text-[#1a1a1a]">You're in.</h2>
-                    <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed">Check your inbox for your 20% off code. Your download is ready below.</p>
+                    <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Check your inbox for your 20% off code. Your download is ready below.</p>
                 </div>
-                <a id="dg-download-link" href="#" target="_blank" rel="noopener" class="block w-full py-4 text-[12px] uppercase tracking-[0.26em] font-bold text-[#1A1A1A] text-center transition-all" style="background:#C99B92; border-radius:8px;">Download Now</a>
+                <a id="dg-download-link" href="#" target="_blank" class="block w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-[#1A1A1A] text-center transition-all" style="background:#C99B92; border-radius:8px;">Download Now</a>
             </div>
+        </div>
+    </div>
+
+    <!-- Policy Modal -->
+    <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/40 backdrop-blur-sm" onclick="closeModal()">
+        <div class="bg-white max-w-2xl w-full max-h-[80vh] overflow-y-auto p-12 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button id="policy-modal-close" aria-label="Close dialog" onclick="closeModal()" class="absolute top-6 right-6 text-[10px] uppercase tracking-widest text-gray-400 hover:text-black">Close <span aria-hidden="true">[x]</span></button>
+            <div id="modal-content"></div>
         </div>
     </div>
 
@@ -444,7 +452,6 @@
 
         function openDownloadGate(productName, downloadUrl) {
             _dgUrl = downloadUrl;
-            if (window.titGuard) window.titGuard.prime(); // the gate's form is hidden until now, so ask for the token here
             document.getElementById('dg-product-name').textContent = productName;
             document.getElementById('dg-form-state').classList.remove('hidden');
             document.getElementById('dg-success-state').classList.add('hidden');
@@ -455,13 +462,13 @@
             const modal = document.getElementById('download-gate');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            titDialog.open(modal, { initial: '#dg-email', onClose: closeDownloadGate });
+            document.body.style.overflow = 'hidden';
         }
 
         function closeDownloadGate() {
             document.getElementById('download-gate').classList.add('hidden');
             document.getElementById('download-gate').classList.remove('flex');
-            titDialog.close(document.getElementById('download-gate')); // focus returns to the button that opened it
+            document.body.style.overflow = 'auto';
         }
 
         function bypassAndDownload() {
@@ -493,13 +500,12 @@
                 const res = await fetch('/.netlify/functions/subscribe', {
                     method: 'POST',
                     headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ email, website: (event.target.querySelector('[name=website]') || {}).value || '', _t: await window.titGuard.token() })
+                    body: JSON.stringify({ email: email, website: (document.querySelector('form [name=website]') || {}).value || '', _t: await window.titGuard.token() })
                 });
                 if (!res.ok) throw new Error('status ' + res.status);
                 document.getElementById('dg-download-link').href = _dgUrl;
                 document.getElementById('dg-form-state').classList.add('hidden');
                 document.getElementById('dg-success-state').classList.remove('hidden');
-                document.getElementById('dg-download-link').focus();
             } catch (err) {
                 btn.textContent = label;
                 btn.disabled = false;
@@ -520,7 +526,7 @@
                 const res = await fetch('/.netlify/functions/subscribe', {
                     method: 'POST',
                     headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ email, website: (form.querySelector('[name=website]') || {}).value || '', _t: await window.titGuard.token() })
+                    body: JSON.stringify({ email: email, website: (document.querySelector('form [name=website]') || {}).value || '', _t: await window.titGuard.token() })
                 });
                 if (!res.ok) throw new Error('status ' + res.status);
                 window.location.href = 'thank-you-newsletter.html';
@@ -537,6 +543,45 @@
             const btn = document.querySelector('[aria-controls="mobile-nav"]');
             if (btn) btn.setAttribute('aria-expanded', nav.classList.contains('active'));
         }
+
+        var policyContent = {
+            terms: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Terms & Conditions</h2><p class="text-sm leading-relaxed text-gray-600">Standard terms for digital licensing. Products are for personal use only.</p>',
+            refund: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Refund Policy</h2><p class="text-sm leading-relaxed text-gray-600">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>',
+            privacy: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Privacy Policy</h2><p class="text-sm leading-relaxed text-gray-600">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>',
+            disclaimer: '<h2 id="policy-modal-title" class="serif italic text-3xl mb-6">Disclaimers</h2><p class="text-sm leading-relaxed text-gray-600 mb-4"><strong>Affiliate:</strong> Some links on the Favorites page are affiliate links, meaning I may earn a small commission at no extra cost to you.</p><p class="text-sm leading-relaxed text-gray-600"><strong>Results:</strong> Mentions of personal or professional growth are illustrative. Results of the Life Reset and other tools may vary based on individual effort and circumstances.</p>'
+        };
+
+        var _policyTrigger = null;
+    function _policyKeydown(e) {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+            var modal = document.getElementById('policy-modal');
+            var focusable = Array.from(modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(el){ return !el.disabled; });
+            if (!focusable.length) return;
+            var first = focusable[0]; var last = focusable[focusable.length - 1];
+            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
+        }
+    }
+    function openModal(type) {
+        _policyTrigger = document.activeElement;
+        var modal = document.getElementById('policy-modal');
+        document.getElementById('modal-content').innerHTML = policyContent[type];
+        modal.style.display = 'flex';
+        if (modal.classList) { modal.classList.remove('hidden'); }
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', _policyKeydown);
+        var closeBtn = document.getElementById('policy-modal-close');
+        if (closeBtn) closeBtn.focus();
+    }
+    function closeModal() {
+        var modal = document.getElementById('policy-modal');
+        modal.style.display = 'none';
+        if (modal.classList) { modal.classList.add('hidden'); }
+        document.body.style.overflow = 'auto';
+        document.removeEventListener('keydown', _policyKeydown);
+        if (_policyTrigger) { _policyTrigger.focus(); _policyTrigger = null; }
+    }
 
         var revealObserver = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {

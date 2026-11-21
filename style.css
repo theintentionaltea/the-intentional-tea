@@ -1,3 +1,4 @@
+/* fonts: /fonts/fonts.css, self-hosted (legal, 19 Nov) */
 
 body { background-color: #FAF7F2; color: #2D2826; font-family: 'Instrument Sans', sans-serif; }
 h1, h2, h3, h4, .serif { font-family: 'Lora', serif; font-weight: 400; letter-spacing: 0.02em; }
@@ -5,12 +6,12 @@ h1, h2, h3, h4, .serif { font-family: 'Lora', serif; font-weight: 400; letter-sp
 .bg-rose { background-color: #E2C0B9; }
 .text-rose { color: #E2C0B9; }
 
-.header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: #2D2826; }
-.header-link:hover { color: #9B4F4A; }
+.header-link { transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #2D2826; }
+.header-link:hover { color: #E2C0B9; }
 
 
 /* Filter / category buttons — used on shop and blog pages */
-.filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
+.filter-btn { text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; font-family: 'Instrument Sans', sans-serif; padding: 9px 20px; border: 1px solid rgba(26,26,26,0.18); background: transparent; cursor: pointer; transition: all 0.2s ease; color: #1a1a1a; border-radius: 4px; }
 .filter-btn:hover { border-color: #C99B92; color: #9B4F4A; }
 .filter-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
 
@@ -46,8 +47,8 @@ a[class*="gumroad-scroll"][class*="bg-"] { border-radius: 4px; }
 div.shadow-2xl { border-radius: 8px; }
 
 /* Mobile nav smooth slide-open — overrides per-page display:none */
-#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; visibility: hidden; transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s; padding-top: 0 !important; padding-bottom: 0 !important; }
-#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease; padding-top: 0 !important; padding-bottom: 0 !important; }
+#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; padding-top: 1rem !important; padding-bottom: 1rem !important; }
 
 html { scroll-behavior: smooth; }
 
@@ -55,25 +56,27 @@ html { scroll-behavior: smooth; }
 header .flex.justify-center { flex: 0 0 auto; width: auto; min-width: 150px; }
 
 /* Standardizes Page Titles — no !important so Tailwind responsive classes can override */
-h1 { font-family: 'Lora', serif; font-weight: 400; font-style: normal; line-height: 1.1; text-align: center; letter-spacing: -0.015em; }
-h2 { font-family: 'Lora', serif; font-weight: 400; font-style: normal; letter-spacing: -0.01em; }
+h1 { font-family: 'Lora', serif; font-weight: 400; font-style: italic; line-height: 1.1; text-align: center; letter-spacing: 0.02em; }
+h2 { font-family: 'Lora', serif; font-weight: 400; font-style: italic; letter-spacing: 0.02em; }
 
 /* === ROUND 2: POLISH === */
 
 /* Page fade-in on load */
-/* (19 Nov) The whole-page fade-in from opacity 0 was removed: it held back the first paint (LCP). */
+body { opacity: 0; animation: fadeIn 0.4s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* Scroll-triggered fade-up */
 .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
 /* Pills — defined here so pages without inline styles (e.g. blog) get them */
-.pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; }
+.pill { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; }
 .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
 .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
 
 /* Hero staggered entrance */
-/* (19 Nov) The hero headline and buttons show at once (they were the LCP element and started invisible). */
+.hero-headline { opacity: 0; transform: translateY(20px); animation: heroFadeUp 0.6s ease 0.2s forwards; }
+.hero-btn { opacity: 0; transform: translateY(20px); animation: heroFadeUp 0.6s ease 0.5s forwards; }
 @keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
 
 /* Product card lift on hover */
@@ -100,21 +103,12 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 .marquee-track { display: flex; width: max-content; animation: marquee-left 40s linear infinite; }
 .marquee-track.reverse { animation-direction: reverse; }
 .marquee-track:hover { animation-play-state: paused; }
-.marquee-wrapper { position: relative; }
-.marquee-wrapper.is-paused .marquee-track { animation-play-state: paused; }
-/* Pause control (WCAG 2.2.2). Injected by a11y.js so every page with a marquee gets it. */
-.marquee-pause { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; background: #FAF7F2; color: #2D2826; border: 1px solid #2D2826; }
-.marquee-dark .marquee-pause { background: #1a1a1a; color: #fff; border-color: rgba(255,255,255,.7); }
-.marquee-pause svg { width: 12px; height: 12px; fill: currentColor; }
-.marquee-pause .i-play { display: none; }
-.marquee-wrapper.is-paused .marquee-pause .i-play { display: block; }
-.marquee-wrapper.is-paused .marquee-pause .i-pause { display: none; }
 
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.marquee-item { display: inline-block; padding: 0 2rem; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.26em; white-space: nowrap; }
-.marquee-dark .marquee-item { color: #fff; }
-.marquee-cream .marquee-item { color: #2D2826; }
+.marquee-item { display: inline-block; padding: 0 2rem; font-family: 'Instrument Sans', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35em; white-space: nowrap; }
+.marquee-dark .marquee-item { color: rgba(255,255,255,0.62); }
+.marquee-cream .marquee-item { color: rgba(45,40,38,0.75); }
 .marquee-sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #C99B92; vertical-align: middle; margin: 0 0.5rem; }
 
 /* ==============================
@@ -128,12 +122,8 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
    while guaranteeing it for keyboard users. The colour is the brand's dark ink, not a default
    blue, so it reads as part of the design rather than a browser artefact. */
 :focus-visible {
-  /* A11y pass Nov 2026: two-tone ring in the brand's own colours. Deep rose (#9B4F4A) is 5.4:1 on cream and
-     white; the blush (#E2C0B9) halo around it is 10.3:1 on the dark bands (#1a1a1a) and dark photo heroes, so the
-     ring shows on any background it crosses. The old single #1a1a1a ring vanished on dark areas. */
-  outline: 2px solid #9B4F4A;
-  outline-offset: 0;
-  box-shadow: 0 0 0 4px #E2C0B9;
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
   border-radius: 2px;
 }
 
@@ -184,67 +174,16 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
   .sr-only::after { content: none; }
 }
 
-/* Services: the inquiry photo sits in a flex:1 box. Once the columns stack on a phone that box has no height, so the photo vanished. */
-@media (max-width: 767px) { .inquiry-photo { min-height: 220px !important; } }
-/* Home: the bundle mockup is cropped to hide its baked-in title. The desktop crop leaves a sliver of title on a phone. */
-@media (max-width: 767px) { .bundle-crop { margin-top: -27% !important; } }
+/* ===== Since the live site: approved changes only (baseline reset 20 Nov ~6:30pm, MISTAKES -67) ===== */
+/* the ticker stays exactly as live: no pause button (her 20 Nov ~6:17pm call) */
+.marquee-pause { display: none !important; }
+/* reading text at 400 and no faint grey text (her 23 May call; her 19 Nov "the text is fuzzy" call) */
+.font-light { font-weight: 400; }
+.text-\[\#2D2826\]\/65, .text-\[\#2D2826\]\/75, .text-\[\#2D2826\]\/80 { color: #2D2826 !important; }
+/* header logo: the LABEL lockup she asked to see on the headers (20 Nov ~2:15pm); never under 260 px wide */
+.tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}
+/* product pages: the products team website set (her 19 Nov ~9:10pm call) */
 
-/* Dialogs (a11y.js titDialog): the page behind is inert while one is open. */
-body.dialog-open { overflow: hidden; }
-
-/* Reduced motion: everything that moves is turned off and nothing stays hidden. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  body { opacity: 1; animation: none; }
-  .fade-up, .stagger-child, .hero-headline, .hero-btn { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; filter: none !important; }
-  .marquee-track { animation: none; }
-  .marquee-pause { display: none; }
-  article.group, article.group:hover, .group:hover .product-image-container img { transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-}
-
-/* Type rhythm (17 Nov): balanced headings, no orphaned last words */
-h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
-
-
-/* Services offer cards: photo column (17 Nov) */
-.svc-row>.svc-photo{height:220px;overflow:hidden}.svc-photo picture{display:block;width:100%;height:100%}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
-@media (min-width:768px){.svc-row{display:grid;grid-template-columns:300px 1fr}.svc-row>.svc-photo{height:auto}}
-
-
-/* ==============================
-   DESIGN PREVIEW (19 Nov audit, section 7). Not live.
-   ============================== */
-/* D7: content shows at once; no fade-up or blur reveal on scroll */
-.fade-up, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; filter: none !important; }
-/* P7: reading text at 400, not light (her 23 May call: no faint grey text) */
-.font-normal { font-weight: 400; }
-/* D1/D9: the real covers in the shop and freebie heroes */
-.pv-covers { display: flex; justify-content: center; align-items: flex-end; gap: 18px; max-width: 980px; margin: 56px auto 0; padding: 0 24px; }
-.pv-covers img { width: 18%; max-width: 172px; height: auto; border-radius: 3px; box-shadow: 0 22px 44px -14px rgba(0,0,0,.6); background: #FAF7F2; }
-.pv-covers--3 img { width: 22%; max-width: 190px; }
-@media (max-width: 640px) {
-  .pv-covers { gap: 10px; margin-top: 36px; padding: 0 8px; }
-  .pv-covers img, .pv-covers--3 img { width: 30%; }
-  .pv-covers img:nth-child(n+4) { display: none; }
-}
-/* Home header options B (photo at full strength) and C (the film) */
-.pv-hero { min-height: 72vh; display: flex; align-items: center; }
-.pv-hero-grid { width: 100%; max-width: 80rem; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
-.pv-hero-text { text-align: left; }
-.pv-hero-text h1 { text-wrap: balance; }
-.pv-hero-media { position: relative; aspect-ratio: 4 / 5; max-height: 74vh; justify-self: end; width: 100%; max-width: 520px; overflow: hidden; border-radius: 999px 999px 6px 6px; }
-.pv-hero-media img, .pv-hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; display: block; }
-.pv-film-pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(0,0,0,.45); color: #fff; font: 600 11px/1 'Instrument Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-.pv-film-pause:focus-visible { outline: 2px solid #E2C0B9; outline-offset: 2px; }
-@media (max-width: 900px) {
-  .pv-hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 56px 20px 48px; }
-  .pv-hero-text { text-align: center; }
-  .pv-hero-text .max-w-md { margin-left: auto; margin-right: auto; }
-  .pv-hero-text .flex { justify-content: center; }
-  .pv-hero-media { justify-self: center; max-width: 420px; max-height: none; }
-}
 /* M3 + D6: product pages. Phones see the name, price and button before the description; real inside pages below */
 .pp-peek { margin: 4rem auto 0; padding-top: 3rem; border-top: 1px solid rgba(0,0,0,.06); }
 .pp-peek h2 { font-family: 'Instrument Sans', sans-serif; font-size: .78rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: .8; margin: 0 0 1.5rem; text-align: center; }
@@ -257,23 +196,6 @@ p, li { text-wrap: pretty; }
   .pp-info > .pp-note { order: 6; }
   .pp-peek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
-/* M4: a slimmer cookie bar on phones (same choices, same consent logic) */
-@media (max-width: 640px) {
-  html body #tit-consent { left: 8px; right: 8px; bottom: 8px; padding: 10px 12px; gap: 8px 10px; font-size: 12.5px; line-height: 1.4; border-radius: 10px; }
-  html body #tit-consent p { flex: 1 1 100%; }
-  html body #tit-consent .tit-c-btns { width: 100%; }
-  html body #tit-consent button { flex: 1; padding: 8px 12px; font-size: 12px; }
-}
-/* P6: more ways back in from the 404 page */
-.pv-404-links { display: flex; justify-content: center; gap: 24px; margin-top: 28px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
-.pv-404-links a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 4px; }
-
-/* D4 (20 Nov 2026): one type scale for section headings. Every section h2 is 30px on phones and 40px from 768px up
-   (shop had 30 and 36 side by side); one display heading a page carries the page's main offer. Lora 400 upright. */
-h2.text-3xl, h2.text-2xl.md\:text-3xl { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
-@media (min-width: 768px) { h2.text-3xl, h2.text-2xl.md\:text-3xl { font-size: 40px; line-height: 1.12; } }
-h2.display-h2 { font-size: 30px !important; line-height: 1.2 !important; letter-spacing: -0.01em; font-weight: 400; }
-@media (min-width: 768px) { h2.display-h2 { font-size: 40px !important; line-height: 1.12 !important; } }
 /* M2 (20 Nov 2026): shop card names open the product page */
 .card-title-link { color: inherit; text-decoration: none; }
 .card-title-link:hover, .card-title-link:focus-visible { color: #9B4F4A; text-decoration: underline; text-underline-offset: 3px; }
@@ -288,18 +210,3 @@ h2.display-h2 { font-size: 30px !important; line-height: 1.2 !important; letter-
 /* an odd last image in the Inside set runs the full width instead of leaving a gap */
 @media (min-width: 1024px) { .pp-peek-grid.pp-set img:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 11px); justify-self: center; } }
 
-/* F5 (design review 20 Nov): no grey reading text (her 23 May call). Secondary text keeps its size, not a faded colour. */
-.text-\[\#2D2826\]\/65, .text-\[\#2D2826\]\/75, .text-\[\#2D2826\]\/80 { color: #2D2826 !important; }
-.pp-desc, .pp-note, .pp-peek h2 { opacity: 1 !important; color: #2D2826; }
-main section > a[href$="shop.html"] { opacity: 1 !important; }
-main ul[style*="padding-left:1.1rem"] { list-style: disc; opacity: 1 !important; }
-main p[style*="opacity:0.85"], main span[style*="opacity:0.75"] { opacity: 1 !important; }
-/* F15: footer social icons are 44px tap targets */
-footer a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
-
-/* her dark photo ground (20 Nov, her look back): service photos sit on near-black at 0.62, like the live home cards */
-.svc-photo{position:relative;background:#141210;border-right:2px solid #C99B92}.svc-photo img{opacity:.62;filter:saturate(.88)}.svc-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,18,16,.58) 0%,rgba(20,18,16,.34) 45%,rgba(20,18,16,.76) 100%)}
-@media (max-width:767px){.svc-photo{border-right:0;border-bottom:2px solid #C99B92}}
-
-/* header logo: the LABEL lockup (brand kit, 20 Nov); never under 260 px wide */
-.tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}

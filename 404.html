@@ -10,17 +10,18 @@
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
     <link rel="stylesheet" href="/tailwind.css">
-    <style>
-        .pv-404-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin-top: 28px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
-        .pv-404-links a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 4px; }
-        body { background-color: #FAF7F2; color: #1a1a1a; font-family: 'Instrument Sans', sans-serif; }
-        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
-        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
-    </style>
+    
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
-<style>.tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}</style>
+
+
+<style>
+        /* fonts: /fonts/fonts.css (self-hosted) */
+        body { background-color: #FAF7F2; color: #1a1a1a; font-family: 'Instrument Sans', sans-serif; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
+        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
+    </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
@@ -35,25 +36,22 @@
 
             <div class="space-y-2">
                 <p class="label-text text-[#9B4F4A]">404</p>
-                <figure style="margin:0 auto 28px; width:180px; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#EDE8E3; box-shadow:0 18px 40px -22px rgba(45,40,38,.45);"><img src="images/suite/notfound.webp" width="800" height="1000" alt="White stems in a grey bottle against a sunlit wall" style="width:100%; height:100%; object-fit:cover; display:block;"></figure>
-            <h1 class="lora-italic text-5xl md:text-6xl text-[#1a1a1a] leading-[1.1]">This page<br>isn’t here.</h1>
+                <h1 class="lora-italic text-5xl md:text-6xl text-[#1a1a1a] leading-[1.1]">You've wandered<br>off the path.</h1>
             </div>
 
-            <p class="text-sm text-[#2D2826]/65 font-normal leading-relaxed">
-                The link may be old or mistyped, and everything else is still here, starting with the links below.
+            <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">
+                This page doesn't exist. The rest of the site still does.
             </p>
 
-            <a href="index.html" class="inline-block bg-black text-white px-10 py-4 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">
+            <a class='inline-block bg-black text-white px-10 py-4 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300' href='/' style='border-radius:8px;'>
                 Back to Home
             </a>
-            <p class="pv-404-links"><a href="/shop">Shop</a><a href="/resources">Freebies</a><a href="/services">Services</a></p>
 
         </div>
     </main>
 
     <footer class="px-8 py-5 border-t border-black/8 text-center">
         <p class="label-text text-[#2D2826]/65">&copy; 2026 The Intentional Tea</p>
-        <p class="label-text text-[#2D2826]/65" style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px"><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/accessibility.html">Accessibility</a></p>
     </footer>
 
 <script src="/events.js" defer></script>

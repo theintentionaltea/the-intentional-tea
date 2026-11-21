@@ -23,7 +23,16 @@
     <link rel="stylesheet" href="/tailwind.css">
     <script src="https://gumroad.com/js/gumroad.js" defer></script>
     <link rel="stylesheet" href="style.css">
-    <style>
+    
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
+    <script src="/form-guard.js" defer></script>
+    <script src="/a11y.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
+
+<style>
+        /* fonts: /fonts/fonts.css (self-hosted) */
 
         :root {
             --cream: #FAF7F2;
@@ -37,10 +46,10 @@
         }
 
         body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
-        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
+        .playfair { font-family: 'Playfair Display', serif; font-style: italic; }
         .lora { font-family: 'Lora', serif; }
-        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
-        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; }
+        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
 
         .card {
             background: white; border-radius: var(--radius);
@@ -61,10 +70,14 @@
         .reveal.d3.visible { animation-delay: 0.24s; }
         .reveal.d4.visible { animation-delay: 0.32s; }
 
-        .pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; }
+        .pill {
+            display: inline-flex; align-items: center;
+            padding: 9px 20px; border-radius: 100px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
+        }
         .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
         .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
-        .pill-boxed { padding: 9px 20px; border-radius: 100px; background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); }
 
         .arrow-hidden { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
         .group:hover .arrow-hidden { opacity: 1; transform: translateX(0); }
@@ -79,7 +92,7 @@
             position: absolute; top: -7px; right: -7px;
             width: 24px; height: 24px; border-radius: 50%;
             background: #E2C0B9; color: white;
-            font-size: 12px; font-weight: 700;
+            font-size: 9px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -94,17 +107,11 @@
         h1, h2, h3, h4 { text-wrap: balance; }
         p { text-wrap: pretty; }
 
-        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: #1a1a1a; }
+        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
         .header-link:hover { color: #E2C0B9; }
         #mobile-nav { display: none; flex-direction: column; }
         #mobile-nav.active { display: flex; }
     </style>
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/form-guard.js" defer></script>
-    <script src="/a11y.js" defer></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
 </head>
 <body class="antialiased">
 
@@ -147,31 +154,29 @@
 
 <main id="main-content">
 
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <!-- 01 · HERO -->
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section class="relative bg-black" style="min-height:72vh; display:flex; flex-direction:column; justify-content:center;">
-    <img width="1920" height="1080" src="images/Hero_Home-1920.webp" srcset="images/Hero_Home-640.webp 640w, images/Hero_Home-1080.webp 1080w, images/Hero_Home-1920.webp 1920w" sizes="100vw" fetchpriority="high" decoding="async" alt="Tiara working on her laptop on the sofa" class="absolute inset-0 w-full h-full object-cover opacity-60">
+    <img src="images/Hero_Home.jpg" alt="Strategic workspace" class="absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0" style="background:linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);"></div>
 
     <div class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center pt-16">
-        <span class="pill pill-dark mb-8 inline-block" style="padding:9px 20px;border-radius:100px;background:rgba(226,192,185,0.12);border:1px solid rgba(226,192,185,0.28);">Business Operations + Intentional Living</span>
+        <span class="pill pill-dark mb-8 inline-block">Business Operations + Intentional Living</span>
         <h1 class="playfair text-5xl md:text-7xl lg:text-8xl text-white leading-[1.05] mb-6">
             Where strategy meets <span style="color:#E2C0B9;">intention.</span>
         </h1>
-        <p class="text-sm md:text-base text-white/60 leading-relaxed max-w-md mx-auto font-normal mb-10">
+        <p class="text-sm md:text-base text-white/60 leading-relaxed max-w-md mx-auto font-light mb-10">
             Planners, templates, and done-for-you systems, all built from one idea: structure has to fit how you function.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="services.html" class="btn-press inline-block bg-[#E2C0B9] text-black px-10 py-4 text-[12px] uppercase tracking-[0.4em] font-bold hover:bg-white transition-all duration-300" style="border-radius:8px;">Work With Me</a>
-            <a href="shop.html" class="btn-press inline-block border border-white/35 text-white px-10 py-4 text-[12px] uppercase tracking-[0.4em] font-bold hover:bg-white/10 transition-all duration-300" style="border-radius:8px;">Shop the Collection</a>
+            <a class='btn-press inline-block bg-[#E2C0B9] text-black px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white transition-all duration-300' href='/services' style='border-radius:8px;'>Work With Me</a>
+            <a class='btn-press inline-block border border-white/35 text-white px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white/10 transition-all duration-300' href='/shop' style='border-radius:8px;'>Shop the Collection</a>
         </div>
     </div>
 
 </section>
 
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
-<!-- 05 · WORKBOOKS   The self-guided path -->
 <!-- Spacer to clear overlapping cards   dark so no cream gap shows under the hero -->
 <div style="background:#1a1a1a;">
     <div class="marquee-wrapper marquee-dark" aria-hidden="true">
@@ -201,13 +206,15 @@
 
 
 <!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
+<!-- 05 · WORKBOOKS   The self-guided path -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section class="bg-[#FAF7F2] pt-24 pb-16 px-6">
     <div class="max-w-5xl mx-auto space-y-12">
 
         <div class="text-center space-y-5 reveal">
-            <span class="pill pill-blush">Business Workbooks</span>
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Three workbooks that take a business from its name to its systems.</h2>
-            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-normal leading-relaxed">Write in them one at a time, on your own schedule, or get all three in the bundle below.</p>
+            <span class="pill pill-blush">The Self-Guided Path</span>
+            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Do it yourself. With the right tools.</h2>
+            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Three workbooks that walk you through brand clarity, business build, and operations setup, at your own pace, without hiring anyone.</p>
         </div>
 
         <!-- Bundle CTA -->
@@ -215,12 +222,12 @@
             <div class="card-static p-8 md:p-10">
                 <div class="grid md:grid-cols-[4fr_3fr] gap-10 items-center">
                     <div class="space-y-4">
-                        <span class="pill pill-blush pill-boxed">The Bundle</span>
-                        <h3 class="lora-italic text-2xl md:text-3xl text-[#1a1a1a] leading-[1.2]">All three workbooks, $42 instead of $57.</h3>
-                        <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Idea to Income, Open For Business and Built to Run together, plus a Start Here guide and the Diagnostic, in the order a business gets built.</p>
-                        <a href="shop/the-intentional-business-build.html" class="btn-press inline-block bg-black text-white px-8 py-3 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Get the Bundle</a>
+                        <span class="pill pill-blush">The Bundle</span>
+                        <h3 class="lora-italic text-2xl md:text-3xl text-[#1a1a1a] leading-[1.2]">All three workbooks, one complete system.</h3>
+                        <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Everything you need to build your brand, launch your business, and set up your operations, all in one place, at your own pace, without hiring anyone to do it for you.</p>
+                        <a class='btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300' href='/shop' style='border-radius:8px;'>Get the Bundle</a>
                     </div>
-                    <div>
+                    <div class="hidden md:block">
                         <div style="overflow:hidden; aspect-ratio:16/9; border-radius:10px; box-shadow:0 12px 36px -8px rgba(0,0,0,0.18);">
                             <img width="1200" height="675" loading="lazy" src="images/shop/business-build-bundle-wide.webp" alt="The Intentional Business Build" style="width:100%; height:100%; object-fit:cover; display:block;">
                         </div>
@@ -238,10 +245,10 @@
                 </div>
                 <div class="flex flex-col flex-1 gap-2">
                     <p class="lora-italic text-base text-[#1a1a1a]">Idea to Income</p>
-                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-normal flex-1">Name who the business is for and what it promises before you spend time on anything else.</p>
+                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-light flex-1">Map your idea, name your audience, and build the brand foundation before you spend time on anything else.</p>
                     <div class="flex items-center justify-between gap-3 mt-1">
                         <span class="lora-italic text-base text-[#1a1a1a]">$19</span>
-                        <a href="https://intentionaltea.gumroad.com/l/ftobds" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
+                        <a href="https://intentionaltea.gumroad.com/l/ftobds" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[9px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
                     </div>
                 </div>
             </div>
@@ -252,10 +259,10 @@
                 </div>
                 <div class="flex flex-col flex-1 gap-2">
                     <p class="lora-italic text-base text-[#1a1a1a]">Open For Business</p>
-                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-normal flex-1">Set your offer and a price you can defend, then plan how your first customers find you.</p>
+                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-light flex-1">Set up your offers, pricing, and client acquisition so you have something ready to sell from day one.</p>
                     <div class="flex items-center justify-between gap-3 mt-1">
                         <span class="lora-italic text-base text-[#1a1a1a]">$19</span>
-                        <a href="https://intentionaltea.gumroad.com/l/ojxxr" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
+                        <a href="https://intentionaltea.gumroad.com/l/ojxxr" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[9px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
                     </div>
                 </div>
             </div>
@@ -266,10 +273,10 @@
                 </div>
                 <div class="flex flex-col flex-1 gap-2">
                     <p class="lora-italic text-base text-[#1a1a1a]">Built to Run</p>
-                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-normal flex-1">Get every process out of your head and into SOPs and automations, so the business runs without you holding it together.</p>
+                    <p class="text-xs text-[#2D2826]/65 leading-relaxed font-light flex-1">Build the backend: systems, workflows, and automations so the business runs without you holding it together manually.</p>
                     <div class="flex items-center justify-between gap-3 mt-1">
                         <span class="lora-italic text-base text-[#1a1a1a]">$19</span>
-                        <a href="https://intentionaltea.gumroad.com/l/drcbjz" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[12px] uppercase tracking-[0.24em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
+                        <a href="https://intentionaltea.gumroad.com/l/drcbjz" class="gumroad-scroll btn-press inline-block bg-black text-white px-6 py-2.5 text-[9px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:6px;">Get It</a>
                     </div>
                 </div>
             </div>
@@ -279,25 +286,24 @@
     </div>
 </section>
 
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <!-- 06 · SERVICES   teaser -->
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section class="bg-white py-24 px-6">
     <div class="max-w-5xl mx-auto space-y-10 reveal">
 
         <div class="text-center space-y-5">
-            <span class="pill pill-blush">Business Operations</span>
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">I'll build it with you, from the first plan to the handoff.</h2>
-            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-normal leading-relaxed">An audit, a Notion hub or the full business build, scoped to what your business needs.</p>
+            <span class="pill pill-blush">Prefer Done-For-You?</span>
+            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Have it built for you, from strategy to handoff.</h2>
+            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Website, systems, and automations scoped to what your business needs.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-5 items-stretch">
 
-            <a href="services.html#audit" class="group card flex flex-col reveal d1" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
+            <a class='group card flex flex-col reveal d1' href='/services#audit' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="1080" height="720" loading="lazy" src="images/suite/audit-band.webp" alt="A tan folder resting on a linen seat" class="w-full h-full object-cover" style="opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
-
+                    <img width="1080" height="720" loading="lazy" src="images/suite/audit-band.webp" alt="A tan folder resting on a linen seat" class="w-full h-full object-cover" style="opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
                     <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 34 34" fill="none" class="flex-shrink-0">
@@ -307,24 +313,23 @@
                       <line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
                     </svg><span>Start Here</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Business Audit</h3>
-                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">One recorded call through your business, then a written audit you keep, with what to change first at the top.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">One recorded call through your business, then a written audit you keep, with what to change first at the top.</p>
                     <ul class="mt-1 space-y-1.5">
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>One recorded call</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>A written audit 5 to 7 days after the call</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Fee credits toward a Full Business Build</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>One recorded call</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>A written audit 5 to 7 days after the call</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Fee credits toward a Full Business Build</li>
                         </ul>
                     <div class="flex items-center gap-2 mt-auto pt-2">
-                        <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
                         <svg class="arrow-hidden w-3 h-3 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </div>
                 </div>
             </a>
 
-            <a href="services.html#operations" class="group card flex flex-col reveal d2" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
+            <a class='group card flex flex-col reveal d2' href='/services#operations' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="1080" height="720" loading="lazy" src="images/suite/hub-band.webp" alt="A desk with dried stems in a dark vase, an open journal and a laptop" class="w-full h-full object-cover" style="opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
-
+                    <img width="1080" height="720" loading="lazy" src="images/suite/hub-band.webp" alt="A desk with dried stems in a dark vase, an open journal and a laptop" class="w-full h-full object-cover" style="opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
                     <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 34 34" fill="none" class="flex-shrink-0">
@@ -333,24 +338,23 @@
                       <circle cx="29" cy="17" r="3" fill="#C99B92"/>
                     </svg><span>Systems</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Custom Operations &amp; Systems Hub</h3>
-                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">A Notion hub built around how your business runs, with a recorded walkthrough so it becomes where you work.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">A Notion hub built around how your business runs, with a recorded walkthrough so it becomes where you work.</p>
                     <ul class="mt-1 space-y-1.5">
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Intake + one planning call</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Custom Notion hub: clients, content, money, projects</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Recorded walkthrough + 30-day check-in</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Intake + one planning call</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Custom Notion hub: clients, content, money, projects</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Recorded walkthrough + 30-day check-in</li>
                         </ul>
                     <div class="flex items-center gap-2 mt-auto pt-2">
-                        <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
                         <svg class="arrow-hidden w-3 h-3 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </div>
                 </div>
             </a>
 
-            <a href="services.html#foundation" class="group card flex flex-col reveal d3" style="border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;" onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 24px 48px -8px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow=''">
+            <a class='group card flex flex-col reveal d3' href='/services#foundation' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:14px; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:14px 14px 0 0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
-                    <img width="1080" height="720" loading="lazy" src="images/suite/build-band.webp" alt="Clay vases of different sizes grouped on a stone floor" class="w-full h-full object-cover" style="object-position:center 32%; opacity:0.62; filter:saturate(0.88); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.58) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.76) 100%);"></div>
-
+                    <img width="1080" height="720" loading="lazy" src="images/suite/build-band.webp" alt="Clay vases of different sizes grouped on a stone floor" class="w-full h-full object-cover" style="object-position:center 32%; opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
                 </div>
                 <div class="p-7 flex flex-col flex-1 gap-3">
                     <p class="label-text flex items-center gap-2" style="color:#9B4F4A;"><svg width="22" height="22" viewBox="0 0 40 34" fill="none" class="flex-shrink-0">
@@ -361,14 +365,14 @@
                       <circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/>
                     </svg><span>The Full Build</span></p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">Full Business Build</h3>
-                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Done-with-you business setup, from the plan and your offers to the Notion hub that runs it.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">Done-with-you business setup, start to finish: clarity, offers, positioning, and the hub that runs it.</p>
                     <ul class="mt-1 space-y-1.5">
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Everything in the Hub</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Done-with-you brand and offer build</li>
-                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-normal"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Website available as an add-on</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Everything in the Hub</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Done-with-you brand and offer build</li>
+                            <li class="flex items-start gap-2 text-sm text-[#2D2826]/65 font-light"><span class="text-[#9B4F4A] mt-0.5 flex-shrink-0">&#183;</span>Website available as an add-on</li>
                         </ul>
                     <div class="flex items-center gap-2 mt-auto pt-2">
-                        <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Request a Quote</span>
                         <svg class="arrow-hidden w-3 h-3 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </div>
                 </div>
@@ -377,54 +381,54 @@
         </div>
 
         <div class="text-center pt-2 reveal">
-            <a href="services.html" class="text-[12px] uppercase tracking-[0.24em] font-bold border-b border-black/25 pb-0.5 hover:text-[#9B4F4A] hover:border-[#C99B92] transition-colors">See all services &rarr;</a>
+            <a class='text-[10px] uppercase tracking-[0.3em] font-bold border-b border-black/25 pb-0.5 hover:text-[#9B4F4A] hover:border-[#C99B92] transition-colors' href='/services'>See all services &rarr;</a>
         </div>
 
     </div>
 </section>
 
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <!-- 07 · LIFE PRODUCTS -->
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section class="bg-[#FAF7F2] py-16 px-6">
     <div class="max-w-5xl mx-auto space-y-12">
         <div class="text-center space-y-5 reveal">
-            <span class="pill pill-blush">For Your Life</span>
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Reset your routines around how you're wired.</h2>
-            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-normal leading-relaxed">Two products for the personal side: the twelve-module Life Reset and a natal chart and Human Design report.</p>
+            <span class="pill pill-blush">Beyond the Business</span>
+            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Reset the life your business lives inside of.</h2>
+            <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Building a business without building the life alongside it means moving faster in the wrong direction.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-            <a href="shop/the-intentional-life-reset.html" class="group card flex flex-col reveal d1">
+            <a class='group card flex flex-col reveal d1' href='/shop'>
                 <div class="overflow-hidden" style="border-radius:var(--radius) var(--radius) 0 0; aspect-ratio:16/9;">
                     <img width="1200" height="675" loading="lazy" src="images/shop/life-reset-wide.webp" alt="The Intentional Life Reset" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                 </div>
                 <div class="p-7 space-y-3">
-                    <p class="label-text text-[#9B4F4A]">Twelve Modules</p>
+                    <p class="label-text text-[#9B4F4A]">Deep Dive</p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">The Intentional Life Reset</h3>
-                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Twelve self-paced modules for auditing your habits and routines and rebuilding them around the business and life you run now.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">A complete reset of habits, routines, and nervous system, built for the business owner ready to stop running on empty and start building with intention.</p>
                     <div class="flex items-center justify-between pt-1">
                         <span class="lora-italic text-lg text-[#1a1a1a]">$35</span>
                         <div class="flex items-center gap-2">
-                            <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">See the Life Reset</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Get Access</span>
                             <svg class="arrow-hidden w-3 h-3 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
                     </div>
                 </div>
             </a>
 
-            <a href="shop/the-intentional-astrology-report.html" class="group card flex flex-col reveal d2">
+            <a class='group card flex flex-col reveal d2' href='/shop'>
                 <div class="overflow-hidden" style="border-radius:var(--radius) var(--radius) 0 0; aspect-ratio:16/9;">
                     <img width="1200" height="675" loading="lazy" src="images/shop/astrology-report-wide.webp" alt="The Intentional Astrology Report" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                 </div>
                 <div class="p-7 space-y-3">
                     <p class="label-text text-[#9B4F4A]">Personalized Report</p>
                     <h3 class="lora-italic text-xl text-[#1a1a1a]">The Intentional Astrology Report</h3>
-                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Your natal chart and Human Design brought together, with a business lens on where your strengths sit and what kind of work fits you.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-light leading-relaxed">A personalized report with a business lens: understand how you're wired, where your natural strengths are, and how to build work that fits how you're built.</p>
                     <div class="flex items-center justify-between pt-1">
                         <span class="lora-italic text-lg text-[#1a1a1a]">$65</span>
                         <div class="flex items-center gap-2">
-                            <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">See the Report</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#9B4F4A]">Learn More</span>
                             <svg class="arrow-hidden w-3 h-3 text-[#9B4F4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </div>
                     </div>
@@ -434,26 +438,26 @@
     </div>
 </section>
 
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <!-- 07 · NEWSLETTER -->
-<!-- ====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â====Â -->
+<!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section style="background:#1a1a1a;">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2">
             <div class="p-10 md:p-14 flex flex-col justify-center gap-4">
                 <div class="w-12 h-12 border border-[#C99B92]/35 flex items-center justify-center flex-shrink-0" style="border-radius:10px;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </div>
                 <h2 class="lora text-3xl md:text-4xl text-white leading-[1.25]">Get 20% off any single product.</h2>
-                <p class="text-sm text-white/60 font-normal leading-relaxed">I'll email you when something new is in the shop or free on the site.</p>
+                <p class="text-sm text-white/60 font-light leading-relaxed">New products, updates, and resources. Straight to your inbox.</p>
             </div>
             <div class="p-10 md:p-14 flex flex-col justify-center space-y-3">
                 <form data-guard onsubmit="handleNewsletterSubmit(event)" class="space-y-3">
                     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <label for="newsletter-email" class="sr-only">Your email address</label>
-                <input id="newsletter-email" name="EMAIL" type="email" placeholder="YOUR EMAIL ADDRESS" required aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/15 py-3 px-5 text-[12px] text-white outline-none uppercase tracking-widest placeholder:text-white/70 focus:border-[#C99B92] transition-colors" style="border-radius:8px;">
-                <button type="submit" class="btn-press w-full py-4 text-[12px] uppercase tracking-[0.26em] font-bold text-[#1A1A1A]" style="background:#C99B92; border-radius:8px;">Join the List</button>
-                <p class="text-xs leading-relaxed text-center" style="color:rgba(255,255,255,0.72);">I'll email you when something new is in the shop or free on the site, a couple of times a month. Unsubscribe any time. <a href="/privacy.html" class="underline" style="color:#E2C0B9;">Privacy</a></p>
+                <input id="newsletter-email" name="EMAIL" type="email" placeholder="YOUR EMAIL ADDRESS" required aria-label="Email address for newsletter signup" class="w-full bg-transparent border border-white/15 py-3 px-5 text-[10px] text-white outline-none uppercase tracking-widest placeholder:text-white/20 focus:border-[#C99B92] transition-colors" style="border-radius:8px;">
+                <button type="submit" class="btn-press w-full py-4 text-[10px] uppercase tracking-[0.35em] font-bold text-[#1A1A1A]" style="background:#C99B92; border-radius:8px;">Join the List</button>
+                <p class="text-[9px] uppercase tracking-[0.2em] text-white/60 font-bold text-center">No spam. Unsubscribe anytime. <a href="/privacy.html" class="underline" style="color:#E2C0B9;">Privacy</a></p>
                 </form>
             </div>
         </div>
@@ -465,23 +469,25 @@
 <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
         <div class="flex items-center justify-center md:justify-start gap-5">
-            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         </div>
         <div>
-            <img src="images/logo/footer-seal.png" width="224" height="224" alt="The Intentional Tea" style="width:96px;height:96px;display:block;margin:0 auto 6px;">
-            <p class="text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a] mt-1">&copy; 2026 The Intentional Tea</p>
+            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
         </div>
-        <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]">
-            <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
-            <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
-            <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>
-            <a href="/disclaimer.html" class="hover:text-black transition-colors">Disclaimer</a>
-            <a href="/accessibility.html" class="hover:text-black transition-colors">Accessibility</a>
+        <div class="flex justify-center md:justify-end gap-4 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
+            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
+            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
+            <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
+            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
         </div>
     </div>
 </footer>
+
+
 
 <script>
     function showFormError(anchor, msg) {
@@ -509,7 +515,7 @@
             const res = await fetch('/.netlify/functions/subscribe', {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({ email, website: (form.querySelector('[name=website]') || {}).value || '', _t: await window.titGuard.token() })
+                body: JSON.stringify({ email: email, website: (document.querySelector('form [name=website]') || {}).value || '', _t: await window.titGuard.token() })
             });
             if (!res.ok) throw new Error('status ' + res.status);
             window.location.href = 'thank-you-newsletter.html';
@@ -529,6 +535,45 @@
         });
     }, { threshold: 0.18 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const policyContent = {
+        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
+        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">All sales are final. Digital products cannot be returned once delivered, and service payments — calls, deposits, milestones and balances — are non-refundable.</p>`,
+        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`,
+        disclaimer: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Disclaimers</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;margin-bottom:1rem;"><strong>Affiliate:</strong> Some links on this site (specifically the Favorites page) are affiliate links, meaning I may earn a small commission at no extra cost to you.</p><p style="font-size:0.875rem;line-height:1.75;color:#666;"><strong>Results:</strong> The frameworks provided are based on my experience in Instructional Design and professional systems. Results in personal development and productivity vary based on individual circumstances and application.</p>`
+    };
+
+    let _policyTrigger = null;
+    function _policyKeydown(e) {
+        if (e.key === 'Escape') { closePolicyModal(); return; }
+        if (e.key === 'Tab') {
+            const modal = document.getElementById('policy-modal');
+            const focusable = Array.from(modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(el => !el.disabled);
+            if (!focusable.length) return;
+            const first = focusable[0]; const last = focusable[focusable.length - 1];
+            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
+        }
+    }
+    function openPolicyModal(type) {
+        _policyTrigger = document.activeElement;
+        const modal = document.getElementById('policy-modal');
+        document.getElementById('policy-modal-content').innerHTML = policyContent[type];
+        modal.style.display = 'flex';
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', _policyKeydown);
+        const closeBtn = document.getElementById('policy-modal-close');
+        if (closeBtn) closeBtn.focus();
+    }
+    function closePolicyModal() {
+        const modal = document.getElementById('policy-modal');
+        modal.style.display = 'none';
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        document.removeEventListener('keydown', _policyKeydown);
+        if (_policyTrigger) { _policyTrigger.focus(); _policyTrigger = null; }
+    }
 </script>
 <script src="/events.js" defer></script>
 </body>

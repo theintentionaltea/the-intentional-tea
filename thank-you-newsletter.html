@@ -11,7 +11,14 @@
     <link rel="stylesheet" href="/fonts/fonts.css">
     <link rel="stylesheet" href="/tailwind.css">
     <link rel="stylesheet" href="style.css">
-    <style>
+    
+    <script>window.TIT_PIN_EVENTS = ['signup'];</script>
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
+    <script src="/a11y.js" defer></script>
+
+<style>
+        /* fonts: /fonts/fonts.css (self-hosted) */
 
         :root {
             --cream: #FAF7F2;
@@ -27,11 +34,11 @@
         * { box-sizing: border-box; }
         body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; margin: 0; }
         .lora { font-family: 'Lora', serif; }
-        .lora-italic { font-family: 'Lora', serif; font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
-        .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
-        .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.26em; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; }
+        .playfair { font-family: 'Playfair Display', serif; font-style: italic; }
+        .label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35em; }
 
-        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; font-weight: 700; color: #1a1a1a; }
+        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
         .header-link:hover { color: #E2C0B9; }
         #mobile-nav { display: none; flex-direction: column; }
         #mobile-nav.active { display: flex; }
@@ -83,10 +90,6 @@
             transform: translateY(-2px);
         }
     </style>
-    <script>window.TIT_PIN_EVENTS = ['signup'];</script>
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/a11y.js" defer></script>
 </head>
 <body class="antialiased">
 <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
@@ -139,10 +142,9 @@
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
 
-            <p class="label" style="color: #E2C0B9; margin-bottom:14px;">You're on the list</p>
-            <figure style="margin:0 auto 28px; width:180px; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#EDE8E3; box-shadow:0 20px 44px -18px rgba(0,0,0,.7);"><img src="images/suite/thanks-newsletter.webp" width="800" height="1000" alt="A mug beside an open notebook and a pen in soft light" style="width:100%; height:100%; object-fit:cover; display:block;"></figure>
+            <p class="label" style="color: #9B4F4A; margin-bottom:14px;">You're on the list</p>
             <h1 class="lora-italic" style="font-size:52px; color:white; line-height:1.1; margin:0 0 16px;">Welcome in.</h1>
-            <p style="font-size:14px; color:rgba(255,255,255,0.72); font-weight:400; line-height:1.7; max-width:380px; margin:0 auto;">You'll hear from me when something new is in the shop or free on the site. Check your inbox for your welcome email.</p>
+            <p style="font-size:14px; color:rgba(255,255,255,0.45); font-weight:300; line-height:1.7; max-width:380px; margin:0 auto;">You'll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
         </div>
     </section>
 
@@ -151,17 +153,17 @@
         <div style="max-width:420px; margin:0 auto;">
             <div class="coupon-card">
                 <div class="coupon-top">
-                    <p class="label" style="color: #E2C0B9; margin-bottom:8px;">Your 20% Off Code</p>
-                    <p style="font-size:12px; color:rgba(255,255,255,0.72); font-weight:400; letter-spacing:0.05em;">Use it at checkout on any single product (bundles are already discounted). It doesn't expire.</p>
+                    <p class="label" style="color: #9B4F4A; margin-bottom:8px;">Your 20% Off Code</p>
+                    <p style="font-size:11px; color:rgba(255,255,255,0.4); font-weight:300; letter-spacing:0.05em;">Use it at checkout on any single product (bundles are already discounted). It doesn't expire.</p>
                 </div>
                 <div style="padding:28px 32px 0;">
                     <div class="coupon-code">
                         <p class="lora" style="font-size:20px; letter-spacing:0.12em; color:#1a1a1a; user-select:all; margin:0 0 6px; word-break:keep-all; white-space:nowrap;">INTENTIONAL20</p>
-                        <p class="label" style="color: #9B4F4A; font-size:12px;">Copy &amp; use at checkout</p>
+                        <p class="label" style="color: #9B4F4A; font-size:8px;">Copy &amp; use at checkout</p>
                     </div>
                 </div>
                 <div style="padding:0 32px 28px;">
-                    <a href="shop.html" class="btn-press" style="display:block; background:#1a1a1a; color:white; text-align:center; padding:16px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.26em; border-radius:8px; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='#C99B92'" onmouseout="this.style.background='#1a1a1a'">Shop the Collection</a>
+                    <a class='btn-press' href='/shop' onmouseout='this.style.background=\'#1a1a1a\'' onmouseover='this.style.background=\'#C99B92\'' style='display:block; background:#1a1a1a; color:white; text-align:center; padding:16px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.35em; border-radius:8px; text-decoration:none; transition:background 0.2s;'>Shop the Collection</a>
                 </div>
             </div>
         </div>
@@ -174,27 +176,27 @@
                 <p class="label" style="color: #9B4F4A;">While you're here</p>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                <a href="shop.html" class="next-card">
+                <a class='next-card' href='/shop'>
                     <div style="width:40px; height:40px; border:1px solid rgba(201,155,146,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     </div>
                     <div>
-                        <p class="label" style="color:rgba(26,26,26,0.7); font-size:12px; margin-bottom:4px;">Explore</p>
+                        <p class="label" style="color:rgba(26,26,26,0.4); font-size:8px; margin-bottom:4px;">Explore</p>
                         <p class="lora" style="font-size:14px; color:#1a1a1a; margin:0 0 6px; line-height:1.35;">Shop the Collection</p>
-                        <p style="font-size:12px; color:rgba(45,40,38,0.72); font-weight:400; line-height:1.5; margin:0;">Planners, workbooks and sticker books.</p>
+                        <p style="font-size:11px; color:rgba(45,40,38,0.5); font-weight:300; line-height:1.5; margin:0;">Planners, sticker packs, and digital tools.</p>
                     </div>
-                    <span class="label" style="color: #9B4F4A; font-size:12px; margin-top:auto;">Browse &#x2192;</span>
+                    <span class="label" style="color: #9B4F4A; font-size:8px; margin-top:auto;">Browse &#x2192;</span>
                 </a>
-                <a href="resources.html" class="next-card">
+                <a class='next-card' href='/resources'>
                     <div style="width:40px; height:40px; border:1px solid rgba(201,155,146,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </div>
                     <div>
-                        <p class="label" style="color:rgba(26,26,26,0.7); font-size:12px; margin-bottom:4px;">Download</p>
+                        <p class="label" style="color:rgba(26,26,26,0.4); font-size:8px; margin-bottom:4px;">Download</p>
                         <p class="lora" style="font-size:14px; color:#1a1a1a; margin:0 0 6px; line-height:1.35;">Grab Your Free Resources</p>
-                        <p style="font-size:12px; color:rgba(45,40,38,0.72); font-weight:400; line-height:1.5; margin:0;">Your sticker book and Starter Kit are waiting here.</p>
+                        <p style="font-size:11px; color:rgba(45,40,38,0.5); font-weight:300; line-height:1.5; margin:0;">Your sticker pack and starter kit are waiting here.</p>
                     </div>
-                    <span class="label" style="color: #9B4F4A; font-size:12px; margin-top:auto;">Go &#x2192;</span>
+                    <span class="label" style="color: #9B4F4A; font-size:8px; margin-top:auto;">Go &#x2192;</span>
                 </a>
             </div>
         </div>
@@ -205,23 +207,48 @@
 <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
         <div class="flex items-center justify-center md:justify-start gap-5">
-            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a] hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         </div>
         <div>
-            <img src="images/logo/footer-seal.png" width="224" height="224" alt="The Intentional Tea" style="width:96px;height:96px;display:block;margin:0 auto 6px;">
-            <p class="text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a] mt-1">&copy; 2026 The Intentional Tea</p>
+            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/65">The Intentional Tea</p>
+            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
         </div>
-        <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[12px] uppercase tracking-[0.2em] text-[#1a1a1a]">
-            <a href="/terms.html" class="hover:text-black transition-colors">Terms</a>
-            <a href="/privacy.html" class="hover:text-black transition-colors">Privacy</a>
-            <a href="/refunds.html" class="hover:text-black transition-colors">Refunds</a>
-            <a href="/disclaimer.html" class="hover:text-black transition-colors">Disclaimer</a>
-            <a href="/accessibility.html" class="hover:text-black transition-colors">Accessibility</a>
+        <div class="flex justify-center md:justify-end gap-4 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
+            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
+            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
         </div>
     </div>
 </footer>
+
+
+
+<script>
+    const policyContent = {
+        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
+        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>`,
+        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`,
+    };
+
+    function openPolicyModal(type) {
+        const modal = document.getElementById('policy-modal');
+        document.getElementById('policy-modal-content').innerHTML = policyContent[type];
+        modal.style.display = 'flex';
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicyModal() {
+        const modal = document.getElementById('policy-modal');
+        modal.style.display = 'none';
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePolicyModal(); });
+</script>
 
 <script src="/events.js" defer></script>
 </body>
