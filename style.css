@@ -177,11 +177,8 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 /* ===== Since the live site: approved changes only (baseline reset 20 Nov ~6:30pm, MISTAKES -67) ===== */
 /* the ticker stays exactly as live: no pause button (her 20 Nov ~6:17pm call) */
 .marquee-pause { display: none !important; }
-/* reading text at 400 and no faint grey text (her 23 May call; her 19 Nov "the text is fuzzy" call) */
-.font-light { font-weight: 400; }
-.text-\[\#2D2826\]\/65, .text-\[\#2D2826\]\/75, .text-\[\#2D2826\]\/80 { color: #2D2826 !important; }
-/* header logo: the LABEL lockup she asked to see on the headers (20 Nov ~2:15pm); never under 260 px wide */
-.tit-logo{width:260px;height:auto;max-width:none;display:block}@media (min-width:768px){.tit-logo{width:280px}}@media (min-width:1280px){.tit-logo{width:300px}}
+/* subheadings only: the readable upright Lora she approved; live sizes and line breaks (her 20 Nov ~6:40pm call) */
+h2:not(.playfair), h3:not(.playfair) { font-style: normal !important; letter-spacing: 0 !important; }
 /* product pages: the products team website set (her 19 Nov ~9:10pm call) */
 
 /* M3 + D6: product pages. Phones see the name, price and button before the description; real inside pages below */
