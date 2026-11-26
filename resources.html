@@ -89,13 +89,12 @@
 
         .resource-img {
             min-height: 260px;
-            background: #F5F1EC;
+            background: #D8CFC6; /* the shop covers' own ground, so the full cover sits on a matching field at every column height */
             display: flex; align-items: center; justify-content: center;
             overflow: hidden; position: relative;
         }
         .resource-img img {
             width: 100%; height: 100%; object-fit: contain;
-            padding: 2rem;
             transition: transform 0.7s ease;
         }
         .resource-card:hover .resource-img img { transform: scale(1.04); }
