@@ -62,7 +62,10 @@ async function allClients(call) {
   return out;
 }
 
-exports.handler = async () => {
+exports.handler = async (event) => {
+  // Only Netlify's scheduler may run this: its request body carries next_run. A plain visit to the function URL
+  // must not send reminders early or read back client addresses (security review 28 Nov 2026).
+  if (!(event && typeof event.body === 'string' && /next_run/.test(event.body))) return { statusCode: 404, body: '' };
   const key = process.env.BREVO_API_KEY;
   if (!key) return { statusCode: 500, body: JSON.stringify({ error: 'BREVO_API_KEY not set' }) };
   const call = api(key);
@@ -128,7 +131,8 @@ exports.handler = async () => {
 
   const summary = { date: today, scanned: contacts.length, sent, failed, skipped: skipped.length };
   console.log('scheduled-reminders', JSON.stringify(summary));
-  return { statusCode: failed.length ? 207 : 200, body: JSON.stringify(summary) };
+  // Counts only in the response; the per-client detail stays in the function log.
+  return { statusCode: failed.length ? 207 : 200, body: JSON.stringify({ date: today, scanned: contacts.length, sent: sent.length, failed: failed.length, skipped: skipped.length }) };
 };
 
 // Once a day at 14:00 UTC — 9am in Austin on standard time, 10am on daylight time. Early enough that

@@ -353,6 +353,12 @@ await test('Brevo refuses the contact -> 502, no Brevo text in the response', as
 // ====================================================================================================
 currentGroup = 'scheduled-reminders';
 const reminders = fn('scheduled-reminders');
+const SCHED = { body: JSON.stringify({ next_run: new Date().toISOString() }) }; // what Netlify's scheduler sends
+await test('a plain visit to the function URL -> 404, nothing read or sent', async () => {
+  responder = () => null;
+  const r = await reminders({ httpMethod: 'GET', body: null });
+  expect(r.statusCode === 404 && calls.length === 0 && sent().length === 0, 'status ' + r.statusCode + ' calls ' + calls.length);
+});
 const day = (n) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const fixture = [
   { email: 'tomorrow@example.com', attributes: { FIRSTNAME: 'T', CALL_AT: day(1), CALL_DATE: 'Thursday' } },
@@ -364,7 +370,7 @@ const fixture = [
 ];
 await test('daily run: reminder (20), two-week follow-up (22), 30-day check-in (29), each marked; skips done, blocked and bad dates', async () => {
   responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: fixture } } : null);
-  const r = await reminders({});
+  const r = await reminders(SCHED);
   expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
   const byTo = Object.fromEntries(sent().map((s) => [s.body.to[0].email, s.body.templateId]));
   expect(byTo['tomorrow@example.com'] === 20 && byTo['report@example.com'] === 22 && byTo['checkin@example.com'] === 29, 'templates ' + JSON.stringify(byTo));
@@ -379,7 +385,7 @@ await test('a failed send is reported (207) and not marked; the rest still go', 
     if (c.url.endsWith('/smtp/email') && c.body.to[0].email === 'report@example.com') return { status: 400, body: { message: 'bad' } };
     return null;
   };
-  const r = await reminders({});
+  const r = await reminders(SCHED);
   expect(r.statusCode === 207, 'status ' + r.statusCode);
   const puts = calls.filter((c) => c.method === 'PUT');
   expect(puts.length === 2 && !puts.some((p) => p.url.includes('report%40example.com')), 'failed one must not be marked');
@@ -387,13 +393,13 @@ await test('a failed send is reported (207) and not marked; the rest still go', 
 await test('pages past 100 contacts', async () => {
   const many = Array.from({ length: 100 }, (_, i) => ({ email: `c${i}@example.com`, attributes: {} }));
   responder = (c) => (/offset=0$/.test(c.url) ? { status: 200, body: { contacts: many } } : /offset=100$/.test(c.url) ? { status: 200, body: { contacts: fixture.slice(0, 1) } } : null);
-  const r = await reminders({});
+  const r = await reminders(SCHED);
   expect(r.statusCode === 200 && calls.some((c) => /offset=100$/.test(c.url)) && body(r).scanned === 101, 'scanned ' + body(r).scanned);
 });
 await test('a retry the same day sends nothing twice', async () => {
   const marked = fixture.map((c) => ({ ...c, attributes: { ...c.attributes, REMINDED_AT: day(0), FOLLOWED_UP_AT: day(0), CHECKED_IN_AT: day(0) } }));
   responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: marked } } : null);
-  await reminders({}); expect(sent().length === 0, 'sent ' + sent().length);
+  await reminders(SCHED); expect(sent().length === 0, 'sent ' + sent().length);
 });
 
 // ---- report ------------------------------------------------------------------------------------------

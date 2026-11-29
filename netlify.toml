@@ -20,12 +20,12 @@
 
 [[redirects]]
   from = "/connect"
-  to = "/social.html"
+  to = "/link-in-bio"
   status = 301
 
 [[redirects]]
   from = "/links"
-  to = "/social.html"
+  to = "/link-in-bio"
   status = 301
 
 [[redirects]]
@@ -39,19 +39,8 @@
   status = 301
 
 # The Business Clarity Call is no longer offered (her 14 Nov 2026 call: "we don't need the clarity call anymore").
-# Its quote and onboarding pages stay in the repo for the record; anyone with an old link lands on services,
-# where Find Your Fit is the start-here step. force = true because the files still exist.
-[[redirects]]
-  from = "/onboarding/clarity"
-  to = "/services#find-your-fit"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/onboarding/clarity/*"
-  to = "/services#find-your-fit"
-  status = 301
-  force = true
+# 28 Nov 2026: /quote/clarity and /onboarding/clarity now hold the Business Audit quote and onboarding forms
+# (data-service="audit"), so neither path is redirected any more (a forced rule hid the Audit onboarding form).
 
 # No blog on the site (her 17 Nov call: long form is Substack). Old blog addresses go to the home page.
 [[redirects]]
@@ -75,6 +64,7 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), usb=()"
 
 # No product pages on the site (her 20 Nov ~7:20pm call): each old product page address opens its Gumroad checkout,
 # the same link the shop card uses, so pins and saved links keep working.
