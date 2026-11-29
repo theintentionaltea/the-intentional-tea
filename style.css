@@ -47,8 +47,8 @@ a[class*="gumroad-scroll"][class*="bg-"] { border-radius: 4px; }
 div.shadow-2xl { border-radius: 8px; }
 
 /* Mobile nav smooth slide-open — overrides per-page display:none */
-#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: max-height 0.35s ease, opacity 0.25s ease; padding-top: 0 !important; padding-bottom: 0 !important; }
-#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+#mobile-nav { display: flex !important; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; visibility: hidden; transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s; padding-top: 0 !important; padding-bottom: 0 !important; }
+#mobile-nav.active { max-height: 400px; opacity: 1; pointer-events: auto; visibility: visible; transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s; padding-top: 1rem !important; padding-bottom: 1rem !important; }
 
 html { scroll-behavior: smooth; }
 
@@ -103,6 +103,7 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
 .marquee-track { display: flex; width: max-content; animation: marquee-left 40s linear infinite; }
 .marquee-track.reverse { animation-direction: reverse; }
 .marquee-track:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -135,7 +136,7 @@ article.group:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -12px
    centred on the link and grown to at least 44x44, while the link itself keeps its own size and
    position. Nothing moves, nothing resizes, and the layout is untouched — it just becomes possible
    to hit the thing. Phone widths only; a mouse does not need it. */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) {
   /* Standalone controls only: nav, footer, icon links, product links and buttons. A link that sits
      inside a sentence is left alone — WCAG 2.2 exempts inline text links, and overlapping hit areas
      inside prose would make reading worse, not better.

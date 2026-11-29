@@ -26,9 +26,9 @@ p { text-wrap: pretty; }
 .playfair { font-family: 'Lora', serif; font-style: normal; font-weight: 500; letter-spacing: -0.025em; }
 .lora-italic { font-family: 'Lora', serif; font-style: normal; letter-spacing: -0.01em; }
 .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.28em; font-size: 12px; font-weight: 700; }
-.pill { display: inline-block; max-width: 100%; text-align: center; line-height: 1.35; padding: 9px 20px; border-radius: 100px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; color: var(--rose, #9B4F4A); }
-.pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-.pill-dark { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+.pill { display: inline-block; max-width: 100%; text-align: left; line-height: 1.35; padding: 0; border-radius: 0; background: none; border: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.24em; color: var(--rose, #9B4F4A); }
+.pill-blush { color: #9B4F4A; }
+.pill-dark { color: #E2C0B9; }
 
 /* Header: the site's own */
 header.site { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid rgba(0,0,0,0.1); }
@@ -162,7 +162,7 @@ footer .r a:hover { color: #000; }
 .fhero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 85% 50%, rgba(201,155,146,0.14) 0%, rgba(0,0,0,0) 60%); }
 .fhero .in { position: relative; max-width: 1180px; margin: 0 auto; padding: 72px 24px 80px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 72px; align-items: center; }
 .fhero .txt { display: grid; gap: 24px; justify-items: start; }
-.fhero .pill { font-size: 12px; letter-spacing: 0.24em; background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+.fhero .pill { font-size: 12px; letter-spacing: 0.24em; color: #E2C0B9; }
 .fhero h1 { color: #fff; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.06; text-align: left; }
 .fhero h1 em { font-style: normal; color: #E2C0B9; }
 .fhero .sub { color: rgba(255,255,255,0.78); font-size: 17px; line-height: 1.6; max-width: 44ch; font-weight: 400; text-wrap: pretty; }

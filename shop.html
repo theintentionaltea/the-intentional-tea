@@ -97,6 +97,9 @@
         }
         .sticker-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px -8px rgba(0,0,0,0.1); }
 
+        /* Each card is an address (shop#slug) for pins and the Pinterest catalog; clear the sticky header */
+        .product-card[id] { scroll-margin-top: 112px; }
+
         /* Product image wrapper — used in business + extras cards */
         .product-img-wrap {
             width: 100%; aspect-ratio: 1/1;
@@ -328,7 +331,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
 
                     <!-- The Intentional Business Build (bundle) -->
-                    <article class="product-card group card-flat flex flex-col reveal d1" data-category="bundles">
+                    <article id="the-intentional-business-build" class="product-card group card-flat flex flex-col reveal d1" data-category="bundles">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/business-build-bundle.webp" srcset="images/shop/business-build-bundle.webp 800w, images/shop/business-build-bundle-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Intentional Business Build">
                         </div>
@@ -345,7 +348,7 @@
                     </article>
 
                     <!-- Intentional Reset Bundle -->
-                    <article class="product-card group card-flat flex flex-col reveal d2" data-category="bundles">
+                    <article id="the-intentional-reset-bundle" class="product-card group card-flat flex flex-col reveal d2" data-category="bundles">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/reset-bundle.webp" srcset="images/shop/reset-bundle.webp 800w, images/shop/reset-bundle-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Intentional Reset Bundle">
                         </div>
@@ -360,7 +363,7 @@
                     </article>
 
                     <!-- The Intentional Collection -->
-                    <article class="product-card group card-flat flex flex-col reveal d2" data-category="bundles">
+                    <article id="the-intentional-collection" class="product-card group card-flat flex flex-col reveal d2" data-category="bundles">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/intentional-collection.webp" srcset="images/shop/intentional-collection.webp 800w, images/shop/intentional-collection-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Intentional Collection">
                         </div>
@@ -412,7 +415,7 @@
                     </article>
 
                     <!-- Idea to Income -->
-                    <article class="product-card group card-flat flex flex-col reveal d2" data-category="business">
+                    <article id="idea-to-income" class="product-card group card-flat flex flex-col reveal d2" data-category="business">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/idea-to-income.webp" srcset="images/shop/idea-to-income.webp 800w, images/shop/idea-to-income-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Idea to Income: A Brand Clarity Workbook">
                         </div>
@@ -429,7 +432,7 @@
                     </article>
 
                     <!-- Open For Business -->
-                    <article class="product-card group card-flat flex flex-col reveal d3" data-category="business">
+                    <article id="open-for-business" class="product-card group card-flat flex flex-col reveal d3" data-category="business">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/open-for-business.webp" srcset="images/shop/open-for-business.webp 800w, images/shop/open-for-business-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Open For Business: A Business Build Workbook">
                         </div>
@@ -446,7 +449,7 @@
                     </article>
 
                     <!-- Built to Run -->
-                    <article class="product-card group card-flat flex flex-col reveal d4" data-category="business">
+                    <article id="built-to-run" class="product-card group card-flat flex flex-col reveal d4" data-category="business">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/built-to-run.webp" srcset="images/shop/built-to-run.webp 800w, images/shop/built-to-run-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Built to Run: An Operations &amp; Systems Workbook">
                         </div>
@@ -482,7 +485,7 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-5 reveal">
 
                     <!-- Calendar Planner -->
-                    <article class="product-card group card-flat flex flex-col" data-category="planning">
+                    <article id="calendar-life-planner" class="product-card group card-flat flex flex-col" data-category="planning">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/calendar.webp" srcset="images/shop/calendar.webp 800w, images/shop/calendar-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Intentional Calendar &amp; Life Planner">
                         </div>
@@ -496,7 +499,7 @@
                     </article>
 
                     <!-- Financial Planner -->
-                    <article class="product-card group card-flat flex flex-col" data-category="planning">
+                    <article id="intentional-financial-planner" class="product-card group card-flat flex flex-col" data-category="planning">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/financial.webp" srcset="images/shop/financial.webp 800w, images/shop/financial-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Intentional Financial Planner">
                         </div>
@@ -510,7 +513,7 @@
                     </article>
 
                     <!-- Life Reset -->
-                    <article class="product-card group card-flat flex flex-col" data-category="life">
+                    <article id="the-intentional-life-reset" class="product-card group card-flat flex flex-col" data-category="life">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/life-reset.webp" srcset="images/shop/life-reset.webp 800w, images/shop/life-reset-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Intentional Life Reset">
                         </div>
@@ -524,7 +527,7 @@
                     </article>
 
                     <!-- Astrology Report -->
-                    <article class="product-card group card-flat flex flex-col" data-category="life">
+                    <article id="the-intentional-astrology-report" class="product-card group card-flat flex flex-col" data-category="life">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/astrology-report.webp" srcset="images/shop/astrology-report.webp 800w, images/shop/astrology-report-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Intentional Astrology Report">
                         </div>
@@ -538,7 +541,7 @@
                     </article>
 
                     <!-- Essential Planning Templates -->
-                    <article class="product-card group card-flat flex flex-col" data-category="planning">
+                    <article id="essential-planning-templates" class="product-card group card-flat flex flex-col" data-category="planning">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/essential-templates.webp" srcset="images/shop/essential-templates.webp 800w, images/shop/essential-templates-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Essential Planning Templates">
                         </div>
@@ -552,7 +555,7 @@
                     </article>
 
                     <!-- Business Planning Templates -->
-                    <article class="product-card group card-flat flex flex-col" data-category="planning">
+                    <article id="business-planning-templates" class="product-card group card-flat flex flex-col" data-category="planning">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/business-templates.webp" srcset="images/shop/business-templates.webp 800w, images/shop/business-templates-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Business Planning Templates">
                         </div>
@@ -566,7 +569,7 @@
                     </article>
 
                     <!-- Astrology Basics Booklet -->
-                    <article class="product-card group card-flat flex flex-col" data-category="life">
+                    <article id="astrology-basics-booklet" class="product-card group card-flat flex flex-col" data-category="life">
                         <div class="product-img-wrap">
                             <img loading="lazy" src="images/shop/astrology-basics.webp" srcset="images/shop/astrology-basics.webp 800w, images/shop/astrology-basics-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="Astrology Basics Booklet">
                         </div>
@@ -592,14 +595,14 @@
                 <!-- Section intro -->
                 <div class="space-y-3 reveal">
                     <h2 class="lora-italic text-3xl text-[#1a1a1a]">Decorate the system.</h2>
-                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-sm">Four sticker books, counted from the pixels: 996 warm neutrals, 570 pastels, 570 for dark pages, and 283 budget basics for free. Each ships as a sticker-book PDF, individual PNGs, and the full sheets.</p>
+                    <p class="text-sm text-[#2D2826]/75 font-light leading-relaxed max-w-sm">Four sticker books, counted sheet by sheet: 1,001 warm neutrals, 567 pastels, 567 for dark pages, and 272 budget basics for free. Each ships as a sticker-book PDF, individual PNGs, and the full sheets.</p>
                 </div>
 
                 <!-- 4-column compact sticker grid -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
 
                     <!-- Warm Neutrals -->
-                    <article class="product-card group sticker-card flex flex-col reveal d1" data-category="stickers">
+                    <article id="the-warm-neutral-sticker-book" class="product-card group sticker-card flex flex-col reveal d1" data-category="stickers">
                         <div class="sticker-img-wrap">
                             <img loading="lazy" src="images/shop/warm-neutral-stickers.webp" srcset="images/shop/warm-neutral-stickers.webp 800w, images/shop/warm-neutral-stickers-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Warm Neutral Sticker Book">
                         </div>
@@ -613,7 +616,7 @@
                     </article>
 
                     <!-- Dark / Black & White -->
-                    <article class="product-card group sticker-card flex flex-col reveal d2" data-category="stickers">
+                    <article id="the-dark-sticker-book" class="product-card group sticker-card flex flex-col reveal d2" data-category="stickers">
                         <div class="sticker-img-wrap">
                             <img loading="lazy" src="images/shop/dark-stickers.webp" srcset="images/shop/dark-stickers.webp 800w, images/shop/dark-stickers-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Dark Sticker Book">
                         </div>
@@ -627,7 +630,7 @@
                     </article>
 
                     <!-- Rainbow / Pastel -->
-                    <article class="product-card group sticker-card flex flex-col reveal d3" data-category="stickers">
+                    <article id="the-pastel-sticker-book" class="product-card group sticker-card flex flex-col reveal d3" data-category="stickers">
                         <div class="sticker-img-wrap">
                             <img loading="lazy" src="images/shop/pastel-stickers.webp" srcset="images/shop/pastel-stickers.webp 800w, images/shop/pastel-stickers-1200.webp 1200w" sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw" width="800" height="800" alt="The Pastel Sticker Book">
                         </div>
@@ -696,7 +699,7 @@
                 <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
                 <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
             </div>
-            <div class="flex flex-wrap justify-center md:justify-end gap-x-4 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
                 <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
                 <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
                 <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>

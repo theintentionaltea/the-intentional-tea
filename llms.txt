@@ -1,6 +1,6 @@
 # The Intentional Tea
 
-> The Intentional Tea (theintentionaltea.com) sells digital planners, business workbooks, templates, sticker books, the Intentional Life Reset and the Intentional Astrology Report, and offers done-with-you Business Operations services (a Business Audit, a custom Notion hub, the Full Business Build). It is run by Tiara Stewart, a Certified Project Manager with 10+ years of experience. Products are digital downloads for GoodNotes, Notability and any PDF app (the Astrology Report arrives as a PDF in 5 to 7 business days), bought through Gumroad; the shop is also on Etsy.
+> The Intentional Tea (theintentionaltea.com) sells digital planners, business workbooks, templates, sticker books, the Intentional Life Reset and the Intentional Astrology Report, and offers done-with-you Business Operations services (a Business Audit, a custom Notion hub, the Full Business Build). It is run by Tiara Stewart, a Certified Project Manager with 10+ years of experience. Products are PDF downloads for GoodNotes and Notability (the Astrology Report arrives as a PDF in 5 to 7 business days), bought through Gumroad; the shop is also on Etsy.
 
 ## Who it is for
 
@@ -13,25 +13,25 @@
 
 Everyone can take 20% off single products with code INTENTIONAL20 at checkout. The code does not apply to bundles, which are already discounted.
 
-- [Intentional Calendar & Life Planner](https://theintentionaltea.com/shop/calendar-life-planner.html): $10. Undated, hyperlinked digital planner, Monday and Sunday start versions.
-- [Intentional Financial Planner](https://theintentionaltea.com/shop/intentional-financial-planner.html): $8. Undated digital budget planner with monthly budgets, spending trackers and savings challenges.
-- [The Intentional Life Reset](https://theintentionaltea.com/shop/the-intentional-life-reset.html): $35. Twelve self-paced modules, each with a reading, journaling prompts, a worksheet and a short reset.
-- [The Intentional Astrology Report](https://theintentionaltea.com/shop/the-intentional-astrology-report.html): $65. Natal chart and Human Design in one personalized PDF, delivered in 5 to 7 business days.
-- [Astrology Basics Booklet](https://theintentionaltea.com/shop/astrology-basics-booklet.html): $5. Nine pages on reading a birth chart.
-- [Essential Planning Templates](https://theintentionaltea.com/shop/essential-planning-templates.html): $5. 26 single-page digital planner templates.
-- [Business Planning Templates](https://theintentionaltea.com/shop/business-planning-templates.html): $5. Nine small business templates.
-- [Idea to Income](https://theintentionaltea.com/shop/idea-to-income.html): $19. Brand clarity workbook.
-- [Open For Business](https://theintentionaltea.com/shop/open-for-business.html): $19. Pricing and launch workbook.
-- [Built to Run](https://theintentionaltea.com/shop/built-to-run.html): $19. Operations and SOP workbook.
-- [The Warm Neutral Sticker Book](https://theintentionaltea.com/shop/the-warm-neutral-sticker-book.html): $5. Digital planner stickers.
-- [The Pastel Sticker Book](https://theintentionaltea.com/shop/the-pastel-sticker-book.html): $3. Digital planner stickers.
-- [The Dark Sticker Book](https://theintentionaltea.com/shop/the-dark-sticker-book.html): $3. Digital planner stickers in grays and blacks.
+- [Intentional Calendar & Life Planner](https://theintentionaltea.com/shop#calendar-life-planner): $10. Undated, hyperlinked digital planner, Monday and Sunday start versions.
+- [Intentional Financial Planner](https://theintentionaltea.com/shop#intentional-financial-planner): $8. Undated digital budget planner with monthly budgets, spending trackers and savings challenges.
+- [The Intentional Life Reset](https://theintentionaltea.com/shop#the-intentional-life-reset): $35. Twelve self-paced modules, each with a reading, journaling prompts, a worksheet and a short reset.
+- [The Intentional Astrology Report](https://theintentionaltea.com/shop#the-intentional-astrology-report): $65. Natal chart and Human Design in one personalized PDF, delivered in 5 to 7 business days.
+- [Astrology Basics Booklet](https://theintentionaltea.com/shop#astrology-basics-booklet): $5. Nine pages on reading a birth chart.
+- [Essential Planning Templates](https://theintentionaltea.com/shop#essential-planning-templates): $5. 26 single-page digital planner templates.
+- [Business Planning Templates](https://theintentionaltea.com/shop#business-planning-templates): $5. Nine small business templates.
+- [Idea to Income](https://theintentionaltea.com/shop#idea-to-income): $19. Brand clarity workbook.
+- [Open For Business](https://theintentionaltea.com/shop#open-for-business): $19. Pricing and launch workbook.
+- [Built to Run](https://theintentionaltea.com/shop#built-to-run): $19. Operations and SOP workbook.
+- [The Warm Neutral Sticker Book](https://theintentionaltea.com/shop#the-warm-neutral-sticker-book): $5. Digital planner stickers.
+- [The Pastel Sticker Book](https://theintentionaltea.com/shop#the-pastel-sticker-book): $3. Digital planner stickers.
+- [The Dark Sticker Book](https://theintentionaltea.com/shop#the-dark-sticker-book): $3. Digital planner stickers in grays and blacks.
 
 Bundles (no coupon on top):
 
-- [The Intentional Business Build](https://theintentionaltea.com/shop/the-intentional-business-build.html): $42. The three workbooks together.
-- [The Intentional Reset Bundle](https://theintentionaltea.com/shop/the-intentional-reset-bundle.html): $75. Life Reset plus the Astrology Report.
-- [The Intentional Collection](https://theintentionaltea.com/shop/the-intentional-collection.html): $80. The Reset Bundle plus the Calendar & Life Planner.
+- [The Intentional Business Build](https://theintentionaltea.com/shop#the-intentional-business-build): $42. The three workbooks together.
+- [The Intentional Reset Bundle](https://theintentionaltea.com/shop#the-intentional-reset-bundle): $75. Life Reset plus the Astrology Report.
+- [The Intentional Collection](https://theintentionaltea.com/shop#the-intentional-collection): $80. The Reset Bundle plus the Calendar & Life Planner.
 
 Free downloads (no payment): the Essential Sticker Book, the Starter Kit and the Backend Diagnostic Check, at [Free Resources](https://theintentionaltea.com/resources).
 
@@ -56,7 +56,7 @@ See [Business Operations](https://theintentionaltea.com/services).
 
 ## How to buy or get in touch
 
-- To buy: open a product page above and use its Get It button; checkout is on Gumroad (intentionaltea.gumroad.com). The same products are on Etsy: https://www.etsy.com/shop/TheIntentionalTea
+- To buy: open the product in the Shop (the links above) and use its Get It button; checkout is on Gumroad (intentionaltea.gumroad.com). The paid products are also on Etsy: https://www.etsy.com/shop/TheIntentionalTea
 - To start a service: use [Find Your Fit](https://theintentionaltea.com/services#find-your-fit) or the Request a Quote buttons on the services page.
 - Refunds, terms, privacy and disclaimers: [Refunds](https://theintentionaltea.com/refunds.html), [Terms](https://theintentionaltea.com/terms.html), [Privacy](https://theintentionaltea.com/privacy.html), [Disclaimers](https://theintentionaltea.com/disclaimer.html).
 
