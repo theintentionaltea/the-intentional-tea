@@ -13,6 +13,12 @@
   to = "/social.html"
   status = 200
 
+# Portfolio: a hidden page she sends out herself (OpenWorks, 1 Dec 2026). Not in the nav, noindex.
+[[redirects]]
+  from = "/portfolio"
+  to = "/portfolio.html"
+  status = 200
+
 [[redirects]]
   from = "/linkinbio"
   to = "/link-in-bio"
