@@ -113,42 +113,42 @@ const p404 = head({
 //    information). One screen at 1440x900: the message set left across six columns, a landscape still
 //    on the right, the three next steps running the full width beneath, divided by hairlines. ──
 const booking = head({
-  title: 'You’re In | The Intentional Tea',
+  title: 'Booking Confirmed | The Intentional Tea',
   pin: 'lead',
   css: `
-.pc { background: #D8CFC6; color: #1a1a1a; }
-.pc .in { max-width: 1280px; margin: 0 auto; padding: 72px 64px 64px; min-height: calc(100vh - 82px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: center; }
+.pc { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
+.pc .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: center; }
 .pc .msg { grid-column: 1 / 7; align-self: center; text-align: left; padding-right: 24px; }
-.pc .label-text { color: #6E3F3B; display: block; margin-bottom: 18px; }
-.pc .h-page { font-size: 60px; line-height: 1.04; }
-.pc .sub { font-size: 18px; line-height: 1.7; color: rgba(26,26,26,.76); margin: 22px 0 36px; max-width: 40ch; }
+.pc .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
+.pc .h-page { color: #fff; font-size: 52px; line-height: 1.08; max-width: 12ch; }
+.pc .sub { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
 .pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-.pc .tl { color: #1a1a1a; } .pc .tl:hover { color: #9B4F4A; }
-.pc .ph { grid-column: 7 / 13; aspect-ratio: 4 / 3; border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
-.pc ol { grid-column: 1 / 13; list-style: none; margin: 56px 0 0; padding: 32px 0 0; border-top: 1px solid rgba(26,26,26,.18); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+.pc .tl { color: #fff; } .pc .tl:hover { color: #E2C0B9; }
+.pc .ph { grid-column: 7 / 13; height: clamp(320px, calc(100vh - 440px), 620px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
+.pc ol { grid-column: 1 / 13; list-style: none; margin: 48px 0 0; padding: 32px 0 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
 .pc li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
-.pc li + li { border-left: 1px solid rgba(26,26,26,.14); padding-left: 32px; }
-.pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.6; color: #9B4F4A; }
+.pc li + li { border-left: 1px solid rgba(255,255,255,.14); padding-left: 32px; }
+.pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.6; color: #E2C0B9; }
 .pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 8px; }
-.pc .d { font-size: 15px; line-height: 1.6; color: rgba(26,26,26,.72); margin: 0; }
-.pc .d a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
+.pc .d { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.68); margin: 0; }
+.pc .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1023px) {
   .pc .in { display: block; padding: 48px 24px 64px; min-height: 0; }
   .pc .msg { padding: 0; } .pc .h-page { font-size: 40px; }
-  .pc .ph { margin-top: 36px; }
+  .pc { display: block; min-height: 0; } .pc .ph { margin-top: 36px; height: auto; aspect-ratio: 4 / 3; }
   .pc ol { grid-template-columns: 1fr; margin-top: 40px; padding-top: 8px; }
   .pc li { padding: 22px 0 !important; border-left: 0 !important; }
-  .pc li + li { border-top: 1px solid rgba(26,26,26,.14); }
+  .pc li + li { border-top: 1px solid rgba(255,255,255,.14); }
   .pc .acts .sb { width: 100%; }
 }
 `}) + `    <main id="main-content" class="pc">
         <div class="in">
             <div class="msg">
-                <span class="label-text">Payment confirmed</span>
-                <h1 class="h-page">You’re in.</h1>
+                <span class="label-text">Payment received</span>
+                <h1 class="h-page">Thank you. Your booking is confirmed.</h1>
                 <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
                 <div class="acts">
-                    <a class="sb sb-ink btn-press" href="/">Back to home</a>
+                    <a class="sb sb-blush btn-press" href="/">Back to home</a>
                     <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
                 </div>
             </div>
@@ -168,16 +168,16 @@ const signup = head({
   title: 'Welcome to the List | The Intentional Tea',
   pin: 'signup',
   css: `
-.wl { background: #1a1a1a; color: #fff; }
-.wl .in { max-width: 1280px; margin: 0 auto; padding: 72px 64px 80px; min-height: calc(100vh - 82px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
+.wl { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
+.wl .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
 .wl .msg { grid-column: 1 / 6; text-align: left; }
 .wl .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.wl .h-page { color: #fff; font-size: 60px; line-height: 1.04; }
+.wl .h-page { color: #fff; font-size: 52px; line-height: 1.08; }
 .wl .sub { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 36ch; }
 .wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .wl .tl { color: #fff; } .wl .tl:hover { color: #E2C0B9; }
 .gift { grid-column: 6 / 13; position: relative; padding: 0 0 72px 72px; }
-.gift .ph { aspect-ratio: 4 / 3; border-radius: 4px; background: #3a342f url('/images/pages/welcome-folder-land.webp') center / cover no-repeat; }
+.gift .ph { height: clamp(380px, calc(100vh - 345px), 680px); border-radius: 4px; background: #3a342f url('/images/pages/welcome-folder-land.webp') center / cover no-repeat; }
 .ticket { position: absolute; left: 0; bottom: 0; width: 440px; background: #fff; border-radius: 12px; box-shadow: 0 34px 70px -30px rgba(0,0,0,.75); overflow: hidden; text-align: left; color: #1a1a1a; }
 .ticket .top { padding: 26px 30px 20px; }
 .ticket .k { color: rgba(45,40,38,.6); display: block; margin: 0; }
@@ -188,7 +188,7 @@ const signup = head({
 @media (max-width: 1023px) {
   .wl .in { display: block; padding: 48px 24px 64px; min-height: 0; }
   .wl .h-page { font-size: 40px; }
-  .gift { padding: 0; margin-top: 40px; }
+  .wl { display: block; min-height: 0; } .gift { padding: 0; margin-top: 40px; } .gift .ph { height: auto; aspect-ratio: 4 / 3; }
   .ticket { position: relative; width: auto; margin: -64px 16px 0; }
   .ticket .bot { flex-direction: column; align-items: stretch; } .ticket button.sb { width: 100%; }
   .wl .acts .sb { width: 100%; }
