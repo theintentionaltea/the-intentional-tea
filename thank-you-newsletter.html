@@ -140,6 +140,11 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
+/* sticky footer */
+html, body { height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fff !important; }
+body > header, body > footer { flex: none; }
+body > main { flex: 1 0 auto; background: #fff; }
 .pg { background: #1a1a1a; color: #fff; display: flex; align-items: center; }
 .pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
@@ -230,8 +235,8 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
         </nav>
     </header>
 
-    <main id="main-content" class="pg">
-        <div class="in">
+    <main id="main-content">
+        <div class="pg"><div class="in">
             <div class="msg">
                 <span class="label-text">You’re on the list</span>
                 <h1 class="h-page">Welcome in.</h1>
@@ -247,7 +252,7 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
                 </div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/welcome-folder-land.webp');" role="img" aria-label="A linen folder resting on a linen seat"></div>
-        </div>
+        </div></div>
     </main>
 
     <!-- Footer -->

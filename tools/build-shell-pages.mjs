@@ -86,6 +86,11 @@ ${extra}<script src="/events.js" defer></script>
 //    centred, top space = bottom space. Type: label 10 / h1 60 / body 18 / small 15. Spacing: 4px
 //    grid (16, 24, 36, 48, 72). Ground: the site's black #1a1a1a, white type, blush only on the label. ──
 const PG_CSS = `
+/* sticky footer */
+html, body { height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fff !important; }
+body > header, body > footer { flex: none; }
+body > main { flex: 1 0 auto; background: #fff; }
 .pg { background: #1a1a1a; color: #fff; display: flex; align-items: center; }
 .pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
@@ -121,8 +126,8 @@ const PG_CSS = `
 }
 `;
 
-const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg">
-        <div class="in">
+const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content">
+        <div class="pg"><div class="in">
             <div class="msg">
                 <span class="label-text" style="font-family:'Lora',serif;font-size:28px;letter-spacing:.04em;font-weight:500;margin-bottom:16px">404</span>
                 <h1 class="h-page">This page doesn’t exist.</h1>
@@ -130,7 +135,7 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/notfound-vases.webp'); background-position:center 60%;" role="img" aria-label="Clay vases on a stone floor in soft light"></div>
-        </div>
+        </div></div>
     </main>` + tail();
 
 const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content">
@@ -153,8 +158,8 @@ const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'l
             </ol></section>
     </main>` + tail();
 
-const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
-        <div class="in">
+const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content">
+        <div class="pg"><div class="in">
             <div class="msg">
                 <span class="label-text">You’re on the list</span>
                 <h1 class="h-page">Welcome in.</h1>
@@ -170,7 +175,7 @@ const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: '
                 </div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/welcome-folder-land.webp');" role="img" aria-label="A linen folder resting on a linen seat"></div>
-        </div>
+        </div></div>
     </main>` + tail(`<script>
   (function () {
     var b = document.getElementById('copy-code'); if (!b) return;
