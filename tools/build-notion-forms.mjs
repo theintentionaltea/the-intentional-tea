@@ -273,7 +273,9 @@ ${FOOTER}
 `;
   fs.writeFileSync(file, html); written.push(f.dir);
 }
-{ // astrology
+// astrology: hand-designed since 2 Dec 2026 (her ~4:40pm call, "This page should be its own design"); this script must not
+// overwrite intake/astrology/index.html. Set BUILD_ASTRO=1 only to regenerate the old template on purpose.
+if (process.env.BUILD_ASTRO === '1') { // astrology
   const f = ASTRO; const file = `${R}/${f.dir}/index.html`; const old = fs.readFileSync(file, 'utf8');
   const photo = '<figure class="ph ph-sm"><img src="/images/suite/form-astro.webp" width="720" height="540" alt="A desk with an open journal and a laptop in warm light" fetchpriority="high"></figure>';
   // the site's editor-passed astrology words (privacy notice, confirmation, delivery line), kept as they were on the 20 Nov page

@@ -9,210 +9,196 @@
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/intake/intake.css">
-  <style>
-    /* 2 Dec 2026: built to docs/web/DESIGN-REVIEW-2026-12-02.md 0.1. The Report's own cover opens the page; the form is one
-       continuous cream sheet (no black band, no white cards, no marquee); the only black on the page is the submit button. */
-    section.open { max-width: 1180px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-    .open .cover { margin: 0; justify-self: center; width: 100%; max-width: 360px; }
-    .open .cover img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 18px 40px -22px rgba(45,40,38,.45); }
-    .open .label-text { color: #9B4F4A; }
-    .open h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.06; color: #1a1a1a; margin: 12px 0 16px; }
-    .open h1 em { font-style: normal; color: #9B4F4A; }
-    .open .sub { font-size: 16px; line-height: 1.6; color: rgba(45,40,38,.75); max-width: 44ch; }
-    .open .steps { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 28px 0 0; padding: 0; list-style: none; }
-    .open .steps li { font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .28em; color: rgba(45,40,38,.5); padding-bottom: 6px; border-bottom: 2px solid transparent; }
-    .open .steps li.is-current { color: #9B4F4A; border-bottom-color: #9B4F4A; }
-    main { padding: 0 24px 96px; }
-    .sheet { max-width: 720px; margin: 0 auto; }
-    .grp .gl { color: #9B4F4A; padding-bottom: 12px; border-bottom: 1px solid rgba(26,26,26,.1); margin: 56px 0 28px; }
-    .grp:first-child .gl { margin-top: 16px; }
-    .sheet input[type=text], .sheet input[type=email], .sheet input[type=date], .sheet input[type=time], .sheet textarea { width: 100%; font: inherit; color: var(--text); background: #fff; border: 1px solid rgba(26,26,26,.14); border-radius: 6px; padding: 14px 16px; }
-    .sheet input:focus, .sheet textarea:focus { border-color: #9B4F4A; }
-    .sheet .req { color: rgba(45,40,38,.6); }
-    .sheet .tick { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; color: var(--text); }
-    .sheet .tick input { margin: 3px 0 0; width: 16px; height: 16px; flex: none; accent-color: #1a1a1a; }
-    .close { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(26,26,26,.1); display: grid; gap: 24px; justify-items: start; }
-    .close .privacy { font-size: 13.5px; line-height: 1.6; color: rgba(45,40,38,.7); max-width: 60ch; }
-    .close .privacy a { color: #9B4F4A; }
-    .close .btn { background: #1a1a1a; color: #fff; min-width: 240px; }
-    .close .btn:hover { background: #E2C0B9; color: #000; }
-    .close .fine { font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .28em; line-height: 1.6; color: rgba(45,40,38,.65); max-width: 44ch; }
-    .close .err { color: #9B4F4A; }
-    .done { padding-top: 72px; }
-    @media (max-width: 767px) {
-      section.open { grid-template-columns: 1fr; gap: 28px; padding: 40px 16px 32px; text-align: center; }
-      .open .cover { max-width: 220px; order: -1; }
-      .open h1 { font-size: clamp(32px, 9vw, 40px); }
-      .open .sub { margin: 0 auto; }
-      .open .steps { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 12px 16px; }
-      main { padding: 0 16px 72px; }
-      .sheet input[type=text], .sheet input[type=email], .sheet input[type=date], .sheet input[type=time], .sheet textarea { font-size: 16px; }
-      .close .btn { width: 100%; min-width: 0; }
-    }
-  </style>
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/a11y.js" defer></script>
+  <!-- 2 Dec 2026 (her ~4:40pm call): a standalone intake, its own design. No site navigation or footer. Hand-built:
+       Desktop first: a fixed ink panel beside a white working surface (her ~5:20pm call). tools/build-notion-forms.mjs no longer writes this page. Every word, field name, required flag and script is unchanged. -->
+  <link rel="stylesheet" href="/intake/astrology/astro-intake.css">
+  <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+  <script src="/consent.js" defer></script>
+  <script src="/a11y.js" defer></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
-<header class="site">
-  <div class="in">
-    <nav aria-label="Main">
-      <a href="/" class="header-link">Home</a>
-      <a href="/about" class="header-link">About</a>
-      <a href="/services" class="header-link">Services</a>
-      <a href="/shop" class="header-link" style="color:#9B4F4A;">Shop</a>
-      <a href="/resources" class="header-link">Freebies</a>
-    </nav>
-    <a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea, home"></a>
-    <div class="right"></div>
+
+<header class="panel">
+  <a class="logo" href="/"><img src="/intake/astrology/logo-light.png" width="1250" height="250" alt="The Intentional Tea, home"></a>
+
+  <div class="intro">
+    <p class="label">Intake form</p>
+    <h1>The Intentional Astrology <em>Report.</em></h1>
+    <figure class="cover"><img src="/images/shop/astrology-report-cover-page.webp" width="480" height="621" alt="The Intentional Astrology Report cover"></figure>
+    <p class="lede">This report is built entirely from what you tell us here. The more specific you are, the more specific your report gets.</p>
   </div>
+
+  <nav class="rail" aria-label="Intake progress">
+    <ol>
+      <li data-step="1" class="is-current"><a href="#s1" aria-current="step"><span class="mk" aria-hidden="true"><b>1</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Birth data</span></a></li>
+      <li data-step="2"><a href="#s2"><span class="mk" aria-hidden="true"><b>2</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Your context</span></a></li>
+      <li data-step="3"><a href="#s3"><span class="mk" aria-hidden="true"><b>3</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Your questions</span></a></li>
+      <li data-step="4"><a href="#s4"><span class="mk" aria-hidden="true"><b>4</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Before you go</span></a></li>
+    </ol>
+  </nav>
+
+  <p class="meta"><span>Takes about 5 minutes</span><span>Your report arrives within 5 to 7 business days.</span></p>
 </header>
 
-<section class="open">
-  <figure class="cover"><img src="/images/shop/astrology-report.webp" width="800" height="800" alt="The Intentional Astrology Report cover" fetchpriority="high"></figure>
-  <div>
-    <p class="label-text">Intake form</p>
-    <h1 class="playfair">The Intentional Astrology <em>Report.</em></h1>
-    <p class="sub">This report is built entirely from what you tell us here. The more specific you are, the more specific your report gets. Takes about 5 minutes.</p>
-    <ol class="steps" aria-label="The four parts of this form">
-      <li class="is-current" data-step="1">01 Birth data</li><li data-step="2">02 Your context</li><li data-step="3">03 Your questions</li><li data-step="4">04 Before you go</li>
-    </ol>
-  </div>
-</section>
+<div class="stage">
+    <main id="main-content">
+      <div class="done" role="status" aria-live="polite" tabindex="-1">
+        <p class="label">Intake received</p>
+        <h2>It’s in.</h2>
+        <p>Your intake came through and your report is in the queue. A confirmation is on its way to your inbox, and your report arrives as a PDF within 5 to 7 business days.</p>
+        <p>Questions? Reply to that email, or write to theintentionaltea@gmail.com.</p>
+        <a class="btn" href="/shop">Back to the site</a>
+      </div>
 
-<main id="main-content">
-  <div class="done" role="status" aria-live="polite" tabindex="-1">
-    <span class="pill pill-blush">Intake received</span>
-    <h2 class="lora-italic">It’s in.</h2>
-    <p>Your intake came through and your report is in the queue. A confirmation is on its way to your inbox, and your report arrives as a PDF within 5 to 7 business days.</p>
-    <p>Questions? Reply to that email, or write to theintentionaltea@gmail.com.</p>
-    <a class="btn" href="/shop" style="text-decoration:none;display:inline-block;">Back to the site</a>
-  </div>
+      <div class="pbar" aria-hidden="true">
+        <div class="in"><span><strong class="of">Step <span data-k>1</span> of 4</strong> · <span data-name>Birth data</span></span></div>
+        <div class="track"><div class="fill"></div></div>
+      </div>
 
-  <form id="astro-form" class="f-notion" data-guard novalidate>
-    <div class="sheet">
-    <section class="grp" data-step="1">
-      <p class="label-text gl">01 · Birth data</p>
-        <div class="q">
-          <label class="main" for="a-name">Full Name <span class="req">(required)</span></label>
-          <input type="text" id="a-name" name="name" autocomplete="name">
-        </div>
-        <div class="q">
-          <label class="main" for="a-email">Email <span class="req">(required)</span></label>
-          <p class="help" id="a-email-h">Where your report will be delivered</p>
-          <input type="email" id="a-email" name="email" autocomplete="email" aria-describedby="a-email-h">
-        </div>
-        <div class="q">
-          <label class="main" for="a-dob">Birth Date <span class="req">(required)</span></label>
-          <input type="date" id="a-dob" name="dob">
-        </div>
-        <div class="q">
-          <label class="main" for="a-tob">Birth Time</label>
-          <p class="help" id="a-tob-h">As exact as possible, AM or PM. Check your birth certificate if you have it.</p>
-          <input type="time" id="a-tob" name="tob" aria-describedby="a-tob-h">
-        </div>
-    </section>
-    <section class="grp" data-step="2">
-      <p class="label-text gl">02 · Your context</p>
-        <div class="q">
-          <label class="main" for="a-pob">Birth Place <span class="req">(required)</span></label>
-          <p class="help" id="a-pob-h">City and State or Country</p>
-          <input type="text" id="a-pob" name="pob" aria-describedby="a-pob-h">
-        </div>
-        <div class="q">
-          <label class="main" for="a-hd">Do You Know Your Human Design?</label>
-          <p class="help" id="a-hd-h">If yes, list your Type, Strategy, Authority, and Profile below. If no, just leave this blank: we’ll pull it for you.</p>
-          <textarea id="a-hd" name="hd" rows="3" aria-describedby="a-hd-h"></textarea>
-        </div>
-        <div class="q">
-          <span class="main" id="a-focus-l">Which area of your life do you most need this report to focus on? <span class="req">(required)</span></span>
-          <p class="help" id="a-focus-h">Pick one, or up to two</p>
-          <div class="choices" role="group" aria-labelledby="a-focus-l" aria-describedby="a-focus-h"><label class="choice"><input type="checkbox" name="focus" value="Career &amp; Purpose"><span>Career &amp; Purpose</span></label><label class="choice"><input type="checkbox" name="focus" value="Relationships &amp; Love"><span>Relationships &amp; Love</span></label><label class="choice"><input type="checkbox" name="focus" value="Money &amp; Abundance"><span>Money &amp; Abundance</span></label><label class="choice"><input type="checkbox" name="focus" value="Home &amp; Family"><span>Home &amp; Family</span></label><label class="choice"><input type="checkbox" name="focus" value="Health &amp; Body"><span>Health &amp; Body</span></label><label class="choice"><input type="checkbox" name="focus" value="Creativity &amp; Expression"><span>Creativity &amp; Expression</span></label><label class="choice"><input type="checkbox" name="focus" value="Spiritual Growth"><span>Spiritual Growth</span></label><label class="choice"><input type="checkbox" name="focus" value="I'm not sure — give me the general picture"><span>I’m not sure, give me the general picture</span></label></div>
-        </div>
-        <div class="q">
-          <label class="main" for="a-season">In a sentence or two, what season of life are you in right now? <span class="req">(required)</span></label>
-          <textarea id="a-season" name="season" rows="3"></textarea>
-        </div>
-    </section>
-    <section class="grp" data-step="3">
-      <p class="label-text gl">03 · Your questions</p>
-        <div class="q">
-          <label class="main" for="a-question">What’s the one question you keep circling back to that you want this report to help you answer? <span class="req">(required)</span></label>
-          <textarea id="a-question" name="question" rows="5"></textarea>
-        </div>
-        <div class="q">
-          <label class="main" for="a-pattern">What’s a pattern you’re tired of repeating? <span class="req">(required)</span></label>
-          <textarea id="a-pattern" name="pattern" rows="5"></textarea>
-        </div>
-        <div class="q">
-          <label class="main" for="a-decision">Is there a decision you’ve been sitting on? What is it? <span class="req">(required)</span></label>
-          <textarea id="a-decision" name="decision" rows="5"></textarea>
-        </div>
-        <div class="q">
-          <span class="main" id="a-tone-l">How direct do you want this report to be? <span class="req">(required)</span></span>
-          <div class="choices" role="radiogroup" aria-labelledby="a-tone-l"><label class="choice"><input type="radio" name="tone" value="Gentle &amp; encouraging"><span>Gentle &amp; encouraging</span></label><label class="choice"><input type="radio" name="tone" value="Balanced"><span>Balanced</span></label><label class="choice"><input type="radio" name="tone" value="Tell me the truth — no cushioning"><span>Tell me the truth, no cushioning</span></label></div>
-        </div>
-    </section>
-    <section class="grp" data-step="4">
-      <p class="label-text gl">04 · Before you go</p>
-        <div class="q">
-          <span class="main" id="a-timeConfidence-l">How confident are you in that time? <span class="req">(required)</span></span>
-          <div class="choices" role="radiogroup" aria-labelledby="a-timeConfidence-l"><label class="choice"><input type="radio" name="timeConfidence" value="Exact"><span>Exact</span></label><label class="choice"><input type="radio" name="timeConfidence" value="Approximate"><span>Approximate</span></label><label class="choice"><input type="radio" name="timeConfidence" value="I don't know it"><span>I don’t know it</span></label></div>
-        </div>
-        <div class="q">
-          <label class="main" for="a-extra">Anything else you want us to know before we build this?</label>
-          <textarea id="a-extra" name="extra" rows="3"></textarea>
-        </div>
-        <div class="q">
-          <span class="main" id="a-accurate-l">Before You Go <span class="req">(required)</span></span>
-          <label class="tick"><input type="checkbox" name="accurate" aria-labelledby="a-accurate-l a-accurate-t"><span id="a-accurate-t">I confirm the birth data above is accurate to the best of my knowledge</span></label>
-        </div>
-        <div class="q">
-          <span class="main" id="a-disclaimer-l">Disclaimer <span class="req">(required)</span></span>
-          <label class="tick"><input type="checkbox" name="disclaimer" aria-labelledby="a-disclaimer-l a-disclaimer-t"><span id="a-disclaimer-t">I understand this report is for self-reflection and personal growth, not professional medical, legal, or financial advice</span></label>
-        </div>
-    </section>
-    <div class="close">
-      <p class="privacy">Your privacy. Your birth details and answers are used only to write your report. They are stored in my private Notion workspace and emailed to me, handled by the services listed in the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>, kept for 12 months after delivery, and then deleted. They are never sold or used for marketing. Share only what you are comfortable sharing. You can ask for a copy or for deletion any time at theintentionaltea@gmail.com.</p>
-      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit" class="btn">Send my intake</button>
-      <p class="fine">You’ll get a confirmation email right away. Your report arrives within 5 to 7 business days.</p>
-      <p class="err" role="alert"></p>
-    </div>
-    </div>
-  </form>
-</main>
+      <form id="astro-form" data-guard novalidate>
+        <section class="grp" id="s1" data-step="1" aria-labelledby="h-s1">
+          <div class="grp-h"><p class="label" aria-hidden="true">01</p><h2 id="h-s1">Birth data</h2></div>
+          <div class="fields">
+            <div class="pair">
+              <div class="q">
+                <label class="main" for="a-name">Full Name&nbsp;<span class="req">(required)</span></label>
+                <input type="text" id="a-name" name="name" autocomplete="name">
+              </div>
+              <div class="q">
+                <label class="main" for="a-email">Email&nbsp;<span class="req">(required)</span></label>
+                <p class="help" id="a-email-h">Where your report will be delivered</p>
+                <input type="email" id="a-email" name="email" autocomplete="email" aria-describedby="a-email-h">
+              </div>
+            </div>
+            <div class="pair">
+              <div class="q">
+                <label class="main" for="a-dob">Birth Date&nbsp;<span class="req">(required)</span></label>
+                <input type="date" id="a-dob" name="dob">
+              </div>
+              <div class="q">
+                <label class="main" for="a-tob">Birth Time</label>
+                <p class="help" id="a-tob-h">As exact as possible, AM or PM. Check your birth certificate if you have it.</p>
+                <input type="time" id="a-tob" name="tob" aria-describedby="a-tob-h">
+              </div>
+            </div>
+            <div class="q">
+              <span class="main" id="a-timeConfidence-l">How confident are you in that time?&nbsp;<span class="req">(required)</span></span>
+              <div class="choices c3" role="radiogroup" aria-labelledby="a-timeConfidence-l"><label class="choice"><input type="radio" name="timeConfidence" value="Exact"><span>Exact</span></label><label class="choice"><input type="radio" name="timeConfidence" value="Approximate"><span>Approximate</span></label><label class="choice"><input type="radio" name="timeConfidence" value="I don't know it"><span>I don’t know it</span></label></div>
+            </div>
+            <div class="q">
+              <label class="main" for="a-pob">Birth Place&nbsp;<span class="req">(required)</span></label>
+              <p class="help" id="a-pob-h">City and State or Country</p>
+              <input type="text" id="a-pob" name="pob" aria-describedby="a-pob-h">
+            </div>
+          </div>
+        </section>
 
-<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
-        <div class="flex items-center justify-center md:justify-start gap-5">
-            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        <section class="grp" id="s2" data-step="2" aria-labelledby="h-s2">
+          <div class="grp-h"><p class="label" aria-hidden="true">02</p><h2 id="h-s2">Your context</h2></div>
+          <div class="fields">
+            <div class="q">
+              <label class="main" for="a-hd">Do You Know Your Human Design?</label>
+              <p class="help" id="a-hd-h">If yes, list your Type, Strategy, Authority, and Profile below. If no, just leave this blank: we’ll pull it for you.</p>
+              <textarea id="a-hd" name="hd" rows="3" aria-describedby="a-hd-h"></textarea>
+            </div>
+            <div class="q">
+              <span class="main" id="a-focus-l">Which area of your life do you most need this report to focus on?&nbsp;<span class="req">(required)</span></span>
+              <p class="help" id="a-focus-h">Pick one, or up to two</p>
+              <div class="choices c2" role="group" aria-labelledby="a-focus-l" aria-describedby="a-focus-h"><label class="choice"><input type="checkbox" name="focus" value="Career &amp; Purpose"><span>Career &amp; Purpose</span></label><label class="choice"><input type="checkbox" name="focus" value="Relationships &amp; Love"><span>Relationships &amp; Love</span></label><label class="choice"><input type="checkbox" name="focus" value="Money &amp; Abundance"><span>Money &amp; Abundance</span></label><label class="choice"><input type="checkbox" name="focus" value="Home &amp; Family"><span>Home &amp; Family</span></label><label class="choice"><input type="checkbox" name="focus" value="Health &amp; Body"><span>Health &amp; Body</span></label><label class="choice"><input type="checkbox" name="focus" value="Creativity &amp; Expression"><span>Creativity &amp; Expression</span></label><label class="choice"><input type="checkbox" name="focus" value="Spiritual Growth"><span>Spiritual Growth</span></label><label class="choice"><input type="checkbox" name="focus" value="I'm not sure — give me the general picture"><span>I’m not sure, give me the general picture</span></label></div>
+            </div>
+            <div class="q">
+              <label class="main" for="a-season">In a sentence or two, what season of life are you in right now?&nbsp;<span class="req">(required)</span></label>
+              <textarea id="a-season" name="season" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="grp" id="s3" data-step="3" aria-labelledby="h-s3">
+          <div class="grp-h"><p class="label" aria-hidden="true">03</p><h2 id="h-s3">Your questions</h2></div>
+          <div class="fields">
+            <div class="q">
+              <label class="main" for="a-question">What’s the one question you keep circling back to that you want this report to help you answer?&nbsp;<span class="req">(required)</span></label>
+              <textarea id="a-question" name="question" rows="5"></textarea>
+            </div>
+            <div class="q">
+              <label class="main" for="a-pattern">What’s a pattern you’re tired of repeating?&nbsp;<span class="req">(required)</span></label>
+              <textarea id="a-pattern" name="pattern" rows="5"></textarea>
+            </div>
+            <div class="q">
+              <label class="main" for="a-decision">Is there a decision you’ve been sitting on? What is it?&nbsp;<span class="req">(required)</span></label>
+              <textarea id="a-decision" name="decision" rows="5"></textarea>
+            </div>
+            <div class="q">
+              <span class="main" id="a-tone-l">How direct do you want this report to be?&nbsp;<span class="req">(required)</span></span>
+              <div class="choices c3 tone" role="radiogroup" aria-labelledby="a-tone-l"><label class="choice"><input type="radio" name="tone" value="Gentle &amp; encouraging"><span>Gentle &amp; encouraging</span></label><label class="choice"><input type="radio" name="tone" value="Balanced"><span>Balanced</span></label><label class="choice"><input type="radio" name="tone" value="Tell me the truth — no cushioning"><span>Tell me the truth, no cushioning</span></label></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grp" id="s4" data-step="4" aria-labelledby="h-s4">
+          <div class="grp-h"><p class="label" aria-hidden="true">04</p><h2 id="h-s4">Before you go</h2></div>
+          <div class="fields">
+            <div class="q">
+              <label class="main" for="a-extra">Anything else you want us to know before we build this?</label>
+              <textarea id="a-extra" name="extra" rows="3"></textarea>
+            </div>
+            <div class="confirm">
+              <div class="q">
+                <span class="sr-only" id="a-accurate-l">Before You Go&nbsp;<span class="req">(required)</span></span>
+                <label class="tick"><input type="checkbox" name="accurate" aria-labelledby="a-accurate-l a-accurate-t"><span id="a-accurate-t">I confirm the birth data above is accurate to the best of my knowledge</span></label>
+              </div>
+              <div class="q">
+                <span class="sr-only" id="a-disclaimer-l">Disclaimer&nbsp;<span class="req">(required)</span></span>
+                <label class="tick"><input type="checkbox" name="disclaimer" aria-labelledby="a-disclaimer-l a-disclaimer-t"><span id="a-disclaimer-t">I understand this report is for self-reflection and personal growth, not professional medical, legal, or financial advice</span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="close">
+          <p class="privacy">Your privacy. Your birth details and answers are used only to write your report. They are stored in my private Notion workspace and emailed to me, handled by the services listed in the <a href="/privacy.html">privacy policy</a>, kept for 12 months after delivery, and then deleted. They are never sold or used for marketing. Share only what you are comfortable sharing. You can ask for a copy or for deletion any time at theintentionaltea@gmail.com.</p>
+          <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="btn">Send my intake</button>
+          <p class="fine">You’ll get a confirmation email right away. Your report arrives within 5 to 7 business days.</p>
+          <p class="err" role="alert"></p>
         </div>
-        <div>
-            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
-            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
-        </div>
-        <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
-            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
-            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
-            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
-            <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
-            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
-        </div>
-    </div>
-</footer>
+      </form>
+    </main>
+
+  <footer class="foot">
+    <p>&copy; 2026 The Intentional Tea · <a href="/privacy">Privacy</a></p>
+  </footer>
+</div>
 
 <script>
+  /* progress: the section whose top has passed 40% of the screen is current; the ones above it are done */
   (function () {
-    if (!('IntersectionObserver' in window)) return;
-    var items = document.querySelectorAll('.open .steps li'); var grps = document.querySelectorAll('.grp');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var k = e.target.getAttribute('data-step'); items.forEach(function (li) { li.classList.toggle('is-current', li.getAttribute('data-step') === k); }); }); }, { rootMargin: '-40% 0px -50% 0px' });
-    grps.forEach(function (g) { io.observe(g); });
+    var grps = [].slice.call(document.querySelectorAll('#astro-form .grp'));
+    var items = [].slice.call(document.querySelectorAll('.rail li'));
+    var bar = document.querySelector('.pbar'), k = 0, ticking = false;
+    if (!grps.length) return;
+    function update() {
+      ticking = false;
+      var line = window.innerHeight * 0.4, cur = 1;
+      grps.forEach(function (g, i) { if (g.getBoundingClientRect().top < line) cur = i + 1; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = grps.length;
+      if (cur === k) return; k = cur;
+      items.forEach(function (li, i) {
+        var n = i + 1, a = li.querySelector('a');
+        li.classList.toggle('is-current', n === k); li.classList.toggle('is-done', n < k);
+        if (n === k) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      });
+      if (bar) {
+        bar.querySelector('[data-k]').textContent = k;
+        bar.querySelector('[data-name]').textContent = grps[k - 1].querySelector('h2').textContent;
+        bar.querySelector('.fill').style.width = (k / grps.length * 100) + '%';
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   })();
 </script>
 <script src="/form-guard.js"></script>
