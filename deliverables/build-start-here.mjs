@@ -52,15 +52,15 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .page { width: 816px; height: 1056px; margin: 0 auto; background: #FAF7F2; position: relative; overflow: hidden; display: flex; flex-direction: column; }
 @media screen { body { padding: 32px 0; } .page { box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); } }
 @media print { html, body { background: #FAF7F2; } body { padding: 0; } }
-.band { background: #1a1a1a; color: #fff; padding: 36px 56px 32px; }
+.band { background: #1a1a1a; color: #fff; padding: 32px 56px 28px; }
 .band .row { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
 .band .row .b { color: rgba(255,255,255,.85); } .band .row .s { color: #E2C0B9; }
-.band h1 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; font-size: 42px; line-height: 1.08; margin-top: 24px; }
+.band h1 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; font-size: 38px; line-height: 1.08; margin-top: 20px; }
 .band h1 span { display: block; color: #E2C0B9; }
 .band .intro { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.74); margin-top: 16px; max-width: 520px; }
-.body { flex: 1; padding: 26px 56px 26px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.body { flex: 1; padding: 28px 56px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .body > * { margin-top: 0 !important; }
-.m { background: #F2ECE5; border-radius: 14px; padding: 18px 20px 20px; }
+.m { background: #F2ECE5; border-radius: 14px; padding: 16px 20px 18px; }
 .ml { font-size: 8.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #9B4F4A; margin-bottom: 4px; }
 .m .flow { margin-top: 12px; }
 .m .dot { background: #FAF7F2; }
@@ -68,10 +68,10 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .h2 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.02em; font-size: 22px; line-height: 1.2; color: #1a1a1a; margin-top: 6px; }
 .lede { font-size: 12.5px; line-height: 1.55; color: rgba(45,40,38,.72); margin-top: 6px; }
 .flow { display: grid; margin-top: 22px; position: relative; }
-.flow::before { content: ''; position: absolute; top: 25px; left: 8%; right: 8%; height: 1px; background: #D8CFC6; }
+.flow::before { content: ''; position: absolute; top: 24px; left: 8%; right: 8%; height: 1px; background: #D8CFC6; }
 .flow .st { position: relative; text-align: center; padding: 0 8px; }
-.flow .dot { width: 54px; height: 54px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; margin: 0 auto; position: relative; }
-.flow .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; color: #9B4F4A; margin-top: 10px; letter-spacing: .04em; }
+.flow .dot { width: 48px; height: 48px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; margin: 0 auto; position: relative; }
+.flow .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; color: #9B4F4A; margin-top: 8px; letter-spacing: .04em; }
 .flow .t { font-size: 12.5px; line-height: 1.45; color: #2D2826; margin-top: 4px; }
 .route { margin-top: 24px; background: #EFE8E0; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
 .route .lab { flex: none; font-size: 8.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #9B4F4A; width: 96px; line-height: 1.5; }
@@ -94,7 +94,15 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .foot .c span { display: inline-flex; align-items: center; gap: 7px; }
 .foot a { color: inherit; text-decoration: none; }
 .foot .w { font-size: 8px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: #1a1a1a; }
-.bodyend { height: 26px; }
+.bodyend { display: none; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.fact { background: #fff; border: 1px solid #E2D8CE; border-radius: 12px; padding: 16px 16px 18px; }
+.fact .i { color: #9B4F4A; display: block; margin-bottom: 10px; }
+.fact p { font-size: 12px; line-height: 1.5; color: rgba(45,40,38,.85); }
+.step { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
+.step .dot { width: 56px; height: 56px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; display: grid; place-items: center; color: #1a1a1a; }
+.step .h2 { font-size: 26px; } .step .lede { font-size: 13.5px; line-height: 1.6; max-width: 56ch; }
+.step + .step { border-top: 1px solid #E2D8CE; padding-top: 30px; }
 `;
 
 const flow = (steps) => `<div class="flow" style="grid-template-columns: repeat(${steps.length}, 1fr)">${steps.map(([k, t], i) =>
@@ -209,29 +217,29 @@ const guides = [
     product: 'The Intentional Astrology Report', h1: 'It’s on its way.', h1b: 'Your report is&nbsp;being&nbsp;made.',
     intro: 'Your Intentional Astrology Report is created personally for you. Before I can begin, I need a few details. Here’s what to do next.',
     body: `
-    <div style="display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start">
-      <div class="flow" style="margin:0"><div class="st" style="padding:0"><div class="dot">${ic('form')}</div><p class="n">01</p></div></div>
+    <div class="step">
+      <div class="dot">${ic('form', 24)}</div>
       <div>
         <p class="kicker">Step 01</p>
         <h2 class="h2">Complete your intake form</h2>
         <p class="lede">This is how I get the birth data I need to build your report. The more precise your&nbsp;information, the more accurate your report.</p>
-        <div class="tiles" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px">
-          ${tile('calendar', 'Full birth date (month, day, year)')}
-          ${tile('clock', 'Exact birth time, as accurate as possible (check your birth certificate if&nbsp;you’re&nbsp;unsure)')}
-          ${tile('pin', 'Birth city and country')}
+        <div class="facts">
+          <div class="fact"><span class="i">${ic('calendar', 22)}</span><p>Full birth date (month, day, year)</p></div>
+          <div class="fact"><span class="i">${ic('clock', 22)}</span><p>Exact birth time, as accurate as possible (check your birth certificate if&nbsp;you’re&nbsp;unsure)</p></div>
+          <div class="fact"><span class="i">${ic('pin', 22)}</span><p>Birth city and country</p></div>
         </div>
-        <div style="margin-top:18px"><a class="btn" href="https://theintentionaltea.com/intake/astrology/">${ic('form', 15)}Complete the Intake Form</a></div>
+        <div style="margin-top:20px"><a class="btn" href="https://theintentionaltea.com/intake/astrology/">${ic('form', 15)}Complete the Intake Form</a></div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;margin-top:30px;padding-top:26px;border-top:1px solid #E2D8CE">
-      <div class="flow" style="margin:0"><div class="st" style="padding:0"><div class="dot">${ic('mail')}</div><p class="n">02</p></div></div>
+    <div class="step">
+      <div class="dot">${ic('mail', 24)}</div>
       <div>
         <p class="kicker">Step 02</p>
         <h2 class="h2">Wait for your report</h2>
         <p class="lede">Once you’ve submitted the form, your report will be delivered within <b style="color:#1a1a1a">5-7 business days</b> to the email address you used at checkout.</p>
       </div>
     </div>
-    <div class="tiles" style="grid-template-columns:1fr;margin-top:26px">
+    <div class="tiles" style="grid-template-columns:1fr">
       ${tile('info', '<b>Questions?</b> Reach out at theintentionaltea@gmail.com and I’ll get back to you within 48 hours.')}
     </div>`,
     footLine: `<span>Find me at</span>` + CONTACT.split('</span>').slice(1).join('</span>'),
