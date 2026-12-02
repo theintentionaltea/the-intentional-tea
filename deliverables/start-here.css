@@ -1,204 +1,141 @@
-/* start-here.css (2 Dec 2026, product designer): the five Start Here guides as printed DOCUMENTS.
-   Her 2 Dec calls: "Those are PDFs that get downloaded when the person purchases it ... an updated version of what it was in
-   the new look", "They all had a different look. Everything needed to be cohesive and match the vibe of the new website",
-   "where is the thoughtful design?". Same family as the 1 Dec "You're all set." cards (letterspaced wordmark over a rule,
-   the two-line title with the second line in rose, numbered steps, method pairs, notes), set in the site's readable look:
-   Lora upright 500 at -0.025em for headings, Instrument Sans body at 10.75pt, cream page, ink text, the text rose for labels
-   and step numbers, blush for thin rules only. US Letter, 0.75in margins, a designed cover per guide (the product's own shop
-   cover), then content pages with a running head, a page number and one grid per job. No site header or footer, no hero
-   photo, no pills, no stickers. Printed by deliverables/generate-pdfs.mjs (Letter, no PDF margins: the page box carries them). */
 @import url('../fonts/fonts.css');
+/* start-here-doc.css (2 Dec 2026, product designer): ONE family for every Start Here document. Master copy; copied to the
+   website as deliverables/start-here.css and inlined by BUSINESS-OPERATIONS/start-here/build-start-here.mjs.
+   Her 2 Dec calls: "the PDF should be one fucking page", "I had the 1-page PDF that I wanted to be updated and elevated",
+   "All of these are different things ... Everything needed to be cohesive and match the vibe of the new website".
+   One US Letter page, 0.75in margins, the original card's content only. The site's readable look: Lora upright 500 at -0.025em
+   for headings, Instrument Sans body at 10.75pt, cream page, ink text, rose only for small labels and step numbers (never a fill),
+   blush only for thin rules. Shop covers small and sharp where the original card had its picture. No pills, no photo heroes, no
+   drawn icons, no stickers. Fonts: the site's own files (fonts.css next to this file's page). */
 
-:root {
-  --cream: #FAF7F2;
-  --ink: #1A1A1A;
-  --text: #2D2826;
-  --muted: #6E675C;      /* 5.23:1 on cream */
-  --rose: #9B4F4A;       /* text rose, 5.44:1 on cream */
-  --blush: #E2C0B9;      /* thin rules only */
-}
-
+:root { --cream: #FAF7F2; --ink: #1A1A1A; --text: #2D2826; --muted: #6E675C; --rose: #9B4F4A; --blush: #E2C0B9; }
 @page { size: Letter; margin: 0; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { background: #D9D3CB; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--text);
-  font-size: 10.75pt; line-height: 1.5; padding: 32px 0; text-rendering: optimizeLegibility; font-kerning: normal; }
+body { background: #D9D3CB; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--text); font-size: 10.75pt; line-height: 1.48;
+  padding: 32px 0; text-rendering: optimizeLegibility; font-kerning: normal; }
 @media print { body { background: var(--cream); padding: 0; } }
 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--blush); text-decoration-thickness: 1pt; text-underline-offset: 2.5pt; }
 strong { font-weight: 600; color: var(--ink); }
 ol, ul { list-style: none; }
 img { display: block; max-width: 100%; }
 
-/* ── The page ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
-.page { background: var(--cream); width: 8.5in; height: 11in; margin: 0 auto 32px; padding: 0.75in 0.75in 0.6in;
-  display: flex; flex-direction: column; overflow: hidden; break-after: page; page-break-after: always; position: relative; }
+.page { background: var(--cream); width: 8.5in; height: 11in; margin: 0 auto 32px; padding: 0.7in 0.75in 0.6in; display: flex; flex-direction: column;
+  overflow: hidden; break-after: page; page-break-after: always; position: relative; }
 .page:last-of-type { break-after: auto; page-break-after: auto; }
 @media print { .page { margin: 0; } }
 
-/* running head (content pages) and masthead (covers): the cards' letterspaced wordmark, set as a document head */
-.rh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 9pt; border-bottom: 0.75pt solid var(--blush); margin-bottom: 30pt; }
-.brand, .label { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4; }
+/* masthead: the cards' letterspaced wordmark over an ink rule, now a document head */
+.masthead { border-top: 0.75pt solid var(--ink); padding-top: 10pt; display: flex; justify-content: space-between; align-items: baseline; gap: 20pt; }
+.brand, .label { font-weight: 600; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4; }
 .brand { color: var(--ink); }
 .label { color: var(--rose); letter-spacing: 0.16em; }
-.label.ink { color: var(--ink); }
-.label.muted { color: var(--muted); }
+.label.ink { color: var(--ink); } .label.muted { color: var(--muted); }
 
-.masthead { border-top: 0.75pt solid var(--ink); padding-top: 11pt; display: flex; justify-content: space-between; align-items: baseline; }
-
-/* footer: contact line left, page number right */
-.foot { margin-top: auto; border-top: 0.75pt solid var(--blush); padding-top: 9pt; display: flex; justify-content: space-between; align-items: baseline; gap: 24pt;
-  font-size: 8.25pt; line-height: 1.45; color: var(--muted); }
-.foot a { color: var(--text); }
-.foot .label { white-space: nowrap; }
-
-/* ── Type ─────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* head: title + intro, with the product's cover beside it when the card had a picture */
+.head { display: grid; grid-template-columns: 1fr auto; column-gap: 30pt; align-items: end; margin-top: 30pt; padding-bottom: 24pt; border-bottom: 0.75pt solid var(--blush); }
+.head.solo { grid-template-columns: 1fr; }
 h1, h2, h3, .serif { font-family: 'Lora', Georgia, serif; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); font-style: normal; }
-.title { font-size: 40pt; line-height: 1.06; }
-.title .rose, .ptitle .rose { color: var(--rose); display: block; }
-.ptitle { font-size: 25pt; line-height: 1.12; }
+h1 { font-size: 36pt; line-height: 1.07; }
+h1 .rose { color: var(--rose); display: block; }
+.intro { font-size: 11.25pt; line-height: 1.55; margin-top: 14pt; max-width: 4.1in; }
+.cover { width: 1.95in; }
+.cover img { width: 100%; }
+.covers { display: grid; grid-template-columns: repeat(2, 0.95in); gap: 6pt; }
+.covers.four { grid-template-columns: repeat(2, 0.95in); }
+
+/* sections */
+.sec { margin-top: 24pt; }
 h2 { font-size: 16pt; line-height: 1.25; }
-h3 { font-size: 12.5pt; line-height: 1.3; }
-.intro { font-size: 11.5pt; line-height: 1.55; color: var(--text); }
-.lede { font-size: 10.25pt; line-height: 1.5; color: var(--muted); margin-top: 5pt; }
-.fine { font-size: 8.25pt; color: var(--muted); line-height: 1.45; }
-
-/* ── Steps: numbered rows on hairlines ────────────────────────────────────────────────────────────────────────────── */
-.steps { counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 20pt 1fr; padding: 6.5pt 0 6.5pt; border-bottom: 0.75pt solid var(--blush); line-height: 1.42; }
-.steps li:first-child { border-top: 0.75pt solid var(--blush); }
-.steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 9.5pt; color: var(--rose); letter-spacing: 0; padding-top: 1pt; }
-
-/* app badge: a small app-tile with the app's initial, then its name (only where the words name an app) */
-.app { display: flex; align-items: center; gap: 8pt; font-weight: 600; font-size: 10.5pt; color: var(--ink); margin-bottom: 9pt; }
-.app i { font-style: normal; width: 19pt; height: 19pt; border: 0.75pt solid var(--ink); border-radius: 5pt; display: grid; place-items: center;
-  font-family: 'Lora', serif; font-weight: 500; font-size: 10pt; letter-spacing: 0; line-height: 1; flex: none; }
-.app .label { margin-left: auto; }
-
-/* notes: a bold lead on a thin blush rule */
-.note { font-size: 10pt; line-height: 1.5; padding-left: 12pt; border-left: 1pt solid var(--blush); }
-
-/* the one button (a link in the PDF) */
-.btn { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 8pt;
-  letter-spacing: 0.18em; text-transform: uppercase; padding: 11pt 22pt; }
-
-/* two columns, and the label rail grid (label left, content right) */
+.lede { font-size: 10.25pt; color: var(--muted); margin-top: 4pt; }
 .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; }
-.rail { display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; }
-.num { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.03em; color: var(--rose); line-height: 0.9; }
+.sec .two { margin-top: 14pt; }
+.col .label { display: block; margin-bottom: 8pt; }
 
-/* contents block on the covers */
-.contents { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); border-top: 0.75pt solid var(--blush); }
-.contents div { padding: 10pt 14pt 0 0; display: flex; gap: 10pt; align-items: baseline; }
-.contents div + div { padding-left: 14pt; border-left: 0.75pt solid var(--blush); }
-.contents .serif { font-size: 12pt; }
+/* steps: numbered rows on blush hairlines */
+.steps { counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 20pt 1fr; padding: 6pt 0; border-bottom: 0.75pt solid var(--blush); line-height: 1.4; }
+.steps li:first-child { border-top: 0.75pt solid var(--blush); }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 9.5pt; color: var(--rose); padding-top: 1pt; }
+.bullets li { display: grid; grid-template-columns: 16pt 1fr; padding: 5pt 0; border-bottom: 0.75pt solid var(--blush); }
+.bullets li:first-child { border-top: 0.75pt solid var(--blush); }
+.bullets li::before { content: '—'; color: var(--rose); }
 
-/* figure captions under shop covers */
-.cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; padding-top: 8pt; }
-.cap .serif { font-size: 11.5pt; line-height: 1.25; }
+/* notes: bold lead on a thin blush rule, two to a row */
+.notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; row-gap: 14pt; margin-top: 22pt; }
+.notes.one { grid-template-columns: 1fr; }
+.note { font-size: 10.25pt; line-height: 1.5; padding-left: 12pt; border-left: 1pt solid var(--blush); }
 
-/* ── Shared page: Getting your files (planner, templates, stickers) ──────────────────────────────────────────────── */
-.files .stage { display: grid; grid-template-columns: 52pt 1fr; column-gap: 16pt; padding-top: 18pt; }
-.files .stage + .stage { margin-top: 22pt; border-top: 0.75pt solid var(--blush); }
-.files .stage .num { font-size: 40pt; }
-.files .stage .two { margin-top: 14pt; }
-.files .after { margin-top: 22pt; margin-left: 68pt; }
-
-/* ── Planner (.pl): centred cover in the cards' stack; methods side by side ───────────────────────────────────────── */
-.pl-cover .hero { margin: 28pt auto 0; width: 4.5in; }
-.pl-cover .stack { text-align: center; margin-top: 26pt; }
-.pl-cover .stack .intro { max-width: 4.7in; margin: 14pt auto 0; }
-.pl-cover .contents { margin-top: auto; margin-bottom: 26pt; }
-.pl-methods { margin-top: 18pt; }
-.pl-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 20pt; }
-.pl-undated { margin-top: 30pt; padding-top: 16pt; border-top: 0.75pt solid var(--ink); display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30pt; align-items: end; }
-.pl-undated .serif.big { font-size: 20pt; line-height: 1.15; margin: 6pt 0 8pt; }
-.years { display: flex; align-items: center; gap: 10pt; margin-bottom: 10pt; }
+/* feature band: one thing worth knowing */
+.feature { margin-top: 26pt; padding-top: 14pt; border-top: 0.75pt solid var(--ink); display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 30pt; align-items: end; }
+.feature .serif { font-size: 19pt; line-height: 1.15; margin: 5pt 0 7pt; }
+.years { display: flex; align-items: center; gap: 10pt; margin-bottom: 9pt; }
 .years .y { font-family: 'Lora', serif; font-weight: 500; font-size: 22pt; letter-spacing: -0.025em; color: var(--ink); }
 .years .y.rose { color: var(--rose); }
-.years .arr { color: var(--rose); font-size: 13pt; }
-.bonus { display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; padding: 14pt 0; border-top: 0.75pt solid var(--ink); border-bottom: 0.75pt solid var(--blush); }
+.years .or { font-size: 10pt; color: var(--muted); }
 
-/* ── Templates (.tp): two packs side by side on the cover; method rows on the label rail ─────────────────────────── */
-.tp-cover .packs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20pt; margin-top: 26pt; }
-.tp-cover .head { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 34pt; align-items: end; }
-.tp-cover .contents { margin-top: auto; margin-bottom: 26pt; }
-.tp-rows .row { padding: 22pt 0; }
-.tp-rows .row + .row { border-top: 0.75pt solid var(--blush); }
-.tp-rows .row .num { font-size: 40pt; margin-top: 4pt; }
+/* the one button */
+.btn { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 8pt; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 11pt 22pt; }
+.cta { margin-top: 18pt; }
+.cta .fine { font-size: 8.5pt; color: var(--muted); margin-top: 8pt; }
 
-/* ── Stickers (.st): the four books in a grid; library vs image ───────────────────────────────────────────────────── */
-.st-cover .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt 18pt; margin-top: 24pt; }
-.st-cover .grid4 .cap { padding-top: 6pt; }
-.st-cover .grid4 .serif { font-size: 10.5pt; }
-.st-cover .head { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 28pt; margin-top: 30pt; align-items: end; }
-.st-cover .contents { margin-top: auto; margin-bottom: 26pt; }
-.st-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 22pt; }
-.inside { margin-top: 26pt; padding-top: 14pt; border-top: 0.75pt solid var(--ink); display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; }
-.inside p + p { margin-top: 8pt; }
+/* numbered blocks (intake, collection): big rose numerals on a rail */
+.blocks .blk { display: grid; grid-template-columns: 70pt 1fr; column-gap: 18pt; padding: 18pt 0 20pt; border-top: 0.75pt solid var(--blush); }
+.blocks .blk:first-child { border-top: 0.75pt solid var(--ink); }
+.blocks .num { font-family: 'Lora', serif; font-weight: 500; font-size: 44pt; line-height: 0.9; letter-spacing: -0.03em; color: var(--rose); }
+.blocks .num + .label { display: block; margin-top: 8pt; }
+.blocks .body { margin-top: 6pt; }
+.blocks .bullets { margin-top: 10pt; }
 
-/* ── Life Reset (.lr): cover left, the backup button on the cover; the reading order ─────────────────────────────── */
-.lr-cover .split { display: grid; grid-template-columns: 3.55in 1fr; column-gap: 28pt; margin-top: 30pt; align-items: start; }
-.lr-cover .split .intro { margin-top: 16pt; }
-.lr-cover .cta { margin-top: 22pt; }
-.lr-cover .cta .fine { margin-top: 9pt; }
-.lr-cover .ways { margin-top: auto; margin-bottom: 26pt; }
-.lr-order { margin-top: 20pt; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
-.lr-order li { padding: 12pt 0 13pt; border-top: 0.75pt solid var(--blush); display: grid; grid-template-columns: 34pt 1fr; align-items: baseline; }
-.lr-order li .num { font-size: 20pt; }
-.lr-order li .serif { font-size: 12pt; line-height: 1.28; }
-.lr-order li.first { border-top: 0.75pt solid var(--ink); }
-.lr-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 28pt; }
+/* footer: the card's own line */
+.foot { margin-top: auto; border-top: 0.75pt solid var(--blush); padding-top: 9pt; font-size: 8.5pt; line-height: 1.45; color: var(--muted);
+  display: flex; justify-content: space-between; gap: 20pt; align-items: baseline; }
+.foot a { color: var(--text); }
 
-/* ── Astrology Report (.ar): asymmetric cover; what happens after you buy ─────────────────────────────────────────── */
-.ar-cover .head { margin-top: 40pt; max-width: 5.2in; }
-.ar-cover .head .intro { margin-top: 16pt; max-width: 4.2in; }
-.ar-cover .fig { margin-top: auto; margin-bottom: 26pt; margin-left: auto; width: 4.6in; }
-.ar-steps .step { display: grid; grid-template-columns: 92pt 1fr; column-gap: 20pt; padding: 22pt 0 24pt; }
-.ar-steps .step + .step { border-top: 0.75pt solid var(--blush); }
-.ar-steps .step .num { font-size: 64pt; }
-.ar-steps .step .label { display: block; margin-top: 10pt; }
-.ar-steps .body { margin-top: 8pt; }
-.ar-steps .bullets { margin-top: 12pt; }
-.ar-steps .bullets li { display: grid; grid-template-columns: 16pt 1fr; padding: 6pt 0; border-top: 0.75pt solid var(--blush); }
-.ar-steps .bullets li:last-child { border-bottom: 0.75pt solid var(--blush); }
-.ar-steps .bullets li::before { content: '—'; color: var(--rose); }
-.ar-steps .cta { margin-top: 18pt; }
-
-/* ── Additions per guide ──────────────────────────────────────────────────────────────────────────────────────────── */
-.mh { margin: 4pt 0 9pt; }
-.tp-open { margin-top: 26pt; padding-top: 14pt; border-top: 0.75pt solid var(--ink); }
-.tp-open .lede { margin-top: 0; }
-.tp-open .note { margin-top: 16pt; }
-.st-methods { margin-top: 18pt; }
-.lr-title { margin-top: 30pt; }
-.lr-ways { margin-top: 28pt; }
-.ar-cover .low { margin-top: auto; margin-bottom: 26pt; display: grid; grid-template-columns: 1fr 4.4in; column-gap: 28pt; align-items: end; }
-.ar-cover .next div { display: grid; grid-template-columns: 34pt 1fr; align-items: baseline; padding: 10pt 0; border-top: 0.75pt solid var(--blush); }
-.ar-cover .next div:first-child { border-top: 0.75pt solid var(--ink); }
-.ar-cover .next .num { font-size: 18pt; }
-.ar-cover .next .serif { font-size: 12pt; line-height: 1.3; }
-.ar-cover .low .cap, .lr-cover .cap { justify-content: flex-end; }
-.ar-note { margin-top: 6pt; }
-
-/* ── Round 1 measured fixes (print layout check) ──────────────────────────────────────────────────────────────────── */
-.files .stage { grid-template-columns: 40pt 1fr; column-gap: 14pt; padding-top: 14pt; }
-.files .stage + .stage { margin-top: 16pt; }
-.files .stage .num { font-size: 34pt; }
-.files .stage .two { margin-top: 10pt; column-gap: 24pt; }
-.files .steps li { padding: 5pt 0; font-size: 10.25pt; }
-.files .after { margin-left: 0; margin-top: 14pt; }
-.files .bonus { margin-top: 18pt; }
-.tp-cover .head { grid-template-columns: 1.3fr 1fr; }
-.tp-cover .head .title { font-size: 34pt; }
-.st-cover .grid4 .cap { flex-direction: column; align-items: flex-start; gap: 2pt; }
-.st .inside { margin-top: 28pt; }
-.lr-cover .lr-ways { margin-top: auto; margin-bottom: 26pt; }
-.lr-order { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 30pt; }
-.lr-order li { padding: 11pt 0 12pt; }
-.lr-order li .serif { font-size: 13pt; }
-.lr-notes { margin-top: 30pt; }
-.ar-cover .head { max-width: none; }
-.ar-cover .low { grid-template-columns: 1fr 4.1in; }
-.ar-cover .next .serif { font-size: 11.5pt; }
-.files .bonus { margin-top: 14pt; padding: 11pt 0; }
-.files .after { margin-top: 12pt; }
+/* fit to one page (measured 2 Dec): tighter rhythm on the full cards, more air on the short ones */
+h1 { font-size: 32pt; }
+.head { margin-top: 24pt; padding-bottom: 20pt; }
+.cover { width: 1.7in; }
+.covers { grid-template-columns: repeat(2, 0.82in); gap: 5pt; }
+.sec { margin-top: 20pt; }
+.sec .two { margin-top: 11pt; }
+.steps li { padding: 5pt 0; }
+.notes { margin-top: 18pt; row-gap: 12pt; }
+.feature { margin-top: 20pt; padding-top: 12pt; }
+.blocks .blk { padding: 14pt 0 15pt; }
+.blocks .num { font-size: 38pt; }
+.roomy .head { margin-top: 44pt; padding-bottom: 30pt; }
+.roomy .sec { margin-top: 40pt; }
+.roomy .sec .two { margin-top: 18pt; }
+.roomy .steps li { padding: 9pt 0; }
+.roomy .notes { margin-top: 34pt; }
+.head.wide .ht { display: contents; }
+.head.wide h1 { grid-column: 1 / -1; }
+.head.wide .intro { grid-column: 1; align-self: end; }
+.head.wide .cover { grid-column: 2; grid-row: 2; margin-top: 14pt; }
+.sec { margin-top: 18pt; }
+.steps li { padding: 4.5pt 0; }
+.notes { margin-top: 16pt; }
+.feature { margin-top: 18pt; }
+.dense .head { margin-top: 20pt; padding-bottom: 16pt; }
+.dense .sec { margin-top: 15pt; }
+.dense .notes { margin-top: 14pt; row-gap: 10pt; }
+.dense .feature { margin-top: 15pt; padding-top: 10pt; }
+.dense .blocks .blk { padding: 12pt 0 13pt; }
+.dense .blocks .blk { padding: 10pt 0 11pt; }
+.dense .blocks .num { font-size: 32pt; }
+.page > * { flex-shrink: 0; }
+.head.wide { row-gap: 0; }
+.head.wide .intro { align-self: start; margin-top: 14pt; }
+.head.wide .cover { width: 1.25in; margin-top: 10pt; }
+.note { font-size: 10.5pt; line-height: 1.45; }
+.lede { font-size: 10.5pt; }
+.roomy h1 { font-size: 40pt; }
+.roomy .head { margin-top: 54pt; padding-bottom: 34pt; }
+.roomy .sec { margin-top: 48pt; }
+.roomy .lede { margin-top: 6pt; }
+.roomy .sec .two { margin-top: 22pt; }
+.roomy .steps li { padding: 11pt 0; font-size: 11pt; }
+.roomy .notes { margin-top: 44pt; }
+.feature.split { align-items: center; }
