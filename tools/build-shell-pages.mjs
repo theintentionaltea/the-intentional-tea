@@ -108,116 +108,90 @@ const p404 = head({
         </div>
     </main>` + tail();
 
-// ── Payment confirmation · reference: the receipt pattern of premium checkouts (Stripe, Apple,
-//    Aesop): the confirmation set as one composed letter on a contrasting ground. Black ground
-//    (her 20 Nov call), one white card that uses the desktop width: the message on the left,
-//    what happens next on the right, a hairline between. No photo (her 5:40pm call: blurry). ──
+// ── Payment confirmation · one centred composition in the 404's palette (stone ground, a sharp
+//    still, ink type), her 2 Dec ~6pm call: "the 404 page and the you're in page look like they're
+//    from 2 completely different websites" and "why are you so stuck in ... a split page?". The
+//    still is set as an arch, the message under it, the three next steps as one measured row. ──
 const booking = head({
   title: 'You’re In | The Intentional Tea',
   pin: 'lead',
   css: `
-.pc { background: #1a1a1a; padding: 96px 32px 112px; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; justify-content: center; }
-.pc .card { width: 100%; max-width: 1080px; background: #FFFFFF; border-radius: 16px; display: grid; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); }
-@media (min-width: 960px) { .pc .card { grid-template-columns: 1fr 1fr; } }
-.pc .msg { padding: 64px 64px 56px; display: flex; flex-direction: column; text-align: left; }
-.pc .mark { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E2C0B9; display: grid; place-items: center; color: #9B4F4A; margin-bottom: 32px; }
-.pc .label-text { color: #9B4F4A; display: block; margin-bottom: 16px; }
+.pc { background: #D8CFC6; padding: 80px 40px 104px; text-align: center; }
+.pc .arch { width: 300px; height: 380px; margin: 0 auto 44px; border-radius: 150px 150px 6px 6px; background: #cfc5ba url('/images/pages/confirmed-chair.webp') center 40% / cover no-repeat; box-shadow: 0 30px 60px -36px rgba(40,30,24,.55); }
+.pc .label-text { color: #6E3F3B; display: block; margin-bottom: 16px; }
 .pc .h-page { color: #1a1a1a; }
-@media (min-width: 960px) { .pc .h-page { font-size: 52px; } }
-.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(45,40,38,.78); margin: 20px 0 0; max-width: 34ch; }
-.pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: auto; padding-top: 48px; }
-.pc .tl { color: #1a1a1a; } .pc .tl:hover { color: #9B4F4A; }
-.pc .next { background: #F4EEE7; padding: 64px 64px 56px; border-left: 1px solid rgba(0,0,0,.06); }
-.pc .next .label-text { color: rgba(45,40,38,.6); margin-bottom: 8px; }
-.pc ol { list-style: none; margin: 0; padding: 0; }
-.pc li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 28px 0; text-align: left; }
-.pc li + li { border-top: 1px solid rgba(0,0,0,.09); }
-.pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.7; color: #9B4F4A; }
-.pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 1.35; letter-spacing: -0.015em; color: #1a1a1a; margin: 0 0 6px; }
+@media (min-width: 900px) { .pc .h-page { font-size: 56px; } }
+.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(26,26,26,.76); margin: 18px auto 0; max-width: 46ch; }
+.pc ol { list-style: none; margin: 64px auto 0; padding: 0; max-width: 1080px; display: grid; gap: 24px; text-align: left; }
+@media (min-width: 900px) { .pc ol { grid-template-columns: repeat(3, 1fr); } }
+.pc li { background: #FAF7F2; border-radius: 12px; padding: 32px 32px 34px; }
+.pc .n { display: block; font-family: 'Lora', serif; font-weight: 500; font-size: 14px; letter-spacing: .06em; color: #9B4F4A; margin-bottom: 18px; }
+.pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 21px; line-height: 1.3; letter-spacing: -0.015em; color: #1a1a1a; margin: 0 0 10px; }
 .pc .d { font-size: 15px; line-height: 1.65; color: rgba(45,40,38,.74); margin: 0; }
 .pc .d a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 959px) { .pc .next { border-left: 0; border-top: 1px solid rgba(0,0,0,.06); } }
-@media (max-width: 767px) { .pc { padding: 40px 16px 56px; } .pc .msg, .pc .next { padding: 36px 26px; } .pc .acts .sb { width: 100%; } }
+.pc .acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: 52px; }
+.pc .tl { color: #1a1a1a; } .pc .tl:hover { color: #9B4F4A; }
+@media (max-width: 767px) { .pc { padding: 48px 20px 72px; } .pc .arch { width: 220px; height: 280px; border-radius: 110px 110px 6px 6px; margin-bottom: 32px; } .pc ol { margin-top: 40px; gap: 14px; } .pc li { padding: 24px 22px; } .pc .acts .sb { width: 100%; } }
 `}) + `    <main id="main-content" class="pc">
-        <div class="card">
-            <div class="msg">
-                <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-                <span class="label-text">Payment confirmed</span>
-                <h1 class="h-page">You’re in.</h1>
-                <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
-                <div class="acts">
-                    <a class="sb sb-ink btn-press" href="/">Back to home</a>
-                    <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
-                </div>
-            </div>
-            <div class="next">
-                <ol>
-                    <li><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></li>
-                    <li><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
-                    <li><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
-                </ol>
-            </div>
+        <div class="arch" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
+        <span class="label-text">Payment confirmed</span>
+        <h1 class="h-page">You’re in.</h1>
+        <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
+        <ol>
+            <li><span class="n" aria-hidden="true">01</span><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></li>
+            <li><span class="n" aria-hidden="true">02</span><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></li>
+            <li><span class="n" aria-hidden="true">03</span><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></li>
+        </ol>
+        <div class="acts">
+            <a class="sb sb-ink btn-press" href="/">Back to home</a>
+            <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
         </div>
     </main>` + tail();
 
-// ── Sign-up thank-you · reference: Brightland's offer screen (a rich brand-colour ground, the
-//    words and the offer on one side, the product itself staged large on the other). Warm nude ground (pink only as the label accent, her 5:30pm call),
-//    the code as a white ticket, two real shop covers staged on the right. ──
+// ── Sign-up thank-you · one centred composition on the site's black (white type, her 20 Nov
+//    call). The welcome is a gift: a sharp still of a folder on linen, the 20% code as a white
+//    ticket laid over its lower edge, one action under it. Pink only on the label. ──
 const signup = head({
   title: 'Welcome to the List | The Intentional Tea',
   pin: 'signup',
   css: `
-.wl { background: #E9DDD0; padding: 72px 24px 88px; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; }
-.wl .wrap { max-width: 1200px; width: 100%; margin: 0 auto; display: grid; gap: 56px; align-items: center; }
-@media (min-width: 1000px) { .wl .wrap { grid-template-columns: 6fr 5fr; gap: 80px; } .wl { padding: 96px 40px; } }
-.wl .label-text { color: #9B4F4A; display: block; margin-bottom: 18px; }
-.wl .h-page { color: #1a1a1a; }
-@media (min-width: 1000px) { .wl .h-page { font-size: 56px; } }
-.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(26,26,26,.78); margin: 18px 0 36px; max-width: 44ch; }
-.ticket { background: #fff; border-radius: 14px; box-shadow: 0 24px 48px -28px rgba(60,44,32,.4); overflow: hidden; max-width: 520px; }
-.ticket .top { padding: 28px 32px 22px; }
-.ticket .k { color: rgba(45,40,38,.6); display: block; }
+.wl { background: #1a1a1a; padding: 80px 40px 104px; text-align: center; color: #fff; }
+.wl .label-text { color: #E2C0B9; display: block; margin-bottom: 16px; }
+.wl .h-page { color: #fff; }
+@media (min-width: 900px) { .wl .h-page { font-size: 56px; } }
+.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 18px auto 0; max-width: 46ch; }
+.gift { position: relative; width: 560px; max-width: 100%; margin: 56px auto 0; }
+.gift .ph { width: 400px; height: 440px; margin: 0 auto; border-radius: 8px; background: #3a342f url('/images/pages/welcome-folder.webp') center 45% / cover no-repeat; }
+.ticket { position: relative; margin: -150px auto 0; width: 100%; background: #fff; border-radius: 14px; box-shadow: 0 34px 70px -34px rgba(0,0,0,.7); overflow: hidden; text-align: left; color: #1a1a1a; }
+.ticket .top { padding: 28px 34px 22px; }
+.ticket .k { color: rgba(45,40,38,.6); display: block; margin: 0; }
 .ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 34px; line-height: 1.1; letter-spacing: .08em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
-.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 18px 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .ticket .fine { font-size: 13px; line-height: 1.55; color: rgba(45,40,38,.7); margin: 0; }
 .ticket button.sb { border: 0; cursor: pointer; padding: 12px 24px; flex: none; }
-.wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 36px; }
-.wl .tl { color: #1a1a1a; } .wl .tl:hover { color: #6E3F3B; }
-.stage { position: relative; height: 420px; }
-.stage a { position: relative; width: auto; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(60,30,26,.55); transition: transform .35s ease; text-decoration: none; }
-.stage a:hover { transform: translateY(-6px); }
-.stage a img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.stage a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(255,255,255,.92); font-family: 'Lora', serif; font-weight: 500; font-size: 15px; color: #1a1a1a; letter-spacing: -0.01em; }
-.stage a span b { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 13px; color: rgba(45,40,38,.7); float: right; }
-
-
-@media (max-width: 999px) { .stage { gap: 14px; } }
-@media (max-width: 767px) { .wl { padding: 56px 20px 72px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .wl .acts .sb { width: 100%; } .stage a span { font-size: 13px; padding: 10px 12px; } .stage a span b { float: none; display: block; } }
+.wl .acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: 48px; }
+.wl .tl { color: #fff; } .wl .tl:hover { color: #E2C0B9; }
+@media (max-width: 767px) { .wl { padding: 48px 20px 72px; } .gift .ph { width: 78%; height: 300px; } .ticket { margin-top: -90px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .wl .acts .sb { width: 100%; } }
 `}) + `    <main id="main-content" class="wl">
-        <div class="wrap">
-            <div>
-                <span class="label-text">You’re on the list</span>
-                <h1 class="h-page">Welcome in.</h1>
-                <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
-                <div class="ticket">
-                    <div class="top">
-                        <span class="label-text k">Your 20% off code</span>
-                        <p class="c" id="promo-code">INTENTIONAL20</p>
-                    </div>
-                    <div class="bot">
-                        <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
-                        <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
-                    </div>
+        <span class="label-text">You’re on the list</span>
+        <h1 class="h-page">Welcome in.</h1>
+        <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+        <div class="gift">
+            <div class="ph" role="img" aria-label="A linen folder resting on a linen seat"></div>
+            <div class="ticket">
+                <div class="top">
+                    <span class="label-text k">Your 20% off code</span>
+                    <p class="c" id="promo-code">INTENTIONAL20</p>
                 </div>
-                <div class="acts">
-                    <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
-                    <a class="tl" href="/resources">Grab the free resources</a>
+                <div class="bot">
+                    <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
+                    <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
                 </div>
             </div>
-            <div class="stage">
-                <a class="a1" href="/shop"><img src="/images/shop/calendar-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>Calendar &amp; Life Planner <b>$10</b></span></a>
-                <a class="a2" href="/shop"><img src="/images/shop/life-reset-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>The Intentional Life Reset <b>$35</b></span></a>
-            </div>
+        </div>
+        <div class="acts">
+            <a class="sb sb-blush btn-press" href="/shop">Shop the collection</a>
+            <a class="tl" href="/resources">Grab the free resources</a>
         </div>
     </main>` + tail(`<script>
   (function () {

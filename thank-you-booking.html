@@ -140,28 +140,22 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
-.pc { background: #1a1a1a; padding: 96px 32px 112px; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; justify-content: center; }
-.pc .card { width: 100%; max-width: 1080px; background: #FFFFFF; border-radius: 16px; display: grid; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); }
-@media (min-width: 960px) { .pc .card { grid-template-columns: 1fr 1fr; } }
-.pc .msg { padding: 64px 64px 56px; display: flex; flex-direction: column; text-align: left; }
-.pc .mark { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E2C0B9; display: grid; place-items: center; color: #9B4F4A; margin-bottom: 32px; }
-.pc .label-text { color: #9B4F4A; display: block; margin-bottom: 16px; }
+.pc { background: #D8CFC6; padding: 80px 40px 104px; text-align: center; }
+.pc .arch { width: 300px; height: 380px; margin: 0 auto 44px; border-radius: 150px 150px 6px 6px; background: #cfc5ba url('/images/pages/confirmed-chair.webp') center 40% / cover no-repeat; box-shadow: 0 30px 60px -36px rgba(40,30,24,.55); }
+.pc .label-text { color: #6E3F3B; display: block; margin-bottom: 16px; }
 .pc .h-page { color: #1a1a1a; }
-@media (min-width: 960px) { .pc .h-page { font-size: 52px; } }
-.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(45,40,38,.78); margin: 20px 0 0; max-width: 34ch; }
-.pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: auto; padding-top: 48px; }
-.pc .tl { color: #1a1a1a; } .pc .tl:hover { color: #9B4F4A; }
-.pc .next { background: #F4EEE7; padding: 64px 64px 56px; border-left: 1px solid rgba(0,0,0,.06); }
-.pc .next .label-text { color: rgba(45,40,38,.6); margin-bottom: 8px; }
-.pc ol { list-style: none; margin: 0; padding: 0; }
-.pc li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 28px 0; text-align: left; }
-.pc li + li { border-top: 1px solid rgba(0,0,0,.09); }
-.pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.7; color: #9B4F4A; }
-.pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 1.35; letter-spacing: -0.015em; color: #1a1a1a; margin: 0 0 6px; }
+@media (min-width: 900px) { .pc .h-page { font-size: 56px; } }
+.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(26,26,26,.76); margin: 18px auto 0; max-width: 46ch; }
+.pc ol { list-style: none; margin: 64px auto 0; padding: 0; max-width: 1080px; display: grid; gap: 24px; text-align: left; }
+@media (min-width: 900px) { .pc ol { grid-template-columns: repeat(3, 1fr); } }
+.pc li { background: #FAF7F2; border-radius: 12px; padding: 32px 32px 34px; }
+.pc .n { display: block; font-family: 'Lora', serif; font-weight: 500; font-size: 14px; letter-spacing: .06em; color: #9B4F4A; margin-bottom: 18px; }
+.pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 21px; line-height: 1.3; letter-spacing: -0.015em; color: #1a1a1a; margin: 0 0 10px; }
 .pc .d { font-size: 15px; line-height: 1.65; color: rgba(45,40,38,.74); margin: 0; }
 .pc .d a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 959px) { .pc .next { border-left: 0; border-top: 1px solid rgba(0,0,0,.06); } }
-@media (max-width: 767px) { .pc { padding: 40px 16px 56px; } .pc .msg, .pc .next { padding: 36px 26px; } .pc .acts .sb { width: 100%; } }
+.pc .acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: 52px; }
+.pc .tl { color: #1a1a1a; } .pc .tl:hover { color: #9B4F4A; }
+@media (max-width: 767px) { .pc { padding: 48px 20px 72px; } .pc .arch { width: 220px; height: 280px; border-radius: 110px 110px 6px 6px; margin-bottom: 32px; } .pc ol { margin-top: 40px; gap: 14px; } .pc li { padding: 24px 22px; } .pc .acts .sb { width: 100%; } }
 
 </style>
 </head>
@@ -220,24 +214,18 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
     </header>
 
     <main id="main-content" class="pc">
-        <div class="card">
-            <div class="msg">
-                <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-                <span class="label-text">Payment confirmed</span>
-                <h1 class="h-page">You’re in.</h1>
-                <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
-                <div class="acts">
-                    <a class="sb sb-ink btn-press" href="/">Back to home</a>
-                    <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
-                </div>
-            </div>
-            <div class="next">
-                <ol>
-                    <li><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></li>
-                    <li><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
-                    <li><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
-                </ol>
-            </div>
+        <div class="arch" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
+        <span class="label-text">Payment confirmed</span>
+        <h1 class="h-page">You’re in.</h1>
+        <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
+        <ol>
+            <li><span class="n" aria-hidden="true">01</span><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></li>
+            <li><span class="n" aria-hidden="true">02</span><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></li>
+            <li><span class="n" aria-hidden="true">03</span><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></li>
+        </ol>
+        <div class="acts">
+            <a class="sb sb-ink btn-press" href="/">Back to home</a>
+            <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
         </div>
     </main>
 

@@ -140,32 +140,23 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
-.wl { background: #E9DDD0; padding: 72px 24px 88px; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; }
-.wl .wrap { max-width: 1200px; width: 100%; margin: 0 auto; display: grid; gap: 56px; align-items: center; }
-@media (min-width: 1000px) { .wl .wrap { grid-template-columns: 6fr 5fr; gap: 80px; } .wl { padding: 96px 40px; } }
-.wl .label-text { color: #9B4F4A; display: block; margin-bottom: 18px; }
-.wl .h-page { color: #1a1a1a; }
-@media (min-width: 1000px) { .wl .h-page { font-size: 56px; } }
-.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(26,26,26,.78); margin: 18px 0 36px; max-width: 44ch; }
-.ticket { background: #fff; border-radius: 14px; box-shadow: 0 24px 48px -28px rgba(60,44,32,.4); overflow: hidden; max-width: 520px; }
-.ticket .top { padding: 28px 32px 22px; }
-.ticket .k { color: rgba(45,40,38,.6); display: block; }
+.wl { background: #1a1a1a; padding: 80px 40px 104px; text-align: center; color: #fff; }
+.wl .label-text { color: #E2C0B9; display: block; margin-bottom: 16px; }
+.wl .h-page { color: #fff; }
+@media (min-width: 900px) { .wl .h-page { font-size: 56px; } }
+.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 18px auto 0; max-width: 46ch; }
+.gift { position: relative; width: 560px; max-width: 100%; margin: 56px auto 0; }
+.gift .ph { width: 400px; height: 440px; margin: 0 auto; border-radius: 8px; background: #3a342f url('/images/pages/welcome-folder.webp') center 45% / cover no-repeat; }
+.ticket { position: relative; margin: -150px auto 0; width: 100%; background: #fff; border-radius: 14px; box-shadow: 0 34px 70px -34px rgba(0,0,0,.7); overflow: hidden; text-align: left; color: #1a1a1a; }
+.ticket .top { padding: 28px 34px 22px; }
+.ticket .k { color: rgba(45,40,38,.6); display: block; margin: 0; }
 .ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 34px; line-height: 1.1; letter-spacing: .08em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
-.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 18px 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .ticket .fine { font-size: 13px; line-height: 1.55; color: rgba(45,40,38,.7); margin: 0; }
 .ticket button.sb { border: 0; cursor: pointer; padding: 12px 24px; flex: none; }
-.wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 36px; }
-.wl .tl { color: #1a1a1a; } .wl .tl:hover { color: #6E3F3B; }
-.stage { position: relative; height: 420px; }
-.stage a { position: relative; width: auto; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(60,30,26,.55); transition: transform .35s ease; text-decoration: none; }
-.stage a:hover { transform: translateY(-6px); }
-.stage a img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.stage a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(255,255,255,.92); font-family: 'Lora', serif; font-weight: 500; font-size: 15px; color: #1a1a1a; letter-spacing: -0.01em; }
-.stage a span b { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 13px; color: rgba(45,40,38,.7); float: right; }
-
-
-@media (max-width: 999px) { .stage { gap: 14px; } }
-@media (max-width: 767px) { .wl { padding: 56px 20px 72px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .wl .acts .sb { width: 100%; } .stage a span { font-size: 13px; padding: 10px 12px; } .stage a span b { float: none; display: block; } }
+.wl .acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: 48px; }
+.wl .tl { color: #fff; } .wl .tl:hover { color: #E2C0B9; }
+@media (max-width: 767px) { .wl { padding: 48px 20px 72px; } .gift .ph { width: 78%; height: 300px; } .ticket { margin-top: -90px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .wl .acts .sb { width: 100%; } }
 
 </style>
 </head>
@@ -224,30 +215,25 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
     </header>
 
     <main id="main-content" class="wl">
-        <div class="wrap">
-            <div>
-                <span class="label-text">You’re on the list</span>
-                <h1 class="h-page">Welcome in.</h1>
-                <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
-                <div class="ticket">
-                    <div class="top">
-                        <span class="label-text k">Your 20% off code</span>
-                        <p class="c" id="promo-code">INTENTIONAL20</p>
-                    </div>
-                    <div class="bot">
-                        <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
-                        <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
-                    </div>
+        <span class="label-text">You’re on the list</span>
+        <h1 class="h-page">Welcome in.</h1>
+        <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+        <div class="gift">
+            <div class="ph" role="img" aria-label="A linen folder resting on a linen seat"></div>
+            <div class="ticket">
+                <div class="top">
+                    <span class="label-text k">Your 20% off code</span>
+                    <p class="c" id="promo-code">INTENTIONAL20</p>
                 </div>
-                <div class="acts">
-                    <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
-                    <a class="tl" href="/resources">Grab the free resources</a>
+                <div class="bot">
+                    <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
+                    <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
                 </div>
             </div>
-            <div class="stage">
-                <a class="a1" href="/shop"><img src="/images/shop/calendar-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>Calendar &amp; Life Planner <b>$10</b></span></a>
-                <a class="a2" href="/shop"><img src="/images/shop/life-reset-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>The Intentional Life Reset <b>$35</b></span></a>
-            </div>
+        </div>
+        <div class="acts">
+            <a class="sb sb-blush btn-press" href="/shop">Shop the collection</a>
+            <a class="tl" href="/resources">Grab the free resources</a>
         </div>
     </main>
 
