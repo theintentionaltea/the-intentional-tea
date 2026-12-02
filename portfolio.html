@@ -53,12 +53,12 @@ p, dd { text-wrap:pretty; }
 .link:hover { text-decoration-color:currentColor; }
 
 /* masthead */
-.mast { background:var(--ink); color:var(--cream); position:sticky; top:0; z-index:10; border-bottom:1px solid var(--cream-line); }
+.mast { background:var(--cream); color:var(--ink); position:sticky; top:0; z-index:10; border-bottom:1px solid var(--ink-line); }
 .mast-in { display:flex; justify-content:space-between; align-items:center; height:72px; }
 .name { font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.02em; text-decoration:none; }
 .mast nav { display:flex; gap:32px; }
-.mast nav a { font-size:16px; font-weight:500; text-decoration:none; color:var(--cream-2); padding:8px 0; }
-.mast nav a:hover { color:var(--cream); }
+.mast nav a { font-size:16px; font-weight:500; text-decoration:none; color:var(--ink-2); padding:8px 0; }
+.mast nav a:hover { color:var(--ink); }
 section { scroll-margin-top:72px; }
 
 /* 1 · hero */
@@ -121,6 +121,11 @@ section { scroll-margin-top:72px; }
 .team .cos { border-top:2px solid var(--blush); padding-top:15px; }
 .team .cos b { font-size:24px; line-height:1.2; color:var(--blush); padding-top:6px; }
 .system .shot { margin-top:64px; }
+
+/* light project sections: white, blended into the cream above and below (no hard edge) */
+.proj.lt { --cream-line:var(--ink-line); --cream-2:var(--ink-2); background:linear-gradient(to bottom, var(--cream) 0, #fff 180px, #fff calc(100% - 180px), var(--cream) 100%); }
+.proj.lt .team .cos b { color:var(--ink); }
+.proj.lt .shot figure { background:#fff; box-shadow:0 24px 48px -24px rgba(26,26,26,.18); }
 
 /* 6 · how I work */
 .how { padding:var(--pad) 0; }
@@ -256,7 +261,7 @@ section { scroll-margin-top:72px; }
   </section>
 
   <!-- 3 · Project 01 · The Intentional Tea (ink) -->
-  <section class="proj on-ink" id="tea">
+  <section class="proj lt" id="tea">
     <div class="w">
       <header class="p-head">
         <p class="label"><span class="no">01</span>My own business, digital products and services, Austin, Texas, 2025 to now</p>
@@ -315,7 +320,7 @@ section { scroll-margin-top:72px; }
   </section>
 
   <!-- 5 · Project 03 · Sign and Thrive (ink) -->
-  <section class="proj on-ink" id="notary">
+  <section class="proj lt" id="notary">
     <div class="w">
       <header class="p-head">
         <p class="label"><span class="no">03</span>My first business, remote online notary, Texas, 2022 to now</p>
