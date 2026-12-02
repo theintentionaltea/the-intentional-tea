@@ -1,473 +1,204 @@
+/* start-here.css (2 Dec 2026, product designer): the five Start Here guides as printed DOCUMENTS.
+   Her 2 Dec calls: "Those are PDFs that get downloaded when the person purchases it ... an updated version of what it was in
+   the new look", "They all had a different look. Everything needed to be cohesive and match the vibe of the new website",
+   "where is the thoughtful design?". Same family as the 1 Dec "You're all set." cards (letterspaced wordmark over a rule,
+   the two-line title with the second line in rose, numbered steps, method pairs, notes), set in the site's readable look:
+   Lora upright 500 at -0.025em for headings, Instrument Sans body at 10.75pt, cream page, ink text, the text rose for labels
+   and step numbers, blush for thin rules only. US Letter, 0.75in margins, a designed cover per guide (the product's own shop
+   cover), then content pages with a running head, a page number and one grid per job. No site header or footer, no hero
+   photo, no pills, no stickers. Printed by deliverables/generate-pdfs.mjs (Letter, no PDF margins: the page box carries them). */
 @import url('../fonts/fonts.css');
 
 :root {
   --cream: #FAF7F2;
-  --blush: #E2C0B9;
-  --blush-light: #F2E4DF;
-  --blush-border: #D4B5AF;
-  --blush-dark: #C99B92;
-  /* Text-only rose, 5.44:1 on cream. --blush-dark is 2.29:1 and stays for borders and fills. */
-  --rose-text: #9B4F4A;
-  --dark-card: #0A0A0A;
+  --ink: #1A1A1A;
   --text: #2D2826;
-  --muted: #6E675C;  /* was #8A7870 at 3.93:1; this is 5.23:1 and only ever used for text */
+  --muted: #6E675C;      /* 5.23:1 on cream */
+  --rose: #9B4F4A;       /* text rose, 5.44:1 on cream */
+  --blush: #E2C0B9;      /* thin rules only */
 }
 
+@page { size: Letter; margin: 0; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: #DBD5CE;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
-  color: var(--text);
-  padding: 40px 20px;
-}
-
-/* ── Page ───────────────────────────────────── */
-
-.page {
-  background: var(--cream);
-  max-width: 640px;
-  margin: 0 auto 32px;
-  padding: 40px 52px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* ── Page header (cream, above blush) ───────── */
-
-.page-header { display: flex; flex-direction: column; align-items: center; }
-
-.top-rule {
-  border: none;
-  border-top: 1px solid var(--text);
-  width: 100%;
-  margin-bottom: 14px;
-}
-
-.brand-name {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-
-.headline {
-  font-family: 'Lora', Georgia, serif;
-  font-size: 46px;
-  font-weight: 400;
-  line-height: 1.05;
-  text-align: center;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-
-.headline-italic {
-  font-family: 'Lora', Georgia, serif;
-  font-size: 46px;
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.15;
-  text-align: center;
-  color: var(--rose-text);
-  margin-bottom: 14px;
-}
-
-.intro {
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--text);
-  text-align: center;
-  max-width: 420px;
-}
-
-/* ── Graphic block (blush section) ──────────── */
-
-.graphic-block {
-  background: var(--blush-light);
-  padding: 36px 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* ── Page content (below blush) ─────────────── */
-
-.page-content { display: flex; flex-direction: column; gap: 12px; }
-
-/* ── Tablet mockup ──────────────────────────── */
-
-.tablet {
-  width: 200px;
-  height: 150px;
-  background: #111;
-  border-radius: 12px;
-  padding: 6px 6px 9px;
-  position: relative;
-}
-
-.tablet::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  background: #2a2a2a;
-  border-radius: 50%;
-  z-index: 1;
-}
-
-.tablet-screen {
-  background: white;
-  width: 100%;
-  height: 100%;
-  border-radius: 7px;
-  padding: 18px 14px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.tablet-line { height: 5px; background: var(--blush-light); border-radius: 3px; }
-.tablet-line.w90 { width: 90%; }
-.tablet-line.w70 { width: 70%; }
-.tablet-line.w55 { width: 55%; }
-.tablet-block { height: 26px; border: 1px solid var(--blush-border); border-radius: 2px; margin-top: 4px; }
-
-/* ── Sticker grid ───────────────────────────── */
-
-.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; width: 140px; }
-.sticker-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--blush); }
-.sticker-dot.d2 { background: #C4D4C0; }
-.sticker-dot.d3 { background: #B8C8D8; }
-.sticker-dot.d4 { background: #E8D4B0; }
-.sticker-dot.d5 { background: #D4B8D0; }
-.sticker-dot.d6 { background: #B8D4CC; }
-.sticker-dot.d7 { background: var(--blush-dark); }
-.sticker-dot.d8 { background: #C8C4B4; }
-
-/* ── Download icon ──────────────────────────── */
-
-.download-circle {
-  width: 52px;
-  height: 52px;
-  border: 1.5px solid var(--blush-dark);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: var(--rose-text);
-}
-
-/* ── Moon ───────────────────────────────────── */
-
-.celestial-ring {
-  width: 68px;
-  height: 68px;
-  border: 1px solid var(--blush-border);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.celestial-ring::before,
-.celestial-ring::after {
-  content: '';
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: var(--blush-border);
-  border-radius: 50%;
-}
-
-.celestial-ring::before { top: 7px; right: 11px; }
-.celestial-ring::after  { bottom: 8px; left: 10px; }
-
-.crescent-moon {
-  width: 30px;
-  height: 30px;
-  background: var(--blush-dark);
-  border-radius: 50%;
-  position: relative;
-}
-
-.crescent-moon::before {
-  content: '';
-  position: absolute;
-  width: 23px;
-  height: 23px;
-  background: var(--blush-light);
-  border-radius: 50%;
-  top: -4px;
-  left: 9px;
-}
-
-.visual-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* ── Section heading ────────────────────────── */
-
-.section-heading {
-  font-family: 'Lora', serif;
-  font-size: 20px;
-  font-weight: 400;
-  text-align: center;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
-.section-intro {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 14px;
-  line-height: 1.6;
-}
-
-/* ── Methods grid ───────────────────────────── */
-
-.methods-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--blush-border);
-}
-
-.method-col { padding: 18px 16px 20px; }
-.method-col:first-child { border-right: 1px solid var(--blush-border); }
-
-.method-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin-bottom: 12px;
-}
-
-.step-list { list-style: none; counter-reset: steps; }
-
-.step-list li {
-  counter-increment: steps;
-  padding-left: 17px;
-  position: relative;
-  font-size: 12.5px;
-  line-height: 1.55;
-  margin-bottom: 7px;
-  color: var(--text);
-}
-
-.step-list li::before {
-  content: counter(steps) '.';
-  position: absolute;
-  left: 0;
-  color: var(--rose-text);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-/* ── Note box ───────────────────────────────── */
-
-.note-box {
-  border: 1px solid var(--blush-border);
-  padding: 13px 16px;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.note-box strong { font-weight: 600; }
-
-/* ── Bullet list ────────────────────────────── */
-
-.bullet-list { list-style: disc; padding-left: 18px; margin-top: 8px; }
-.bullet-list li { font-size: 12.5px; line-height: 1.6; margin-bottom: 4px; color: var(--text); }
-
-/* ── CTA ────────────────────────────────────── */
-
-.cta-wrap { text-align: center; margin-top: 14px; }
-
-.cta-btn {
-  display: inline-block;
-  background: var(--text);
-  color: white;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  padding: 13px 28px;
-}
-
-.cta-note { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
-
-/* ── Step blocks ────────────────────────────── */
-
-.step-block { border: 1px solid var(--blush-border); padding: 18px 20px 16px; }
-
-.step-block-num {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--rose-text);
-  margin-bottom: 5px;
-}
-
-.step-block-heading {
-  font-family: 'Lora', serif;
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--text);
-  margin-bottom: 7px;
-}
-
-.step-block-body { font-size: 12.5px; line-height: 1.65; color: var(--text); }
-
-/* ── Footer ─────────────────────────────────── */
-
-.page-footer {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--blush-border);
-  padding-top: 15px;
-  line-height: 1.7;
-}
-
-.page-footer a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
-
-.tag-line {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--blush-border);
-  padding-top: 15px;
-  line-height: 1.7;
-}
-
-.tag-line a { color: var(--text); font-weight: 500; text-decoration: none; }
-
-/* ── Planner undated section ────────────────── */
-
-.section-rule { border: none; border-top: 1px solid var(--blush-border); }
-
-.undated-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-.undated-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-
-.undated-serif {
-  font-family: 'Lora', serif;
-  font-size: 20px;
-  font-weight: 400;
-  font-style: normal;
-  color: var(--rose-text);
-  margin-bottom: 9px;
-  line-height: 1.2;
-}
-
-.undated-body { font-size: 12.5px; line-height: 1.65; color: var(--text); }
-
-.undated-year-col { display: flex; flex-direction: column; justify-content: center; gap: 8px; max-width: 100%; }
-
-/* flex-wrap and max-width added 2026-09-27: these rows did not wrap and forced 403px of
-   horizontal scroll on a 320px screen, which the launch standard forbids. */
-.year-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; max-width: 100%; }
-
-.year-pill {
-  border: 1px solid var(--blush-border);
-  padding: 8px 12px;
-  font-family: 'Lora', serif;
-  font-size: 19px;
-  font-weight: 400;
-  color: var(--rose-text);
-  text-align: center;
-  min-width: 54px;
-}
-
-.yr-arrow { color: var(--muted); font-size: 13px; }  /* was --blush-border, 1.78:1 as text */
-
-.year-reimport-note {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* ── Print ──────────────────────────────────── */
-
-@media print {
-  @page { size: letter; margin: 0; }
-
-  body { background: var(--cream); padding: 0; margin: 0; }
-
-  .page {
-    width: 8.5in;
-    height: 11in;
-    overflow: hidden;
-    margin: 0;
-    max-width: none;
-    padding: 0.44in 0.54in;
-    page-break-after: always;
-    box-shadow: none;
-    background: var(--cream);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0;
-  }
-
-  .page:last-child { page-break-after: avoid; }
-
-  .graphic-block {
-    min-height: 200px;
-    max-height: 200px;
-    padding: 20px 40px;
-  }
-
-  .headline         { font-size: 38px; }
-  .headline-italic  { font-size: 38px; margin-bottom: 10px; }
-  .intro            { font-size: 12.5px; }
-  .brand-name       { margin-bottom: 14px; }
-  .section-heading  { font-size: 17px; margin-bottom: 4px; }
-  .section-intro    { font-size: 12px; margin-bottom: 10px; }
-  .method-col       { padding: 12px 13px; }
-  .step-list li     { font-size: 12px; margin-bottom: 5px; }
-  .note-box         { font-size: 12px; padding: 10px 13px; }
-  .step-block       { padding: 11px 14px 10px; }
-  .step-block-heading { font-size: 14px; }
-  .step-block-body  { font-size: 12px; }
-  .cta-btn          { padding: 9px 20px; }
-  .page-footer      { padding-top: 10px; font-size: 12px; }
-  .tag-line         { padding-top: 10px; font-size: 12px; }
-  .bullet-list li   { font-size: 12px; }
-  .undated-serif    { font-size: 16px; }
-  .undated-body     { font-size: 12px; }
-  .year-pill        { font-size: 16px; padding: 5px 10px; }
-
-  .cta-btn, .graphic-block {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #D9D3CB; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--text);
+  font-size: 10.75pt; line-height: 1.5; padding: 32px 0; text-rendering: optimizeLegibility; font-kerning: normal; }
+@media print { body { background: var(--cream); padding: 0; } }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--blush); text-decoration-thickness: 1pt; text-underline-offset: 2.5pt; }
+strong { font-weight: 600; color: var(--ink); }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ── The page ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.page { background: var(--cream); width: 8.5in; height: 11in; margin: 0 auto 32px; padding: 0.75in 0.75in 0.6in;
+  display: flex; flex-direction: column; overflow: hidden; break-after: page; page-break-after: always; position: relative; }
+.page:last-of-type { break-after: auto; page-break-after: auto; }
+@media print { .page { margin: 0; } }
+
+/* running head (content pages) and masthead (covers): the cards' letterspaced wordmark, set as a document head */
+.rh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 9pt; border-bottom: 0.75pt solid var(--blush); margin-bottom: 30pt; }
+.brand, .label { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4; }
+.brand { color: var(--ink); }
+.label { color: var(--rose); letter-spacing: 0.16em; }
+.label.ink { color: var(--ink); }
+.label.muted { color: var(--muted); }
+
+.masthead { border-top: 0.75pt solid var(--ink); padding-top: 11pt; display: flex; justify-content: space-between; align-items: baseline; }
+
+/* footer: contact line left, page number right */
+.foot { margin-top: auto; border-top: 0.75pt solid var(--blush); padding-top: 9pt; display: flex; justify-content: space-between; align-items: baseline; gap: 24pt;
+  font-size: 8.25pt; line-height: 1.45; color: var(--muted); }
+.foot a { color: var(--text); }
+.foot .label { white-space: nowrap; }
+
+/* ── Type ─────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3, .serif { font-family: 'Lora', Georgia, serif; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); font-style: normal; }
+.title { font-size: 40pt; line-height: 1.06; }
+.title .rose, .ptitle .rose { color: var(--rose); display: block; }
+.ptitle { font-size: 25pt; line-height: 1.12; }
+h2 { font-size: 16pt; line-height: 1.25; }
+h3 { font-size: 12.5pt; line-height: 1.3; }
+.intro { font-size: 11.5pt; line-height: 1.55; color: var(--text); }
+.lede { font-size: 10.25pt; line-height: 1.5; color: var(--muted); margin-top: 5pt; }
+.fine { font-size: 8.25pt; color: var(--muted); line-height: 1.45; }
+
+/* ── Steps: numbered rows on hairlines ────────────────────────────────────────────────────────────────────────────── */
+.steps { counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 20pt 1fr; padding: 6.5pt 0 6.5pt; border-bottom: 0.75pt solid var(--blush); line-height: 1.42; }
+.steps li:first-child { border-top: 0.75pt solid var(--blush); }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 9.5pt; color: var(--rose); letter-spacing: 0; padding-top: 1pt; }
+
+/* app badge: a small app-tile with the app's initial, then its name (only where the words name an app) */
+.app { display: flex; align-items: center; gap: 8pt; font-weight: 600; font-size: 10.5pt; color: var(--ink); margin-bottom: 9pt; }
+.app i { font-style: normal; width: 19pt; height: 19pt; border: 0.75pt solid var(--ink); border-radius: 5pt; display: grid; place-items: center;
+  font-family: 'Lora', serif; font-weight: 500; font-size: 10pt; letter-spacing: 0; line-height: 1; flex: none; }
+.app .label { margin-left: auto; }
+
+/* notes: a bold lead on a thin blush rule */
+.note { font-size: 10pt; line-height: 1.5; padding-left: 12pt; border-left: 1pt solid var(--blush); }
+
+/* the one button (a link in the PDF) */
+.btn { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 8pt;
+  letter-spacing: 0.18em; text-transform: uppercase; padding: 11pt 22pt; }
+
+/* two columns, and the label rail grid (label left, content right) */
+.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; }
+.rail { display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; }
+.num { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.03em; color: var(--rose); line-height: 0.9; }
+
+/* contents block on the covers */
+.contents { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); border-top: 0.75pt solid var(--blush); }
+.contents div { padding: 10pt 14pt 0 0; display: flex; gap: 10pt; align-items: baseline; }
+.contents div + div { padding-left: 14pt; border-left: 0.75pt solid var(--blush); }
+.contents .serif { font-size: 12pt; }
+
+/* figure captions under shop covers */
+.cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; padding-top: 8pt; }
+.cap .serif { font-size: 11.5pt; line-height: 1.25; }
+
+/* ── Shared page: Getting your files (planner, templates, stickers) ──────────────────────────────────────────────── */
+.files .stage { display: grid; grid-template-columns: 52pt 1fr; column-gap: 16pt; padding-top: 18pt; }
+.files .stage + .stage { margin-top: 22pt; border-top: 0.75pt solid var(--blush); }
+.files .stage .num { font-size: 40pt; }
+.files .stage .two { margin-top: 14pt; }
+.files .after { margin-top: 22pt; margin-left: 68pt; }
+
+/* ── Planner (.pl): centred cover in the cards' stack; methods side by side ───────────────────────────────────────── */
+.pl-cover .hero { margin: 28pt auto 0; width: 4.5in; }
+.pl-cover .stack { text-align: center; margin-top: 26pt; }
+.pl-cover .stack .intro { max-width: 4.7in; margin: 14pt auto 0; }
+.pl-cover .contents { margin-top: auto; margin-bottom: 26pt; }
+.pl-methods { margin-top: 18pt; }
+.pl-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 20pt; }
+.pl-undated { margin-top: 30pt; padding-top: 16pt; border-top: 0.75pt solid var(--ink); display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30pt; align-items: end; }
+.pl-undated .serif.big { font-size: 20pt; line-height: 1.15; margin: 6pt 0 8pt; }
+.years { display: flex; align-items: center; gap: 10pt; margin-bottom: 10pt; }
+.years .y { font-family: 'Lora', serif; font-weight: 500; font-size: 22pt; letter-spacing: -0.025em; color: var(--ink); }
+.years .y.rose { color: var(--rose); }
+.years .arr { color: var(--rose); font-size: 13pt; }
+.bonus { display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; padding: 14pt 0; border-top: 0.75pt solid var(--ink); border-bottom: 0.75pt solid var(--blush); }
+
+/* ── Templates (.tp): two packs side by side on the cover; method rows on the label rail ─────────────────────────── */
+.tp-cover .packs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20pt; margin-top: 26pt; }
+.tp-cover .head { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 34pt; align-items: end; }
+.tp-cover .contents { margin-top: auto; margin-bottom: 26pt; }
+.tp-rows .row { padding: 22pt 0; }
+.tp-rows .row + .row { border-top: 0.75pt solid var(--blush); }
+.tp-rows .row .num { font-size: 40pt; margin-top: 4pt; }
+
+/* ── Stickers (.st): the four books in a grid; library vs image ───────────────────────────────────────────────────── */
+.st-cover .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt 18pt; margin-top: 24pt; }
+.st-cover .grid4 .cap { padding-top: 6pt; }
+.st-cover .grid4 .serif { font-size: 10.5pt; }
+.st-cover .head { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 28pt; margin-top: 30pt; align-items: end; }
+.st-cover .contents { margin-top: auto; margin-bottom: 26pt; }
+.st-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 22pt; }
+.inside { margin-top: 26pt; padding-top: 14pt; border-top: 0.75pt solid var(--ink); display: grid; grid-template-columns: 118pt 1fr; column-gap: 24pt; }
+.inside p + p { margin-top: 8pt; }
+
+/* ── Life Reset (.lr): cover left, the backup button on the cover; the reading order ─────────────────────────────── */
+.lr-cover .split { display: grid; grid-template-columns: 3.55in 1fr; column-gap: 28pt; margin-top: 30pt; align-items: start; }
+.lr-cover .split .intro { margin-top: 16pt; }
+.lr-cover .cta { margin-top: 22pt; }
+.lr-cover .cta .fine { margin-top: 9pt; }
+.lr-cover .ways { margin-top: auto; margin-bottom: 26pt; }
+.lr-order { margin-top: 20pt; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24pt; }
+.lr-order li { padding: 12pt 0 13pt; border-top: 0.75pt solid var(--blush); display: grid; grid-template-columns: 34pt 1fr; align-items: baseline; }
+.lr-order li .num { font-size: 20pt; }
+.lr-order li .serif { font-size: 12pt; line-height: 1.28; }
+.lr-order li.first { border-top: 0.75pt solid var(--ink); }
+.lr-notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30pt; margin-top: 28pt; }
+
+/* ── Astrology Report (.ar): asymmetric cover; what happens after you buy ─────────────────────────────────────────── */
+.ar-cover .head { margin-top: 40pt; max-width: 5.2in; }
+.ar-cover .head .intro { margin-top: 16pt; max-width: 4.2in; }
+.ar-cover .fig { margin-top: auto; margin-bottom: 26pt; margin-left: auto; width: 4.6in; }
+.ar-steps .step { display: grid; grid-template-columns: 92pt 1fr; column-gap: 20pt; padding: 22pt 0 24pt; }
+.ar-steps .step + .step { border-top: 0.75pt solid var(--blush); }
+.ar-steps .step .num { font-size: 64pt; }
+.ar-steps .step .label { display: block; margin-top: 10pt; }
+.ar-steps .body { margin-top: 8pt; }
+.ar-steps .bullets { margin-top: 12pt; }
+.ar-steps .bullets li { display: grid; grid-template-columns: 16pt 1fr; padding: 6pt 0; border-top: 0.75pt solid var(--blush); }
+.ar-steps .bullets li:last-child { border-bottom: 0.75pt solid var(--blush); }
+.ar-steps .bullets li::before { content: '—'; color: var(--rose); }
+.ar-steps .cta { margin-top: 18pt; }
+
+/* ── Additions per guide ──────────────────────────────────────────────────────────────────────────────────────────── */
+.mh { margin: 4pt 0 9pt; }
+.tp-open { margin-top: 26pt; padding-top: 14pt; border-top: 0.75pt solid var(--ink); }
+.tp-open .lede { margin-top: 0; }
+.tp-open .note { margin-top: 16pt; }
+.st-methods { margin-top: 18pt; }
+.lr-title { margin-top: 30pt; }
+.lr-ways { margin-top: 28pt; }
+.ar-cover .low { margin-top: auto; margin-bottom: 26pt; display: grid; grid-template-columns: 1fr 4.4in; column-gap: 28pt; align-items: end; }
+.ar-cover .next div { display: grid; grid-template-columns: 34pt 1fr; align-items: baseline; padding: 10pt 0; border-top: 0.75pt solid var(--blush); }
+.ar-cover .next div:first-child { border-top: 0.75pt solid var(--ink); }
+.ar-cover .next .num { font-size: 18pt; }
+.ar-cover .next .serif { font-size: 12pt; line-height: 1.3; }
+.ar-cover .low .cap, .lr-cover .cap { justify-content: flex-end; }
+.ar-note { margin-top: 6pt; }
+
+/* ── Round 1 measured fixes (print layout check) ──────────────────────────────────────────────────────────────────── */
+.files .stage { grid-template-columns: 40pt 1fr; column-gap: 14pt; padding-top: 14pt; }
+.files .stage + .stage { margin-top: 16pt; }
+.files .stage .num { font-size: 34pt; }
+.files .stage .two { margin-top: 10pt; column-gap: 24pt; }
+.files .steps li { padding: 5pt 0; font-size: 10.25pt; }
+.files .after { margin-left: 0; margin-top: 14pt; }
+.files .bonus { margin-top: 18pt; }
+.tp-cover .head { grid-template-columns: 1.3fr 1fr; }
+.tp-cover .head .title { font-size: 34pt; }
+.st-cover .grid4 .cap { flex-direction: column; align-items: flex-start; gap: 2pt; }
+.st .inside { margin-top: 28pt; }
+.lr-cover .lr-ways { margin-top: auto; margin-bottom: 26pt; }
+.lr-order { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 30pt; }
+.lr-order li { padding: 11pt 0 12pt; }
+.lr-order li .serif { font-size: 13pt; }
+.lr-notes { margin-top: 30pt; }
+.ar-cover .head { max-width: none; }
+.ar-cover .low { grid-template-columns: 1fr 4.1in; }
+.ar-cover .next .serif { font-size: 11.5pt; }
+.files .bonus { margin-top: 14pt; padding: 11pt 0; }
+.files .after { margin-top: 12pt; }
