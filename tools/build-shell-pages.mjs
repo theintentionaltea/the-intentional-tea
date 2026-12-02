@@ -86,8 +86,8 @@ ${extra}<script src="/events.js" defer></script>
 //    centred, top space = bottom space. Type: label 10 / h1 60 / body 18 / small 15. Spacing: 4px
 //    grid (16, 24, 36, 48, 72). Ground: the site's black #1a1a1a, white type, blush only on the label. ──
 const PG_CSS = `
-.pg { background: #1a1a1a; color: #fff; min-height: min(calc(100vh - 82px - 71px), 620px); display: flex; align-items: center; }
-.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
+.pg { background: #1a1a1a; color: #fff; display: flex; align-items: center; }
+.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
@@ -95,27 +95,28 @@ const PG_CSS = `
 .pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
 .pg .ph { grid-column: 8 / 13; aspect-ratio: 4 / 3; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.pg ol { grid-column: 1 / 13; list-style: none; margin: 72px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
-.pg li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
-.pg li + li { border-left: 1px solid rgba(255,255,255,.12); padding-left: 32px; }
-.pg .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 28px; color: #E2C0B9; }
-.pg .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #fff; margin: 0 0 8px; }
-.pg .d { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.68); margin: 0; }
-.pg .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.pg .code { margin-top: 36px; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
-.pg .code .k { color: rgba(255,255,255,.6); display: block; margin: 0 0 4px; }
-.pg .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: .06em; color: #fff; margin: 0; user-select: all; }
-.pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
-.pg .code button:hover { background: #fff; color: #1a1a1a; }
+.next { background: #fff; }
+.next ol { max-width: 1280px; margin: 0 auto; padding: 48px 64px; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+.next li { display: grid; grid-template-columns: 48px 1fr; text-align: left; }
+.next li + li { border-left: 1px solid rgba(26,26,26,.1); padding-left: 32px; }
+.next .n { width: 32px; height: 32px; border-radius: 50%; background: #E2C0B9; color: #1a1a1a; display: grid; place-items: center; font-family: 'Lora', serif; font-weight: 500; font-size: 13px; }
+.next .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #1a1a1a; margin: 0 0 8px; }
+.next .d { font-size: 15px; line-height: 24px; color: rgba(45,40,38,.78); margin: 0; }
+.next .d a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
+.pg .code { margin-top: 36px; max-width: 520px; background: #FAF7F2; border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.pg .code .k { color: rgba(26,26,26,.6); display: block; margin: 0 0 4px; }
+.pg .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: .06em; color: #1a1a1a; margin: 0; user-select: all; }
+.pg .code button { border: 1px solid #1a1a1a; background: #1a1a1a; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
+.pg .code button:hover { background: #E2C0B9; border-color: #E2C0B9; color: #1a1a1a; }
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
 @media (max-width: 1023px) {
   .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }
   .pg .h-page { font-size: 40px; line-height: 44px; }
   .pg .ph { margin-top: 40px; }
-  .pg ol { grid-template-columns: 1fr; margin-top: 40px; padding-top: 0; }
-  .pg li { padding: 20px 0 !important; border-left: 0 !important; }
-  .pg li + li { border-top: 1px solid rgba(255,255,255,.12); }
+  .next ol { grid-template-columns: 1fr; padding: 16px 24px 32px; }
+  .next li { padding: 20px 0 !important; border-left: 0 !important; }
+  .next li + li { border-top: 1px solid rgba(26,26,26,.1); }
   .pg .acts .sb { width: 100%; }
 }
 `;
@@ -123,7 +124,7 @@ const PG_CSS = `
 const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg">
         <div class="in">
             <div class="msg">
-                <span class="label-text">404</span>
+                <span class="label-text" style="font-family:'Lora',serif;font-size:28px;letter-spacing:.04em;font-weight:500;margin-bottom:16px">404</span>
                 <h1 class="h-page">This page doesn’t exist.</h1>
                 <p class="sub">The rest of the site still does.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
@@ -132,8 +133,8 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
         </div>
     </main>` + tail();
 
-const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
-        <div class="in">
+const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content">
+        <div class="pg"><div class="in">
             <div class="msg">
                 <span class="label-text">Payment received</span>
                 <h1 class="h-page">Your booking is confirmed.</h1>
@@ -144,12 +145,12 @@ const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'l
                 </div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/confirmed-chair-land.webp');" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
-            <ol>
+        </div></div>
+        <section class="next"><ol>
                 <li><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></li>
                 <li><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
                 <li><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
-            </ol>
-        </div>
+            </ol></section>
     </main>` + tail();
 
 const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
