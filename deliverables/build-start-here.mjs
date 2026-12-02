@@ -105,8 +105,8 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .step + .step { border-top: 1px solid #E2D8CE; padding-top: 30px; }
 `;
 
-const flow = (steps) => `<div class="flow" style="grid-template-columns: repeat(${steps.length}, 1fr)">${steps.map(([k, t], i) =>
-  `<div class="st"><div class="dot">${ic(k, 28)}</div><p class="n">0${i + 1}</p><p class="t">${t}</p></div>`).join('')}</div>`;
+const flow = (steps, nums = true) => `<div class="flow" style="grid-template-columns: repeat(${steps.length}, 1fr)">${steps.map(([k, t], i) =>
+  `<div class="st"><div class="dot">${ic(k, 28)}</div>${nums ? `<p class="n">0${i + 1}</p>` : '<p class="n" style="margin-top:4px"></p>'}<p class="t">${t}</p></div>`).join('')}</div>`;
 const route = (label, items) => `<div class="route"><p class="lab">${label}</p><ol>${items.map(t => `<li>${t}</li>`).join('')}</ol></div>`;
 const tile = (k, html) => `<div class="tile"><span class="i">${ic(k, 20)}</span><p>${html}</p></div>`;
 const foot = (line) => `<div class="foot"><span class="w">The Intentional Tea</span><div class="c">${line}</div></div>`;
@@ -217,28 +217,19 @@ const guides = [
     product: 'The Intentional Astrology Report', h1: 'It’s on its way.', h1b: 'Your report is&nbsp;being&nbsp;made.',
     intro: 'Your Intentional Astrology Report is created personally for you. Before I can begin, I need a few details. Here’s what to do next.',
     body: `
-    <div class="step">
-      <div class="dot">${ic('form', 24)}</div>
-      <div>
-        <p class="kicker">Step 01</p>
-        <h2 class="h2">Complete your intake form</h2>
-        <p class="lede">This is how I get the birth data I need to build your report. The more precise your&nbsp;information, the more accurate your report.</p>
-        <div class="facts">
-          <div class="fact"><span class="i">${ic('calendar', 22)}</span><p>Full birth date (month, day, year)</p></div>
-          <div class="fact"><span class="i">${ic('clock', 22)}</span><p>Exact birth time, as accurate as possible (check your birth certificate if&nbsp;you’re&nbsp;unsure)</p></div>
-          <div class="fact"><span class="i">${ic('pin', 22)}</span><p>Birth city and country</p></div>
-        </div>
-        <div style="margin-top:20px"><a class="btn" href="https://theintentionaltea.com/intake/astrology/">${ic('form', 15)}Complete the Intake Form</a></div>
+    <section class="m" style="max-height:none;flex:2 1 auto"><p class="ml">Step 01</p>
+      <h2 class="h2" style="font-size:26px">Complete your intake form</h2>
+      <p class="lede" style="font-size:13.5px">This is how I get the birth data I need to build your report. The more precise your&nbsp;information, the more accurate your report.</p>
+      ${flow([['calendar', 'Full birth date (month, day, year)'], ['clock', 'Exact birth time, as accurate as possible (check your birth certificate if&nbsp;you’re&nbsp;unsure)'], ['pin', 'Birth city and country']], false)}
+      <div style="margin-top:24px;text-align:center"><a class="btn" href="https://theintentionaltea.com/intake/astrology/">${ic('form', 15)}Complete the Intake Form</a></div>
+    </section>
+    <section class="m"><p class="ml">Step 02</p>
+      <div style="display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;margin-top:10px">
+        <div class="flow" style="margin:0"><div class="dot">${ic('mail', 28)}</div></div>
+        <div><h2 class="h2" style="font-size:26px;margin-top:0">Wait for your report</h2>
+        <p class="lede" style="font-size:13.5px">Once you’ve submitted the form, your report will be delivered within <b style="color:#1a1a1a;white-space:nowrap">5-7 business days</b> to the email address you used at checkout.</p></div>
       </div>
-    </div>
-    <div class="step">
-      <div class="dot">${ic('mail', 24)}</div>
-      <div>
-        <p class="kicker">Step 02</p>
-        <h2 class="h2">Wait for your report</h2>
-        <p class="lede">Once you’ve submitted the form, your report will be delivered within <b style="color:#1a1a1a">5-7 business days</b> to the email address you used at checkout.</p>
-      </div>
-    </div>
+    </section>
     <div class="tiles" style="grid-template-columns:1fr">
       ${tile('info', '<b>Questions?</b> Reach out at theintentionaltea@gmail.com and I’ll get back to you within 48 hours.')}
     </div>`,
