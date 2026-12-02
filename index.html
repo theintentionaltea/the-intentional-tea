@@ -59,16 +59,17 @@
         .card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
         .card-static { background: white; border-radius: var(--radius); box-shadow: var(--shadow-card); }
 
-        @keyframes blurReveal {
-            from { opacity: 0; filter: blur(8px); transform: translateY(28px); }
-            to   { opacity: 1; filter: blur(0); transform: translateY(0); }
-        }
-        .reveal { opacity: 0; }
-        .reveal.visible { animation: blurReveal 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .reveal.d1.visible { animation-delay: 0.08s; }
-        .reveal.d2.visible { animation-delay: 0.16s; }
-        .reveal.d3.visible { animation-delay: 0.24s; }
-        .reveal.d4.visible { animation-delay: 0.32s; }
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s cubic-bezier(0.22,1,0.36,1), transform .9s cubic-bezier(0.22,1,0.36,1); will-change: opacity, transform; }
+        .reveal.visible { opacity: 1; transform: none; }
+        .h-sec { font-size: clamp(30px, 3.34vw, 48px); line-height: 1.15; }
+        /* the page glides up over the hero */
+        #hero-pin { position: sticky; top: 0; z-index: 0; }
+        #hero-pin ~ * { position: relative; z-index: 1; }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } #hero-pin { position: relative; } }
+        .reveal.d1 { transition-delay: 0.08s; }
+        .reveal.d2 { transition-delay: 0.16s; }
+        .reveal.d3 { transition-delay: 0.24s; }
+        .reveal.d4 { transition-delay: 0.32s; }
 
         .pill {
             display: inline-flex; align-items: center;
@@ -157,11 +158,11 @@
 <!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <!-- 01 · HERO -->
 <!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
-<section class="relative bg-black" style="min-height:65vh; display:flex; flex-direction:column; justify-content:center;">
+<section id="hero-pin" class="bg-black" style="min-height:65vh; display:flex; flex-direction:column; justify-content:center;">
     <img src="images/Hero_Home.jpg" srcset="images/hero-home-960.webp 960w, images/hero-home-1440.webp 1440w, images/hero-home-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Strategic workspace" class="absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0" style="background:linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);"></div>
 
-    <div class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center pt-16">
+    <div id="hero-copy" class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center pt-16">
         <h1 class="playfair text-5xl md:text-7xl lg:text-8xl text-white leading-[1.05] mb-6" style="letter-spacing:-0.025em; text-wrap:auto;">
             Where strategy meets <span style="color:#E2C0B9;">intention.</span>
         </h1>
@@ -211,7 +212,7 @@
     <div class="max-w-5xl mx-auto space-y-12">
 
         <div class="text-center space-y-5 reveal">
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Do it yourself. With the right tools.</h2>
+            <h2 class="lora-italic h-sec text-[#1a1a1a]">Do it yourself. With the right tools.</h2>
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Three workbooks that walk you through brand clarity, business build, and operations setup, at your own pace, without hiring anyone.</p>
         </div>
 
@@ -287,10 +288,10 @@
 <!-- 06 · SERVICES   teaser -->
 <!-- â•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Ââ•Â -->
 <section class="bg-white py-24 px-6">
-    <div class="max-w-5xl mx-auto space-y-10 reveal">
+    <div class="max-w-5xl mx-auto space-y-10">
 
-        <div class="text-center space-y-5">
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Have it built for you, from strategy to handoff.</h2>
+        <div class="text-center space-y-5 reveal">
+            <h2 class="lora-italic h-sec text-[#1a1a1a]">Have it built for you, from strategy to handoff.</h2>
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Website, systems, and automations scoped to what your business needs.</p>
         </div>
 
@@ -389,7 +390,7 @@
 <section class="bg-[#FAF7F2] py-16 px-6">
     <div class="max-w-5xl mx-auto space-y-12">
         <div class="text-center space-y-5 reveal">
-            <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a]">Reset the life your business lives inside of.</h2>
+            <h2 class="lora-italic h-sec text-[#1a1a1a]">Reset the life your business lives inside of.</h2>
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Building a business without building the life alongside it means moving faster in the wrong direction.</p>
         </div>
 
@@ -536,7 +537,8 @@
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.18 });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    (function(){ const hc=document.getElementById("hero-copy"), hp=document.getElementById("hero-pin"); if(!hc||!hp||matchMedia("(prefers-reduced-motion: reduce)").matches) return; let t=false; addEventListener("scroll",()=>{ if(t) return; t=true; requestAnimationFrame(()=>{ const p=Math.min(1,scrollY/(hp.offsetHeight*0.8)); hc.style.opacity=String(1-p); hc.style.transform="translateY("+(-p*32)+"px)"; t=false; }); },{passive:true}); })();
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     const policyContent = {
