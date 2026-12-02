@@ -69,7 +69,7 @@ section{padding-block:7rem}
 .sec-head .eyebrow{color:var(--rose);margin-bottom:.8rem}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.01em;text-wrap:balance}
 h2 em{font-style:italic;color:var(--rose)}
-.lead{font-size:1.1rem;color:var(--ink-2);max-width:60ch;margin:0}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:60ch;margin:0 0 1.1rem}.lead:last-of-type{margin-bottom:0}
 
 /* project */
 .project{display:grid;grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:start;padding-block:5rem;border-top:1px solid var(--line)}
@@ -155,9 +155,9 @@ header .btn{justify-self:end}
 .hero img.bg{opacity:.6}
 .hero::after{background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.7) 100%)}
 .pill{background:rgba(226,192,185,.12);border-color:rgba(226,192,185,.28);color:#E2C0B9;padding:9px 20px;font-size:11.5px;margin-bottom:2rem}
-.hero h1{font-size:3rem;line-height:1.05;letter-spacing:.02em;margin-bottom:1.5rem}
+.hero h1{font-size:2.5rem;line-height:1.08;letter-spacing:.02em;margin-bottom:1.5rem}
 @media(min-width:768px){.hero h1{font-size:4.5rem}}
-@media(min-width:1024px){.hero h1{font-size:6rem}}
+@media(min-width:1024px){.hero h1{font-size:4.25rem}.hero .wrap{max-width:1100px}.hero .brk{display:block}}
 .hero p{font-size:1rem;line-height:1.625;max-width:34rem;color:rgba(255,255,255,.7);margin-bottom:2.5rem}
 .hero .btn{font-size:10px;letter-spacing:.4em;padding:1rem calc(2.5rem - .4em) 1rem 2.5rem;border-radius:8px}
 .btn-ghost{border-color:rgba(255,255,255,.35)}
@@ -198,7 +198,7 @@ h2 em{color:inherit}
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Tiara Stewart<small>Business Operations + AI</small></a>
+    <a class="brand" href="#top">Tiara Stewart<small>Small business operations + AI</small></a>
     <nav class="main" aria-label="Sections"><a href="#work" style="color:var(--rose)">Work</a><a href="#approach">Approach</a><a href="#about">About</a></nav>
     <a class="btn btn-dark" href="https://www.linkedin.com/in/tiarastewart">LinkedIn</a>
   </div>
@@ -207,19 +207,19 @@ h2 em{color:inherit}
 <section class="hero" id="top" style="padding-block:0">
   <img class="bg" src="images/portfolio/hero.jpg" alt="" width="1600" height="1000">
   <div class="wrap">
-    <div class="pill">Business operations + AI implementation · Austin, Texas</div>
-    <h1>Where strategy meets <em>execution.</em></h1>
-    <p>I find where a small business is losing time or money, decide where AI belongs in fixing it, build the fix, and leave the owner able to run it. Three businesses built that way. Two of them mine.</p>
+    <div class="pill">Small business operations + AI</div>
+    <h1>I help small businesses figure out <span class="brk"></span>where AI <em>belongs.</em></h1>
+    <p>I start with the business problem, then decide what AI should take on. I’ve done it for a shaved ice caterer and for my own products company. Before either one, I built a notary practice by hand, and that’s where my method comes from.</p>
     <div class="cta"><a class="btn btn-rose" href="#work">See the work</a><a class="btn btn-ghost" href="#about">About me</a></div>
   </div>
 </section>
 
 <div class="band">
   <div class="wrap">
-    <div><div class="n">3</div><div class="l">Businesses built</div></div>
-    <div><div class="n">6 → 1</div><div class="l">Price lists, one client</div></div>
-    <div><div class="n">37</div><div class="l">AI agents running my own</div></div>
-    <div><div class="n">6 yrs</div><div class="l">Sales enablement at Dell</div></div>
+    <div><div class="n">3</div><div class="l">Businesses, three industries</div></div>
+    <div><div class="n">6 → 1</div><div class="l">Price lists merged</div></div>
+    <div><div class="n">37</div><div class="l">AI agents, one owner</div></div>
+    <div><div class="n">21</div><div class="l">Listings, one price table</div></div>
   </div>
 </div>
 
@@ -227,8 +227,8 @@ h2 em{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Selected work</div>
-      <h2>Three businesses, three industries, <em>one method.</em></h2>
-      <p class="lead">A shaved ice caterer, a notary practice, and a digital products company. Different problems, the same split: AI holds the jobs one person can’t hold at once, and a person holds the decisions.</p>
+      <h2>Built by hand first,<br>then handed to AI.</h2>
+      <p class="lead">My notary practice taught me which jobs a person should keep. The two businesses after it got the same method, with AI doing the research, the drafting and the code.</p>
     </div>
 
     <article class="project">
@@ -239,18 +239,18 @@ h2 em{color:inherit}
         </div>
       </div>
       <div>
-        <div class="eyebrow">Client · Mobile shaved ice · Texas · 2026</div>
-        <h3>Superior Snowballs: six price lists and a text thread became one website that books itself</h3>
-        <div class="chips"><span>Research</span><span>Pricing</span><span>Operations</span><span>Website</span></div>
-        <p>A family-run caterer with ten years of repeat customers, six booking forms in circulation with six different price lists, no website, no Google listing, and every booking by text.</p>
+        <div class="eyebrow">Client · Mobile shaved ice · Richmond, Texas · 2026</div>
+        <h3>Superior Snowballs goes from six price lists to one booking site</h3>
+        <div class="chips"><span>Market research</span><span>Pricing</span><span>Booking</span><span>Website</span></div>
+        <p>Superior Snowballs has catered events around southwest Houston for more than ten years. When the owner came to me, six booking forms were in circulation, and each one had its own price list. Customers weren’t all quoted the same price. There wasn’t a website or a Google Business Profile, and every booking came in by text or phone.</p>
         <ul class="did">
-          <li><b>AI audited eight Google Forms</b> and rebuilt the pricing history, then researched six local competitors and their published rates.</li>
-          <li><b>An eight-section Business Elevation Report</b>: pricing, a five-package menu, add-ons, staff pay, a website plan, and a tool stack on the Google and Square accounts already in use.</li>
-          <li><b>An 18-question owner questionnaire</b> so the final calls were the owner’s.</li>
-          <li><b>Built and launched the site with AI coding tools</b>: packages, add-ons, flavors, quote form, Cal.com booking per package, four printable price guides, a brand kit.</li>
+          <li><b>I started with what was already there.</b> With AI, I went through the owner’s eight Google Forms, six of them booking forms, and rebuilt the pricing history from them.</li>
+          <li><b>Then I looked at the market.</b> I researched six local competitors. The independents doing well publish their prices, take bookings online and charge $325 and up.</li>
+          <li><b>A written report the owner could decide from.</b> Eight sections covered pricing, a five-package menu and add-ons. Then a flat event rate for family helpers, a website plan and a setup on Google Workspace and Square. An 18-question owner questionnaire went with it.</li>
+          <li><b>A site customers can book on their own.</b> I built and launched superiorsnowballs.com with AI coding tools. It shows the packages, add-ons, flavors and service area, with a quote form and booking for each package. Four printable pricing guides and a brand kit came with it.</li>
         </ul>
-        <div class="result">Six conflicting price lists became one. Entry and classic packages moved from $175 and $295 to $225 and $350 against competitors starting at $325. Report in May, site live in June. Total cost to the business: the domain.</div>
-        <div class="links"><a href="https://www.superiorsnowballs.com">Visit the site</a></div>
+        <div class="result">Six price lists became one, and the report set the classic package at $350, up from $295, in line with local independents starting at $325. The report went over in May, the site went live in June, and the only cost to the business was the domain.</div>
+        <div class="links"><a href="https://www.superiorsnowballs.com">Visit superiorsnowballs.com</a></div>
       </div>
     </article>
 
@@ -262,18 +262,18 @@ h2 em{color:inherit}
         </div>
       </div>
       <div>
-        <div class="eyebrow">My own business · Products + services · 2025 to now</div>
-        <h3>The Intentional Tea: a <span style="white-space:nowrap">one-person</span> company run on a <span style="white-space:nowrap">37-agent</span> AI team</h3>
-        <div class="chips"><span>Multi-agent system</span><span>Website + shop</span><span>Email</span><span>Content</span></div>
-        <p>One person can’t research, write, design, review, schedule, list products, run email, and build a website at once and keep the quality even. I wanted to know how much of a real company one person can run if AI holds the jobs she can’t hold at the same time.</p>
+        <div class="eyebrow">My own business · Digital products + services · Austin, Texas · 2025 to now</div>
+        <h3>The Intentional Tea, run by one person and a <span style="white-space:nowrap">37-agent</span> AI team</h3>
+        <div class="chips"><span>AI agents</span><span>Website + shop</span><span>Email</span><span>Content</span></div>
+        <p>I sell digital planners, templates and workbooks, and I offer business operations services. That’s research, writing, design, product listings, email and a website, all for one person to keep up with. So I wrote each job down, gave it to an AI agent and kept the decisions for myself.</p>
         <ul class="did">
-          <li><b>37 specialized agents in 11 departments</b>, each with a written job description, a department lead, and a quality gate before anything reaches me.</li>
-          <li><b>A chief of staff that routes work</b> from a plain-words request to the right department and back with a finished piece.</li>
-          <li><b>My decisions on record.</b> Every rule I set is logged in my own words with a date. The agents read it before any job, so I never re-explain myself.</li>
-          <li><b>The business itself</b>: a coded site with shop, services and a quiz; one pricing table feeding the site, Etsy and Gumroad; email flows; a six-week content schedule built and checked by the team.</li>
+          <li><b>Eleven departments, each with a lead.</b> Every agent has a written job description. An editor checks the copy and a design reviewer checks the visuals before anything reaches me.</li>
+          <li><b>A chief of staff that routes the work.</b> I ask for something in plain words. It sends the job to the right department and brings back the finished piece.</li>
+          <li><b>Every decision logged in my words.</b> Each call I make goes into a dated log, word for word. The agents read it before they start, so I don’t have to explain the same thing twice.</li>
+          <li><b>The business it runs.</b> A coded website with a shop, my services and a fit quiz. Twenty-one product listings on the site, Etsy and Gumroad, all fed from one pricing table. Email flows, and a six-week content schedule the team built and checked. Nothing posts without my yes.</li>
         </ul>
-        <div class="result">Every job in a small business can be written as a job description, a checklist and a gate. Once it’s written, AI can hold the job and a person can hold the decisions.</div>
-        <div class="links"><a href="https://theintentionaltea.com">Visit the site</a></div>
+        <div class="result">Running my own business this way taught me what I now bring to client work. Once a job is written down, AI can take the first pass and the owner keeps the final say.</div>
+        <div class="links"><a href="https://theintentionaltea.com">Visit theintentionaltea.com</a></div>
       </div>
     </article>
 
@@ -286,16 +286,17 @@ h2 em{color:inherit}
       </div>
       <div>
         <div class="eyebrow">My first business · Remote online notary · Texas · 2022 to now</div>
-        <h3>Sign and Thrive Notary Services: a licensed, <span style="white-space:nowrap">remote-only</span> service business set up from zero</h3>
-        <div class="chips"><span>Credentials</span><span>Service menu</span><span>Booking</span><span>Signer prep</span></div>
-        <p>A notary lives on trust and on friction. A signer has to believe a stranger on a video call is legitimate, then get from “I need this notarized” to a booked session without a phone call. Most independent notaries have neither a site nor online booking.</p>
+        <h3>Sign and Thrive Notary Services, the business I built by hand</h3>
+        <div class="chips"><span>Built by hand</span><span>Pricing</span><span>Booking</span><span>Procedures</span></div>
+        <p>I got my Texas notary commission in 2022 and added remote online notarization and loan signings in 2023. I set up every part of the practice myself, with no AI. It’s where I worked out how I do operations.</p>
         <ul class="did">
-          <li><b>The credentials first.</b> Texas notary commission, then remote online notarization and loan signing certification, with NNA certification, background screening, bonding and insurance shown on the site.</li>
-          <li><b>Four services priced in the open</b>: general notarization from $35, legal documents from $75, loan signings from $150, same-day requests at a $25 fee. Each has its own Book Now into my calendar.</li>
-          <li><b>Signer prep written down</b>: what remote online notarization is, the ID and device the state requires, and six tips so sessions don’t fail on a bad connection or an unsigned document.</li>
-          <li><b>A quote form on every page</b> for anything that doesn’t fit the menu.</li>
+          <li><b>Credentials up front.</b> I’m NNA certified, background screened, bonded and insured.</li>
+          <li><b>Prices in the open.</b> General notarization is from $35, legal documents from $75 and loan signings from $150. Same-day is $25 more.</li>
+          <li><b>Booking without a phone call.</b> The three-page site has a Book Now button for each service that goes straight into my calendar, plus a quote form.</li>
+          <li><b>Signers ready before the session.</b> Signer prep covers the ID and device they’ll need, with six tips to get set up.</li>
         </ul>
-        <div class="result">A regulated service in a completely different industry, run on the side of a full-time job, with the same pattern: work out what the business must do, write it down, build the smallest set of tools that runs it.</div>
+        <div class="result">I made every form, price and procedure here myself. Doing it all by hand showed me which tasks I wanted AI to take on next time.</div>
+        <div class="links"><span>Screens from the site</span></div>
       </div>
     </article>
   </div>
@@ -305,13 +306,13 @@ h2 em{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">How I work</div>
-      <h2><span style="white-space:nowrap">Find it.</span> <span style="white-space:nowrap">Build it.</span> <em style="white-space:nowrap">Hand it over.</em></h2>
-      <p class="lead">The same three moves for a caterer, a notary, or a one-person product company. The owner keeps the decisions. AI keeps the hours.</p>
+      <h2>I start with the problem<br>and end with the owner in charge.</h2>
+      <p class="lead">The two projects after my notary practice ran in the same order. I find where the time or money goes, give the repeat work to AI and hand the owner something they can run.</p>
     </div>
     <div class="cols">
-      <div class="col"><div class="num">Step one</div><h4>Find where the time goes</h4><p>Sit with the owner. Map how a customer gets from first message to paid job. Pull every form, price list and text thread they’re running the business on. The problem is usually visible within the hour.</p></div>
-      <div class="col"><div class="num">Step two</div><h4>Decide where AI belongs</h4><p>Not everywhere. Usually quoting and follow-up, one consistent price sheet, a first draft of the standard procedures, and whatever research the owner never had time to do. AI does the drafting, research and code. The owner makes every call.</p></div>
-      <div class="col"><div class="num">Step three</div><h4>Leave it running</h4><p>Build the smallest set of tools that does the job, on accounts the business already has. Set one up with the owner at the keyboard before leaving, so it keeps working without me.</p></div>
+      <div class="col"><div class="num">Step one</div><h4>Find where the business gets stuck</h4><p>I read everything the business already runs on, starting with the forms and price lists. That’s where the gaps show up.</p></div>
+      <div class="col"><div class="num">Step two</div><h4>Decide what AI takes on</h4><p>AI gets the research, the first drafts and the code. The owner gets a written report and a short questionnaire to answer. The decisions stay with a person.</p></div>
+      <div class="col"><div class="num">Step three</div><h4>Hand it back ready to run</h4><p>I keep the setup small and on tools the owner can manage. For Superior Snowballs, the only cost was the domain. The owner ends up with one set of prices and a site that takes bookings.</p></div>
     </div>
   </div>
 </section>
@@ -321,13 +322,14 @@ h2 em{color:inherit}
     <div class="photo"><img src="images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200"></div>
     <div>
       <div class="eyebrow" style="color:var(--rose)">About</div>
-      <h2>I know how a business runs, and how to teach a system so it <em>sticks.</em></h2>
-      <p class="lead">Six and a half years at Dell Financial Services coaching inside sales teams of 15 to 20 representatives a quarter, redesigning new-hire onboarding, building enablement for an enterprise launch across 300 representatives, and working the small and medium business segment. I finished FY24 at 103.7% of target. Since 2025 I have built three businesses with AI doing the research, the drafting and the code while I made the calls.</p>
+      <h2>I’m good at spotting the business <em>problem.</em></h2>
+      <p class="lead">I’m Tiara, and I’m based in Austin. I’ve run my own businesses since 2022, the notary practice first (I still take signings) and The Intentional Tea since 2025. Now I help other small businesses figure out where AI fits in how they work.</p>
+      <p class="lead">I also spent six and a half years at Dell Financial Services, in the small and medium business segment, until 2024. I coached sales teams there and rebuilt how new hires got trained.</p>
       <ul class="facts">
         <li><b>Based</b>Austin, Texas</li>
         <li><b>Education</b>BBA, Computer Information Systems, Texas State</li>
         <li><b>Certification</b>CAPM, Project Management Institute</li>
-        <li><b>Also</b>Commissioned Texas notary and loan signing agent</li>
+        <li><b>Licensed</b>Texas notary, remote online and loan signing</li>
       </ul>
     </div>
   </div>
@@ -337,8 +339,9 @@ h2 em{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top">Tiara Stewart<small>The Intentional Tea · Austin, Texas</small></a>
     <div class="links"><a href="https://theintentionaltea.com">theintentionaltea.com</a><a href="https://www.linkedin.com/in/tiarastewart">LinkedIn</a><a href="https://www.superiorsnowballs.com">superiorsnowballs.com</a></div>
-    <div class="note">Superior Snowballs figures are from the Business Elevation Report (May 2026) and the live site. No revenue claims are made for any business on this page.</div>
+    <div class="note">Superior Snowballs figures come from the May 2026 report and the live site, and nothing on this page is a revenue claim.</div>
   </div>
 </footer>
+
 </body>
 </html>
