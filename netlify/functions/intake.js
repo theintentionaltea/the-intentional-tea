@@ -23,7 +23,7 @@ const { gate, cleanEmail, oneLine, para, hasLink, linkCheck, json, quietOk, logD
 
 const SERVICES = {
   audit: 'Business Audit',
-  clarity: 'Business Clarity Call',
+  // 'clarity' (the retired Business Clarity Call) is gone: /quote/clarity and /onboarding/clarity post data-service="audit".
   operations: 'Custom Operations & Systems Hub',
   build: 'Full Business Build',
 };
@@ -209,15 +209,17 @@ exports.handler = async (event) => {
     });
     const subjectForTiara = (kind === 'quote' ? 'Quote request' : 'Onboarding intake')
       + ': ' + business + ' · ' + serviceName;
+    // Tiara's notification is the one email that must arrive (her 2 Dec call: every request-a-quote and intake
+    // notifies her). One failed Brevo call gets a second try before it is logged as lost.
+    const notifyTiara = async () => {
+      const body = { sender: from, to: [{ email: toTiara, name: 'Tiara' }], subject: subjectForTiara, htmlContent: tiaraHtml, replyTo: { email, name } };
+      let r = await post(body);
+      if (!r.ok) r = await post(body);
+      return r;
+    };
     try {
       const [a, b] = await Promise.all([
-        post({
-          sender: from,
-          to: [{ email: toTiara, name: 'Tiara' }],
-          subject: subjectForTiara,
-          htmlContent: tiaraHtml,
-          replyTo: { email, name },
-        }),
+        notifyTiara(),
         // Both client emails are now Brevo templates, so subject, sender and copy are all editable
         // in Brevo without a deploy, and both render in the current design.
         //   quote      -> 16 (quote-01-request-received)

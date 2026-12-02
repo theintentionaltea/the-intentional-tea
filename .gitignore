@@ -12,3 +12,6 @@ tw-readable.css
 .netlify/
 content-audit/
 emails/
+
+# session scratch scripts (Puppeteer checks), never committed
+tools/_scratch/

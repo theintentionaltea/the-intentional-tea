@@ -195,4 +195,7 @@ input[type=date], input[type=time] { width: 100%; font: inherit; color: var(--te
 label.tick { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; cursor: pointer; color: var(--text); }
 label.tick input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1A1A1A; }
 .fhero .ph.ph-sm { max-width: 360px; aspect-ratio: 4 / 3; }
+/* her 2 Dec call: never a vertical image in a form header; landscape frame on every quote, onboarding and intake page */
+.fhero .ph.ph-land { max-width: 520px; aspect-ratio: 3 / 2; }
+@media (max-width: 767px) { .fhero .ph.ph-land { max-width: none; } }
 @media (max-width: 767px) { .fhero .ph.ph-sm { max-width: none; } }

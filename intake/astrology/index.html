@@ -10,6 +10,13 @@
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/intake/intake.css">
+  <style>
+    /* 2 Dec 2026, her call: the header photo is landscape, never a vertical image. Same frame as the quote page, wider. */
+    .fhero .ph.ph-land { max-width: 520px; aspect-ratio: 3 / 2; }
+    @media (max-width: 767px) { .fhero .ph.ph-land { max-width: none; } }
+    /* "(required)" sits in the body colour on the white cards, not rose (her 2 Dec look-back). */
+    .card .req { color: rgba(45,40,38,0.6); }
+  </style>
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
@@ -21,8 +28,8 @@
     <nav aria-label="Main">
       <a href="/" class="header-link">Home</a>
       <a href="/about" class="header-link">About</a>
-      <a href="/services" class="header-link" aria-current="page">Services</a>
-      <a href="/shop" class="header-link" style="color:#9B4F4A;" aria-current="page">Shop</a>
+      <a href="/services" class="header-link">Services</a>
+      <a href="/shop" class="header-link" style="color:#9B4F4A;">Shop</a>
       <a href="/resources" class="header-link">Freebies</a>
     </nav>
     <a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea, home"></a>
@@ -33,11 +40,11 @@
 <section class="fhero">
   <div class="in">
     <div class="txt">
-      <span class="pill pill-dark">Intake Form</span>
+      <span class="pill pill-blush">Intake Form</span>
       <h1 class="playfair">The Intentional Astrology <em>Report.</em></h1>
       <p class="sub">This report is built entirely from what you tell us here. The more specific you are, the more specific your report gets. Takes about 5 minutes.</p>
     </div>
-    <figure class="ph ph-sm"><img src="/images/suite/form-astro.webp" width="720" height="540" alt="A desk with an open journal and a laptop in warm light" fetchpriority="high"></figure>
+    <figure class="ph ph-land"><img src="/images/suite/hub-band.webp" width="1080" height="720" alt="A desk with an open journal and a laptop in warm light" fetchpriority="high"></figure>
   </div>
 </section>
 

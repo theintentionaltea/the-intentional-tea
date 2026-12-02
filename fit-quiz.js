@@ -44,9 +44,9 @@
     hub: { name: 'Custom Operations & Systems Hub', href: '#operations' }
   };
   var BOOK = {
-    iti: { name: 'Idea to Income', href: 'shop/idea-to-income.html', img: 'images/Cover_Idea_to_Income.webp', desc: 'A brand workbook that leaves you with a one-page brief and a cheatsheet.' },
-    ofb: { name: 'Open For Business', href: 'shop/open-for-business.html', img: 'images/Cover_Open_For_Business.webp', desc: 'A business build workbook with the pricing math, legal checklist and launch plan.' },
-    btr: { name: 'Built to Run', href: 'shop/built-to-run.html', img: 'images/Cover_Built_to_Run.webp', desc: 'An operations workbook that gets the business off your memory and onto documented systems.' }
+    iti: { name: 'Idea to Income', href: '/shop#idea-to-income', img: '/images/shop/idea-to-income.webp', desc: 'A brand workbook that leaves you with a one-page brief and a cheatsheet.' },
+    ofb: { name: 'Open For Business', href: '/shop#open-for-business', img: '/images/shop/open-for-business.webp', desc: 'A business build workbook with the pricing math, legal checklist and launch plan.' },
+    btr: { name: 'Built to Run', href: '/shop#built-to-run', img: '/images/shop/built-to-run.webp', desc: 'An operations workbook that gets the business off your memory and onto documented systems.' }
   };
 
   var RESULTS = [

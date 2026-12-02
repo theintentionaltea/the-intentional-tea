@@ -8,7 +8,5 @@ Disallow: /intake/
 Disallow: /quote/
 Disallow: /onboarding/
 
-Disallow: /preview-home-b.html
-Disallow: /preview-home-c.html
 
 Sitemap: https://theintentionaltea.com/sitemap.xml

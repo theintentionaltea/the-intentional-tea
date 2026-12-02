@@ -1,226 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to the List | The Intentional Tea</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/tailwind.css">
-    <link rel="stylesheet" href="style.css">
-    
-    <script>window.TIT_PIN_EVENTS = ['signup'];</script>
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/a11y.js" defer></script>
-
-<style>
-        /* fonts: /fonts/fonts.css (self-hosted) */
-
-        :root {
-            --cream: #FAF7F2;
-            --blush: #E2C0B9;
-            --blush-muted: #C99B92;
-            --ink: #1a1a1a;
-            --text: #2D2826;
-            --shadow-card: 0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
-            --shadow-hover: 0 16px 40px -8px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.06);
-            --radius: 14px;
-        }
-
-        * { box-sizing: border-box; }
-        body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; margin: 0; }
-        .lora { font-family: 'Lora', serif; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; }
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; }
-        .label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35em; }
-
-        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
-        .header-link:hover { color: #E2C0B9; }
-        #mobile-nav { display: none; flex-direction: column; }
-        #mobile-nav.active { display: flex; }
-
-        .btn-press { transition: transform 0.1s ease; }
-        .btn-press:active { transform: scale(0.97); }
-
-        .card { background: white; border-radius: var(--radius); box-shadow: var(--shadow-card); }
-        .card-hover { transition: box-shadow 0.3s, transform 0.3s; }
-        .card-hover:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
-
-        /* Coupon card */
-        .coupon-card {
-            background: white;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-        }
-        .coupon-top {
-            background: #1a1a1a;
-            padding: 28px 32px;
-            text-align: center;
-        }
-        .coupon-code {
-            padding: 4px 0;
-            margin: 0 24px 28px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        /* Next step cards */
-        .next-card {
-            background: white;
-            border-radius: 10px;
-            border: 1px solid rgba(26,26,26,0.07);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            text-decoration: none;
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-        .next-card:hover {
-            border-color: #C99B92;
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-2px);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to the List | The Intentional Tea</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/intake/intake.css">
+  <style>
+    /* 2 Dec 2026: rebuilt in the quote-page look (intake.css). The header photo is landscape, never vertical. */
+    .fhero .ph.ph-land { max-width: 520px; aspect-ratio: 3 / 2; }
+    @media (max-width: 767px) { .fhero .ph.ph-land { max-width: none; } }
+    .fhero .pill.on-black { color: #fff; }
+    .intro { padding-top: 72px; }
+    @media (max-width: 767px) { .intro { padding-top: 48px; } }
+    .card .body { padding-bottom: 36px; }
+    @media (min-width: 768px) { .card .body { padding-bottom: 40px; } }
+    .step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start; padding: 0 0 24px; }
+    .step + .step { border-top: 1px solid rgba(26,26,26,0.06); padding-top: 24px; }
+    .step:last-child { padding-bottom: 0; }
+    .step .num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-size: 16px; color: var(--blush-deep); background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.55); }
+    .step .t { font-family: 'Lora', serif; font-size: 18px; line-height: 1.35; color: var(--ink); letter-spacing: 0.01em; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; }
+    .step a { color: var(--blush-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .band .lede.full { max-width: 40ch; }
+    .band .fields .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
+    .band .nx { display: grid; gap: 10px; }
+    .band .nx a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+    .band .nx a:hover { background: rgba(255,255,255,0.1); border-color: var(--blush); }
+    .band .nx .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush); }
+    .band .nx .h { font-family: 'Lora', serif; font-size: 18px; letter-spacing: 0.01em; }
+    .band .nx .d { font-size: 13px; color: rgba(255,255,255,0.7); }
+    .band .nx .g { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; margin-top: 4px; }
+    .band .links { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; }
+    .band .links a { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
+    .band .links a:hover { border-color: var(--blush); }
+    .code { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 26px 20px; border-radius: 8px; background: var(--cream); border: 1px dashed rgba(155,79,74,0.45); margin: 0 0 22px; }
+    .code .c { font-family: 'Lora', serif; font-size: 28px; letter-spacing: 0.14em; color: var(--ink); user-select: all; white-space: nowrap; }
+    .code .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush-deep); }
+    .card .body > p.note { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; max-width: 52ch; margin-bottom: 22px; }
+    .card .body .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
+    .band .closing { display: grid; gap: 16px; justify-items: start; }
+    .band .closing img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+    .band.one { grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 768px) { .band .nx.two { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    main.short { padding-top: 72px; }
+    @media (max-width: 767px) { main.short { padding-top: 48px; } }
+  </style>
+  <script>window.TIT_PIN_EVENTS = ['signup'];</script>
+  <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+  <script src="/consent.js" defer></script>
+  <script src="/a11y.js" defer></script>
 </head>
-<body class="antialiased">
-<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
 
-<!-- HEADER -->
-<header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
-            <a class='header-link' href='/'>Home</a>
-            <a class='header-link' href='/about'>About</a>
-            <a class='header-link' href='/services'>Services</a>
-            <a class='header-link' href='/shop'>Shop</a>
-            <a class='header-link' href='/resources'>Freebies</a>
-        </nav>
-        <div class="xl:hidden w-1/3">
-            <button onclick="const n=document.getElementById('mobile-nav');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="header-link flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                Menu
-            </button>
-        </div>
-        <div class="w-1/3 xl:w-1/5 flex justify-center">
-            <a href='/'><img src="images/Logo_Main.png" alt="The Intentional Tea" class="h-8 md:h-12 w-auto object-contain"></a>
-        </div>
-        <div class="w-1/3 xl:w-2/5 flex justify-end space-x-6 items-center">
-            <a href="https://gumroad.com/checkout" class="gumroad-scroll flex items-center space-x-2 group">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-[#9B4F4A] transition-colors"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                <span class="header-link">Cart</span>
-            </a>
-        </div>
-    </div>
-    <nav id="mobile-nav" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
-        <a class='header-link block' href='/'>Home</a>
-        <a class='header-link block' href='/about'>About</a>
-        <a class='header-link block' href='/services'>Services</a>
-        <a class='header-link block' href='/shop'>Shop</a>
-        <a class='header-link block' href='/resources'>Freebies</a>
+<header class="site">
+  <div class="in">
+    <nav aria-label="Main">
+      <a href="/" class="header-link">Home</a>
+      <a href="/about" class="header-link">About</a>
+      <a href="/services" class="header-link">Services</a>
+      <a href="/shop" class="header-link">Shop</a>
+      <a href="/resources" class="header-link">Freebies</a>
     </nav>
+    <a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea, home"></a>
+    <div class="right"></div>
+  </div>
 </header>
 
-<main id="main-content">
+<section class="fhero">
+  <div class="in">
+    <div class="txt">
+      <span class="pill pill-blush on-black">You're on the list</span>
+      <h1 class="playfair">Welcome in.</h1>
+      <p class="sub">You'll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+    </div>
+    <figure class="ph ph-land"><img src="/images/suite/value-alignment.webp" width="1080" height="720" alt="A cream boucle armchair against a wood panel wall" fetchpriority="high"></figure>
+  </div>
+</section>
 
-    <!-- HERO: dark section with confirmation -->
-    <section style="background:#1a1a1a; padding:72px 24px 80px; text-align:center; position:relative; overflow:hidden;">
-        <!-- Blush blur orb -->
-        <div style="position:absolute; width:320px; height:320px; border-radius:50%; background:#E2C0B9; filter:blur(100px); opacity:0.08; top:-60px; left:50%; transform:translateX(-50%); pointer-events:none;"></div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
 
-        <div style="max-width:540px; margin:0 auto; position:relative;">
-            <!-- Checkmark circle -->
-            <div style="width:64px; height:64px; border-radius:50%; border:1px solid rgba(201,155,146,0.35); display:flex; align-items:center; justify-content:center; margin:0 auto 24px;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-
-            <p class="label" style="color: #E2C0B9; margin-bottom:14px;">You're on the list</p>
-            <h1 class="lora-italic" style="font-size:52px; color:white; line-height:1.1; margin:0 0 16px;">Welcome in.</h1>
-            <p style="font-size:14px; color:#FFFFFF; font-weight:300; line-height:1.7; max-width:380px; margin:0 auto;">You'll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+<main id="main-content" class="short">
+  <div class="stack">
+    <section class="card">
+      <div class="strip"><p class="label-text">Your 20% Off Code</p><svg width="30" height="26" viewBox="0 0 40 34" fill="none"><rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/><line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/></svg></div>
+      <div class="body">
+        <div class="code">
+          <p class="c">INTENTIONAL20</p>
+          <p class="k">Copy &amp; use at checkout</p>
         </div>
+        <p class="note">Use it at checkout on any single product (bundles are already discounted). It doesn't expire.</p>
+        <a class="btn" href="/shop">Shop the Collection</a>
+      </div>
     </section>
-
-    <!-- COUPON CODE -->
-    <section style="background:var(--cream); padding:60px 24px;">
-        <div style="max-width:420px; margin:0 auto;">
-            <div class="coupon-card">
-                <div class="coupon-top">
-                    <p class="label" style="color:#FFFFFF; margin-bottom:8px;">Your 20% Off Code</p>
-                    <p style="font-size:11px; color:rgba(255,255,255,0.85); font-weight:300; letter-spacing:0.05em;">Use it at checkout on any single product (bundles are already discounted). It doesn't expire.</p>
-                </div>
-                <div style="padding:28px 32px 0;">
-                    <div class="coupon-code">
-                        <p class="lora" style="font-size:20px; letter-spacing:0.12em; color:#1a1a1a; user-select:all; margin:0 0 6px; word-break:keep-all; white-space:nowrap;">INTENTIONAL20</p>
-                        <p class="label" style="color: #9B4F4A; font-size:8px;">Copy &amp; use at checkout</p>
-                    </div>
-                </div>
-                <div style="padding:0 32px 28px;">
-                    <a class='btn-press' href='/shop' onmouseout='this.style.background=\'#1a1a1a\'' onmouseover='this.style.background=\'#C99B92\'' style='display:block; background:#1a1a1a; color:white; text-align:center; padding:16px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.35em; border-radius:8px; text-decoration:none; transition:background 0.2s;'>Shop the Collection</a>
-                </div>
-            </div>
+    <section class="band one">
+      <div>
+        <span class="pill pill-dark">While you're here</span>
+      </div>
+      <div class="fields">
+        <div class="nx two">
+          <a href="/shop"><span class="k">Explore</span><span class="h">Shop the Collection</span><span class="d">Planners, sticker packs, and digital tools.</span><span class="g">Browse &#x2192;</span></a>
+          <a href="/resources"><span class="k">Download</span><span class="h">Grab Your Free Resources</span><span class="d">Your sticker pack and starter kit are waiting here.</span><span class="g">Go &#x2192;</span></a>
         </div>
+      </div>
     </section>
-
-    <!-- WHILE YOU'RE HERE -->
-    <section style="background:white; padding:60px 24px; border-top:1px solid rgba(26,26,26,0.05);">
-        <div style="max-width:560px; margin:0 auto;">
-            <div style="text-align:center; margin-bottom:32px;">
-                <p class="label" style="color: #9B4F4A;">While you're here</p>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                <a class='next-card' href='/shop'>
-                    <div style="width:40px; height:40px; border:1px solid rgba(201,155,146,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    </div>
-                    <div>
-                        <p class="label" style="color:rgba(26,26,26,0.7); font-size:8px; margin-bottom:4px;">Explore</p>
-                        <p class="lora" style="font-size:14px; color:#1a1a1a; margin:0 0 6px; line-height:1.35;">Shop the Collection</p>
-                        <p style="font-size:11px; color:rgba(45,40,38,0.8); font-weight:300; line-height:1.5; margin:0;">Planners, sticker packs, and digital tools.</p>
-                    </div>
-                    <span class="label" style="color: #9B4F4A; font-size:8px; margin-top:auto;">Browse &#x2192;</span>
-                </a>
-                <a class='next-card' href='/resources'>
-                    <div style="width:40px; height:40px; border:1px solid rgba(201,155,146,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99B92" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <div>
-                        <p class="label" style="color:rgba(26,26,26,0.7); font-size:8px; margin-bottom:4px;">Download</p>
-                        <p class="lora" style="font-size:14px; color:#1a1a1a; margin:0 0 6px; line-height:1.35;">Grab Your Free Resources</p>
-                        <p style="font-size:11px; color:rgba(45,40,38,0.8); font-weight:300; line-height:1.5; margin:0;">Your sticker pack and starter kit are waiting here.</p>
-                    </div>
-                    <span class="label" style="color: #9B4F4A; font-size:8px; margin-top:auto;">Go &#x2192;</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
+  </div>
 </main>
 
-<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
-        <div class="flex items-center justify-center md:justify-start gap-5">
-            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-        </div>
-        <div>
-            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/65">The Intentional Tea</p>
-            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
-        </div>
-        <div class="flex justify-center md:justify-end gap-4 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
-            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
-            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
-            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
-        </div>
+<footer>
+  <div class="in">
+    <div class="l">
+      <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+      <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
     </div>
+    <div><p class="brand">The Intentional Tea</p><p class="copy">© 2026 The Intentional Tea</p></div>
+    <div class="r" style="flex-wrap:wrap;row-gap:8px"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Refunds</a><a href="/accessibility.html">Accessibility</a></div>
+  </div>
 </footer>
-
-
 
 <script>
     const policyContent = {
@@ -250,4 +151,3 @@
 <script src="/events.js" defer></script>
 </body>
 </html>
-
