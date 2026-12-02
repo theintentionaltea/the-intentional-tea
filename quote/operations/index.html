@@ -49,32 +49,33 @@
         </nav>
     </header>
 
-<section class="fhero">
+<nav class="stepper stepper-q" aria-label="Form progress" data-mode="questions">
   <div class="in">
-    <div class="txt">
-      <span class="pill pill-dark">Request a Quote</span>
-      <h1 class="playfair">Custom Operations &amp; Systems <em>Hub.</em></h1>
-      <p class="sub">Thanks for your interest. Fill this out and I’ll follow up within 48 hours with next steps.</p>
-    </div>
-    <figure class="ph ph-land"><img src="/images/suite/hub-band.webp" width="1080" height="720" alt="A desk with dried stems in a dark vase, an open journal and a laptop" fetchpriority="high"></figure>
+    <p class="now"><strong>Question <span data-k>1</span> of 10</strong></p>
   </div>
-</section>
+  <div class="track"><div class="fill" style="width:10.00%"></div></div>
+</nav>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
+<div class="ground">
+<main id="main-content" class="sheet">
+    <header class="shead">
+      <div>
+        <p class="label">Request a Quote</p>
+        <h1>Custom Operations &amp; Systems <em>Hub.</em></h1>
+        <p class="lede">Thanks for your interest. Fill this out and I’ll follow up within 48 hours with next steps.</p>
+      </div>
+    </header>
 
-<main id="main-content">
   <div class="done" role="status" aria-live="polite">
-    <span class="pill pill-blush">Request received</span>
-    <h2 class="lora-italic" tabindex="-1">Got it.</h2>
+    <p class="label">Request received</p>
+    <h2 tabindex="-1">Got it.</h2>
     <p>I’ll review your answers and follow up by email with a recommendation and next steps. If you have anything to add in the meantime, reply to the confirmation email.</p>
-    <a class="btn" href="/services" style="text-decoration:none;display:inline-block;">Back to the site</a>
+    <a class="btn" href="/services">Back to the site</a>
   </div>
 
-  <form class="f-notion" data-guard data-kind="quote" data-service="operations" data-service-name="Custom Operations &amp; Systems Hub" novalidate>
-    <div class="stack">
-    <section class="card">
-      <div class="strip"><p class="label-text">1 / 2</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/><line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="body">
+  <form data-guard data-kind="quote" data-service="operations" data-service-name="Custom Operations &amp; Systems Hub" novalidate>
+    <section class="grp grp-plain" id="s1" data-step="1" data-step-name="Part 1">
+      <div class="fields">
         <div class="q" data-q="Tell me about your business." data-required>
           <label class="main" for="q1">Tell me about your business. <span class="req">(required)</span></label>
           <textarea id="q1" name="q1" rows="5"></textarea>
@@ -90,7 +91,7 @@
         </div>
         <div class="q" data-q="Which of these do you need in one place?">
           <span class="main" id="q4-l">Which of these do you need in one place?</span>
-          <div class="choices" role="group" aria-labelledby="q4-l"><label class="choice"><input type="checkbox" name="q4" value="Clients and leads"><span>Clients and leads</span></label><label class="choice"><input type="checkbox" name="q4" value="Projects and tasks"><span>Projects and tasks</span></label><label class="choice"><input type="checkbox" name="q4" value="Content and social calendar"><span>Content and social calendar</span></label><label class="choice"><input type="checkbox" name="q4" value="Money: income / expenses / invoices"><span>Money: income / expenses / invoices</span></label><label class="choice"><input type="checkbox" name="q4" value="Team or contractors"><span>Team or contractors</span></label><label class="choice"><input type="checkbox" name="q4" value="Products and inventory"><span>Products and inventory</span></label><label class="choice"><input type="checkbox" name="q4" value="Something else: tell me below"><span>Something else: tell me below</span></label></div>
+          <div class="choices c1" role="group" aria-labelledby="q4-l"><label class="choice"><input type="checkbox" name="q4" value="Clients and leads"><span>Clients and leads</span></label><label class="choice"><input type="checkbox" name="q4" value="Projects and tasks"><span>Projects and tasks</span></label><label class="choice"><input type="checkbox" name="q4" value="Content and social calendar"><span>Content and social calendar</span></label><label class="choice"><input type="checkbox" name="q4" value="Money: income / expenses / invoices"><span>Money: income / expenses / invoices</span></label><label class="choice"><input type="checkbox" name="q4" value="Team or contractors"><span>Team or contractors</span></label><label class="choice"><input type="checkbox" name="q4" value="Products and inventory"><span>Products and inventory</span></label><label class="choice"><input type="checkbox" name="q4" value="Something else: tell me below"><span>Something else: tell me below</span></label></div>
         </div>
         <div class="q" data-q="Do you have lists that should move into the hub?">
           <label class="main" for="q5">Do you have lists that should move into the hub?</label>
@@ -98,9 +99,8 @@
         </div>
       </div>
     </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">2 / 2</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg></div>
-      <div class="body">
+    <section class="grp grp-plain" id="s2" data-step="2" data-step-name="Part 2">
+      <div class="fields">
         <div class="q" data-q="Should the hub connect to anything you already use?">
           <label class="main" for="q6">Should the hub connect to anything you already use?</label>
           <textarea id="q6" name="q6" rows="5"></textarea>
@@ -111,7 +111,7 @@
         </div>
         <div class="q" data-q="Have you used Notion before?">
           <span class="main" id="q8-l">Have you used Notion before?</span>
-          <div class="choices" role="radiogroup" aria-labelledby="q8-l"><label class="choice"><input type="radio" name="q8" value="Never"><span>Never</span></label><label class="choice"><input type="radio" name="q8" value="A little"><span>A little</span></label><label class="choice"><input type="radio" name="q8" value="Daily"><span>Daily</span></label></div>
+          <div class="choices c3" role="radiogroup" aria-labelledby="q8-l"><label class="choice"><input type="radio" name="q8" value="Never"><span>Never</span></label><label class="choice"><input type="radio" name="q8" value="A little"><span>A little</span></label><label class="choice"><input type="radio" name="q8" value="Daily"><span>Daily</span></label></div>
         </div>
         <div class="q" data-q="Is this one business, or more than one?">
           <label class="main" for="q9">Is this one business, or more than one?</label>
@@ -119,13 +119,13 @@
         </div>
       </div>
     </section>
-    <section class="band">
-      <div>
-        <p class="lede">Your name, your business and the email you check, so my reply reaches you. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>.</p>
-      </div>
+    <section class="grp grp-close" id="s3" data-step="3" data-step-name="Where I reply">
       <div class="fields">
+        <p class="lede">Your name, your business and the email you check, so my reply reaches you. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html">privacy policy</a>.</p>
+        <div class="pair">
         <div class="fld"><label class="fld-l" for="f-name">Name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
         <div class="fld"><label class="fld-l" for="f-business">Business Name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
+        </div>
         <div class="fld"><label class="fld-l" for="f-email">Email <span class="req">(required)</span></label><input type="email" id="f-email" name="email" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
         <div class="fld q" data-q="How did you hear about this?"><label class="fld-l" for="q-heard">How did you hear about this?</label><input type="text" id="q-heard" name="heard"></div>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -134,9 +134,9 @@
         <p class="err" role="alert"></p>
       </div>
     </section>
-    </div>
   </form>
 </main>
+</div>
 
 <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
@@ -170,6 +170,7 @@
 
 <script src="/form-guard.js"></script>
 <script src="/intake/intake.js"></script>
+<script src="/intake/progress.js"></script>
 <script src="/events.js" defer></script>
 <script>function toggleMenu(){var n=document.getElementById('mobile-nav');n.classList.toggle('active');var b=document.querySelector('[aria-controls="mobile-nav"]');if(b)b.setAttribute('aria-expanded',n.classList.contains('active'));}</script>
 </body>

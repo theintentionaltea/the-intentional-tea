@@ -19,72 +19,51 @@
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<header class="site-std" role="banner">
-        <div class="hin">
-            <div class="mob">
-                <button type="button" onclick="toggleMenu()" class="header-link menu" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                    <span>Menu</span>
-                </button>
-            </div>
-            <nav class="desk" aria-label="Main">
-            <a class='header-link' href='/'>Home</a>
-            <a class='header-link' href='/about'>About</a>
-            <a class='header-link' href='/services' aria-current='page' style='color:#9B4F4A;'>Services</a>
-            <a class='header-link' href='/shop'>Shop</a>
-            <a class='header-link' href='/resources'>Freebies</a>
-            </nav>
-            <div class="logo"><a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea Logo"></a></div>
-            <div class="right">
-                <a href="https://gumroad.com/checkout" class="gumroad-scroll cart">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span class="header-link">Cart</span>
-                </a>
-            </div>
-        </div>
-        <nav id="mobile-nav" aria-label="Main">
-            <a class='header-link block' href='/'>Home</a>
-            <a class='header-link block' href='/about'>About</a>
-            <a class='header-link block' href='/services' aria-current='page' style='color:#9B4F4A;'>Services</a>
-            <a class='header-link block' href='/shop'>Shop</a>
-            <a class='header-link block' href='/resources'>Freebies</a>
-        </nav>
+<header class="fbar">
+  <div class="in"><a href="/"><img src="/images/Logo_Main.png" width="1250" height="250" alt="The Intentional Tea, home"></a></div>
+</header>
+
+<nav class="stepper" aria-label="Form progress">
+  <div class="in">
+    <ol>
+      <li data-step="1" class="is-current"><a href="#s1" aria-current="step"><span class="mk" aria-hidden="true"><b>1</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Where you stand</span></a></li>
+      <li data-step="2"><a href="#s2"><span class="mk" aria-hidden="true"><b>2</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Market and pricing</span></a></li>
+      <li data-step="3"><a href="#s3"><span class="mk" aria-hidden="true"><b>3</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Operations</span></a></li>
+      <li data-step="4"><a href="#s4"><span class="mk" aria-hidden="true"><b>4</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Online and tools</span></a></li>
+      <li data-step="5"><a href="#s5"><span class="mk" aria-hidden="true"><b>5</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Before we talk</span></a></li>
+      <li data-step="6"><a href="#s6"><span class="mk" aria-hidden="true"><b>6</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Where I reply</span></a></li>
+    </ol>
+    <p class="now" aria-hidden="true"><strong>Step <span data-k>1</span> of 6</strong><span class="dot">·</span><span data-name>Where you stand</span></p>
+  </div>
+  <div class="track"><div class="fill" style="width:16.67%"></div></div>
+</nav>
+
+<div class="ground">
+<main id="main-content" class="sheet">
+    <header class="shead">
+      <div>
+        <p class="label">Business Operations · Onboarding</p>
+        <h1>Welcome. Let’s start with <em>your intake.</em></h1>
+        <p class="lede">Business Audit. One recorded call through your business and a written audit you keep.</p>
+      </div>
+      <aside class="shead-note">
+        <p class="label">Business Audit</p>
+        <h2>The more you give me here, the further we get on the call.</h2>
+        <p>You’re in. This is the intake I work from before we talk, so the more you give me here, the more we get done on the call. There are no wrong answers and nothing has to be polished.</p>
+      </aside>
     </header>
 
-<section class="fhero">
-  <div class="in">
-    <div class="txt">
-      <span class="pill pill-blush">Business Operations · Onboarding</span>
-      <h1 class="playfair">Welcome. Let’s start with <em>your intake.</em></h1>
-      <p class="sub">Business Audit. One recorded call through your business and a written audit you keep.</p>
-    </div>
-    <figure class="ph ph-land"><img src="/images/suite/audit-band.webp" width="1080" height="720" alt="A tan folder resting on a linen seat" fetchpriority="high"></figure>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
-
-<main id="main-content">
   <div class="done" role="status" aria-live="polite">
-    <span class="pill pill-blush">Intake received</span>
-    <h2 class="lora-italic" tabindex="-1">Your intake is in.</h2>
+    <p class="label">Intake received</p>
+    <h2 tabindex="-1">Your intake is in.</h2>
     <p>Your answers are in. Check your inbox: the next email has the link to book your call.</p>
-    <a class="btn" href="/services" style="text-decoration:none;display:inline-block;">Back to the site</a>
+    <a class="btn" href="/services">Back to the site</a>
   </div>
 
   <form data-guard data-kind="onboarding" data-service="audit" data-service-name="Business Audit" novalidate>
-    <div class="intro">
-      <span class="pill pill-blush">Business Audit</span>
-      <h2 class="lora-italic">The more you give me here, the further we get on the call.</h2>
-      <p>You’re in. This is the intake I work from before we talk, so the more you give me here, the more we get done on the call. There are no wrong answers and nothing has to be polished.</p>
-    </div>
-    <div class="stack">
-      
-    <section class="card">
-      <div class="strip"><p class="label-text">1 / Where you stand</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="14" cy="14" r="10" stroke="#C99B92" stroke-width="2"/><line x1="9" y1="11" x2="18" y2="11" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="15" x2="16" y2="15" stroke="#E2C0B9" stroke-width="1.6" stroke-linecap="round"/><line x1="21" y1="21" x2="29" y2="29" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">The business today.</h3>
-        
+    <section class="grp" id="s1" data-step="1" data-step-name="Where you stand">
+      <div class="grp-h"><p class="label">Where you stand</p><h2>The business today.</h2></div>
+      <div class="fields">
         <div class="q" data-q="Your business, in your own words.">
           <label class="main" for="q1">Your business, in your own words.</label>
           <p class="help">What you do, who it’s for, how long you’ve been at it, and where you’re based.</p>
@@ -102,11 +81,9 @@
         </div>
       </div>
     </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">2 / Market and pricing</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#1a1a1a"/><circle cx="29" cy="17" r="3" fill="#C99B92"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">Customers, offers, prices.</h3>
-        
+    <section class="grp" id="s2" data-step="2" data-step-name="Market and pricing">
+      <div class="grp-h"><p class="label">Market and pricing</p><h2>Customers, offers, prices.</h2></div>
+      <div class="fields">
         <div class="q" data-q="Who are your customers today, and who do you wish they were?">
           <label class="main" for="q4">Who are your customers today, and who do you wish they were?</label>
           <p class="help">Both halves matter.</p>
@@ -129,14 +106,11 @@
         </div>
       </div>
     </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">3 / Operations</p><svg width="30" height="26" viewBox="0 0 40 34" fill="none"><rect x="2" y="4" width="36" height="26" rx="2" stroke="#E2C0B9" stroke-width="2"/><line x1="2" y1="12" x2="38" y2="12" stroke="#C99B92" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="12" cy="8" r="1.3" fill="#1a1a1a"/><circle cx="17" cy="8" r="1.3" fill="#1a1a1a"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">What people ask for, who helps.</h3>
-        
+    <section class="grp" id="s3" data-step="3" data-step-name="Operations">
+      <div class="grp-h"><p class="label">Operations</p><h2>What people ask for, who helps.</h2></div>
+      <div class="fields">
         <div class="q" data-q="What do people ask you for that you don't offer yet, or offer without charging?">
           <label class="main" for="q8">What do people ask you for that you don’t offer yet, or offer without charging?</label>
-          
           <textarea id="q8" name="q8" rows="5"></textarea>
         </div>
         <div class="q" data-q="Who helps you run the business, paid or not?">
@@ -146,11 +120,9 @@
         </div>
       </div>
     </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">4 / Online and tools</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><rect x="5" y="5" width="24" height="24" rx="3" stroke="#E2C0B9" stroke-width="2"/><line x1="11" y1="13" x2="23" y2="13" stroke="#C99B92" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="19" x2="19" y2="19" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">Where it lives.</h3>
-        
+    <section class="grp" id="s4" data-step="4" data-step-name="Online and tools">
+      <div class="grp-h"><p class="label">Online and tools</p><h2>Where it lives.</h2></div>
+      <div class="fields">
         <div class="q" data-q="Where does the business live online?">
           <label class="main" for="q10">Where does the business live online?</label>
           <p class="help">Website, socials, booking page, Google listing, marketplace shops. Paste the links.</p>
@@ -163,14 +135,11 @@
         </div>
       </div>
     </section>
-    <section class="card">
-      <div class="strip"><p class="label-text">5 / Before we talk</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><path d="M6 24 L14 14 L20 20 L28 8" stroke="#C99B92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="8" r="3" fill="#1a1a1a"/><line x1="6" y1="29" x2="28" y2="29" stroke="#E2C0B9" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="body">
-        <h3 class="lora-italic">The call.</h3>
-        
+    <section class="grp" id="s5" data-step="5" data-step-name="Before we talk">
+      <div class="grp-h"><p class="label">Before we talk</p><h2>The call.</h2></div>
+      <div class="fields">
         <div class="q" data-q="What is the one thing you want this call to settle?">
           <label class="main" for="q12">What’s the one thing you want this call to settle?</label>
-          
           <textarea id="q12" name="q12" rows="5"></textarea>
         </div>
         <div class="q" data-q="Share your files.">
@@ -180,25 +149,22 @@
         </div>
         <div class="q" data-q="Anything I should know before we talk?">
           <label class="main" for="q14">Anything I should know before we talk?</label>
-          
           <textarea id="q14" name="q14" rows="5"></textarea>
         </div>
         <div class="q" data-q="How did you hear about this?">
           <label class="main" for="q15">How did you hear about this?</label>
-          
           <input type="text" id="q15" name="q15">
         </div>
       </div>
     </section>
-      
-    <section class="band">
-      <div>
-        <h3 class="lora-italic">Where I reply.</h3>
-        <p class="lede">So I know who this is from. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html" style="color:#E2C0B9;text-decoration:underline;">privacy policy</a>.</p>
-      </div>
+    <section class="grp grp-close" id="s6" data-step="6" data-step-name="Where I reply">
+      <div class="grp-h"><h2>Where I reply.</h2></div>
       <div class="fields">
+        <p class="lede">So I know who this is from. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html">privacy policy</a>.</p>
+        <div class="pair">
         <div class="fld"><label class="fld-l" for="f-name">Your name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" placeholder="Your name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
         <div class="fld"><label class="fld-l" for="f-business">Business name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" placeholder="Business name" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
+        </div>
         <div class="fld"><label class="fld-l" for="f-email">Best email to reach you <span class="req">(required)</span></label><input type="email" id="f-email" name="email" placeholder="Best email to reach you" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn">Send my intake</button>
@@ -206,43 +172,17 @@
         <p class="err" role="alert"></p>
       </div>
     </section>
-    </div>
   </form>
 </main>
+</div>
 
-<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
-            <div class="flex items-center justify-center md:justify-start gap-5">
-                <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
-                </a>
-                <a href="https://www.pinterest.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Pinterest" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-                </a>
-                <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-                </a>
-                <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
-            </div>
-            <div class="text-center">
-                <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
-                <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
-            </div>
-            <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
-                <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
-                <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
-                <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
-                <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
-            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
-            </div>
-        </div>
-    </footer>
+<footer class="foot">
+  <p>&copy; 2026 The Intentional Tea · <a href="/privacy">Privacy</a></p>
+</footer>
 
 <script src="/form-guard.js"></script>
 <script src="/intake/intake.js"></script>
+<script src="/intake/progress.js"></script>
 <script src="/events.js" defer></script>
-<script>function toggleMenu(){var n=document.getElementById('mobile-nav');n.classList.toggle('active');var b=document.querySelector('[aria-controls="mobile-nav"]');if(b)b.setAttribute('aria-expanded',n.classList.contains('active'));}</script>
 </body>
 </html>
