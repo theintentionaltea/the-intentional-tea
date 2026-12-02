@@ -108,116 +108,90 @@ const p404 = head({
         </div>
     </main>` + tail();
 
-// ── Payment confirmation · desktop first (her 2 Dec ~6:10pm call: "it should look like a desktop
-//    page, not a mobile page on desktop"; "this photo should be landscape"; no scrolling to find the
-//    information). One screen at 1440x900: the message set left across six columns, a landscape still
-//    on the right, the three next steps running the full width beneath, divided by hairlines. ──
-const booking = head({
-  title: 'Booking Confirmed | The Intentional Tea',
-  pin: 'lead',
-  css: `
-.pc { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
-.pc .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: center; }
-.pc .msg { grid-column: 1 / 8; align-self: center; text-align: left; padding-right: 24px; }
-.pc .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.pc .h-page { color: #fff; font-size: 44px; line-height: 1.12; }
-.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
-.pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-.pc .tl { color: #fff; } .pc .tl:hover { color: #E2C0B9; }
-.pc .ph { grid-column: 9 / 13; align-self: center; height: clamp(240px, 34vh, 320px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
-.pc ol { grid-column: 1 / 13; list-style: none; margin: 48px 0 0; padding: 32px 0 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
-.pc li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
-.pc li + li { border-left: 1px solid rgba(255,255,255,.14); padding-left: 32px; }
-.pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.6; color: #E2C0B9; }
-.pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 8px; }
-.pc .d { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.68); margin: 0; }
-.pc .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1023px) {
-  .pc .in { display: block; padding: 48px 24px 64px; min-height: 0; }
-  .pc .msg { padding: 0; } .pc .h-page { font-size: 40px; }
-  .pc { display: block; min-height: 0; } .pc .ph { margin-top: 36px; height: auto; aspect-ratio: 4 / 3; }
-  .pc ol { grid-template-columns: 1fr; margin-top: 40px; padding-top: 8px; }
-  .pc li { padding: 22px 0 !important; border-left: 0 !important; }
-  .pc li + li { border-top: 1px solid rgba(255,255,255,.14); }
-  .pc .acts .sb { width: 100%; }
-}
-`}) + `    <main id="main-content" class="pc">
-        <div class="in">
-            <div class="msg">
-                <span class="label-text">Payment received</span>
-                <h1 class="h-page">Thank you.<br>Your booking is confirmed.</h1>
-                <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
-                <div class="acts">
-                    <a class="sb sb-blush btn-press" href="/">Back to home</a>
-                    <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
+// ── Both pages are built from the site's OWN measured patterns (2 Dec, measured at 1440 on
+//    /about and /services): the black page header (py-28, max-w-3xl, h1 text-7xl = 72px, one blush
+//    word), then the Services "My approach" section (py-24, max-w-6xl, grid 2fr/3fr, gap-14, a 3:2
+//    photo with the 14px radius = 438x292, h2 text-4xl = 36px, body text-sm 14/22.75, label 10px).
+//    Nothing on these pages uses a size the rest of the site does not. ──
+const pageHero = (label, h1, sub) => `        <section class="relative bg-black overflow-hidden py-28">
+            <div class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center">
+                <span class="label-text" style="color:#E2C0B9; display:block; margin-bottom:28px;">${label}</span>
+                <h1 class="hero-headline playfair text-5xl md:text-6xl lg:text-7xl text-white leading-[1.08] mb-0">
+                    ${h1}
+                </h1>
+                <p style="font-size:16px; line-height:24px; color:rgba(255,255,255,.72); max-width:448px; margin:28px auto 0;">${sub}</p>
+            </div>
+        </section>`;
+
+const PAGE_CSS = `
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; padding: 22px 0; border-top: 1px solid rgba(0,0,0,.08); text-align: left; }
+.steps li:last-child { border-bottom: 1px solid rgba(0,0,0,.08); }
+.steps .n { font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 28px; color: #9B4F4A; letter-spacing: .04em; }
+.steps h3 { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #1a1a1a; margin: 0 0 4px; text-align: left; }
+.steps p { font-size: 14px; line-height: 22.75px; color: rgba(45,40,38,.8); font-weight: 300; margin: 0; }
+.steps p a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.acts .tl { color: #1a1a1a; } .acts .tl:hover { color: #9B4F4A; }
+.code { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; text-align: left; }
+.code .top { padding: 28px 32px 24px; }
+.code .k { color: rgba(45,40,38,.6); display: block; }
+.code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: .06em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
+.code .bot { border-top: 1px dashed rgba(0,0,0,.14); padding: 18px 32px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.code .fine { font-size: 14px; line-height: 22.75px; color: rgba(45,40,38,.8); font-weight: 300; margin: 0; }
+.code button.sb { border: 0; cursor: pointer; flex: none; }
+@media (max-width: 767px) { .acts .sb, .code button.sb { width: 100%; } .code .bot { flex-direction: column; align-items: stretch; } .code .top { padding: 24px 22px 20px; } .code .bot { padding: 18px 22px 22px; } .code .c { font-size: 28px; } }
+`;
+
+const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'lead', css: PAGE_CSS }) + `    <main id="main-content">
+${pageHero('Payment received', 'Your booking<br>is <span style="color:#E2C0B9;">confirmed.</span>', 'Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.')}
+        <section class="bg-white py-24 px-6">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-[2fr_3fr] gap-14 items-center">
+                <div class="overflow-hidden" style="border-radius:var(--radius); aspect-ratio:3/2;">
+                    <img src="/images/pages/confirmed-chair-land.webp" width="1024" height="768" alt="A cream armchair beside a fluted oak wall" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-6">
+                    <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">What happens next.</h2>
+                    <ol class="steps">
+                        <li><span class="n" aria-hidden="true">01</span><div><h3>Check your inbox</h3><p>A payment receipt from Stripe is on its way to you now.</p></div></li>
+                        <li><span class="n" aria-hidden="true">02</span><div><h3>I’ll reach out within 48 hours</h3><p>Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
+                        <li><span class="n" aria-hidden="true">03</span><div><h3>Questions in the meantime?</h3><p>Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
+                    </ol>
+                    <div class="acts">
+                        <a class="sb sb-ink btn-press" href="/">Back to home</a>
+                        <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
+                    </div>
                 </div>
             </div>
-            <div class="ph" role="img" aria-label="A cream boucle armchair beside a fluted oak wall"></div>
-            <ol>
-                <li><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></li>
-                <li><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
-                <li><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
-            </ol>
-        </div>
+        </section>
     </main>` + tail();
 
-// ── Sign-up thank-you · desktop first, one screen. The site's black. The welcome set large on the
-//    left; on the right a landscape still of a linen folder with the 20% code ticket laid across its
-//    lower-left corner, so the offer and the image read as one object. Pink only on label + button. ──
-const signup = head({
-  title: 'Welcome to the List | The Intentional Tea',
-  pin: 'signup',
-  css: `
-.wl { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
-.wl .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
-.wl .msg { grid-column: 1 / 8; text-align: left; }
-.wl .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.wl .h-page { color: #fff; font-size: 44px; line-height: 1.12; }
-.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
-.wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-.wl .tl { color: #fff; } .wl .tl:hover { color: #E2C0B9; }
-.gift { grid-column: 9 / 13; position: relative; padding: 0 0 96px 0; }
-.gift .ph { height: clamp(240px, 34vh, 320px); border-radius: 4px; background: #3a342f url('/images/pages/welcome-folder-land.webp') center / cover no-repeat; }
-.ticket { position: absolute; left: -120px; bottom: 0; width: 400px; background: #fff; border-radius: 12px; box-shadow: 0 34px 70px -30px rgba(0,0,0,.75); overflow: hidden; text-align: left; color: #1a1a1a; }
-.ticket .top { padding: 26px 30px 20px; }
-.ticket .k { color: rgba(45,40,38,.6); display: block; margin: 0; }
-.ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: .08em; margin: 12px 0 0; user-select: all; }
-.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 16px 30px 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.ticket .fine { font-size: 12.5px; line-height: 1.5; color: rgba(45,40,38,.7); margin: 0; }
-.ticket button.sb { border: 0; cursor: pointer; padding: 12px 22px; flex: none; }
-@media (max-width: 1023px) {
-  .wl .in { display: block; padding: 48px 24px 64px; min-height: 0; }
-  .wl .h-page { font-size: 40px; }
-  .wl { display: block; min-height: 0; } .gift { padding: 0; margin-top: 40px; } .gift .ph { height: auto; aspect-ratio: 4 / 3; }
-  .ticket { position: relative; left: 0; width: auto; margin: -64px 16px 0; }
-  .ticket .bot { flex-direction: column; align-items: stretch; } .ticket button.sb { width: 100%; }
-  .wl .acts .sb { width: 100%; }
-}
-`}) + `    <main id="main-content" class="wl">
-        <div class="in">
-            <div class="msg">
-                <span class="label-text">You’re on the list</span>
-                <h1 class="h-page">Welcome in.</h1>
-                <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
-                <div class="acts">
-                    <a class="sb sb-blush btn-press" href="/shop">Shop the collection</a>
-                    <a class="tl" href="/resources">Grab the free resources</a>
+const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PAGE_CSS }) + `    <main id="main-content">
+${pageHero('You’re on the list', 'Welcome <span style="color:#E2C0B9;">in.</span>', 'You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.')}
+        <section class="bg-[#FAF7F2] py-24 px-6">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-[2fr_3fr] gap-14 items-center">
+                <div class="overflow-hidden" style="border-radius:var(--radius); aspect-ratio:3/2;">
+                    <img src="/images/pages/welcome-folder-land.webp" width="1024" height="768" alt="A linen folder resting on a linen seat" class="w-full h-full object-cover">
                 </div>
-            </div>
-            <div class="gift">
-                <div class="ph" role="img" aria-label="A linen folder resting on a linen seat"></div>
-                <div class="ticket">
-                    <div class="top">
-                        <span class="label-text k">Your 20% off code</span>
-                        <p class="c" id="promo-code">INTENTIONAL20</p>
+                <div class="space-y-6">
+                    <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">Your 20% off code.</h2>
+                    <div class="code">
+                        <div class="top">
+                            <span class="label-text k">Use at checkout</span>
+                            <p class="c" id="promo-code">INTENTIONAL20</p>
+                        </div>
+                        <div class="bot">
+                            <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
+                            <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
+                        </div>
                     </div>
-                    <div class="bot">
-                        <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
-                        <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
+                    <div class="acts">
+                        <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
+                        <a class="tl" href="/resources">Grab the free resources</a>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </main>` + tail(`<script>
   (function () {
     var b = document.getElementById('copy-code'); if (!b) return;
