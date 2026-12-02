@@ -136,31 +136,36 @@
 .sb-ink { background: #1a1a1a; color: #fff; } .sb-ink:hover { background: #C99B92; color: #fff; }
 .sb-blush { background: #E2C0B9; color: #1a1a1a; } .sb-blush:hover { background: #fff; color: #1a1a1a; }
 .tl { font-family: 'Instrument Sans', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.h-page { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; font-size: 32px; margin: 0; }
+.h-page { text-align: inherit !important; font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; font-size: 32px; margin: 0; }
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
-.wl { padding: 88px 24px 104px; text-align: center; }
-.wl .in { max-width: 640px; margin: 0 auto; }
+.wl { background: #E9DDD0; padding: 72px 24px 88px; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; }
+.wl .wrap { max-width: 1200px; width: 100%; margin: 0 auto; display: grid; gap: 56px; align-items: center; }
+@media (min-width: 1000px) { .wl .wrap { grid-template-columns: 6fr 5fr; gap: 80px; } .wl { padding: 96px 40px; } }
 .wl .label-text { color: #9B4F4A; display: block; margin-bottom: 18px; }
 .wl .h-page { color: #1a1a1a; }
-.wl .sub { font-size: 16px; line-height: 1.7; color: rgba(45,40,38,.75); margin: 18px auto 44px; max-width: 44ch; }
-.ticket { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); text-align: left; overflow: hidden; }
-.ticket .top { padding: 28px 32px 24px; }
+@media (min-width: 1000px) { .wl .h-page { font-size: 56px; } }
+.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(26,26,26,.78); margin: 18px 0 36px; max-width: 44ch; }
+.ticket { background: #fff; border-radius: 14px; box-shadow: 0 24px 48px -28px rgba(60,44,32,.4); overflow: hidden; max-width: 520px; }
+.ticket .top { padding: 28px 32px 22px; }
 .ticket .k { color: rgba(45,40,38,.6); display: block; }
-.ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: .08em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
-.ticket .bot { border-top: 1px dashed rgba(0,0,0,.14); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.ticket .fine { font-size: 13px; line-height: 1.55; color: rgba(45,40,38,.68); margin: 0; }
+.ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 34px; line-height: 1.1; letter-spacing: .08em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
+.ticket .bot { border-top: 1px dashed rgba(0,0,0,.16); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ticket .fine { font-size: 13px; line-height: 1.55; color: rgba(45,40,38,.7); margin: 0; }
 .ticket button.sb { border: 0; cursor: pointer; padding: 12px 24px; flex: none; }
-.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 520px; margin: 48px auto 36px; }
-.picks a { background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: #1a1a1a; text-align: left; transition: box-shadow .35s ease, transform .35s ease; }
-.picks a:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
-.picks img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; background: #D8CFC6; }
-.picks .nm { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 1.35; letter-spacing: -0.01em; padding: 14px 16px 4px; margin: 0; }
-.picks .pr { font-size: 13px; color: rgba(45,40,38,.7); padding: 0 16px 16px; margin: 0; }
-.wl .more { display: inline-block; margin-top: 22px; color: #1a1a1a; }
-.wl .more:hover { color: #9B4F4A; }
-@media (max-width: 767px) { .wl { padding: 64px 20px 80px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .picks { gap: 14px; } .wl .in > .sb { width: 100%; } }
+.wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 36px; }
+.wl .tl { color: #1a1a1a; } .wl .tl:hover { color: #6E3F3B; }
+.stage { position: relative; height: 420px; }
+.stage a { position: relative; width: auto; display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(60,30,26,.55); transition: transform .35s ease; text-decoration: none; }
+.stage a:hover { transform: translateY(-6px); }
+.stage a img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.stage a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(255,255,255,.92); font-family: 'Lora', serif; font-weight: 500; font-size: 15px; color: #1a1a1a; letter-spacing: -0.01em; }
+.stage a span b { font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 13px; color: rgba(45,40,38,.7); float: right; }
+
+
+@media (max-width: 999px) { .stage { gap: 14px; } }
+@media (max-width: 767px) { .wl { padding: 56px 20px 72px; } .ticket .top { padding: 24px 22px 20px; } .ticket .c { font-size: 26px; } .ticket .bot { flex-direction: column; align-items: stretch; padding: 18px 22px 22px; } .ticket button.sb { width: 100%; } .wl .acts .sb { width: 100%; } .stage a span { font-size: 13px; padding: 10px 12px; } .stage a span b { float: none; display: block; } }
 
 </style>
 </head>
@@ -219,26 +224,30 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
     </header>
 
     <main id="main-content" class="wl">
-        <div class="in">
-            <span class="label-text">You’re on the list</span>
-            <h1 class="h-page">Welcome in.</h1>
-            <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
-            <div class="ticket">
-                <div class="top">
-                    <span class="label-text k">Your 20% off code</span>
-                    <p class="c" id="promo-code">INTENTIONAL20</p>
+        <div class="wrap">
+            <div>
+                <span class="label-text">You’re on the list</span>
+                <h1 class="h-page">Welcome in.</h1>
+                <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+                <div class="ticket">
+                    <div class="top">
+                        <span class="label-text k">Your 20% off code</span>
+                        <p class="c" id="promo-code">INTENTIONAL20</p>
+                    </div>
+                    <div class="bot">
+                        <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
+                        <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
+                    </div>
                 </div>
-                <div class="bot">
-                    <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
-                    <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
+                <div class="acts">
+                    <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
+                    <a class="tl" href="/resources">Grab the free resources</a>
                 </div>
             </div>
-            <div class="picks">
-                <a href="/shop"><img src="/images/shop/calendar.webp" width="800" height="800" alt="" loading="lazy"><p class="nm">Calendar &amp; Life Planner</p><p class="pr">$10</p></a>
-                <a href="/shop"><img src="/images/shop/life-reset.webp" width="800" height="800" alt="" loading="lazy"><p class="nm">The Intentional Life Reset</p><p class="pr">$35</p></a>
+            <div class="stage">
+                <a class="a1" href="/shop"><img src="/images/shop/calendar-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>Calendar &amp; Life Planner <b>$10</b></span></a>
+                <a class="a2" href="/shop"><img src="/images/shop/life-reset-1200.webp" width="1200" height="1200" alt="" loading="lazy"><span>The Intentional Life Reset <b>$35</b></span></a>
             </div>
-            <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
-            <br><a class="tl more" href="/resources">Grab the free resources</a>
         </div>
     </main>
 
