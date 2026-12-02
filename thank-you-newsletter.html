@@ -140,23 +140,32 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
-.steps { list-style: none; margin: 0; padding: 0; }
-.steps li { display: grid; grid-template-columns: 44px 1fr; padding: 22px 0; border-top: 1px solid rgba(0,0,0,.08); text-align: left; }
-.steps li:last-child { border-bottom: 1px solid rgba(0,0,0,.08); }
-.steps .n { font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 28px; color: #9B4F4A; letter-spacing: .04em; }
-.steps h3 { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #1a1a1a; margin: 0 0 4px; text-align: left; }
-.steps p { font-size: 14px; line-height: 22.75px; color: rgba(45,40,38,.8); font-weight: 300; margin: 0; }
-.steps p a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.acts .tl { color: #1a1a1a; } .acts .tl:hover { color: #9B4F4A; }
-.code { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; text-align: left; }
-.code .top { padding: 28px 32px 24px; }
-.code .k { color: rgba(45,40,38,.6); display: block; }
-.code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: .06em; color: #1a1a1a; margin: 12px 0 0; user-select: all; }
-.code .bot { border-top: 1px dashed rgba(0,0,0,.14); padding: 18px 32px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.code .fine { font-size: 14px; line-height: 22.75px; color: rgba(45,40,38,.8); font-weight: 300; margin: 0; }
-.code button.sb { border: 0; cursor: pointer; flex: none; }
-@media (max-width: 767px) { .acts .sb, .code button.sb { width: 100%; } .code .bot { flex-direction: column; align-items: stretch; } .code .top { padding: 24px 22px 20px; } .code .bot { padding: 18px 22px 22px; } .code .c { font-size: 28px; } }
+.sp { display: grid; min-height: calc(100vh - 82px - 71px); background: #D8CFC6; }
+@media (min-width: 960px) { .sp { grid-template-columns: 7fr 5fr; } }
+.sp .ph { min-height: 280px; background-color: #cfc5ba; background-size: cover; background-repeat: no-repeat; }
+.sp .tx { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 48px 24px 56px; text-align: left; }
+@media (min-width: 960px) { .sp .tx { padding: 72px 8vw 72px 72px; } }
+.sp .label-text { color: #6E3F3B; display: block; margin-bottom: 16px; }
+.sp .h-page { color: #1a1a1a; font-size: 36px; line-height: 1.1; }
+@media (min-width: 960px) { .sp .h-page { font-size: 52px; } }
+.sp .sub { font-size: 17px; line-height: 28px; color: rgba(26,26,26,.74); margin: 20px 0 0; max-width: 34ch; }
+.sp ol { list-style: none; margin: 36px 0 0; padding: 0; max-width: 440px; }
+.sp li { display: grid; grid-template-columns: 36px 1fr; padding: 16px 0; border-top: 1px solid rgba(26,26,26,.16); }
+.sp li:last-child { border-bottom: 1px solid rgba(26,26,26,.16); }
+.sp .n { font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 24px; color: #6E3F3B; }
+.sp .t { font-family: 'Lora', serif; font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.01em; color: #1a1a1a; margin: 0 0 4px; }
+.sp .d { font-size: 15px; line-height: 24px; color: rgba(26,26,26,.72); margin: 0; }
+.sp .d a { color: #1a1a1a; text-decoration: underline; text-underline-offset: 3px; }
+.sp .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+.sp .tl { color: #1a1a1a; } .sp .tl:hover { color: #6E3F3B; }
+.sp .code { margin-top: 36px; max-width: 440px; border-top: 1px solid rgba(26,26,26,.16); border-bottom: 1px solid rgba(26,26,26,.16); padding: 20px 0; }
+.sp .code .k { color: rgba(26,26,26,.6); display: block; margin: 0; }
+.sp .code .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 8px; }
+.sp .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 26px; line-height: 40px; letter-spacing: .06em; color: #1a1a1a; margin: 0; user-select: all; }
+.sp .code button { border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; cursor: pointer; padding: 12px 16px; flex: none; }
+.sp .code button:hover { background: #1a1a1a; color: #fff; }
+.sp .fine { font-size: 15px; line-height: 24px; color: rgba(26,26,26,.72); margin: 12px 0 0; max-width: 440px; }
+@media (max-width: 959px) { .sp .acts .sb { width: 100%; } }
 
 </style>
 </head>
@@ -214,40 +223,25 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
         </nav>
     </header>
 
-    <main id="main-content">
-        <section class="relative bg-black overflow-hidden py-28">
-            <div class="relative z-10 w-full max-w-3xl mx-auto px-6 text-center">
-                <span class="label-text" style="color:#E2C0B9; display:block; margin-bottom:28px;">You’re on the list</span>
-                <h1 class="hero-headline playfair text-5xl md:text-6xl lg:text-7xl text-white leading-[1.08] mb-0">
-                    Welcome <span style="color:#E2C0B9;">in.</span>
-                </h1>
-                <p style="font-size:16px; line-height:24px; color:rgba(255,255,255,.72); max-width:448px; margin:28px auto 0;">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
-            </div>
-        </section>
-        <section class="bg-[#FAF7F2] py-24 px-6">
-            <div class="max-w-6xl mx-auto grid md:grid-cols-[2fr_3fr] gap-14 items-center">
-                <div class="overflow-hidden" style="border-radius:var(--radius); aspect-ratio:3/2;">
-                    <img src="/images/pages/welcome-folder-land.webp" width="1024" height="768" alt="A linen folder resting on a linen seat" class="w-full h-full object-cover">
-                </div>
-                <div class="space-y-6">
-                    <h2 class="lora text-3xl md:text-4xl leading-[1.2] text-[#1a1a1a]">Your 20% off code.</h2>
-                    <div class="code">
-                        <div class="top">
-                            <span class="label-text k">Use at checkout</span>
-                            <p class="c" id="promo-code">INTENTIONAL20</p>
-                        </div>
-                        <div class="bot">
-                            <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
-                            <button type="button" class="sb sb-ink btn-press" id="copy-code" aria-live="polite">Copy code</button>
-                        </div>
-                    </div>
-                    <div class="acts">
-                        <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
-                        <a class="tl" href="/resources">Grab the free resources</a>
-                    </div>
+    <main id="main-content" class="sp">
+        <div class="ph" style="background-image:url('/images/pages/welcome-folder.webp'); background-position:center 50%;" role="img" aria-label="A linen folder resting on a linen seat"></div>
+        <div class="tx">
+            <span class="label-text">You’re on the list</span>
+            <h1 class="h-page">Welcome in.</h1>
+            <p class="sub">You’ll be the first to know about new essays, resources, and intentional updates. Check your inbox for your welcome email.</p>
+            <div class="code">
+                <span class="label-text k">Your 20% off code</span>
+                <div class="row">
+                    <p class="c" id="promo-code">INTENTIONAL20</p>
+                    <button type="button" class="sb btn-press" id="copy-code" aria-live="polite">Copy code</button>
                 </div>
             </div>
-        </section>
+            <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
+            <div class="acts">
+                <a class="sb sb-ink btn-press" href="/shop">Shop the collection</a>
+                <a class="tl" href="/resources">Grab the free resources</a>
+            </div>
+        </div>
     </main>
 
     <!-- Footer -->
