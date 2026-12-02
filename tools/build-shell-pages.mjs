@@ -118,13 +118,13 @@ const booking = head({
   css: `
 .pc { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
 .pc .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: center; }
-.pc .msg { grid-column: 1 / 7; align-self: center; text-align: left; padding-right: 24px; }
+.pc .msg { grid-column: 1 / 8; align-self: center; text-align: left; padding-right: 24px; }
 .pc .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.pc .h-page { color: #fff; font-size: 52px; line-height: 1.08; max-width: 12ch; }
-.pc .sub { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
+.pc .h-page { color: #fff; font-size: 44px; line-height: 1.12; }
+.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
 .pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .pc .tl { color: #fff; } .pc .tl:hover { color: #E2C0B9; }
-.pc .ph { grid-column: 7 / 13; height: clamp(320px, calc(100vh - 440px), 620px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
+.pc .ph { grid-column: 9 / 13; align-self: center; height: clamp(240px, 34vh, 320px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
 .pc ol { grid-column: 1 / 13; list-style: none; margin: 48px 0 0; padding: 32px 0 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
 .pc li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
 .pc li + li { border-left: 1px solid rgba(255,255,255,.14); padding-left: 32px; }
@@ -145,7 +145,7 @@ const booking = head({
         <div class="in">
             <div class="msg">
                 <span class="label-text">Payment received</span>
-                <h1 class="h-page">Thank you. Your booking is confirmed.</h1>
+                <h1 class="h-page">Thank you.<br>Your booking is confirmed.</h1>
                 <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
                 <div class="acts">
                     <a class="sb sb-blush btn-press" href="/">Back to home</a>
@@ -170,15 +170,15 @@ const signup = head({
   css: `
 .wl { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
 .wl .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
-.wl .msg { grid-column: 1 / 6; text-align: left; }
+.wl .msg { grid-column: 1 / 8; text-align: left; }
 .wl .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.wl .h-page { color: #fff; font-size: 52px; line-height: 1.08; }
-.wl .sub { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 36ch; }
+.wl .h-page { color: #fff; font-size: 44px; line-height: 1.12; }
+.wl .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
 .wl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .wl .tl { color: #fff; } .wl .tl:hover { color: #E2C0B9; }
-.gift { grid-column: 6 / 13; position: relative; padding: 0 0 72px 72px; }
-.gift .ph { height: clamp(380px, calc(100vh - 345px), 680px); border-radius: 4px; background: #3a342f url('/images/pages/welcome-folder-land.webp') center / cover no-repeat; }
-.ticket { position: absolute; left: 0; bottom: 0; width: 440px; background: #fff; border-radius: 12px; box-shadow: 0 34px 70px -30px rgba(0,0,0,.75); overflow: hidden; text-align: left; color: #1a1a1a; }
+.gift { grid-column: 9 / 13; position: relative; padding: 0 0 96px 0; }
+.gift .ph { height: clamp(240px, 34vh, 320px); border-radius: 4px; background: #3a342f url('/images/pages/welcome-folder-land.webp') center / cover no-repeat; }
+.ticket { position: absolute; left: -120px; bottom: 0; width: 400px; background: #fff; border-radius: 12px; box-shadow: 0 34px 70px -30px rgba(0,0,0,.75); overflow: hidden; text-align: left; color: #1a1a1a; }
 .ticket .top { padding: 26px 30px 20px; }
 .ticket .k { color: rgba(45,40,38,.6); display: block; margin: 0; }
 .ticket .c { font-family: 'Lora', serif; font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: .08em; margin: 12px 0 0; user-select: all; }
@@ -189,7 +189,7 @@ const signup = head({
   .wl .in { display: block; padding: 48px 24px 64px; min-height: 0; }
   .wl .h-page { font-size: 40px; }
   .wl { display: block; min-height: 0; } .gift { padding: 0; margin-top: 40px; } .gift .ph { height: auto; aspect-ratio: 4 / 3; }
-  .ticket { position: relative; width: auto; margin: -64px 16px 0; }
+  .ticket { position: relative; left: 0; width: auto; margin: -64px 16px 0; }
   .ticket .bot { flex-direction: column; align-items: stretch; } .ticket button.sb { width: 100%; }
   .wl .acts .sb { width: 100%; }
 }

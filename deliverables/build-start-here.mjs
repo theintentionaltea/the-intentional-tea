@@ -54,25 +54,25 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 @media print { html, body { background: #FAF7F2; } body { padding: 0; } }
 .band { background: #1a1a1a; color: #fff; padding: 32px 56px 28px; }
 .band .row { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
-.band .row .b { color: rgba(255,255,255,.85); } .band .row .s { color: #E2C0B9; }
-.band h1 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; font-size: 38px; line-height: 1.08; margin-top: 20px; }
-.band h1 span { display: block; color: #E2C0B9; }
-.band .intro { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.74); margin-top: 16px; max-width: 520px; }
+.band .row .b { color: rgba(255,255,255,.5); font-size: 7.5px; } .band .row .s { color: #E2C0B9; font-size: 10px; }
+.band h1 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; font-size: 30px; line-height: 1.15; margin-top: 22px; white-space: nowrap; }
+.band h1 span { color: #E2C0B9; }
+.band .intro { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.74); margin-top: 12px; text-wrap: balance; }
 .body { flex: 1; padding: 28px 56px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .body > * { margin-top: 0 !important; }
-.m { background: #F2ECE5; border-radius: 14px; padding: 16px 20px 18px; }
+.m { background: #F2ECE5; border-radius: 14px; padding: 14px 20px 16px; flex: 1 1 auto; max-height: 250px; display: flex; flex-direction: column; justify-content: center; }
 .ml { font-size: 8.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #9B4F4A; margin-bottom: 4px; }
 .m .flow { margin-top: 12px; }
 .m .dot { background: #FAF7F2; }
 .kicker { font-size: 8.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #9B4F4A; }
 .h2 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.02em; font-size: 22px; line-height: 1.2; color: #1a1a1a; margin-top: 6px; }
-.lede { font-size: 12.5px; line-height: 1.55; color: rgba(45,40,38,.72); margin-top: 6px; }
+.lede { font-size: 12.5px; line-height: 1.55; color: rgba(45,40,38,.72); margin-top: 6px; text-wrap: balance; }
 .flow { display: grid; margin-top: 22px; position: relative; }
-.flow::before { content: ''; position: absolute; top: 24px; left: 8%; right: 8%; height: 1px; background: #D8CFC6; }
+.flow::before { content: ''; position: absolute; top: 32px; left: 8%; right: 8%; height: 1px; background: #D8CFC6; }
 .flow .st { position: relative; text-align: center; padding: 0 8px; }
-.flow .dot { width: 48px; height: 48px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; margin: 0 auto; position: relative; }
+.flow .dot { width: 64px; height: 64px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; margin: 0 auto; position: relative; }
 .flow .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; color: #9B4F4A; margin-top: 8px; letter-spacing: .04em; }
-.flow .t { font-size: 12.5px; line-height: 1.45; color: #2D2826; margin-top: 4px; }
+.flow .t { font-size: 13px; line-height: 1.45; color: #2D2826; margin-top: 4px; }
 .route { margin-top: 24px; background: #EFE8E0; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
 .route .lab { flex: none; font-size: 8.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #9B4F4A; width: 96px; line-height: 1.5; }
 .route ol { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; font-size: 11.5px; color: #2D2826; }
@@ -81,7 +81,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
 .tile { border: 1px solid #E2D8CE; border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: #fff; }
 .tile .i { color: #9B4F4A; padding-top: 1px; }
-.tile p { font-size: 11.5px; line-height: 1.55; color: rgba(45,40,38,.82); }
+.tile p { font-size: 12px; text-wrap: pretty; line-height: 1.55; color: rgba(45,40,38,.82); }
 .tile b { color: #1a1a1a; font-weight: 600; }
 .feature { margin-top: 22px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; border-top: 1px solid #E2D8CE; padding-top: 22px; }
 .years { display: flex; align-items: center; gap: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 30px; color: #1a1a1a; letter-spacing: -0.02em; }
@@ -106,7 +106,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 `;
 
 const flow = (steps) => `<div class="flow" style="grid-template-columns: repeat(${steps.length}, 1fr)">${steps.map(([k, t], i) =>
-  `<div class="st"><div class="dot">${ic(k)}</div><p class="n">0${i + 1}</p><p class="t">${t}</p></div>`).join('')}</div>`;
+  `<div class="st"><div class="dot">${ic(k, 28)}</div><p class="n">0${i + 1}</p><p class="t">${t}</p></div>`).join('')}</div>`;
 const route = (label, items) => `<div class="route"><p class="lab">${label}</p><ol>${items.map(t => `<li>${t}</li>`).join('')}</ol></div>`;
 const tile = (k, html) => `<div class="tile"><span class="i">${ic(k, 20)}</span><p>${html}</p></div>`;
 const foot = (line) => `<div class="foot"><span class="w">The Intentional Tea</span><div class="c">${line}</div></div>`;
@@ -126,8 +126,8 @@ const page = ({ file, title, product, h1, h1b, intro, body }) => `<!DOCTYPE html
 <body>
 <div class="page">
   <header class="band">
-    <div class="row"><span class="b">The Intentional Tea</span><span class="s">Start Here · ${product}</span></div>
-    <h1>${h1}<span>${h1b}</span></h1>
+    <div class="row"><span class="s">Start Here · ${product}</span><span class="b">The Intentional Tea</span></div>
+    <h1>${h1} <span>${h1b}</span></h1>
     <p class="intro">${intro}</p>
   </header>
   <main class="body">

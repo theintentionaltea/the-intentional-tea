@@ -142,13 +142,13 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
 
 .pc { background: #1a1a1a; color: #fff; min-height: calc(100vh - 153px); display: flex; align-items: center; }
 .pc .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 56px 64px 56px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-content: center; }
-.pc .msg { grid-column: 1 / 7; align-self: center; text-align: left; padding-right: 24px; }
+.pc .msg { grid-column: 1 / 8; align-self: center; text-align: left; padding-right: 24px; }
 .pc .label-text { color: #E2C0B9; display: block; margin-bottom: 18px; }
-.pc .h-page { color: #fff; font-size: 52px; line-height: 1.08; max-width: 12ch; }
-.pc .sub { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
+.pc .h-page { color: #fff; font-size: 44px; line-height: 1.12; }
+.pc .sub { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.72); margin: 22px 0 36px; max-width: 40ch; }
 .pc .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 .pc .tl { color: #fff; } .pc .tl:hover { color: #E2C0B9; }
-.pc .ph { grid-column: 7 / 13; height: clamp(320px, calc(100vh - 440px), 620px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
+.pc .ph { grid-column: 9 / 13; align-self: center; height: clamp(240px, 34vh, 320px); border-radius: 4px; background: #cfc5ba url('/images/pages/confirmed-chair-land.webp') center / cover no-repeat; }
 .pc ol { grid-column: 1 / 13; list-style: none; margin: 48px 0 0; padding: 32px 0 0; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
 .pc li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
 .pc li + li { border-left: 1px solid rgba(255,255,255,.14); padding-left: 32px; }
@@ -226,7 +226,7 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; ou
         <div class="in">
             <div class="msg">
                 <span class="label-text">Payment received</span>
-                <h1 class="h-page">Thank you. Your booking is confirmed.</h1>
+                <h1 class="h-page">Thank you.<br>Your booking is confirmed.</h1>
                 <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
                 <div class="acts">
                     <a class="sb sb-blush btn-press" href="/">Back to home</a>
