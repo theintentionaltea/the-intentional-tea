@@ -66,9 +66,10 @@ section { scroll-margin-top:72px; }
 .hero-text { grid-column:1 / 9; align-self:center; }
 .hero .label { color:var(--blush); margin-bottom:24px; }
 .hero h1 { margin-bottom:32px; }
-.hero .lead { color:var(--cream-2); max-width:640px; }
+.hero .lead { color:var(--cream-2); max-width:680px; }
+.hero .bio2 { margin-top:20px; font-size:18px; }
 .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:40px; }
-.hero-photo { grid-column:10 / 13; align-self:end; aspect-ratio:4/5; border-radius:8px; overflow:hidden; }
+.hero-photo { grid-column:9 / 13; align-self:center; aspect-ratio:4/5; border-radius:8px; overflow:hidden; }
 .hero-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; }
 .proof { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--gap); margin-top:96px; border-top:1px solid var(--cream-line); padding:40px 0 48px; }
 .proof dt { font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.025em; white-space:nowrap; font-variant-numeric:lining-nums; }
@@ -122,10 +123,12 @@ section { scroll-margin-top:72px; }
 .team .cos b { font-size:24px; line-height:1.2; color:var(--blush); padding-top:6px; }
 .system .shot { margin-top:64px; }
 
-/* light project sections: white, blended into the cream above and below (no hard edge) */
-.proj.lt { --cream-line:var(--ink-line); --cream-2:var(--ink-2); background:linear-gradient(to bottom, var(--cream) 0, #fff 180px, #fff calc(100% - 180px), var(--cream) 100%); }
+/* each project is its own white panel on the cream page: clear edges, soft corners, no stacked colour bands */
+.proj { padding:24px 24px; }
+.proj > .w { max-width:1328px; background:#fff; border:1px solid var(--ink-line); border-radius:20px; padding:88px 64px 96px; box-shadow:0 30px 60px -40px rgba(26,26,26,.25); }
+.proj.lt { --cream-line:var(--ink-line); --cream-2:var(--ink-2); }
 .proj.lt .team .cos b { color:var(--ink); }
-.proj.lt .shot figure { background:#fff; box-shadow:0 24px 48px -24px rgba(26,26,26,.18); }
+.story { padding-bottom:72px; } .how { padding-top:96px; }
 
 /* 6 · how I work */
 .how { padding:var(--pad) 0; }
@@ -144,9 +147,9 @@ section { scroll-margin-top:72px; }
 .contact h2 { margin-bottom:32px; }
 .contact-text p { color:var(--cream-2); max-width:680px; margin-bottom:20px; }
 .contact .btn { margin-top:20px; }
-.cv { grid-column:9 / 13; align-self:end; }
-.cv > div { border-top:1px solid var(--cream-line); padding:16px 0; }
-.cv dt { font-size:15px; font-weight:600; color:var(--blush); margin-bottom:4px; }
+.cv { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--gap); margin-top:80px; border-top:1px solid var(--cream-line); padding:28px 0 56px; }
+.cv > div { padding-right:24px; }
+.cv dt { font-size:15px; font-weight:600; color:var(--blush); margin-bottom:8px; }
 .cv dd { font-size:17px; line-height:1.45; }
 .foot { border-top:1px solid var(--cream-line); padding:32px 0 40px; font-size:15px; color:var(--cream-2); }
 .foot-in { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:32px; row-gap:8px; }
@@ -187,7 +190,8 @@ section { scroll-margin-top:72px; }
   .team { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps { grid-template-columns:1fr; row-gap:40px; margin-top:56px; }
   .steps li { padding-right:0; }
-  .cv { margin-top:56px; }
+  .cv { grid-template-columns:1fr 1fr; row-gap:24px; margin-top:56px; }
+  .proj { padding:12px; } .proj > .w { padding:56px 24px 64px; border-radius:14px; }
 }
 @media (max-width:520px) {
   :root { --pad:64px; --gap:16px; }
@@ -230,17 +234,18 @@ section { scroll-margin-top:72px; }
       <div class="hero-text">
         <p class="label">Business operations + AI implementation</p>
         <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
-        <p class="lead">I find the operations problem first, then I build the fix, from pricing and booking to written procedures and the website. I use AI for the research, drafting and code when it saves the owner time.</p>
-        <div class="cta"><a class="btn btn-fill" href="#work">See the work</a><a class="btn btn-line" href="#contact">About me</a></div>
+        <p class="lead">I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first (I still take signings) and The Intentional Tea since 2025. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
+        <p class="lead bio2">Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
+        <div class="cta"><a class="btn btn-fill" href="#work">See the work</a><a class="btn btn-line" href="#contact">Contact me</a></div>
       </div>
       <figure class="hero-photo"><img src="/images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200"></figure>
     </div>
     <div class="w">
-      <dl class="proof">
-        <div><dt>3</dt><dd>Businesses, three industries</dd></div>
-        <div><dt>6&nbsp;→&nbsp;1</dt><dd>Price lists consolidated</dd></div>
-        <div><dt>37</dt><dd>Roles documented and staffed</dd></div>
-        <div><dt>21</dt><dd>Listings, one price table</dd></div>
+      <dl class="cv">
+        <div><dt>Based</dt><dd>Austin, Texas</dd></div>
+        <div><dt>Education</dt><dd>BBA, Computer Information Systems, Texas State</dd></div>
+        <div><dt>Certification</dt><dd>CAPM, Project Management Institute</dd></div>
+        <div><dt>Licensed</dt><dd>Texas notary, remote online and loan signing</dd></div>
       </dl>
     </div>
   </section>
@@ -301,7 +306,7 @@ section { scroll-margin-top:72px; }
   </section>
 
   <!-- 4 · Project 02 · Superior Snowballs (cream) -->
-  <section class="proj" id="snowballs">
+  <section class="proj lt" id="snowballs">
     <div class="w">
       <header class="p-head">
         <p class="label"><span class="no">02</span>Client, an established mobile shaved ice business, Richmond, Texas, 2026</p>
@@ -358,17 +363,10 @@ section { scroll-margin-top:72px; }
     <div class="w g12">
       <div class="contact-text">
         <h2>I find what’s slowing a business down.</h2>
-        <p>I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first (I still take signings) and The Intentional Tea since 2025. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
-        <p>Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
+        <p class="lead" style="font-size:21px">I find the operations problem first, then I build the fix, from pricing and booking to written procedures and the website. I use AI for the research, drafting and code when it saves the owner time.</p>
         <a class="btn btn-fill" href="mailto:theintentionaltea@gmail.com">Email me</a>
       </div>
-      <dl class="cv">
-        <div><dt>Based</dt><dd>Austin, Texas</dd></div>
-        <div><dt>Education</dt><dd>BBA, Computer Information Systems, Texas State</dd></div>
-        <div><dt>Certification</dt><dd>CAPM, Project Management Institute</dd></div>
-        <div><dt>Licensed</dt><dd>Texas notary, remote online and loan signing</dd></div>
-      </dl>
-    </div>
+        </div>
   </section>
 
 </main>

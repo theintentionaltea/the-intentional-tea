@@ -139,27 +139,27 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
 
-/* the black section fills the window down to the thin footer; the block is centred in it */
-html, body { height: 100%; }
-body { min-height: 100vh; display: flex; flex-direction: column; }
-body > header, body > footer { flex: none; }
-.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; align-items: center; }
-.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
-.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
-.pg .label-text { color: #E2C0B9; display: block; margin-bottom: clamp(24px, 3.4vh, 36px); }
+/* the black section is only as tall as its content: 64px above the first line, 64px below the last. The page ends at the thin footer; below it is plain white. */
+html { background: #fff; }
+body { background: #fff !important; }
+.pg { background: #1a1a1a; color: #fff; display: flex; align-items: center; }
+.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
+.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; align-self: center; }
+.pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
-.pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: clamp(24px, 3.4vh, 36px) 0 0; max-width: 46ch; }
-.pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: clamp(36px, 5vh, 52px); }
+.pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
+.pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
-.pg .ph { grid-column: 8 / 13; aspect-ratio: 4 / 3; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.pg ol { grid-column: 1 / 13; list-style: none; margin: clamp(56px, 8vh, 80px) 0 0; padding: 36px 0 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+/* the photo is exactly as tall as the text beside it */
+.pg .ph { grid-column: 8 / 13; min-height: 236px; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.pg ol { grid-column: 1 / 13; list-style: none; margin: 56px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
 .pg li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
 .pg li + li { border-left: 1px solid rgba(255,255,255,.12); padding-left: 32px; }
 .pg .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 28px; color: #E2C0B9; }
 .pg .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #fff; margin: 0 0 8px; }
 .pg .d { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.68); margin: 0; }
 .pg .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.pg .code { margin-top: clamp(36px, 5vh, 52px); max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.pg .code { margin-top: 36px; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .pg .code .k { color: rgba(255,255,255,.6); display: block; margin: 0 0 4px; }
 .pg .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: .06em; color: #fff; margin: 0; user-select: all; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
@@ -169,7 +169,7 @@ body > header, body > footer { flex: none; }
   .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }
   .pg .h-page { font-size: 40px; line-height: 44px; }
-  .pg .ph { margin-top: 40px; }
+  .pg .ph { margin-top: 40px; aspect-ratio: 4 / 3; }
   .pg ol { grid-template-columns: 1fr; margin-top: 40px; padding-top: 0; }
   .pg li { padding: 20px 0 !important; border-left: 0 !important; }
   .pg li + li { border-top: 1px solid rgba(255,255,255,.12); }
