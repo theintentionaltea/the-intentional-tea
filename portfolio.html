@@ -4,499 +4,378 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tiara Stewart | Portfolio</title>
-    <meta name="description" content="Business operations for small businesses, with AI as one of the tools. Three businesses: event catering, notary work and digital products.">
+    <meta name="description" content="Tiara Stewart: business operations for small businesses, with AI as one of the tools.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css">
-    <link rel="stylesheet" href="/tailwind.css">
-    <script src="https://gumroad.com/js/gumroad.js" defer></script>
-    <link rel="stylesheet" href="/style.css">
-    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
-    <script src="/consent.js" defer></script>
-    <script src="/a11y.js" defer></script>
 <style>
-        /* fonts: /fonts/fonts.css (self-hosted) */
-
-        :root {
-            --cream: #FAF7F2;
-            --blush: #E2C0B9;
-            --blush-muted: #C99B92;
-            --ink: #1a1a1a;
-            --text: #2D2826;
-            --shadow-card: 0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
-            --shadow-card-hover: 0 16px 40px -8px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.06);
-            --radius: 14px;
-        }
-
-        body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
-
-        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
-        .playfair-italic { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
-        .lora { font-family: 'Lora', serif; font-weight: 400; }
-        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
-        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
-
-        /* Cards */
-        .card {
-            background: white;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-card);
-            transition: box-shadow 0.35s ease, transform 0.35s ease;
-        }
-        .card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
-        .card-static { background: white; border-radius: var(--radius); box-shadow: var(--shadow-card); }
-        .card-flat { background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius); }
-
-        /* Reveal animation */
-        @keyframes blurReveal {
-            from { opacity: 0; filter: blur(6px); transform: translateY(16px); }
-            to   { opacity: 1; filter: blur(0); transform: translateY(0); }
-        }
-        .reveal { opacity: 0; }
-        .reveal.visible { animation: blurReveal 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
-        .reveal.d1.visible { animation-delay: 0.08s; }
-        .reveal.d2.visible { animation-delay: 0.16s; }
-        .reveal.d3.visible { animation-delay: 0.24s; }
-        .reveal.d4.visible { animation-delay: 0.32s; }
-
-        /* Pills */
-        .pill {
-            display: inline-flex; align-items: center;
-            padding: 9px 20px; border-radius: 100px;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
-        }
-        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
-        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
-
-        /* Blurred orbs */
-        .blur-orb {
-            position: absolute; border-radius: 50%;
-            filter: blur(80px); pointer-events: none; z-index: 0;
-        }
-
-        /* Button press state */
-        .btn-press { transition: transform 0.1s ease; }
-        .btn-press:active { transform: scale(0.97); }
-
-        h1, h2, h3, h4 { text-wrap: balance; }
-        p { text-wrap: pretty; }
-
-        /* Arrow reveal on card hover */
-        .arrow-hidden { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
-        .group:hover .arrow-hidden { opacity: 1; transform: translateX(0); }
-
-        /* Nav */
-        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
-        .header-link:hover { color: #E2C0B9; }
-        #mobile-nav { display: none; flex-direction: column; }
-        #mobile-nav.active { display: flex; }
-
-        /* Large ghost number on philosophy cards */
-        .philo-num {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 5rem;
-            line-height: 1;
-            color: rgba(226,192,185,0.35);
-            font-weight: 400;
-            letter-spacing: 0.02em;
-            position: absolute;
-            top: -8px;
-            right: 16px;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        /* Credential tag */
-        .cred-tag {
-            display: inline-block;
-            border: 1px solid rgba(226,192,185,0.55);
-            color: #9B4F4A;
-            font-family: 'Instrument Sans', sans-serif;
-            font-size: 9px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            padding: 6px 14px;
-            border-radius: 6px;
-        }
-
-        /* Bullet dot */
-        .bullet-dot {
-            width: 5px; height: 5px; border-radius: 50%;
-            background: #C99B92; flex-shrink: 0; margin-top: 5px;
-        }
-    </style>
-<style>
-/* Portfolio (hidden, noindex). One case-study layout repeated three times. Desktop first, 1280 / 24px like the site nav.
-   Surfaces: ink #1a1a1a, stone #D8CFC6, cream #FAF7F2. Pink only as labels and single words.
-   Type: 12 label · 14 note · 17 body · 22 step title · 36 h2 · 68 h1. Headings Lora upright 500, -0.025em. */
-.pf { --ink:#1a1a1a; --stone:#D8CFC6; --cream:#FAF7F2; --rose:#9B4F4A; --blush:#E2C0B9; --text:#2D2826; --mute:rgba(45,40,38,.76); --line:rgba(26,26,26,.16); --lined:rgba(255,255,255,.18); --wh:rgba(255,255,255,.76);
-  font-family:'Instrument Sans',sans-serif; font-size:17px; line-height:1.6; color:var(--text); }
-.pf .w { max-width:1280px; margin:0 auto; padding:0 24px; }
-.pf h1, .pf h2, .pf h3 { font-family:'Lora',serif !important; font-weight:500 !important; font-style:normal !important; letter-spacing:-0.025em !important; text-align:left !important; margin:0; text-wrap:balance; color:var(--ink); }
-.pf h1 { font-size:68px; line-height:1.05; color:#fff; }
-.pf h2 { font-size:36px; line-height:1.15; max-width:820px; }
-.pf h3 { font-size:22px; line-height:1.25; }
-.pf p, .pf dd { margin:0; text-wrap:pretty; }
-.pf .acc { color:var(--blush); }
-.pf .nb { white-space:nowrap; }
-.pf .eb { font-size:12px; line-height:1.5; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--rose); }
-.pf .eb-blush { color:var(--blush); }
-.pf .eb .no { margin-right:16px; }
-.pf a:focus-visible { outline:2px solid var(--rose); outline-offset:3px; }
-.pf section { scroll-margin-top:80px; }
-.pf .sb { display:inline-flex; align-items:center; gap:10px; padding:15px 36px; border-radius:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.3em; text-decoration:none; border:1px solid transparent; transition:background-color .25s,color .25s,border-color .25s; }
-.pf .sb-blush { background:var(--blush); color:var(--ink); } .pf .sb-blush:hover { background:#fff; }
-.pf .sb-line { color:#fff; border-color:rgba(255,255,255,.4); } .pf .sb-line:hover { border-color:#fff; background:rgba(255,255,255,.08); }
-.pf .tl, .pf .src { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; white-space:nowrap; padding-bottom:8px; }
-.pf .tl { color:var(--ink); text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; text-decoration-color:var(--rose); }
-.pf .tl:hover { color:var(--rose); }
-.pf .tl-d { color:#fff; text-decoration-color:var(--blush); } .pf .tl-d:hover { color:var(--blush); }
-.pf .src { color:var(--mute); }
-
-/* the one frame */
-.pf .bf { margin:0; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(26,26,26,.1), 0 28px 56px -32px rgba(26,26,26,.45); }
-.pf .bf .bar { height:32px; display:flex; align-items:center; gap:6px; padding:0 14px; background:#EFE9E2; border-bottom:1px solid rgba(26,26,26,.08); }
-.pf .bf .bar i { width:8px; height:8px; border-radius:50%; background:#CFC4BA; flex:none; }
-.pf .bf .bar span { margin-left:8px; font-size:12px; letter-spacing:.04em; color:rgba(45,40,38,.7); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pf .bf.dark { box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 28px 56px -28px rgba(0,0,0,.7); }
-.pf .bf.dark .bar { background:#2B2725; border-bottom-color:rgba(255,255,255,.08); }
-.pf .bf.dark .bar i { background:#55504C; }
-.pf .bf.dark .bar span { color:rgba(255,255,255,.7); }
-.pf .bf .scr { aspect-ratio:2/1; overflow:hidden; background:#fff; }
-.pf .bf.team .scr { aspect-ratio:1720/480; }
-.pf .bf .scr img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; max-width:none; }
-
-/* 1 · hero + proof */
-.pf .hero { background:var(--ink); color:#fff; padding:88px 0 0; overflow:hidden; }
-.pf .hero .eb { margin-bottom:28px; }
-.pf .hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-top:32px; }
-.pf .hero-p { font-size:20px; line-height:1.5; color:var(--wh); max-width:640px; }
-.pf .hero-cta { display:flex; gap:12px; flex:none; }
-.pf .hero-shot { margin-top:72px; height:380px; }
-.pf .hero-shot .bf { border-radius:10px 10px 0 0; }
-.pf .hero-shot .bf .scr { aspect-ratio:16/10; }
-.pf .proof { background:var(--stone); padding:56px 0; }
-.pf .proof-grid { display:grid; grid-template-columns:repeat(4,1fr); }
-.pf .proof-grid > div { padding:0 24px 0 32px; border-left:1px solid rgba(26,26,26,.2); }
-.pf .proof-grid > div:first-child { padding-left:0; border-left:0; }
-.pf .proof .n { font-family:'Lora',serif; font-weight:500; font-size:64px; line-height:1; letter-spacing:-.025em; color:var(--ink); font-variant-numeric:lining-nums; white-space:nowrap; }
-.pf .proof .l { margin-top:16px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); }
-
-/* 2-4 · the case study, same order every time */
-.pf .proj { padding:96px 0; }
-.pf .p-cream { background:var(--cream); }
-.pf .p-stone { background:var(--stone); }
-.pf .p-ink { background:var(--ink); color:#fff; }
-.pf .p-ink h2 { color:#fff; }
-.pf .p-head { display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:48px; }
-.pf .p-head .eb { margin-bottom:20px; }
-.pf .facts3 { display:grid; grid-template-columns:repeat(3,1fr); column-gap:48px; margin:56px 0 0; }
-.pf .facts3 > div { border-top:1px solid var(--line); padding-top:20px; }
-.pf .facts3 dt { font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--rose); margin-bottom:12px; }
-.pf .facts3 dd { color:var(--text); }
-.pf .p-ink .facts3 > div { border-top-color:var(--lined); }
-.pf .p-ink .facts3 dt { color:var(--blush); }
-.pf .p-ink .facts3 dd { color:var(--wh); }
-.pf .p-stone .facts3 > div { border-top-color:rgba(26,26,26,.24); }
-.pf .chart { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:32px; }
-.pf .t { border:1px solid var(--lined); border-radius:10px; padding:18px 18px 16px; display:flex; flex-direction:column; justify-content:space-between; min-height:112px; }
-.pf .t b { font-family:'Lora',serif; font-weight:500; font-size:36px; line-height:1; letter-spacing:-.025em; color:#fff; font-variant-numeric:lining-nums; }
-.pf .t span { font-size:15px; line-height:1.3; color:var(--wh); }
-.pf .t-cos { border-color:var(--blush); }
-.pf .t-cos b { font-size:22px; line-height:1.15; color:var(--blush); }
-.pf .chart-note { margin-top:20px; font-size:15px; color:rgba(255,255,255,.66); }
-
-/* 5 · how I work */
-.pf .how { background:var(--cream); padding:96px 0; }
-.pf .how > .w > .eb { margin-bottom:20px; }
-.pf .steps { list-style:none; margin:64px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); column-gap:48px; position:relative; }
-.pf .steps::before { content:""; position:absolute; left:0; right:0; top:28px; height:1px; background:var(--line); }
-.pf .s-ic { position:relative; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; border:1px solid var(--ink); background:var(--cream); color:var(--ink); margin-bottom:28px; }
-.pf .steps .eb { margin-bottom:10px; }
-.pf .steps h3 { margin-bottom:12px; }
-.pf .steps li > p:last-child { color:var(--mute); }
-
-/* 6 · about */
-.pf .about { background:var(--ink); color:#fff; padding:96px 0; }
-.pf .about-grid { display:grid; grid-template-columns:5fr 7fr; column-gap:72px; align-items:center; }
-.pf .about-photo { border-radius:10px; overflow:hidden; aspect-ratio:1/1; }
-.pf .about-photo img { width:100%; height:100%; object-fit:cover; display:block; max-width:none; }
-.pf .about h2 { color:#fff; margin:20px 0 28px; }
-.pf .about-text > p:not(.eb):not(.fine) { color:var(--wh); margin-bottom:16px; max-width:620px; }
-.pf .about .mail { margin-top:16px; }
-.pf .fine { margin-top:40px; padding-top:20px; border-top:1px solid var(--lined); font-size:14px; color:rgba(255,255,255,.62); max-width:620px; }
-
-@media (max-width:1100px) {
-  .pf h1 { font-size:54px; }
-  .pf h2 { font-size:32px; }
-  .pf .proof .n { font-size:48px; }
-  .pf .chart { grid-template-columns:repeat(4,1fr); }
-  .pf .facts3, .pf .steps { column-gap:32px; }
-  .pf .about-grid { column-gap:48px; }
+/* Tiara Stewart · portfolio (hidden page, hosted on the site; not a site page).
+   Three colours only: ink #1a1a1a, cream #FAF7F2, blush #E2C0B9. 12 columns, container 1280, 24px gutter, 4px spacing grid.
+   Type: 15 label · 18 body · 21 lead · 26 h3 · 46 h2 · 76 h1. Lora 500 upright for heads, Instrument Sans for the rest. */
+:root {
+  --ink:#1a1a1a; --cream:#FAF7F2; --blush:#E2C0B9;
+  --ink-2:rgba(26,26,26,.74); --ink-line:rgba(26,26,26,.16);
+  --cream-2:rgba(250,247,242,.76); --cream-line:rgba(250,247,242,.2);
+  --serif:'Lora',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+  --pad:112px; --gap:24px;
 }
-@media (max-width:820px) {
-  .pf .d-only { display:none; }
-  .pf h1 { font-size:46px; }
-  .pf .hero { padding-top:64px; }
-  .pf .hero-row, .pf .p-head { flex-direction:column; align-items:flex-start; gap:24px; }
-  .pf .hero-shot { margin-top:56px; height:300px; }
-  .pf .proof-grid { grid-template-columns:1fr 1fr; row-gap:36px; }
-  .pf .proof-grid > div:nth-child(3) { padding-left:0; border-left:0; }
-  .pf .proj, .pf .how, .pf .about { padding:80px 0; }
-  .pf .p-head { margin-bottom:36px; }
-  .pf .bf .scr { aspect-ratio:16/10; }
-  .pf .bf.team .scr { aspect-ratio:16/9; } .pf .bf.team .scr img { object-position:left top; }
-  .pf .chart { grid-template-columns:repeat(3,1fr); }
-  .pf .facts3 { grid-template-columns:1fr; row-gap:28px; margin-top:44px; }
-  .pf .steps { grid-template-columns:1fr; row-gap:40px; margin-top:48px; }
-  .pf .steps::before { left:28px; right:auto; top:0; bottom:0; width:1px; height:auto; }
-  .pf .steps li { position:relative; padding-left:84px; }
-  .pf .s-ic { position:absolute; left:0; top:0; margin:0; }
-  .pf .about-grid { grid-template-columns:1fr; row-gap:40px; }
-  .pf .about-photo { max-width:420px; }
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; overflow-x:clip; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+body { margin:0; overflow-x:clip; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; height:auto; }
+h1, h2, h3, p, dl, dd, dt, ol, ul, figure { margin:0; padding:0; }
+ol, ul { list-style:none; }
+a { color:inherit; }
+a:focus-visible { outline:2px solid var(--blush); outline-offset:4px; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:24px; top:16px; z-index:20; background:var(--cream); color:var(--ink); padding:8px 16px; }
+
+.w { max-width:1280px; margin:0 auto; padding:0 24px; }
+.g12 { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); }
+h1, h2, h3 { font-family:var(--serif); font-weight:500; letter-spacing:-0.025em; text-wrap:balance; overflow-wrap:break-word; }
+h1 { font-size:76px; line-height:1.04; }
+h2 { font-size:46px; line-height:1.12; }
+h3 { font-size:26px; line-height:1.25; }
+p, dd { text-wrap:pretty; }
+.lead { font-size:21px; line-height:1.55; }
+.label { font-size:15px; line-height:1.5; font-weight:600; color:var(--ink-2); }
+.nb { white-space:nowrap; }
+.acc { color:var(--blush); }
+.on-ink { background:var(--ink); color:var(--cream); }
+.on-ink .label { color:var(--blush); }
+
+.btn { display:inline-flex; align-items:center; min-height:52px; padding:0 28px; border-radius:6px; font-size:16px; font-weight:600; text-decoration:none; border:1px solid transparent; transition:background-color .2s, color .2s, border-color .2s; }
+.btn-fill { background:var(--blush); color:var(--ink); } .btn-fill:hover { background:var(--cream); }
+.btn-line { border-color:var(--cream-line); color:var(--cream); } .btn-line:hover { border-color:var(--cream); }
+.link { font-size:16px; font-weight:600; text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
+.link:hover { text-decoration-color:currentColor; }
+
+/* masthead */
+.mast { background:var(--ink); color:var(--cream); position:sticky; top:0; z-index:10; border-bottom:1px solid var(--cream-line); }
+.mast-in { display:flex; justify-content:space-between; align-items:center; height:72px; }
+.name { font-family:var(--serif); font-weight:500; font-size:22px; letter-spacing:-0.02em; text-decoration:none; }
+.mast nav { display:flex; gap:32px; }
+.mast nav a { font-size:16px; font-weight:500; text-decoration:none; color:var(--cream-2); padding:8px 0; }
+.mast nav a:hover { color:var(--cream); }
+section { scroll-margin-top:72px; }
+
+/* 1 · hero */
+.hero { background:var(--ink); color:var(--cream); padding:96px 0 0; }
+.hero-text { grid-column:1 / 9; align-self:center; }
+.hero .label { color:var(--blush); margin-bottom:24px; }
+.hero h1 { margin-bottom:32px; }
+.hero .lead { color:var(--cream-2); max-width:640px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:40px; }
+.hero-photo { grid-column:10 / 13; align-self:end; aspect-ratio:4/5; border-radius:8px; overflow:hidden; }
+.hero-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; }
+.proof { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--gap); margin-top:96px; border-top:1px solid var(--cream-line); padding:40px 0 48px; }
+.proof dt { font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.025em; white-space:nowrap; font-variant-numeric:lining-nums; }
+.proof dd { margin-top:12px; font-size:16px; color:var(--cream-2); }
+
+/* 2 · story */
+.story { padding:var(--pad) 0; }
+.story h2 { grid-column:1 / 7; }
+.story-lead { grid-column:7 / 13; color:var(--ink-2); align-self:end; }
+.line { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; border-top:2px solid var(--ink); }
+.line li { position:relative; }
+.line li::before { content:""; position:absolute; left:0; top:-9px; width:16px; height:16px; border-radius:50%; background:var(--blush); border:2px solid var(--ink); }
+.line a { display:block; padding:32px 24px 0 0; text-decoration:none; }
+.line .yr { display:block; font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.025em; font-variant-numeric:lining-nums; margin-bottom:20px; }
+.line b { display:block; font-size:20px; font-weight:600; line-height:1.3; margin-bottom:4px; }
+.line a span:last-child { color:var(--ink-2); }
+.line a:hover b { text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
+
+/* 3-5 · one project layout: head, three facts, one image with a note */
+.proj { padding:var(--pad) 0; }
+.p-head { max-width:960px; }
+.p-head .label { margin-bottom:20px; }
+.p-head .no { display:inline-block; font-family:var(--serif); font-weight:500; font-size:20px; letter-spacing:-0.02em; margin-right:16px; color:var(--ink); }
+.on-ink .p-head .no { color:var(--cream); }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:64px; }
+.facts > div { border-top:1px solid var(--ink-line); padding:20px 32px 0 0; }
+.facts dt { font-size:15px; font-weight:600; color:var(--ink-2); margin-bottom:12px; }
+.facts dd { font-size:19px; line-height:1.55; }
+.on-ink .facts > div { border-top-color:var(--cream-line); }
+.on-ink .facts dt { color:var(--blush); }
+.shot { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); align-items:end; margin-top:72px; }
+.shot figure { grid-column:1 / 9; aspect-ratio:16/10; border-radius:8px; overflow:hidden; border:1px solid var(--ink-line); background:var(--cream); }
+.shot figure.wide { aspect-ratio:1720/480; }
+.shot img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+.on-ink .shot figure { border-color:var(--cream-line); }
+.shot-note { grid-column:9 / 13; padding-left:24px; }
+.shot-note p { font-size:17px; line-height:1.55; color:var(--ink-2); }
+.on-ink .shot-note p { color:var(--cream-2); }
+.shot-note .link { display:inline-block; margin-top:20px; }
+.shot.flip figure { grid-column:5 / 13; grid-row:1; }
+.shot.flip .shot-note { grid-column:1 / 5; grid-row:1; padding:0 24px 0 0; }
+.system { margin-top:96px; border-top:1px solid var(--cream-line); padding-top:64px; }
+.system-head { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); align-items:end; }
+.system-head h3 { grid-column:1 / 5; font-size:34px; line-height:1.15; }
+.system-head p { grid-column:5 / 11; color:var(--cream-2); }
+.team { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--gap); margin-top:48px; }
+.team li { border-top:1px solid var(--cream-line); padding-top:16px; min-height:104px; display:flex; flex-direction:column; gap:12px; }
+.team b { font-family:var(--serif); font-weight:500; font-size:40px; line-height:1; letter-spacing:-0.025em; font-variant-numeric:lining-nums; }
+.team span { font-size:16px; line-height:1.35; color:var(--cream-2); }
+.team .cos { border-top:2px solid var(--blush); padding-top:15px; }
+.team .cos b { font-size:24px; line-height:1.2; color:var(--blush); padding-top:6px; }
+.system .shot { margin-top:64px; }
+
+/* 6 · how I work */
+.how { padding:var(--pad) 0; }
+.how h2 { grid-column:1 / 7; }
+.how-lead { grid-column:7 / 13; color:var(--ink-2); align-self:end; }
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; }
+.steps li { border-top:1px solid var(--ink-line); padding:32px 40px 0 0; }
+.s-ic { display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--blush); color:var(--ink); margin-bottom:28px; }
+.steps .label { margin-bottom:8px; }
+.steps h3 { margin-bottom:16px; }
+.steps li > p:last-child { color:var(--ink-2); }
+
+/* 7 · contact + footer */
+.contact { padding:var(--pad) 0 96px; }
+.contact-text { grid-column:1 / 8; }
+.contact h2 { margin-bottom:32px; }
+.contact-text p { color:var(--cream-2); max-width:680px; margin-bottom:20px; }
+.contact .btn { margin-top:20px; }
+.cv { grid-column:9 / 13; align-self:end; }
+.cv > div { border-top:1px solid var(--cream-line); padding:16px 0; }
+.cv dt { font-size:15px; font-weight:600; color:var(--blush); margin-bottom:4px; }
+.cv dd { font-size:17px; line-height:1.45; }
+.foot { border-top:1px solid var(--cream-line); padding:32px 0 40px; font-size:15px; color:var(--cream-2); }
+.foot-in { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:32px; row-gap:8px; }
+.foot .name { color:var(--cream); font-size:20px; }
+.foot a { text-decoration:underline; text-decoration-color:var(--blush); text-underline-offset:4px; }
+.foot p { flex-basis:100%; margin-top:12px; font-size:14px; }
+
+@media (max-width:1180px) {
+  :root { --pad:96px; }
+  h1 { font-size:60px; }
+  h2 { font-size:40px; }
+  .proof dt, .line .yr { font-size:40px; }
+  .facts dd { font-size:18px; }
+  .team { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:860px) {
+  :root { --pad:80px; }
+  h1 { font-size:48px; }
+  h2 { font-size:34px; }
+  .hero { padding-top:64px; }
+  .hero-text, .story h2, .story-lead, .how h2, .how-lead, .contact-text, .cv { grid-column:1 / -1; }
+  .hero-photo { grid-column:1 / 6; margin-top:48px; }
+  .story-lead, .how-lead { margin-top:24px; }
+  .proof { grid-template-columns:1fr 1fr; row-gap:32px; margin-top:64px; }
+  .line { grid-template-columns:1fr; border-top:0; border-left:2px solid var(--ink); margin-top:56px; }
+  .line li::before { left:-9px; top:0; }
+  .line a { padding:0 0 40px 32px; }
+  .line li:last-child a { padding-bottom:0; }
+  .facts { grid-template-columns:1fr; row-gap:28px; margin-top:48px; }
+  .facts > div { padding-right:0; }
+  .shot { margin-top:56px; row-gap:20px; }
+  .shot figure, .shot.flip figure { grid-column:1 / -1; grid-row:auto; }
+  .shot-note, .shot.flip .shot-note { grid-column:1 / -1; grid-row:auto; padding:0; }
+  .shot figure.wide { aspect-ratio:16/9; } .shot figure.wide img { object-position:left top; }
+  .system { margin-top:72px; padding-top:48px; }
+  .system-head h3, .system-head p { grid-column:1 / -1; }
+  .system-head p { margin-top:16px; }
+  .team { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .steps { grid-template-columns:1fr; row-gap:40px; margin-top:56px; }
+  .steps li { padding-right:0; }
+  .cv { margin-top:56px; }
 }
 @media (max-width:520px) {
-  .pf .w { padding:0 20px; }
-  .pf h1 { font-size:40px; line-height:1.08; }
-  .pf h2 { font-size:28px; }
-  .pf .hero { padding-top:48px; }
-  .pf .hero-p { font-size:18px; }
-  .pf .sb { padding:15px 22px; }
-  .pf .hero-shot { margin-top:44px; height:200px; }
-  .pf .proof { padding:44px 0; }
-  .pf .proof-grid > div { padding:0 0 0 20px; }
-  .pf .proof-grid > div:nth-child(odd) { padding:0 12px 0 0; border-left:0; }
-  .pf .proof .n { font-size:40px; }
-  .pf .proof .l { letter-spacing:.12em; }
-  .pf .proj, .pf .how, .pf .about { padding:64px 0; }
-  .pf .eb .no { display:block; margin:0 0 8px; }
-  .pf .tl, .pf .src { white-space:normal; letter-spacing:.14em; }
-  .pf .chart { grid-template-columns:1fr 1fr; gap:12px; }
-  .pf .t { min-height:100px; padding:16px; }
-  .pf .t b { font-size:32px; }
-  .pf .t-cos b { font-size:20px; }
+  :root { --pad:64px; --gap:16px; }
+  body { font-size:17px; }
+  .w { padding:0 20px; }
+  h1 { font-size:40px; line-height:1.08; }
+  h2 { font-size:30px; }
+  h3 { font-size:23px; }
+  .lead { font-size:19px; }
+  .mast-in { height:64px; }
+  .mast nav { gap:24px; }
+  .hero { padding-top:48px; }
+  .hero-photo { grid-column:1 / -1; aspect-ratio:1/1; }
+  .proof dt, .line .yr { font-size:36px; }
+  .proof dd { font-size:15px; }
+  .p-head .no { display:block; margin-bottom:8px; }
+  .team { grid-template-columns:1fr 1fr; }
+  .team b { font-size:34px; }
+  .team .cos b { font-size:21px; }
+  .system-head h3 { font-size:28px; }
 }
 
 </style>
 </head>
-<body class="antialiased">
-<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
 
-    <!-- Header -->
-    <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10" role="banner">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<header class="mast">
+  <div class="w mast-in">
+    <a class="name" href="#top">Tiara Stewart</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
 
-            <!-- Mobile menu button -->
-            <div class="xl:hidden w-1/3">
-                <button onclick="toggleMenu()" class="header-link flex items-center gap-2" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
-                    <svg class="pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                    <span class="pointer-events-none">Menu</span>
-                </button>
-            </div>
+<main id="top">
 
-            <!-- Desktop nav left -->
-            <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
-                <a class='header-link' href='/'>Home</a>
-                <a class='header-link' href='/about'>About</a>
-                <a class='header-link' href='/services'>Services</a>
-                <a class='header-link' href='/shop'>Shop</a>
-                <a class='header-link' href='/resources'>Freebies</a>
-            </nav>
-
-            <!-- Logo center -->
-            <div class="w-1/3 xl:w-1/5 flex justify-center">
-                <a href='/'>
-                    <img src="/images/Logo_Main.png" alt="The Intentional Tea Logo" class="h-8 md:h-12 w-auto object-contain">
-                </a>
-            </div>
-
-            <!-- Desktop nav right -->
-            <div class="w-1/3 xl:w-2/5 flex justify-end space-x-6 items-center">
-                <a href="https://gumroad.com/checkout" class="gumroad-scroll flex items-center space-x-2 group">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-[#9B4F4A] transition-colors"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span class="header-link">Cart</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Mobile nav -->
-        <nav id="mobile-nav" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
-            <a class='header-link block' href='/'>Home</a>
-            <a class='header-link block' href='/about'>About</a>
-            <a class='header-link block' href='/services'>Services</a>
-            <a class='header-link block' href='/shop'>Shop</a>
-            <a class='header-link block' href='/resources'>Freebies</a>
-        </nav>
-    </header>
-
-    <main id="main-content" class="pf">
-
-    <!-- 1 · Hero (ink) + proof band (stone) -->
-    <section class="hero" id="top">
-      <div class="w">
-        <p class="eb eb-blush">Business operations + AI implementation</p>
-        <h1>I build the <span class="acc">systems</span> <br class="d-only">a small business runs on.</h1>
-        <div class="hero-row">
-          <p class="hero-p">I find the operations problem first, then I build the fix, from pricing and booking to written procedures and the website.</p>
-          <div class="hero-cta"><a class="sb sb-blush" href="#work">See the work</a><a class="sb sb-line" href="#about">About me</a></div>
-        </div>
-        <div class="hero-shot"><figure class="bf dark"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>theintentionaltea.com</span></div><div class="scr"><img src="/images/portfolio/tit-home.jpg" alt="The Intentional Tea home page: Where strategy meets intention." width="2160" height="1350" loading="lazy" decoding="async"></div></figure></div>
+  <!-- 1 · Hero (ink): who she is -->
+  <section class="hero">
+    <div class="w g12">
+      <div class="hero-text">
+        <p class="label">Business operations + AI implementation</p>
+        <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
+        <p class="lead">I find the operations problem first, then I build the fix, from pricing and booking to written procedures and the website. I use AI for the research, drafting and code when it saves the owner time.</p>
+        <div class="cta"><a class="btn btn-fill" href="#work">See the work</a><a class="btn btn-line" href="#contact">About me</a></div>
       </div>
-    </section>
-    <section class="proof" aria-label="In numbers">
-      <div class="w proof-grid">
-        <div><p class="n">3</p><p class="l">Businesses, three industries</p></div>
-        <div><p class="n">6&nbsp;→&nbsp;1</p><p class="l">Price lists consolidated</p></div>
-        <div><p class="n">37</p><p class="l">Roles documented and staffed</p></div>
-        <div><p class="n">21</p><p class="l">Listings, one price table</p></div>
-      </div>
-    </section>
+      <figure class="hero-photo"><img src="/images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200"></figure>
+    </div>
+    <div class="w">
+      <dl class="proof">
+        <div><dt>3</dt><dd>Businesses, three industries</dd></div>
+        <div><dt>6&nbsp;→&nbsp;1</dt><dd>Price lists consolidated</dd></div>
+        <div><dt>37</dt><dd>Roles documented and staffed</dd></div>
+        <div><dt>21</dt><dd>Listings, one price table</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <!-- 2 · Superior Snowballs (cream) -->
-    <section class="proj p-cream" id="work">
-      <div class="w">
-        <div class="p-head">
-          <div><p class="eb"><span class="no">01</span>Client · Mobile shaved ice · Richmond, Texas · 2026</p>
-          <h2>Superior Snowballs goes from six price lists to one booking site</h2></div>
-          <a class="tl" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
-        </div>
-        <figure class="bf light big"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>superiorsnowballs.com</span></div><div class="scr"><img src="/images/portfolio/ss-home.jpg" alt="Superior Snowballs home page: The sweetest treat at your next event, with See Our Packages and Request a Quote buttons." width="1920" height="1200" loading="lazy" decoding="async"></div></figure>
-        <dl class="facts3">
-          <div><dt>The problem</dt><dd>Six booking forms were in circulation, and each one had its own price list. There wasn’t a website, and every booking came in by text or phone.</dd></div>
-          <div><dt>What I built</dt><dd>A written report the owner could decide from. Then superiorsnowballs.com, built with AI coding tools, with a quote form and booking for each package.</dd></div>
-          <div><dt>What changed</dt><dd>Six price lists became one. The report went over in May, the site went live in June, and the only cost to the business was the domain.</dd></div>
-        </dl>
-      </div>
-    </section>
+  <!-- 2 · The story in one glance (cream) -->
+  <section class="story" id="work">
+    <div class="w g12">
+      <h2>Event catering, notary work and digital products.</h2>
+      <p class="lead story-lead">All three needed prices people could trust, a way to book or buy without the back-and-forth, and procedures written down. I built the first one by hand, and I brought AI in for the research, drafting and code on the two after it.</p>
+    </div>
+    <div class="w">
+      <ol class="line">
+        <li><a href="#notary"><span class="yr">2022</span><b>Sign and Thrive Notary Services</b><span>My first business, built by hand.</span></a></li>
+        <li><a href="#tea"><span class="yr">2025</span><b>The Intentional Tea</b><span>My own business, run with an AI team I&nbsp;set&nbsp;up.</span></a></li>
+        <li><a href="#snowballs"><span class="yr">2026</span><b>Superior Snowballs</b><span>A client, built with AI.</span></a></li>
+      </ol>
+    </div>
+  </section>
 
-    <!-- 3 · The Intentional Tea (ink) -->
-    <section class="proj p-ink" id="tea">
-      <div class="w">
-        <div class="p-head">
-          <div><p class="eb eb-blush"><span class="no">02</span>My own business · Digital products + services · Austin, Texas · 2025 to now</p>
-          <h2>The Intentional Tea, a <span class="nb">one-person</span> business with every job written down</h2></div>
-          <a class="tl tl-d" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
-        </div>
-        <figure class="bf dark team"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Team Room</span></div><div class="scr"><img src="/images/portfolio/hq-team.jpg" alt="The Team Room page: 11 departments, 38 team members counting the chief of staff, 9 department leads." width="1720" height="480" loading="lazy" decoding="async"></div></figure>
-        <div class="chart" aria-label="The team: a chief of staff and 11 departments">
-          <div class="t t-cos"><b>Chief of staff</b><span>Routes every request</span></div>
-          <div class="t"><b>3</b><span>Strategy and Revenue</span></div>
-          <div class="t"><b>9</b><span>Content</span></div>
-          <div class="t"><b>4</b><span>Design</span></div>
-          <div class="t"><b>4</b><span>Web and Tech</span></div>
-          <div class="t"><b>3</b><span>Products and Shops</span></div>
-          <div class="t"><b>3</b><span>Services</span></div>
-          <div class="t"><b>5</b><span>Research</span></div>
-          <div class="t"><b>2</b><span>Quality</span></div>
-          <div class="t"><b>1</b><span>Email</span></div>
-          <div class="t"><b>2</b><span>Partnerships</span></div>
-          <div class="t"><b>1</b><span>Leadership</span></div>
-        </div>
-        <p class="chart-note">37 roles in 11 departments, each with a written job description.</p>
-        <dl class="facts3">
-          <div><dt>The problem</dt><dd>Research, writing, design, product listings, email and a website, all for one person to keep up with.</dd></div>
-          <div><dt>What I built</dt><dd>I wrote each job down and gave it to an AI agent. A chief of staff routes the work, and an editor and a design reviewer check it before it reaches me.</dd></div>
-          <div><dt>What changed</dt><dd>Twenty-one listings fed from one pricing table, and a six-week content schedule the team built and checked. Nothing posts without my yes.</dd></div>
-        </dl>
+  <!-- 3 · Project 01 · The Intentional Tea (ink) -->
+  <section class="proj on-ink" id="tea">
+    <div class="w">
+      <header class="p-head">
+        <p class="label"><span class="no">01</span>My own business, digital products and services, Austin, Texas, 2025 to now</p>
+        <h2>The Intentional Tea, a <span class="nb">one-person</span> business with every job written down</h2>
+      </header>
+      <dl class="facts">
+        <div><dt>The problem</dt><dd>Research, writing, design, product listings, email and a website, all for one person to keep up with.</dd></div>
+        <div><dt>What I built</dt><dd>I wrote each job down and gave it to an AI agent. A chief of staff routes the work, and an editor and a design reviewer check it before it reaches me.</dd></div>
+        <div><dt>What changed</dt><dd>Twenty-one listings fed from one pricing table, and a six-week content schedule the team built and checked. Nothing posts without my yes.</dd></div>
+      </dl>
+      <div class="shot">
+        <figure><img src="/images/portfolio/tit-home.jpg" alt="The Intentional Tea home page: Where strategy meets intention, with Work With Me and Shop the Collection buttons." width="2160" height="1350" loading="lazy" decoding="async"></figure>
+        <div class="shot-note"><p>The website I coded with the team, with a shop, my services and a fit quiz.</p><a class="link" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a></div>
       </div>
-    </section>
-
-    <!-- 4 · Sign and Thrive (stone) -->
-    <section class="proj p-stone" id="notary">
-      <div class="w">
-        <div class="p-head">
-          <div><p class="eb"><span class="no">03</span>My first business · Remote online notary · Texas · 2022 to now</p>
-          <h2>Sign and Thrive Notary Services, the business I built by hand</h2></div>
-          <p class="src">Screens from the original site</p>
-        </div>
-        <figure class="bf light big"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Sign and Thrive Notary Services</span></div><div class="scr"><img src="/images/portfolio/st-home.jpg" alt="Sign and Thrive home page: Trusted Independent Online Notary Services." width="1400" height="3025" loading="lazy" decoding="async"></div></figure>
-        <dl class="facts3">
-          <div><dt>The problem</dt><dd>I got my Texas notary commission in 2022 and set up every part of the practice myself, with no AI.</dd></div>
-          <div><dt>What I built</dt><dd>A three-page site with prices in the open, a Book Now button for each service that goes straight into my calendar, and signer prep before the session.</dd></div>
-          <div><dt>What changed</dt><dd>It’s where I worked out how I do operations. Doing it all by hand showed me which tasks I wanted AI to take on next time.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 5 · How I work (cream) -->
-    <section class="how" id="approach">
-      <div class="w">
-        <p class="eb">How I work</p>
-        <h2>Your business already works. Let’s make it run.</h2>
-        <ol class="steps">
-          <li><span class="s-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><path d="M7 6h7.5a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6H17"/><circle cx="19" cy="18" r="2"/></svg></span><p class="eb">Step one</p><h3>Find where the business gets stuck</h3><p>I read everything the business already runs on, from the forms and price lists to the texts and the calendar. Then I follow one booking from the first message to the payment.</p></li>
-          <li><span class="s-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v2.5"/><path d="M14 3l5 5"/><path d="M8.5 12h4M8.5 15.5h2"/><path d="m13.5 20.5.7-3 5.300-5.300 2.300 2.300-5.300 5.300z"/></svg></span><p class="eb">Step two</p><h3>Design the fix, with AI where it helps</h3><p>I write out the prices, packages, procedures and tools the business needs. AI handles the research, first drafts and code. The owner makes every call.</p></li>
-          <li><span class="s-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.500" r="4.500"/><path d="m11.200 12.300 8.800-8.800"/><path d="m16.500 7 3 3"/><path d="m14 9.500 2 2"/></svg></span><p class="eb">Step three</p><h3>Put it in place and hand it over</h3><p>I keep the setup small and on tools the owner can manage. The owner ends up with one set of prices, clear procedures and a site that takes bookings.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6 · About + the one contact action (ink) -->
-    <section class="about" id="about">
-      <div class="w about-grid">
-        <div class="about-photo"><img src="/images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200" loading="lazy" decoding="async"></div>
-        <div class="about-text">
-          <p class="eb eb-blush">About</p>
-          <h2>I find what’s slowing a business <span class="acc">down</span>.</h2>
-          <p>I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first (I still take signings) and The Intentional Tea since 2025. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
-          <p>Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
-          <a class="sb sb-blush mail" href="mailto:theintentionaltea@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7.500 8.500 6 8.500-6"/></svg><span>Email me</span></a>
-          <p class="fine">Superior Snowballs figures come from the May 2026 report and the live site, and nothing on this page is a revenue claim.</p>
+      <div class="system">
+        <div class="system-head"><h3>The team I set up</h3><p>37 roles in 11 departments, each with a written job description. I ask for something in plain words, and the chief of staff sends it to the right department.</p></div>
+        <ul class="team" aria-label="A chief of staff and 11 departments, with the number of roles in each">
+            <li class="cos"><b>Chief of staff</b><span>Routes every request</span></li>
+            <li><b>3</b><span>Strategy and Revenue</span></li>
+            <li><b>9</b><span>Content</span></li>
+            <li><b>4</b><span>Design</span></li>
+            <li><b>4</b><span>Web and Tech</span></li>
+            <li><b>3</b><span>Products and Shops</span></li>
+            <li><b>3</b><span>Services</span></li>
+            <li><b>5</b><span>Research</span></li>
+            <li><b>2</b><span>Quality</span></li>
+            <li><b>1</b><span>Email</span></li>
+            <li><b>2</b><span>Partnerships</span></li>
+            <li><b>1</b><span>Leadership</span></li>
+        </ul>
+        <div class="shot flip">
+          <figure class="wide"><img src="/images/portfolio/hq-team.jpg" alt="The Team Room page: 11 departments, 38 team members counting the chief of staff, 9 department leads." width="1720" height="480" loading="lazy" decoding="async"></figure>
+          <div class="shot-note"><p>The Team Room, where department meetings and every hand-off are logged.</p></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    </main>
+  <!-- 4 · Project 02 · Superior Snowballs (cream) -->
+  <section class="proj" id="snowballs">
+    <div class="w">
+      <header class="p-head">
+        <p class="label"><span class="no">02</span>Client, mobile shaved ice, Richmond, Texas, 2026</p>
+        <h2>Superior Snowballs goes from six price lists to one booking site</h2>
+      </header>
+      <dl class="facts">
+        <div><dt>The problem</dt><dd>Six booking forms were in circulation, and each one had its own price list. There wasn’t a website, and every booking came in by text or phone.</dd></div>
+        <div><dt>What I built</dt><dd>A written report the owner could decide from. Then superiorsnowballs.com, built with AI coding tools, with a quote form and booking for each package.</dd></div>
+        <div><dt>What changed</dt><dd>Six price lists became one. The report went over in May, the site went live in June, and the only cost to the business was the domain.</dd></div>
+      </dl>
+      <div class="shot">
+        <figure><img src="/images/portfolio/ss-home.jpg" alt="Superior Snowballs home page: The sweetest treat at your next event, with See Our Packages and Request a Quote buttons." width="1920" height="1200" loading="lazy" decoding="async"></figure>
+        <div class="shot-note"><p>The site shows the packages, add-ons, flavors and service area.</p><a class="link" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a></div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 5 · Project 03 · Sign and Thrive (ink) -->
+  <section class="proj on-ink" id="notary">
+    <div class="w">
+      <header class="p-head">
+        <p class="label"><span class="no">03</span>My first business, remote online notary, Texas, 2022 to now</p>
+        <h2>Sign and Thrive Notary Services, the business I built by hand</h2>
+      </header>
+      <dl class="facts">
+        <div><dt>The problem</dt><dd>I got my Texas notary commission in 2022 and set up every part of the practice myself, with no AI.</dd></div>
+        <div><dt>What I built</dt><dd>A three-page site with prices in the open, a Book Now button for each service that goes straight into my calendar, and signer prep before the session.</dd></div>
+        <div><dt>What changed</dt><dd>It’s where I worked out how I do operations. Doing it all by hand showed me which tasks I wanted AI to take on next time.</dd></div>
+      </dl>
+      <div class="shot">
+        <figure><img src="/images/portfolio/st-home.jpg" alt="Sign and Thrive home page: Trusted Independent Online Notary Services." width="1400" height="3025" loading="lazy" decoding="async"></figure>
+        <div class="shot-note"><p>The home page, with the three services and how a session works. Screens from the original site.</p></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
-            <div class="flex items-center justify-center md:justify-start gap-5">
-                <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
-                </a>
-                <a href="https://www.pinterest.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Pinterest" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-                </a>
-                <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-                </a>
-                <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
-            </div>
-            <div class="text-center">
-                <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
-                <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">© 2026 The Intentional Tea</p>
-            </div>
-            <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
-                <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
-                <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
-                <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
-                <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
-            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
-            </div>
-        </div>
-    </footer>
+  <!-- 6 · How I work (cream) -->
+  <section class="how" id="approach">
+    <div class="w g12">
+      <h2>Your business already works. Let’s make it run.</h2>
+      <p class="lead how-lead">The owner already has the service, the customers and the know-how. I build the structure around it in three steps.</p>
+    </div>
+    <div class="w">
+      <ol class="steps">
+        <li><span class="s-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><path d="M7 6h7.5a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6H17"/><circle cx="19" cy="18" r="2"/></svg></span><p class="label">Step one</p><h3>Find where the business gets stuck</h3><p>I read everything the business already runs on, from the forms and price lists to the texts and the calendar. Then I follow one booking from the first message to the payment.</p></li>
+        <li><span class="s-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v2.5"/><path d="M14 3l5 5"/><path d="M8.5 12h4M8.5 15.5h2"/><path d="m13.5 20.5.7-3 5.3-5.3 2.3 2.3-5.3 5.3z"/></svg></span><p class="label">Step two</p><h3>Design the fix, with AI where it helps</h3><p>I write out the prices, packages, procedures and tools the business needs. AI handles the research, first drafts and code. The owner makes every call.</p></li>
+        <li><span class="s-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.8-8.800"/><path d="m16.5 7 3 3"/><path d="m14 9.5 2 2"/></svg></span><p class="label">Step three</p><h3>Put it in place and hand it over</h3><p>I keep the setup small and on tools the owner can manage. The owner ends up with one set of prices, clear procedures and a site that takes bookings.</p></li>
+      </ol>
+    </div>
+  </section>
 
-    <script>
-        function toggleMenu() {
-            const nav = document.getElementById('mobile-nav');
-            nav.classList.toggle('active');
-            const btn = document.querySelector('[aria-controls="mobile-nav"]');
-            if (btn) btn.setAttribute('aria-expanded', nav.classList.contains('active'));
-        }
-    </script>
-<script src="/events.js" defer></script>
+  <!-- 7 · Contact (ink) -->
+  <section class="contact on-ink" id="contact">
+    <div class="w g12">
+      <div class="contact-text">
+        <h2>I find what’s slowing a business down.</h2>
+        <p>I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first (I still take signings) and The Intentional Tea since 2025. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
+        <p>Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
+        <a class="btn btn-fill" href="mailto:theintentionaltea@gmail.com">Email me</a>
+      </div>
+      <dl class="cv">
+        <div><dt>Based</dt><dd>Austin, Texas</dd></div>
+        <div><dt>Education</dt><dd>BBA, Computer Information Systems, Texas State</dd></div>
+        <div><dt>Certification</dt><dd>CAPM, Project Management Institute</dd></div>
+        <div><dt>Licensed</dt><dd>Texas notary, remote online and loan signing</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot on-ink">
+  <div class="w foot-in">
+    <span class="name">Tiara Stewart</span>
+    <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a>
+    <span>© 2026</span>
+    <p>Superior Snowballs figures come from the May 2026 report and the live site, and nothing on this page is a revenue claim.</p>
+  </div>
+</footer>
+
 </body>
 </html>
