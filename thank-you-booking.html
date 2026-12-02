@@ -3,51 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You're In | The Intentional Tea</title>
+  <title>You’re In | The Intentional Tea</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/intake/intake.css">
   <style>
-    /* 2 Dec 2026: rebuilt in the quote-page look (intake.css). The header photo is landscape, never vertical. */
-    .fhero .ph.ph-land { max-width: 520px; aspect-ratio: 3 / 2; }
-    @media (max-width: 767px) { .fhero .ph.ph-land { max-width: none; } }
-    .fhero .pill.on-black { color: #fff; }
-    .intro { padding-top: 72px; }
-    @media (max-width: 767px) { .intro { padding-top: 48px; } }
-    .card .body { padding-bottom: 36px; }
-    @media (min-width: 768px) { .card .body { padding-bottom: 40px; } }
-    .step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start; padding: 0 0 24px; }
-    .step + .step { border-top: 1px solid rgba(26,26,26,0.06); padding-top: 24px; }
-    .step:last-child { padding-bottom: 0; }
-    .step .num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-size: 16px; color: var(--blush-deep); background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.55); }
-    .step .t { font-family: 'Lora', serif; font-size: 18px; line-height: 1.35; color: var(--ink); letter-spacing: 0.01em; margin-bottom: 6px; }
-    .step p { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; }
-    .step a { color: var(--blush-deep); text-decoration: underline; text-underline-offset: 3px; }
-    .band .lede.full { max-width: 40ch; }
-    .band .fields .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
-    .band .nx { display: grid; gap: 10px; }
-    .band .nx a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
-    .band .nx a:hover { background: rgba(255,255,255,0.1); border-color: var(--blush); }
-    .band .nx .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush); }
-    .band .nx .h { font-family: 'Lora', serif; font-size: 18px; letter-spacing: 0.01em; }
-    .band .nx .d { font-size: 13px; color: rgba(255,255,255,0.7); }
-    .band .nx .g { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; margin-top: 4px; }
-    .band .links { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; }
-    .band .links a { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
-    .band .links a:hover { border-color: var(--blush); }
-    .code { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 26px 20px; border-radius: 8px; background: var(--cream); border: 1px dashed rgba(155,79,74,0.45); margin: 0 0 22px; }
-    .code .c { font-family: 'Lora', serif; font-size: 28px; letter-spacing: 0.14em; color: var(--ink); user-select: all; white-space: nowrap; }
-    .code .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush-deep); }
-    .card .body > p.note { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; max-width: 52ch; margin-bottom: 22px; }
-    .card .body .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
-    .band .closing { display: grid; gap: 16px; justify-items: start; }
-    .band .closing img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
-    .band.one { grid-template-columns: 1fr; gap: 22px; }
-    @media (min-width: 768px) { .band .nx.two { grid-template-columns: 1fr 1fr; gap: 14px; } }
-    main.short { padding-top: 72px; }
-    @media (max-width: 767px) { main.short { padding-top: 48px; } }
+    /* 2 Dec 2026: built to docs/web/DESIGN-REVIEW-2026-12-02.md section 0 (one direction per page; shared system = tokens, header, footer, buttons, Lora 500). */
+    .btn { text-decoration: none; display: inline-block; text-align: center; }
+    .btn-black { background: #1a1a1a; color: #fff; }
+    .btn-black:hover { background: #E2C0B9; color: #000; }
+    .btn-blush { background: #E2C0B9; color: #000; }
+    .btn-blush:hover { background: #000; color: #fff; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+    .btn-ghost:hover { background: #fff; color: #000; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; box-shadow: none; }
+    body { background: #1a1a1a; }
+    header.site, footer { background: var(--cream); }
+    main.pc { color: #fff; padding: 0 24px; }
+    .pc .in { max-width: 760px; margin: 0 auto; padding: 96px 0 112px; }
+    .pc .label-text { color: rgba(255,255,255,0.7); }
+    .pc h1 { font-size: clamp(64px, 9vw, 128px); line-height: 0.95; color: #fff; margin: 12px 0 20px; }
+    .pc .sub { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.75); max-width: 48ch; }
+    .pc ol { list-style: none; margin: 56px 0 0; padding: 0; }
+    .pc li { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+    .pc li:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .pc .n { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 1; color: #E2C0B9; letter-spacing: -0.025em; }
+    .pc .t { font-family: 'Lora', serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #fff; letter-spacing: -0.025em; margin: 0 0 8px; }
+    .pc .d { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.65); }
+    .pc .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .pc .acts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
+    @media (max-width: 767px) { .pc .in { padding: 56px 0 72px; } main.pc { padding: 0 16px; } .pc h1 { font-size: clamp(48px, 15vw, 64px); } .pc li { grid-template-columns: 40px 1fr; } .pc .acts { display: grid; } .pc .acts .btn { width: 100%; } }
   </style>
   <script>window.TIT_PIN_EVENTS = ['lead'];</script>
   <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
@@ -70,110 +57,43 @@
     <div class="right"></div>
   </div>
 </header>
-
-<section class="fhero">
+<main id="main-content" class="pc">
   <div class="in">
-    <div class="txt">
-      <span class="pill pill-blush on-black">Payment confirmed</span>
-      <h1 class="playfair">You're in.</h1>
-      <p class="sub">Your payment was received. I'll be in touch within 48 hours with everything you need to get started.</p>
+    <p class="label-text">Payment confirmed</p>
+    <h1 class="playfair">You’re in.</h1>
+    <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
+    <ol>
+      <li><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></li>
+      <li><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></li>
+      <li><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></li>
+    </ol>
+    <div class="acts">
+      <a class="btn btn-blush" href="/">Back to home</a>
+      <a class="btn btn-ghost" href="mailto:theintentionaltea@gmail.com">Email me</a>
     </div>
-    <figure class="ph ph-land"><img src="/images/suite/audit-band.webp" width="1080" height="720" alt="A tan folder resting on a linen seat" fetchpriority="high"></figure>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
-
-<main id="main-content" class="short">
-  <div class="stack">
-    <section class="card">
-      <div class="strip"><p class="label-text">What happens next</p><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="13" stroke="#E2C0B9" stroke-width="2"/><path d="M11 17.5l4 4 8-9" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="body">
-        <div class="step">
-          <div class="num">1</div>
-          <div>
-            <p class="t">Check your inbox</p>
-            <p>A payment receipt from Stripe is on its way to you now.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <div>
-            <p class="t">I'll reach out within 48 hours</p>
-            <p>Expect your intake form or session details, whichever applies to what you booked.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <div>
-            <p class="t">Questions in the meantime?</p>
-            <p>Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I'll get back to you.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="band">
-      <div class="closing">
-        <img src="/images/Logo_Main.png" alt="The Intentional Tea">
-        <h3 class="lora-italic" style="margin:0;">Looking forward to working together.</h3>
-      </div>
-      <div class="fields">
-        <a class="btn" href="/">Back to Home</a>
-      </div>
-    </section>
   </div>
 </main>
 
-<footer>
-  <div class="in">
-    <div class="l">
-      <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-      <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
+        <div class="flex items-center justify-center md:justify-start gap-5">
+            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+        <div>
+            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
+            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
+            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
+            <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
+            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
+        </div>
     </div>
-    <div><p class="brand">The Intentional Tea</p><p class="copy">© 2026 The Intentional Tea</p></div>
-    <div class="r" style="flex-wrap:wrap;row-gap:8px"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refunds.html">Refunds</a><a href="/accessibility.html">Accessibility</a></div>
-  </div>
 </footer>
-
-<script>
-    const policyContent = {
-        terms: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Terms &amp; Conditions</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Standard terms for digital licensing. Products are for personal use only.</p>`,
-        refund: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Refund Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">Due to the nature of digital products, all sales of The Intentional Tea products are final. No refunds will be issued once the file has been delivered.</p>`,
-        privacy: `<h2 id="policy-modal-title" style="font-family:'Lora',serif;font-style:italic;font-size:1.75rem;margin-bottom:1.5rem;">Privacy Policy</h2><p style="font-size:0.875rem;line-height:1.75;color:#666;">We value your privacy. Your data is only used to fulfill orders and send newsletter updates.</p>`
-    };
-    let _policyTrigger = null;
-    function _policyKeydown(e) {
-        if (e.key === 'Escape') { closePolicyModal(); return; }
-        if (e.key === 'Tab') {
-            const modal = document.getElementById('policy-modal');
-            const focusable = Array.from(modal.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(el => !el.disabled);
-            if (!focusable.length) return;
-            const first = focusable[0]; const last = focusable[focusable.length - 1];
-            if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
-            else { if (document.activeElement === last) { e.preventDefault(); first.focus(); } }
-        }
-    }
-    function openPolicyModal(type) {
-        _policyTrigger = document.activeElement;
-        const modal = document.getElementById('policy-modal');
-        document.getElementById('policy-modal-content').innerHTML = policyContent[type];
-        modal.style.display = 'flex';
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        document.addEventListener('keydown', _policyKeydown);
-        const closeBtn = document.getElementById('policy-modal-close');
-        if (closeBtn) closeBtn.focus();
-    }
-    function closePolicyModal() {
-        const modal = document.getElementById('policy-modal');
-        modal.style.display = 'none';
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        document.removeEventListener('keydown', _policyKeydown);
-        if (_policyTrigger) { _policyTrigger.focus(); _policyTrigger = null; }
-    }
-</script>
 
 <script src="/events.js" defer></script>
 </body>

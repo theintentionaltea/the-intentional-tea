@@ -3,51 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found | The Intentional Tea</title>
+  <title>Page not found | The Intentional Tea</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/intake/intake.css">
   <style>
-    /* 2 Dec 2026: rebuilt in the quote-page look (intake.css). The header photo is landscape, never vertical. */
-    .fhero .ph.ph-land { max-width: 520px; aspect-ratio: 3 / 2; }
-    @media (max-width: 767px) { .fhero .ph.ph-land { max-width: none; } }
-    .fhero .pill.on-black { color: #fff; }
-    .intro { padding-top: 72px; }
-    @media (max-width: 767px) { .intro { padding-top: 48px; } }
-    .card .body { padding-bottom: 36px; }
-    @media (min-width: 768px) { .card .body { padding-bottom: 40px; } }
-    .step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start; padding: 0 0 24px; }
-    .step + .step { border-top: 1px solid rgba(26,26,26,0.06); padding-top: 24px; }
-    .step:last-child { padding-bottom: 0; }
-    .step .num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-size: 16px; color: var(--blush-deep); background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.55); }
-    .step .t { font-family: 'Lora', serif; font-size: 18px; line-height: 1.35; color: var(--ink); letter-spacing: 0.01em; margin-bottom: 6px; }
-    .step p { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; }
-    .step a { color: var(--blush-deep); text-decoration: underline; text-underline-offset: 3px; }
-    .band .lede.full { max-width: 40ch; }
-    .band .fields .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
-    .band .nx { display: grid; gap: 10px; }
-    .band .nx a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
-    .band .nx a:hover { background: rgba(255,255,255,0.1); border-color: var(--blush); }
-    .band .nx .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush); }
-    .band .nx .h { font-family: 'Lora', serif; font-size: 18px; letter-spacing: 0.01em; }
-    .band .nx .d { font-size: 13px; color: rgba(255,255,255,0.7); }
-    .band .nx .g { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; margin-top: 4px; }
-    .band .links { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; }
-    .band .links a { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; }
-    .band .links a:hover { border-color: var(--blush); }
-    .code { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 26px 20px; border-radius: 8px; background: var(--cream); border: 1px dashed rgba(155,79,74,0.45); margin: 0 0 22px; }
-    .code .c { font-family: 'Lora', serif; font-size: 28px; letter-spacing: 0.14em; color: var(--ink); user-select: all; white-space: nowrap; }
-    .code .k { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; color: var(--blush-deep); }
-    .card .body > p.note { font-size: 14px; color: rgba(45,40,38,0.75); font-weight: 400; max-width: 52ch; margin-bottom: 22px; }
-    .card .body .btn { width: 100%; text-decoration: none; display: inline-block; text-align: center; }
-    .band .closing { display: grid; gap: 16px; justify-items: start; }
-    .band .closing img { height: 36px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
-    .band.one { grid-template-columns: 1fr; gap: 22px; }
-    @media (min-width: 768px) { .band .nx.two { grid-template-columns: 1fr 1fr; gap: 14px; } }
-    main.short { padding-top: 72px; }
-    @media (max-width: 767px) { main.short { padding-top: 48px; } }
+    /* 2 Dec 2026: built to docs/web/DESIGN-REVIEW-2026-12-02.md section 0 (one direction per page; shared system = tokens, header, footer, buttons, Lora 500). */
+    .btn { text-decoration: none; display: inline-block; text-align: center; }
+    .btn-black { background: #1a1a1a; color: #fff; }
+    .btn-black:hover { background: #E2C0B9; color: #000; }
+    .btn-blush { background: #E2C0B9; color: #000; }
+    .btn-blush:hover { background: #000; color: #fff; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+    .btn-ghost:hover { background: #fff; color: #000; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; box-shadow: none; }
+    main.nf { min-height: calc(100vh - 73px - 71px); display: grid; place-content: center; padding: 64px 24px; text-align: center; }
+    .nf .in { max-width: 640px; margin: 0 auto; display: grid; justify-items: center; }
+    .nf .num { font-family: 'Lora', serif; font-weight: 500; font-size: clamp(120px, 22vw, 240px); line-height: 0.9; color: #E2C0B9; letter-spacing: -0.04em; margin: 0 0 8px; }
+    .nf h1 { font-size: clamp(28px, 3.6vw, 40px); color: #1a1a1a; margin: 0 0 12px; }
+    .nf p { font-size: 16px; color: rgba(45,40,38,0.75); margin: 0 0 32px; }
+    .nf .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; margin-top: 20px; }
+    .nf .links a { font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.28em; color: rgba(26,26,26,0.7); text-decoration: none; }
+    .nf .links a:hover { text-decoration: underline; text-decoration-color: #9B4F4A; text-underline-offset: 4px; color: #9B4F4A; }
+    @media (max-width: 767px) { .nf .num { font-size: 120px; } .nf .btn { width: 100%; } .nf .links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } }
   </style>
   <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
   <script src="/consent.js" defer></script>
@@ -69,45 +49,35 @@
     <div class="right"></div>
   </div>
 </header>
-
-<section class="fhero">
+<main id="main-content" class="nf">
   <div class="in">
-    <div class="txt">
-      <span class="pill pill-blush">404</span>
-      <h1 class="playfair">You've wandered<br>off the path.</h1>
-      <p class="sub">This page doesn't exist. The rest of the site still does.</p>
-    </div>
-    <figure class="ph ph-land"><img src="/images/suite/value-life.webp" width="1080" height="720" alt="A group of stone and clay vessels in soft light" fetchpriority="high"></figure>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track"><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i><span>Intentional by Design</span><i></i><span>Structure That Works</span><i></i><span>Front End to Fulfillment</span><i></i><span>Built to Last</span><i></i><span>Alignment &amp; Fit</span><i></i><span>Business Operations</span><i></i></div></div>
-
-<main id="main-content" class="short">
-  <div class="stack">
-    <section class="band">
-      <div>
-        <span class="pill pill-dark">404</span>
-        <h3 class="lora-italic" style="margin-top:14px;">The rest of the site still does.</h3>
-      </div>
-      <div class="fields">
-        <a class="btn" href="/">Back to Home</a>
-        <div class="links"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/resources">Freebies</a><a href="/about">About</a></div>
-      </div>
-    </section>
+    <p class="num" aria-hidden="true">404</p>
+    <h1 class="playfair">This page doesn’t exist.</h1>
+    <p>The rest of the site still does.</p>
+    <a class="btn btn-black" href="/">Back to home</a>
+    <nav class="links" aria-label="Main pages"><a href="/">Home</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="/resources">Freebies</a></nav>
   </div>
 </main>
 
-<footer>
-  <div class="in">
-    <div class="l">
-      <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-      <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
+        <div class="flex items-center justify-center md:justify-start gap-5">
+            <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" aria-label="TikTok" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+            <a href="mailto:theintentionaltea@gmail.com" aria-label="Email" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+        <div>
+            <p class="text-[9px] uppercase tracking-[0.35em] font-bold text-[#1a1a1a]/70">The Intentional Tea</p>
+            <p class="text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65 mt-1">&copy; 2026 The Intentional Tea</p>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-3 gap-y-1 text-[8px] uppercase tracking-[0.2em] text-[#1a1a1a]/65">
+            <a class='hover:text-black transition-colors' href='/terms'>Terms</a>
+            <a class='hover:text-black transition-colors' href='/privacy'>Privacy</a>
+            <a class='hover:text-black transition-colors' href='/refunds'>Refunds</a>
+            <a class='hover:text-black transition-colors' href='/disclaimer'>Disclaimer</a>
+            <a class='hover:text-black transition-colors' href='/accessibility.html'>Accessibility</a>
+        </div>
     </div>
-    <div><p class="brand">The Intentional Tea</p><p class="copy">© 2026 The Intentional Tea</p></div>
-    <div class="r" style="flex-wrap:wrap;row-gap:8px"><a href="/services">Services</a><a href="/shop">Shop</a><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/accessibility.html">Accessibility</a></div>
-  </div>
 </footer>
 
 <script src="/events.js" defer></script>
