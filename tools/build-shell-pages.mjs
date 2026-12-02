@@ -86,7 +86,7 @@ ${extra}<script src="/events.js" defer></script>
 //    centred, top space = bottom space. Type: label 10 / h1 60 / body 18 / small 15. Spacing: 4px
 //    grid (16, 24, 36, 48, 72). Ground: the site's black #1a1a1a, white type, blush only on the label. ──
 const PG_CSS = `
-.pg { background: #1a1a1a; color: #fff; min-height: calc(100vh - 82px - 71px); display: flex; align-items: center; }
+.pg { background: #1a1a1a; color: #fff; min-height: min(calc(100vh - 82px - 71px), 620px); display: flex; align-items: center; }
 .pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
