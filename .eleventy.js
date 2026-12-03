@@ -87,6 +87,12 @@ module.exports = function(eleventyConfig) {
 
   // Repo docs (deploy checklists, audits) are never published
   eleventyConfig.ignores.add("docs/**");
+  // Work-in-progress and preview pages never publish (2 Dec 2026 site-map check): only portfolio.html is the portfolio.
+  eleventyConfig.ignores.add("portfolio-spreads.html");
+  eleventyConfig.ignores.add("portfolio-next.html");
+  eleventyConfig.ignores.add("portfolio-6pm.html");
+  eleventyConfig.ignores.add("preview/**");
+  eleventyConfig.ignores.add("content-audit/**");
 
   // Internal/operational files — never publish
   eleventyConfig.ignores.add(".claude/**");
