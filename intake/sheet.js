@@ -188,7 +188,8 @@
   function Sheet(key, host, inline) {
     var cfg = FORMS[key], self = this, uid = 'ff-' + key.replace(/\W/g, '-');
     this.key = key; this.cfg = cfg; this.inline = inline;
-    var steps = cfg.steps, n = steps.length, cur = -1; // -1 = the intro screen
+    // 3 Dec 2026, her call ("why did you add this extra little page to the beginning"): business forms open straight on question 1; only astrology keeps its intro.
+    var steps = cfg.steps, n = steps.length, first = cfg.astro ? -1 : 0, cur = first; // -1 = the intro screen
 
     // fields html
     function fieldHtml(f, si, fi) {
@@ -321,7 +322,7 @@
           index(cur) + segs(cur);
         intro.hidden = true;
         var hasKeys = s.fields.length === 1 && (s.fields[0].t === 'door' || s.fields[0].t === 'rows');
-        f = '<button type="button" class="fq-btn fq-btn--ghost" data-ff="back">' + BACK + 'Back</button>' +
+        f = (cur > first ? '<button type="button" class="fq-btn fq-btn--ghost" data-ff="back">' + BACK + 'Back</button>' : '<span></span>') +
           (last ? '<button type="submit" form="' + formId + '" class="fq-btn" data-ff="send"><span data-label>' + esc(cfg.send) + '</span> ' + ARROW + '</button>'
                 : '<button type="button" class="fq-btn" data-ff="next">Next ' + ARROW + '</button>');
         dialog.classList.toggle('ff-has-keys', hasKeys);
@@ -386,7 +387,7 @@
       var t = f.t === 'door' ? host.querySelector('[data-door="' + f.name + '"]') : f.t === 'rows' || f.t === 'radio' ? form.querySelector('input[name="' + f.name + '"]') : host.querySelector('#' + uid + '-' + f.name);
       if (t) t.focus();
     }
-    function go(i, focus) { cur = Math.max(-1, Math.min(n - 1, i)); render(focus); }
+    function go(i, focus) { cur = Math.max(first, Math.min(n - 1, i)); render(focus); }
     function finish(focus) { cur = n; self.done = true; render(focus); }
     function next() {
       if (cur >= 0) { var bad = check(cur); if (bad) { focusField(bad); return; } }
@@ -494,7 +495,7 @@
     });
 
     var m = /[?&]step=(\d+)/.exec(location.search);
-    this.reset = function () { go(-1, false); };
+    this.reset = function () { go(first, false); };
     go(m && inline ? +m[1] - 1 : -1, false);
     // The spam guard watches forms present at page load; this one is built later, so it asks for its token here.
     form.addEventListener('focusin', function () { if (window.titGuard) window.titGuard.prime(); });
