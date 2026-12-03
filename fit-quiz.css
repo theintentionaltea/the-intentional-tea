@@ -330,3 +330,12 @@ html.fq-lock { overflow: hidden; }
 @media (max-width: 480px) { .fyf__title { font-size: 38px; } }
 .fyf-card-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; }
 .fyf-card-link { gap: 0.3em; flex-wrap: wrap; }
+
+/* 2 Dec 2026: the foot fade sat on top of the last 40px of every result, so the last line drew half faded.
+   It now sits below the last line (same total height), and still fades a list that runs under the footer while scrolling. */
+.fq-main { padding-bottom: 0; }
+.fq-main::after { margin-top: 0; }
+/* The lighter-touch result: its two picks follow the paragraph at the same width as every other result. */
+.fq-lines + .fq-picks { margin-top: 28px; }
+/* Desktop: while a long result scrolls, the fade sits on the footer edge (it sat 40px above it, across the text). */
+@media (min-width: 821px) { .fq-main::after { bottom: -40px; } }

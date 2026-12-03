@@ -86,6 +86,9 @@
       diy: [null, 'None on purpose, because another template won’t move this one.'] }
   ];
 
+  // The Full Business Build in the services page's own words, for a result that starts from an idea.
+  var BUILD_FROM_IDEA = 'We start with the plan, so you know what gets built and in what order. Then we build it together: your offers, your positioning, the path a customer takes from finding you to paying you, and the Notion hub that runs it.';
+
   var READING = {
     2: ['A soft spot', 'worth watching this quarter, without reorganizing around it.'],
     3: ['Costing you weekly', 'this is taking time or money from you every week, whether or not you can see it.'],
@@ -106,7 +109,8 @@
   var BACK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M17 10H4M9 5l-5 5 5 5"/></svg>';
   var TICK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M2.5 7.5l3 3 6-7"/></svg>';
 
-  var state = { screen: 'intro', ticks: [[], [], [], [], [], []] };
+  // stage: which door she chose on the first question ('idea' or 'running'). It never ends the quiz; it only shapes the result.
+  var state = { screen: 'intro', stage: null, ticks: [[], [], [], [], [], []] };
   var overlay, dialog, side, main, foot;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -154,10 +158,13 @@
       '<div><p class="fq-pick__kind">On your own</p><a class="fq-pick__name" href="' + b.href + '">' + named(b.name) + '</a>' +
       ((desc || b.desc) ? '<p class="fq-pick__desc">' + esc(desc || b.desc) + '</p>' : '') + '</div></div>';
   }
-  function fit(dwy, diy) {
+  function service(dwy) {
     var sv = SVC[dwy[0]];
-    var left = '<div class="fq-pick"><p class="fq-pick__kind">Done with you</p><a class="fq-pick__name" href="' + sv.href + '" data-close>' + named(sv.name) + '</a>' +
+    return '<div class="fq-pick"><p class="fq-pick__kind">Done with you</p><a class="fq-pick__name" href="' + sv.href + '" data-close>' + named(sv.name) + '</a>' +
       (dwy[1] ? '<p class="fq-pick__desc">' + esc(dwy[1]) + '</p>' : '') + '</div>';
+  }
+  function fit(dwy, diy) {
+    var left = service(dwy);
     var right = diy[0] ? cover(BOOK[diy[0]], diy[1])
       : '<div class="fq-pick"><p class="fq-pick__kind">On your own</p><p class="fq-pick__desc">' + esc(diy[1]) + '</p></div>';
     return '<h3 class="fq-h3">The right fit</h3><div class="fq-picks">' + left + right + '</div>';
@@ -179,8 +186,8 @@
       mode = 'where';
       sd = '<p class="fq-num" aria-hidden="true">00</p><h2 id="fit-title" class="fq-display fq-display--sm" tabindex="-1">First, where’s your business right now?</h2>' + index(-1);
       m = '<div class="fq-doors">' +
-        '<button type="button" class="fq-door" data-go="idea"><span class="fq-door__t">Still an idea, or I’m still in corporate and planning my way out</span>' + ARROW + '</button>' +
-        '<button type="button" class="fq-door" data-go="0"><span class="fq-door__t">Up and running, with clients or sales coming in</span>' + ARROW + '</button></div>';
+        '<button type="button" class="fq-door" data-go="0" data-stage="idea"><span class="fq-door__t">Still an idea, or I’m still in corporate and planning my way out</span>' + ARROW + '</button>' +
+        '<button type="button" class="fq-door" data-go="0" data-stage="running"><span class="fq-door__t">Up and running, with clients or sales coming in</span>' + ARROW + '</button></div>';
       f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="intro">' + BACK + 'Back</button><span></span>';
     } else if (typeof s === 'number') {
       var c = CHECKS[s];
@@ -200,19 +207,17 @@
       f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="' + (s === 0 ? 'where' : s - 1) + '">' + BACK + 'Back</button>' +
         (s < 5 ? '<button type="button" class="fq-btn" data-go="' + (s + 1) + '">Next ' + ARROW + '</button>'
                : '<button type="button" class="fq-btn" data-go="result">See my result ' + ARROW + '</button>');
-    } else if (s === 'idea') {
-      mode = 'result';
-      var b = BOOK.iti;
-      sd = '<p class="fq-side__label">Your result</p><h2 id="fit-title" class="fq-display" tabindex="-1">Start with one page</h2>';
-      m = '<div class="fq-lines"><p>The services on this page are built for businesses that already have clients. You’re a step before that, and it’s a step worth taking slowly. Get everything you want to build onto one page first, the someday parts included, and build it in order from there.</p></div>' +
-        // [THIN - "Your Whole Business on One Page" (free) is not on the site yet, so its "Get the free page" line waits for it.]
-        '<div class="fq-picks fq-picks--one">' + cover(b, 'The first workbook. It fixes the one sentence for what you sell, and everything downstream of it.') + '</div>' +
-        '<p class="fq-also">Come back and take the check once your first clients are in.</p>';
-      f = '<button type="button" class="fq-btn fq-btn--ghost" data-go="restart">Take the check again</button><span></span>';
     } else if (s === 'result') {
-      var sc = score();
+      var sc = score(), idea = state.stage === 'idea';
       mode = 'result';
-      if (sc.idx < 0) {
+      if (sc.idx < 0 && idea) {
+        // Still an idea and nothing scored above 1: the lighter touch. The workbook first, the Full Business Build under it.
+        sd = '<p class="fq-side__label">Your result</p><h2 id="fit-title" class="fq-display" tabindex="-1">Start with one page</h2>';
+        m = '<div class="fq-lines"><p>Nothing in the six checks is loud yet, which fits a business that’s still taking shape. Get everything you want to build onto one page first, the someday parts included, and build it in order from there.</p></div>' +
+          // [THIN - "Your Whole Business on One Page" (free) is not on the site yet, so its "Get the free page" line waits for it.]
+          '<div class="fq-picks">' + cover(BOOK.iti, 'The first workbook. It fixes the one sentence for what you sell, and everything downstream of it.') +
+          service(['build', 'If you’d rather have the whole business set up with you from the start, this is the one.']) + '</div>';
+      } else if (sc.idx < 0) {
         sd = '<p class="fq-side__label">Your result</p><h2 id="fit-title" class="fq-display" tabindex="-1">Nothing’s loud right now</h2>';
         m = '<div class="fq-lines"><p>No check got more than one tick, so nothing is costing you much right now. Note it and move on. If you want it to stay that way as the business grows, Built to Run is the workbook for the systems side, and the Systems Hub is the done-with-you version.</p></div>' +
           fit(['hub', ''], ['btr', '']);
@@ -225,7 +230,9 @@
           '<h2 id="fit-title" class="fq-display" tabindex="-1">' + esc(res.name) + '</h2>' +
           '<div class="fq-side__lines">' + res.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
           '<p class="fq-reading">' + meter + '<span><b>' + rd[0] + ':</b> ' + rd[1] + '</span></p>';
-        m = fit(res.dwy, res.diy) +
+        // Still an idea: the done-with-you pick is the Full Business Build for every pattern except The Solo Ceiling (the Business Audit).
+        var dwy = idea && sc.idx !== 5 ? ['build', BUILD_FROM_IDEA] : res.dwy;
+        m = fit(dwy, res.diy) +
           '<h3 class="fq-h3">Where to start</h3><ol class="fq-steps' + (res.steps.length === 1 ? ' is-single' : '') + '">' +
           res.steps.map(function (t, i) { return '<li><span class="fq-steps__n" aria-hidden="true">' + two(i + 1) + '</span><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' +
           (second >= 0 ? '<p class="fq-also">Also showing up: <b>' + esc(RESULTS[second].name) + '</b>. Fixing the loudest one usually makes the next one easier to see.</p>' : '');
@@ -243,7 +250,7 @@
   }
 
   function go(to) {
-    if (to === 'restart') { state.ticks = [[], [], [], [], [], []]; to = 'where'; }
+    if (to === 'restart') { state.ticks = [[], [], [], [], [], []]; state.stage = null; to = 'where'; }
     state.screen = /^\d$/.test(to) ? +to : to;
     render();
   }
@@ -294,7 +301,7 @@
       if (e.target === overlay) { close(); return; }
       if (e.target.closest('.fq-close')) { close(); return; }
       var g = e.target.closest('[data-go]');
-      if (g) { go(g.getAttribute('data-go')); return; }
+      if (g) { if (g.hasAttribute('data-stage')) state.stage = g.getAttribute('data-stage'); go(g.getAttribute('data-go')); return; }
       var a = e.target.closest('a[data-close]');
       if (a) {
         e.preventDefault();
