@@ -131,11 +131,15 @@
 .pv-sand .grid img,.pv-cream .card img,.pv-ink .card img{transition:transform .9s cubic-bezier(.16,.8,.24,1)!important}
 .pv-sand .grid>div:hover img,.pv-cream .card:hover img,.pv-ink .card:hover img{transform:scale(1.045)}
 /* bundle split */
-.pv-split{display:grid;grid-template-columns:9fr 11fr;background:#EADFD6;min-height:520px}
+.pv-split{display:grid;grid-template-columns:1fr 1fr;background:#EADFD6;min-height:600px}
 .pv-media{position:relative;overflow:hidden;min-height:420px}
 .pv-media.reveal{opacity:1!important;transform:none!important}
 .pv-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 2s cubic-bezier(.16,.8,.24,1)}
 .pv-media.visible img{transform:scale(1)}
+/* bundle photo (3 Dec, her note): same spot and size as before; the photo has room around the iPads (canvas extended from its own background), never cropped in */
+.pv-split .pv-media img{object-fit:cover;object-position:center;transform:scale(1.03)}
+.pv-split .pv-media.visible img{transform:scale(1)}
+@media (max-width:767px){.pv-split .pv-media{min-height:0;aspect-ratio:1720/975}}
 .pv-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:112px clamp(28px,6vw,120px)}
 .pv-copy>*{max-width:560px}
 .pv-body{margin:22px 0 32px;font-size:17px;line-height:1.75;color:rgba(45,40,38,.82);font-weight:300}
@@ -295,7 +299,7 @@
 
 <!-- PREVIEW · Bundle as an edge-to-edge split -->
 <section class="pv-split">
-    <div class="pv-media reveal"><img width="1200" height="675" loading="lazy" src="images/shop/business-build-bundle-wide.webp" alt="The Intentional Business Build: all three workbooks on tablets"></div>
+    <div class="pv-media reveal"><img width="1720" height="975" loading="lazy" src="images/shop/business-build-bundle-wide-room.webp" alt="The Intentional Business Build: all three workbooks on tablets"></div>
     <div class="pv-copy reveal d1">
         <p class="pv-kick">Bundle</p>
         <h2 class="lora-italic h-sec text-[#1a1a1a]">All three workbooks, <span class="pv-pink">one complete system.</span></h2>
