@@ -12,48 +12,57 @@
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
 @page { size: 8.5in 11in; margin: 0; }
-:root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --rule: rgba(26,26,26,.38); }
+:root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --sand: #F3EDE6; --rule: rgba(26,26,26,.14); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #E9E2DA; }
 body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
 @media screen { body { padding: 40px 0; } .page { box-shadow: 0 24px 60px -34px rgba(26,26,26,.45); } }
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
-/* 3 Dec (her call): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; no product pictures: the page is the instructions */
+/* 3 Dec (her calls): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; instructions first, no product pictures;
+   drawn sticker illustrations (tools/start-here-icons.mjs) carry the look: a cluster in the sand header and one beside every step */
 .page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
-.head { padding: 78px 72px 46px; text-align: center; }
-.eyebrow { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; color: var(--ink); }
-h1 { margin-top: 20px; font-family: 'Lora', serif; font-weight: 500; font-size: 50px; line-height: 62px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); font-variant-numeric: lining-nums; }
-.rule { height: 1px; background: var(--rule); flex: none; }
-.intro { padding: 38px 96px; text-align: center; }
-.intro p { font-size: 15.5px; line-height: 26px; color: var(--text); text-wrap: balance; }
-.body { flex: 1; padding: 44px 96px 0; display: flex; flex-direction: column; }
-.label { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
-.btnrow { margin-top: 6px; margin-bottom: 30px; display: flex; align-items: center; gap: 18px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 30px; border: 1px solid var(--ink); border-radius: 50%; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.btnrow small { font-size: 12px; line-height: 17px; color: var(--taupe); }
-.list { list-style: none; counter-reset: step; margin-top: 14px; }
-.list li { counter-increment: step; position: relative; display: grid; grid-template-columns: 58px 1fr; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(26,26,26,.14); font-size: 15px; line-height: 23px; color: var(--text); text-wrap: pretty; }
-.list li::before { content: counter(step, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 22px; line-height: 23px; color: var(--pink); font-variant-numeric: lining-nums; }
-.note { margin-top: auto; padding: 28px 0 34px; text-wrap: balance; font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 21px; color: var(--taupe); text-align: center; }
-.note a, .note b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.foot { padding: 26px 72px 30px; display: flex; justify-content: center; }
-.foot img { height: 30px; width: auto; display: block; }
+.hero { position: relative; background: var(--sand); padding: 62px 56px 50px 64px; display: grid; grid-template-columns: 1fr 248px; column-gap: 30px; align-items: center; border-bottom: 1px solid rgba(26,26,26,.1); }
+.eyebrow { white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
+h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 52px; line-height: 58px; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+.intro { margin-top: 18px; }
+.intro p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
+.cluster { position: relative; width: 248px; height: 232px; }
+.cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
+.cluster .stk { position: absolute; display: block; }
+.cluster .s1 { left: 54px; top: 46px; transform: rotate(-7deg); }
+.cluster .s2 { right: -2px; top: -6px; transform: rotate(10deg); }
+.cluster .s3 { left: -4px; bottom: -2px; transform: rotate(-12deg); }
+.body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
+.label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
+.label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
+.btnrow { margin-bottom: 30px; display: flex; align-items: center; gap: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 30px; background: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
+.btnrow small { font-size: 12.5px; line-height: 18px; color: var(--taupe); }
+.list { list-style: none; counter-reset: step; margin-top: 8px; }
+.list li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; column-gap: 24px; align-items: center; padding: var(--pad, 11px) 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--text); text-wrap: pretty; }
+.list li:last-child { border-bottom: 0; }
+.list .t { display: block; }
+.list .t::before { content: 'Step ' counter(step, decimal-leading-zero); display: block; margin-bottom: 3px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9A6E64; }
+.note { position: relative; margin-top: auto; margin-bottom: 30px; background: var(--ink); color: var(--cream); padding: 22px 28px 22px 92px; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 22px; text-wrap: balance; }
+.note .stk { position: absolute; left: 18px; top: 50%; margin: 0 !important; transform: translateY(-50%); }
+.note a, .note b { font-weight: 500; color: var(--blush); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.foot { padding: 0 64px 30px; display: flex; justify-content: center; }
+.foot img { height: 28px; width: auto; display: block; }
 </style>
 </head>
 <body>
-<main class="page">
-  <header class="head"><p class="eyebrow">Start here · your sticker book</p><h1>You’re all set.</h1></header>
-  <div class="rule"></div>
-  <section class="intro"><p>Your stickers are PNGs with transparent backgrounds, so they sit on any page color. Save them to a GoodNotes collection once and they open from inside any notebook.</p></section>
-  <div class="rule"></div>
+<main class="page" style="--pad:11px">
+  <header class="hero">
+    <div><p class="eyebrow">Start here · your sticker book</p><h1>You’re all set.</h1><div class="intro"><p>Your stickers are PNGs with transparent backgrounds, so they sit on any page color. Save them to a GoodNotes collection once and they open from inside any notebook.</p></div></div>
+    <div class="cluster"><img class="stk s1" src="/deliverables/start-here-art/sticker.png" width="188" height="188" alt="" style="width:188px;height:188px;margin:-19px"><img class="stk s2" src="/deliverables/start-here-art/star.png" width="130" height="130" alt="" style="width:130px;height:130px;margin:-13px"><img class="stk s3" src="/deliverables/start-here-art/ipad.png" width="100" height="100" alt="" style="width:100px;height:100px;margin:-10px"></div>
+  </header>
   <section class="body">
     
     <p class="label">How to add them</p>
-    <ol class="list"><li><span>Tap the zip once in your Files app to open it</span></li><li><span>In any GoodNotes notebook, tap the Elements tool (the star icon)</span></li><li><span>Tap + at the end of your collections and name a new one</span></li><li><span>Tap “Import from…” and pick your stickers in the Individual Stickers folder</span></li><li><span>One at a time, or in Notability? Insert it as an image from Files</span></li><li><span>Warm Neutral on Etsy comes as two zips: 1 of 2 holds the book and full sheets, 2 of 2 the single PNGs. Open both</span></li></ol>
-    <p class="note">Questions about setup? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></p>
+    <ol class="list"><li><img class="stk " src="/deliverables/start-here-art/zip.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Tap the zip once in your Files app to open it</span></li><li><img class="stk " src="/deliverables/start-here-art/star.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">In any GoodNotes notebook, tap the Elements tool (the star icon)</span></li><li><img class="stk " src="/deliverables/start-here-art/plus.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Tap + at the end of your collections and name a new one</span></li><li><img class="stk " src="/deliverables/start-here-art/import.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Tap “Import from…” and pick your stickers in the Individual Stickers folder</span></li><li><img class="stk " src="/deliverables/start-here-art/image.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">One at a time, or in Notability? Insert it as an image from Files</span></li><li><img class="stk " src="/deliverables/start-here-art/folder.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Warm Neutral on Etsy comes as two zips: 1 of 2 holds the book and full sheets, 2 of 2 the single PNGs. Open both</span></li></ol>
+    <p class="note"><img class="stk " src="/deliverables/start-here-art/mail.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px">Questions about setup? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></p>
   </section>
-  <div class="rule"></div>
   <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>
 </body>

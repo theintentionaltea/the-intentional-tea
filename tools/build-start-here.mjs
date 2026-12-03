@@ -21,6 +21,17 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
+import { sticker, stickerDoc, NAMES } from './start-here-icons.mjs';
+
+// which drawn stickers go with which guide: three for the header cluster, one per step (same order as items)
+const ART = {
+  shared: { hero: ['ipad', 'book', 'sparkle'], icons: ['folder', 'plus', 'book', 'share', 'laptop'] },
+  planner: { hero: ['calendar', 'ipad', 'sparkle'], icons: ['folder', 'plus', 'tabs', 'share', 'sticker'] },
+  stickers: { hero: ['sticker', 'star', 'ipad'], icons: ['zip', 'star', 'plus', 'import', 'image', 'folder'] },
+  'life-reset': { hero: ['book', 'teacup', 'sparkle'], icons: ['ipad', 'laptop', 'receipt'] },
+  astrology: { hero: ['moon', 'sparkle', 'butterfly'], icons: ['calendar', 'clock', 'pin', 'check'] },
+  collection: { hero: ['moon', 'book', 'calendar'], icons: ['moon', 'book', 'calendar', 'sticker'] },
+};
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = resolve(ROOT, 'deliverables');
@@ -110,33 +121,43 @@ const CSS = `
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
 @page { size: 8.5in 11in; margin: 0; }
-:root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --rule: rgba(26,26,26,.38); }
+:root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --sand: #F3EDE6; --rule: rgba(26,26,26,.14); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #E9E2DA; }
 body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
 @media screen { body { padding: 40px 0; } .page { box-shadow: 0 24px 60px -34px rgba(26,26,26,.45); } }
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
-/* 3 Dec (her call): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; no product pictures: the page is the instructions */
+/* 3 Dec (her calls): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; instructions first, no product pictures;
+   drawn sticker illustrations (tools/start-here-icons.mjs) carry the look: a cluster in the sand header and one beside every step */
 .page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
-.head { padding: 78px 72px 46px; text-align: center; }
-.eyebrow { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; color: var(--ink); }
-h1 { margin-top: 20px; font-family: 'Lora', serif; font-weight: 500; font-size: 50px; line-height: 62px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); font-variant-numeric: lining-nums; }
-.rule { height: 1px; background: var(--rule); flex: none; }
-.intro { padding: 38px 96px; text-align: center; }
-.intro p { font-size: 15.5px; line-height: 26px; color: var(--text); text-wrap: balance; }
-.body { flex: 1; padding: 44px 96px 0; display: flex; flex-direction: column; }
-.label { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
-.btnrow { margin-top: 6px; margin-bottom: 30px; display: flex; align-items: center; gap: 18px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 30px; border: 1px solid var(--ink); border-radius: 50%; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.btnrow small { font-size: 12px; line-height: 17px; color: var(--taupe); }
-.list { list-style: none; counter-reset: step; margin-top: 14px; }
-.list li { counter-increment: step; position: relative; display: grid; grid-template-columns: 58px 1fr; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(26,26,26,.14); font-size: 15px; line-height: 23px; color: var(--text); text-wrap: pretty; }
-.list li::before { content: counter(step, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 22px; line-height: 23px; color: var(--pink); font-variant-numeric: lining-nums; }
-.note { margin-top: auto; padding: 28px 0 34px; text-wrap: balance; font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 21px; color: var(--taupe); text-align: center; }
-.note a, .note b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.foot { padding: 26px 72px 30px; display: flex; justify-content: center; }
-.foot img { height: 30px; width: auto; display: block; }
+.hero { position: relative; background: var(--sand); padding: 62px 56px 50px 64px; display: grid; grid-template-columns: 1fr 248px; column-gap: 30px; align-items: center; border-bottom: 1px solid rgba(26,26,26,.1); }
+.eyebrow { white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
+h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 52px; line-height: 58px; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+.intro { margin-top: 18px; }
+.intro p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
+.cluster { position: relative; width: 248px; height: 232px; }
+.cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
+.cluster .stk { position: absolute; display: block; }
+.cluster .s1 { left: 54px; top: 46px; transform: rotate(-7deg); }
+.cluster .s2 { right: -2px; top: -6px; transform: rotate(10deg); }
+.cluster .s3 { left: -4px; bottom: -2px; transform: rotate(-12deg); }
+.body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
+.label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
+.label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
+.btnrow { margin-bottom: 30px; display: flex; align-items: center; gap: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 30px; background: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
+.btnrow small { font-size: 12.5px; line-height: 18px; color: var(--taupe); }
+.list { list-style: none; counter-reset: step; margin-top: 8px; }
+.list li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; column-gap: 24px; align-items: center; padding: var(--pad, 11px) 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--text); text-wrap: pretty; }
+.list li:last-child { border-bottom: 0; }
+.list .t { display: block; }
+.list .t::before { content: 'Step ' counter(step, decimal-leading-zero); display: block; margin-bottom: 3px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9A6E64; }
+.note { position: relative; margin-top: auto; margin-bottom: 30px; background: var(--ink); color: var(--cream); padding: 22px 28px 22px 92px; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 22px; text-wrap: balance; }
+.note .stk { position: absolute; left: 18px; top: 50%; margin: 0 !important; transform: translateY(-50%); }
+.note a, .note b { font-weight: 500; color: var(--blush); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.foot { padding: 0 64px 30px; display: flex; justify-content: center; }
+.foot img { height: 28px; width: auto; display: block; }
 `;
 
 // line-break glue (design-qa rules): a function word never ends a line, "1 of 2" and "5-7 business days" stay whole,
@@ -151,7 +172,7 @@ const glueText = (t) => PHRASES.reduce((o, p) => o.split(p).join(p.replaceAll(' 
 const glueEnd = (t) => (t.replace(/<[^>]+>/g, '').trim().split(/\s+/).length >= 4 ? t.replace(/ ([^ <>]+)$/, NB + '$1') : t);
 const glue = (html) => glueEnd(html.replace(/(^|>)([^<]+)/g, (m, x, txt) => x + glueText(txt)));
 
-const page = (g, intake) => `<!DOCTYPE html>
+const page = (g, intake, pad = 11, A = ART[g.key]) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -161,18 +182,17 @@ const page = (g, intake) => `<!DOCTYPE html>
 <style>${CSS}</style>
 </head>
 <body>
-<main class="page">
-  <header class="head"><p class="eyebrow">${g.eyebrow}</p><h1>${g.title}</h1></header>
-  <div class="rule"></div>
-  <section class="intro"><p>${glue(g.intro)}</p></section>
-  <div class="rule"></div>
+<main class="page" style="--pad:${pad}px">
+  <header class="hero">
+    <div><p class="eyebrow">${g.eyebrow}</p><h1>${g.title}</h1><div class="intro"><p>${glue(g.intro)}</p></div></div>
+    <div class="cluster">${sticker(A.hero[0], 150, 's1')}${sticker(A.hero[1], 104, 's2')}${sticker(A.hero[2], 80, 's3')}</div>
+  </header>
   <section class="body">
     ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1].replace('{INTAKE}', intake)}">${g.button[0]}</a>${g.buttonNote ? `<small>${glue(g.buttonNote)}</small>` : ''}</div>` : ''}
     <p class="label">${g.steps || 'How to open it'}</p>
-    <ol class="list">${g.items.map((x) => `<li><span>${glue(x)}</span></li>`).join('')}</ol>
-    <p class="note">${glue(g.note)}</p>
+    <ol class="list">${g.items.map((x, i) => `<li>${sticker(A.icons[i], 50)}<span class="t">${glue(x)}</span></li>`).join('')}</ol>
+    <p class="note">${sticker('mail', 50)}${glue(g.note)}</p>
   </section>
-  <div class="rule"></div>
   <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>
 </body>
@@ -188,10 +208,22 @@ for (const g of guides) {
 
 const browser = await puppeteer.launch();
 const tab = await browser.newPage();
+// draw every sticker to a transparent PNG first (480 px square: at least 2.5x at its largest size on the page)
+const ART_DIR = resolve(ROOT, 'deliverables/start-here-art'); mkdirSync(ART_DIR, { recursive: true });
+await tab.setViewport({ width: 480, height: 480, deviceScaleFactor: 1 });
+for (const n of NAMES) {
+  await tab.setContent(stickerDoc(n));
+  await tab.screenshot({ path: resolve(ART_DIR, `${n}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 480, height: 480 } });
+}
 await tab.setViewport({ width: 816, height: 1056, deviceScaleFactor: 2 });
 const report = [];
 for (const o of outs) {
   writeFileSync(resolve(o.dir, `${o.name}.html`), page(o.g, o.intake));
+  await tab.goto(`http://localhost:8080/${o.url}.html`, { waitUntil: 'networkidle0' });
+  await tab.evaluate(() => document.fonts.ready);
+  const spare = await tab.evaluate(() => document.querySelector('.note').getBoundingClientRect().top - document.querySelector('.list').getBoundingClientRect().bottom);
+  const pad = Math.round(Math.min(26, 11 + Math.max(0, spare - 44) / (2 * o.g.items.length)));
+  writeFileSync(resolve(o.dir, `${o.name}.html`), page(o.g, o.intake, pad));
   await tab.goto(`http://localhost:8080/${o.url}.html`, { waitUntil: 'networkidle0' });
   await tab.evaluate(() => document.fonts.ready);
   await tab.addStyleTag({ content: 'body{padding:0!important}.page{box-shadow:none!important}' });

@@ -66,22 +66,58 @@
  "report": [
   {
    "guide": "Website · start-here-templates.pdf",
-   "listBottom": 757,
-   "noteTop": 886,
-   "gap": 129,
+   "listBottom": 856,
+   "noteTop": 902,
+   "gap": 46,
    "intro": {
-    "top": 263,
-    "bottom": 341,
-    "left": 96,
-    "right": 720
+    "top": 183,
+    "bottom": 279,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 107,
+    "bottom": 165,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "share.png",
+     "ok": true
+    },
+    {
+     "src": "laptop.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -90,22 +126,58 @@
   },
   {
    "guide": "Final Products · how-to-open.pdf",
-   "listBottom": 757,
-   "noteTop": 886,
-   "gap": 129,
+   "listBottom": 856,
+   "noteTop": 902,
+   "gap": 46,
    "intro": {
-    "top": 263,
-    "bottom": 341,
-    "left": 96,
-    "right": 720
+    "top": 183,
+    "bottom": 279,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 107,
+    "bottom": 165,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "share.png",
+     "ok": true
+    },
+    {
+     "src": "laptop.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -114,22 +186,58 @@
   },
   {
    "guide": "Website · start-here-planner.pdf",
-   "listBottom": 780,
-   "noteTop": 886,
-   "gap": 106,
+   "listBottom": 856,
+   "noteTop": 902,
+   "gap": 46,
    "intro": {
-    "top": 263,
-    "bottom": 341,
-    "left": 96,
-    "right": 720
+    "top": 171,
+    "bottom": 291,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 95,
+    "bottom": 153,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "tabs.png",
+     "ok": true
+    },
+    {
+     "src": "share.png",
+     "ok": true
+    },
+    {
+     "src": "sticker.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -138,22 +246,58 @@
   },
   {
    "guide": "Final Products · start-here-planner.pdf",
-   "listBottom": 780,
-   "noteTop": 886,
-   "gap": 106,
+   "listBottom": 856,
+   "noteTop": 902,
+   "gap": 46,
    "intro": {
-    "top": 263,
-    "bottom": 341,
-    "left": 96,
-    "right": 720
+    "top": 171,
+    "bottom": 291,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 95,
+    "bottom": 153,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "tabs.png",
+     "ok": true
+    },
+    {
+     "src": "share.png",
+     "ok": true
+    },
+    {
+     "src": "sticker.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -162,22 +306,62 @@
   },
   {
    "guide": "Website · start-here-stickers.pdf",
-   "listBottom": 787,
-   "noteTop": 886,
-   "gap": 99,
+   "listBottom": 860,
+   "noteTop": 902,
+   "gap": 42,
    "intro": {
-    "top": 263,
-    "bottom": 315,
-    "left": 96,
-    "right": 720
+    "top": 195,
+    "bottom": 267,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 119,
+    "bottom": 177,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "sticker.png",
+     "ok": true
+    },
+    {
+     "src": "star.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "zip.png",
+     "ok": true
+    },
+    {
+     "src": "star.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "import.png",
+     "ok": true
+    },
+    {
+     "src": "image.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -186,22 +370,62 @@
   },
   {
    "guide": "Final Products · start-here-stickers.pdf",
-   "listBottom": 787,
-   "noteTop": 886,
-   "gap": 99,
+   "listBottom": 860,
+   "noteTop": 902,
+   "gap": 42,
    "intro": {
-    "top": 263,
-    "bottom": 315,
-    "left": 96,
-    "right": 720
+    "top": 195,
+    "bottom": 267,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 119,
+    "bottom": 177,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "sticker.png",
+     "ok": true
+    },
+    {
+     "src": "star.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "zip.png",
+     "ok": true
+    },
+    {
+     "src": "star.png",
+     "ok": true
+    },
+    {
+     "src": "plus.png",
+     "ok": true
+    },
+    {
+     "src": "import.png",
+     "ok": true
+    },
+    {
+     "src": "image.png",
+     "ok": true
+    },
+    {
+     "src": "folder.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -210,22 +434,50 @@
   },
   {
    "guide": "Website · start-here-life-reset.pdf",
-   "listBottom": 745,
-   "noteTop": 865,
-   "gap": 120,
+   "listBottom": 824,
+   "noteTop": 880,
+   "gap": 56,
    "intro": {
-    "top": 263,
-    "bottom": 315,
-    "left": 96,
-    "right": 720
+    "top": 207,
+    "bottom": 255,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 131,
+    "bottom": 189,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "teacup.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "laptop.png",
+     "ok": true
+    },
+    {
+     "src": "receipt.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -234,22 +486,50 @@
   },
   {
    "guide": "Final Products · Intentional_Life_Reset_Download.pdf",
-   "listBottom": 745,
-   "noteTop": 865,
-   "gap": 120,
+   "listBottom": 824,
+   "noteTop": 880,
+   "gap": 56,
    "intro": {
-    "top": 263,
-    "bottom": 315,
-    "left": 96,
-    "right": 720
+    "top": 207,
+    "bottom": 255,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 131,
+    "bottom": 189,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "teacup.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "ipad.png",
+     "ok": true
+    },
+    {
+     "src": "laptop.png",
+     "ok": true
+    },
+    {
+     "src": "receipt.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -258,22 +538,54 @@
   },
   {
    "guide": "Website · start-here-astrology.pdf",
-   "listBottom": 752,
-   "noteTop": 886,
-   "gap": 134,
+   "listBottom": 862,
+   "noteTop": 902,
+   "gap": 40,
    "intro": {
-    "top": 263,
-    "bottom": 289,
-    "left": 96,
-    "right": 720
+    "top": 207,
+    "bottom": 255,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 131,
+    "bottom": 189,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "moon.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "butterfly.png",
+     "ok": true
+    },
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "clock.png",
+     "ok": true
+    },
+    {
+     "src": "pin.png",
+     "ok": true
+    },
+    {
+     "src": "check.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -282,22 +594,54 @@
   },
   {
    "guide": "Final Products · Start_Here_Astrology_Report_Intake.pdf",
-   "listBottom": 752,
-   "noteTop": 886,
-   "gap": 134,
+   "listBottom": 862,
+   "noteTop": 902,
+   "gap": 40,
    "intro": {
-    "top": 263,
-    "bottom": 289,
-    "left": 96,
-    "right": 720
+    "top": 207,
+    "bottom": 255,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 131,
+    "bottom": 189,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "moon.png",
+     "ok": true
+    },
+    {
+     "src": "sparkle.png",
+     "ok": true
+    },
+    {
+     "src": "butterfly.png",
+     "ok": true
+    },
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "clock.png",
+     "ok": true
+    },
+    {
+     "src": "pin.png",
+     "ok": true
+    },
+    {
+     "src": "check.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true
@@ -306,22 +650,54 @@
   },
   {
    "guide": "Final Products · Start_Here_The_Intentional_Collection.pdf",
-   "listBottom": 853,
-   "noteTop": 886,
-   "gap": 33,
+   "listBottom": 856,
+   "noteTop": 902,
+   "gap": 46,
    "intro": {
-    "top": 263,
-    "bottom": 367,
-    "left": 96,
-    "right": 720
+    "top": 171,
+    "bottom": 291,
+    "left": 64,
+    "right": 482
    },
    "h1": {
-    "top": 116,
-    "bottom": 178,
-    "left": 72,
-    "right": 744
+    "top": 95,
+    "bottom": 153,
+    "left": 64,
+    "right": 482
    },
    "imgs": [
+    {
+     "src": "moon.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "moon.png",
+     "ok": true
+    },
+    {
+     "src": "book.png",
+     "ok": true
+    },
+    {
+     "src": "calendar.png",
+     "ok": true
+    },
+    {
+     "src": "sticker.png",
+     "ok": true
+    },
+    {
+     "src": "mail.png",
+     "ok": true
+    },
     {
      "src": "logo-label.webp",
      "ok": true

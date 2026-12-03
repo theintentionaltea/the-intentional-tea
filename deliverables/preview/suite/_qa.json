@@ -7,20 +7,19 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "https://theintentionaltea.com/intake/astrology/",
    "mailto:theintentionaltea@gmail.com"
   ],
   "minFont": 11,
-  "introLines": 1,
-  "listToNote": 134,
+  "introLines": 2,
+  "listToNote": 40,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -28,16 +27,80 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "moon.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "butterfly.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "clock.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "pin.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "check.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -48,12 +111,11 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
@@ -61,7 +123,7 @@
   ],
   "minFont": 11,
   "introLines": 2,
-  "listToNote": 120,
+  "listToNote": 56,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -69,16 +131,72 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "book.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "teacup.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "laptop.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "receipt.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -89,17 +207,16 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [],
-  "minFont": 12,
-  "introLines": 3,
-  "listToNote": 106,
+  "minFont": 11,
+  "introLines": 5,
+  "listToNote": 46,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -107,16 +224,88 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "calendar.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "tabs.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "share.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sticker.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -127,19 +316,18 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12,
-  "introLines": 2,
-  "listToNote": 99,
+  "minFont": 11,
+  "introLines": 3,
+  "listToNote": 42,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -147,16 +335,96 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "sticker.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "star.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "zip.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "star.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "import.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "image.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -167,19 +435,18 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12,
-  "introLines": 3,
-  "listToNote": 129,
+  "minFont": 11,
+  "introLines": 4,
+  "listToNote": 46,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -187,16 +454,88 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "ipad.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "share.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "laptop.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -207,19 +546,18 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12,
-  "introLines": 3,
-  "listToNote": 129,
+  "minFont": 11,
+  "introLines": 4,
+  "listToNote": 46,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -227,16 +565,88 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "ipad.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "share.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "laptop.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -247,12 +657,11 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
@@ -260,7 +669,7 @@
   ],
   "minFont": 11,
   "introLines": 2,
-  "listToNote": 120,
+  "listToNote": 56,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -268,16 +677,72 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "book.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "teacup.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "laptop.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "receipt.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -288,17 +753,16 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [],
-  "minFont": 12,
-  "introLines": 3,
-  "listToNote": 106,
+  "minFont": 11,
+  "introLines": 5,
+  "listToNote": 46,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -306,16 +770,88 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "calendar.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "tabs.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "share.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sticker.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -326,19 +862,18 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12,
-  "introLines": 2,
-  "listToNote": 99,
+  "minFont": 11,
+  "introLines": 3,
+  "listToNote": 42,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -346,16 +881,96 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "sticker.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "star.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "ipad.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "zip.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "star.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "plus.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "import.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "image.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "folder.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -366,20 +981,19 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
    "mailto:theintentionaltea@gmail.com"
   ],
   "minFont": 11,
-  "introLines": 1,
-  "listToNote": 134,
+  "introLines": 2,
+  "listToNote": 40,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -387,16 +1001,80 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "moon.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sparkle.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "butterfly.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "clock.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "pin.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "check.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  },
  {
@@ -407,20 +1085,19 @@
    792
   ],
   "fonts": [
-   "InstrumentSans-Medium",
-   "Lora-Medium",
+   "InstrumentSans-SemiBold",
    "InstrumentSans-Regular",
-   "InstrumentSans-SemiBold"
+   "Lora-Medium"
   ],
-  "embeddedFontFiles": 4,
+  "embeddedFontFiles": 3,
   "type3": 0,
   "links": [
    "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
    "mailto:theintentionaltea@gmail.com"
   ],
   "minFont": 11,
-  "introLines": 4,
-  "listToNote": 33,
+  "introLines": 5,
+  "listToNote": 46,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -428,16 +1105,80 @@
   "overlap": [],
   "imgs": [
    {
+    "src": "moon.png",
+    "shown": "210x210",
+    "natural": "480x480",
+    "srcPxPerCssPx": 2.29,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "151x151",
+    "natural": "480x480",
+    "srcPxPerCssPx": 3.19,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar.png",
+    "shown": "119x119",
+    "natural": "480x480",
+    "srcPxPerCssPx": 4.05,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "moon.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "book.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "sticker.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "mail.png",
+    "shown": "63x63",
+    "natural": "480x480",
+    "srcPxPerCssPx": 7.62,
+    "sharp2x": true,
+    "ok": true
+   },
+   {
     "src": "logo-label.webp",
-    "shown": "185x30",
+    "shown": "172x28",
     "natural": "1200x195",
-    "srcPxPerCssPx": 6.5,
+    "srcPxPerCssPx": 6.96,
     "sharp2x": true,
     "ok": true
    }
   ],
   "lowContrast": [],
-  "minContrast": 5.64,
+  "minContrast": 5.19,
   "pass": true
  }
 ]
