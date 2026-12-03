@@ -17,7 +17,7 @@ const cut = (from, to) => {
 // Shared site styles (the <style> block every main page carries), header and footer, verbatim.
 const siteStyle = cut('<style>', '</style>');
 const header = cut('<!-- Header -->', '</header>')
-  .replace(/ aria-current='page'/g, '')
+  .replace(/ aria-current=(['"])page\1/g, '') // the site chrome (3 Dec) uses double quotes
   .replace(/ style='color:#9B4F4A;'/g, '')
   .replace('src="images/Logo_Main.png"', 'src="/images/Logo_Main.png"');
 const footer = cut('<!-- Footer -->', '</footer>');
@@ -52,6 +52,7 @@ ${siteStyle}
 main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 ${css}
 </style>
+<link rel="stylesheet" href="/site-chrome.css">
 </head>
 <body class="antialiased">
 ${skip}
@@ -73,6 +74,7 @@ const tail = (extra = '') => `
         }
     </script>
 ${extra}<script src="/events.js" defer></script>
+<script src="/site-chrome.js" defer></script>
 </body>
 </html>
 `;
@@ -94,7 +96,7 @@ const PG_CSS = `
    is the narrow column (one third, on the right) so the words are the focal point. DO NOT restyle; change only what she names.
    10:20pm: a shorter band was tried (footer straight under it) and left empty cream under the footer on her tall window.
    Her call: "If we just need to make the center section big, then like, fuck it." The section FILLS THE WINDOW. Keep it. */
-.pg { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); min-height: calc(100vh - 82px - 56px); background: #1a1a1a; color: #fff; }
+.pg { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); min-height: calc(100vh - 82px - 61px); /* 3 Dec: the site chrome footer is 61px (was 56) */ background: #1a1a1a; color: #fff; }
 .pg .msg { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; padding: 64px 64px 64px max(64px, calc((100vw - 1280px) / 2 + 64px)); }
 .pg .num { font-family: 'Lora', serif; font-weight: 500; font-size: 148px; line-height: 126px; letter-spacing: -0.04em; color: #E2C0B9; margin: 0 0 32px; }
 .pg .num.num-w { font-size: clamp(72px, 6.2vw, 120px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 28px; }

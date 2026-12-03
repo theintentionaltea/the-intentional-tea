@@ -1,5 +1,5 @@
-/* PREVIEW CHROME (3 Dec 2026): one nav bar, one footer and one email sign-up for every preview page.
-   Local review only: not in .eleventy.js passthrough, so it never publishes. Loaded after each page's own styles. */
+/* SITE CHROME (3 Dec 2026): one nav bar, one footer and one email sign-up for every page (was preview-chrome.css).
+   Published (.eleventy.js passthrough) and linked by every page with the site header. Loaded after each page's own styles. */
 
 /* ---------- NAV BAR ---------- */
 .pvc-header{position:sticky;top:0;z-index:50;background:#FAF7F2;border-bottom:1px solid rgba(26,26,26,.09);transition:background-color .3s ease,box-shadow .3s ease}

@@ -12,6 +12,9 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("events.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.js");
   eleventyConfig.addPassthroughCopy("fit-quiz.css");
+  // One nav bar, footer and email sign-up for every page (3 Dec 2026; was preview-chrome.css/js, local only)
+  eleventyConfig.addPassthroughCopy("site-chrome.css");
+  eleventyConfig.addPassthroughCopy("site-chrome.js");
   // The browser half of the form spam guard (time-trap token); every page with a sign-up or intake form loads it
   eleventyConfig.addPassthroughCopy("form-guard.js");
   // Compiled Tailwind, built by `npm run css` before eleventy runs. Replaces the Play CDN.
@@ -41,7 +44,7 @@ module.exports = function(eleventyConfig) {
     "disclaimer.html",
     // Accessibility statement (20 Nov 2026), flat like the other legal pages so /accessibility.html resolves
     "accessibility.html",
-    "portfolio.html", // hidden portfolio page (noindex, not in nav); public address /portfolio
+    "portfolio.html", // hidden portfolio page (noindex, not in nav); public address /portfolio. Since 3 Dec 2026 = portfolio-new.html (tools/port-previews.mjs)
   ];
   staticPages.forEach((page) => {
     eleventyConfig.addPassthroughCopy(page);
@@ -101,10 +104,11 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("portfolio-next.html");
   eleventyConfig.ignores.add("portfolio-6pm.html");
   // portfolio-new.html is the portfolio redesign under review at localhost:8080 (3 Dec 2026). It was NOT ignored, so
-  // the build published it at /portfolio-new/. The public portfolio stays portfolio.html (/portfolio) until she approves.
+  // the build published it at /portfolio-new/. It stays the review copy; tools/port-previews.mjs copies it into portfolio.html (/portfolio).
   eleventyConfig.ignores.add("portfolio-new.html");
   eleventyConfig.ignores.add("preview/**");
-  // Whole-site matching previews (3 Dec 2026): local review copies only, never published
+  // Whole-site matching previews (3 Dec 2026): local review copies only, never published. tools/port-previews.mjs copies
+  // each one over its real page (index, about, services, shop, freebies, social), which is what publishes.
   eleventyConfig.ignores.add("preview-*.html");
   eleventyConfig.ignores.add("content-audit/**");
 

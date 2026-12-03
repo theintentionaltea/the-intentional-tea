@@ -22,12 +22,12 @@ const cut = (from, to) => {
 };
 const siteStyle = cut('<style>', '</style>');
 const header = cut('<!-- Header -->', '</header>')
-  .replace(/ aria-current='page'/g, '')
+  .replace(/ aria-current=(['"])page\1/g, '') // the site chrome (3 Dec) uses double quotes
   .replace(/ style='color:#9B4F4A;'/g, '')
   .replace('src="images/', 'src="/images/');
 const footer = cut('<!-- Footer -->', '</footer>');
 const skip = cut('<a href="#main-content"', '</a>');
-if (!/href='\/freebies'>Freebies</.test(header)) throw new Error('about.html header: Freebies must link to /freebies');
+if (!/href=['"]\/freebies['"]>Freebies</.test(header)) throw new Error('about.html header: Freebies must link to /freebies');
 
 const PAGES = [
   { key: 'quote/build', title: 'Full Business Build · Request a Quote', h1: 'Request a quote: Full Business Build',
@@ -81,6 +81,7 @@ ${siteStyle}
 body { display: flex; flex-direction: column; min-height: 100vh; }
 #main-content.ff-page { flex: 1 0 auto; background: #1a1a1a; }
 </style>
+<link rel="stylesheet" href="/site-chrome.css">
 </head>
 <body class="antialiased">
 ${skip}
@@ -103,6 +104,7 @@ ${skip}
             if (btn) btn.setAttribute('aria-expanded', nav.classList.contains('active'));
         }
     </script>
+<script src="/site-chrome.js" defer></script>
 </body>
 </html>
 `;

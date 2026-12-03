@@ -1,5 +1,5 @@
-/* PREVIEW CHROME (3 Dec 2026): nav bar state, the phone menu, and the scroll reveal that replays both ways.
-   Local review only (never published). */
+/* SITE CHROME (3 Dec 2026): nav bar state, the phone menu, and the scroll reveal that replays both ways.
+   Published (.eleventy.js passthrough); was preview-chrome.js. */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -64,7 +64,7 @@
         .reveal.visible { opacity: 1; transform: none; }
         .h-sec { font-size: clamp(30px, 3.34vw, 48px); line-height: 1.15; }
         /* the page glides up over the hero */
-        #hero-pin { position: sticky; top: 0; z-index: 0; }
+        #hero-pin { position: sticky; top: 0; z-index: 0; overflow: hidden; } /* clip the settling photo (scale 1.1 -> 1): it pushed phones sideways for 2.6 s */
         #hero-pin ~ * { position: relative; z-index: 1; }
         @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } #hero-pin { position: relative; } }
         .reveal.d1 { transition-delay: 0.08s; }
@@ -211,7 +211,7 @@
 
     <div id="hero-copy" class="relative z-10 w-full max-w-5xl mx-auto px-6 text-center pt-16">
         <h1 class="playfair text-5xl md:text-7xl lg:text-8xl text-white leading-[1.05] mb-6" style="letter-spacing:-0.025em; text-wrap:auto;">
-            Run your life like<br class="hidden md:inline"> a <span style="color:#E2C0B9;">business you love.</span>
+            Run your life like a <span style="color:#E2C0B9;">business you love.</span>
         </h1>
         <p class="text-sm md:text-base text-white/60 leading-relaxed max-w-md mx-auto font-light mb-10">
             Planners and workbooks you use on your own, or a business set up with you from start to finish.
@@ -260,7 +260,7 @@
 
         <div class="text-center space-y-5 reveal">
             <p class="pv-kick">Do it yourself</p>
-            <h2 class="lora-italic h-sec text-[#1a1a1a]">Build your business one workbook at a <span class="pv-pink">time.</span></h2>
+            <h2 class="lora-italic h-sec text-[#1a1a1a]">Build your business step by <span class="pv-pink">step.</span></h2>
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">One for each stage of a new business: the idea, the launch and the backend. Work through them on your own time.</p>
         </div>
 
@@ -333,7 +333,7 @@
 
         <div class="text-center space-y-5 reveal">
             <p class="pv-kick">Services</p>
-            <h2 class="lora-italic h-sec text-[#1a1a1a]">Or have me build it for <span class="pv-pink">you.</span></h2>
+            <h2 class="lora-italic h-sec text-[#1a1a1a]">Want to work with <span class="pv-pink">me?</span></h2>
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Three services, each quoted to your business. Your Business Audit fee comes off a Full Business Build.</p>
         </div>
 
