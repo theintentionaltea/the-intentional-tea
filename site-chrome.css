@@ -123,3 +123,16 @@ section[data-pv-hero] h1{font-size:64px!important;line-height:1.1!important;lett
   section[data-pv-hero] h1{font-size:42px!important}
   .pvh-lede{font-size:16px}
 }
+
+/* BACK TO TOP (her note, 3 Dec night): one small square button, bottom right, after about a screen of scrolling.
+   Hidden while it would sit over the cookie choice, the sign-up box, a form field or an open dialog (site-chrome.js). */
+.pvc-top{position:fixed;right:24px;bottom:24px;z-index:40;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:#1A1A1A;color:#FAF7F2;cursor:pointer;box-shadow:0 0 0 1px rgba(250,247,242,.18),0 6px 18px -8px rgba(26,26,26,.45);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s,background-color .25s ease,color .25s ease}
+.pvc-top.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s,background-color .25s ease,color .25s ease}
+.pvc-top svg{display:block;transition:transform .3s cubic-bezier(.16,.8,.24,1)}
+.pvc-top:hover{background:#E2C0B9;color:#1A1A1A}
+.pvc-top:hover svg{transform:translateY(-2px)}
+.pvc-top:active{transform:scale(.96)}
+.pvc-top:focus{outline:none}
+.pvc-top:focus-visible{outline:2px solid #1A1A1A;outline-offset:2px;box-shadow:0 0 0 2px #FAF7F2}
+@media (prefers-reduced-motion:reduce){.pvc-top,.pvc-top.is-on,.pvc-top svg{transition:none;transform:none}}
+@media print{.pvc-top{display:none}}

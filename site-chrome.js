@@ -52,3 +52,47 @@
   }, { threshold: 0 });
   els.forEach(function (el) { enter.observe(el); leave.observe(el); });
 })();
+
+/* BACK TO TOP (her note, 3 Dec night): appears after about one screen of scrolling, fades in, smooth-scrolls up
+   (jumps under reduced motion), then puts keyboard focus back on the logo. Never sits over the cookie choice,
+   the sign-up box, a form field or an open dialog: it steps out of the way while any of them is under its corner. */
+(function () {
+  if (!document.querySelector('[data-pvc-header]') || document.querySelector('.pvc-top')) return;
+  var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pvc-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(btn);
+
+  var AVOID = '#tit-consent, .pvc-news, dialog[open], [role="dialog"], [aria-modal="true"], form input, form select, form textarea, form button';
+  var PAD = 8, SIZE = 44, INSET = 24;
+  var covers = function () {
+    var w = document.documentElement.clientWidth, h = window.innerHeight;
+    var L = w - INSET - SIZE - PAD, R = w - INSET + PAD, T = h - INSET - SIZE - PAD, B = h - INSET + PAD;
+    var els = document.querySelectorAll(AVOID);
+    for (var i = 0; i < els.length; i++) {
+      var q = els[i].getBoundingClientRect();
+      if (!q.width || !q.height || !(q.left < R && q.right > L && q.top < B && q.bottom > T)) continue;
+      var cs = getComputedStyle(els[i]);
+      if (cs.visibility !== 'hidden' && cs.opacity !== '0') return true;
+    }
+    return false;
+  };
+  var ticking = false;
+  var update = function () {
+    ticking = false;
+    btn.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.9 && !covers());
+  };
+  var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  if ('MutationObserver' in window) new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' });
+    var home = document.querySelector('.pvc-logo');
+    if (home) home.focus({ preventScroll: true });
+  });
+  update();
+})();
