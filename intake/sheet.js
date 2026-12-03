@@ -443,8 +443,8 @@
           sending = false;
           // Astrology still lands on its thank-you page (untouched in the 3 Dec forms job). A quote or intake ends on the
           // confirmation screen inside the sheet, so the visitor is never left at a closed box.
-          if (cfg.astro) setTimeout(function () { location.href = donePage(cfg); }, 300); // the pause lets the lead event go first
-          else finish();
+          // 3 Dec 2026, her call: the in-sheet finish "looks like shit"; every form lands on its own thank-you page (the ones she approved).
+          setTimeout(function () { location.href = donePage(cfg); }, 300); // the pause lets the lead event go first
         })
         .catch(function (x) {
           sending = false; if (btn) btn.disabled = false; if (label) label.textContent = old;
@@ -552,7 +552,7 @@
     if (host) {
       var key = host.getAttribute('data-form-sheet'), cfg = FORMS[key];
       if (!cfg) return;
-      if (cfg.astro && /[?&]preview=done(&|$)/.test(location.search)) { location.replace(donePage(cfg)); return; }
+      if (/[?&]preview=done(&|$)/.test(location.search)) { location.replace(donePage(cfg)); return; }
       host.classList.add('fq-overlay', 'ff', 'ff-inline', 'is-open');
       var one = new Sheet(key, host, true);
       if (/[?&]preview=done(&|$)/.test(location.search)) one.finish(false); // shows the finish without sending anything
@@ -572,10 +572,8 @@
       openSheet(key);
     });
     var q = /[?&]form=([a-z]+\/[a-z]+)/.exec(location.search);
-    if (q && FORMS[q[1]] && !FORMS[q[1]].astro && openSheet(q[1]) && /[?&]preview=done(&|$)/.test(location.search)) {
-      sheet.finish(false);
-      var h = overlay.querySelector('.fq-display'); if (h) h.focus({ preventScroll: true });
-    }
+    if (q && FORMS[q[1]] && /[?&]preview=done(&|$)/.test(location.search)) { location.replace(donePage(FORMS[q[1]])); return; }
+    if (q && FORMS[q[1]] && !FORMS[q[1]].astro) openSheet(q[1]);
   }
   window.titForms = { open: openSheet, close: closeSheet, go: function (i) { if (sheet) sheet.go(i); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
