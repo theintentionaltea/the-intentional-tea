@@ -499,6 +499,47 @@ section { scroll-margin-top:var(--bar); }
   .contact h2 { font-size:34px; }
   .cta .btn, .contact-cta .btn { flex:1 1 100%; }
 }
+/* 3 Dec late: project headers run full width (small number, kicker, name, one-line result, facts); foundation block; Project Hub title; small contact */
+.p-head { display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:32px; align-items:start; }
+.p-no { grid-column:1; font-size:72px; line-height:.9; letter-spacing:-0.04em; }
+.p-ttl { grid-column:2; }
+.p-kick { font-size:12px; line-height:20px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px; }
+.p-name { font-size:24px; line-height:32px; }
+.p-title, .p-ttl .p-title { font-size:44px; line-height:1.12; text-wrap:pretty; margin-top:8px; }
+.pf-facts { max-width:920px; margin-top:28px; }
+.p-visit { display:inline-block; justify-self:auto; margin:24px 0 0; }
+.fd { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:56px; align-items:center; }
+.fd .logo-sage { border-radius:6px; }
+.fd-text h3 { font-size:30px; line-height:38px; margin-bottom:16px; }
+.fd-text p:not(.d-label) { font-size:17px; line-height:28px; color:var(--cream-2); max-width:620px; }
+.fd-fw { margin-top:32px; padding-top:28px; border-top:1px solid var(--cream-line); }
+.fd-fw .fw { max-width:none; margin:4px 0 0; }
+.fd-close { margin-top:24px; font-size:17px; line-height:28px; color:var(--cream-2); }
+.st-sub { font-size:17px; line-height:28px; color:var(--cream-2); margin:-8px 0 28px; max-width:620px; }
+.hub-h { font-size:32px; line-height:40px; }
+.hub-p { margin:8px 0 28px; font-size:17px; line-height:28px; color:var(--cream-2); max-width:680px; }
+.contact { padding:48px 0 52px; }
+.ct { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:28px 48px; }
+.ct-who .label { margin-bottom:8px; }
+.ct-name { font-family:var(--serif); font-weight:500; font-size:28px; line-height:36px; letter-spacing:-0.02em; }
+.ct-sub { font-size:15px; line-height:24px; color:var(--cream-2); margin-top:4px; }
+.ct-links { display:flex; flex-wrap:wrap; gap:16px 48px; }
+.ct-links span { display:block; font-size:12px; line-height:18px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blush); margin-bottom:6px; }
+@media (max-width:900px) {
+  .p-head { grid-template-columns:1fr; }
+  .p-no { grid-column:1; font-size:56px; margin-bottom:16px; }
+  .p-ttl { grid-column:1; }
+  .p-title, .p-ttl .p-title { font-size:32px; }
+  .fd { grid-template-columns:1fr; row-gap:28px; }
+  .fd-text h3 { font-size:24px; line-height:32px; }
+  .hub-h { font-size:26px; line-height:34px; }
+  .ct { flex-direction:column; align-items:flex-start; }
+  .ct-links { flex-direction:column; gap:16px; }
+  .ct-links a { overflow-wrap:anywhere; }
+}
+.sn-who .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gap); }
+.sn-who .tools { margin-top:24px; }
+@media (max-width:900px) { .sn-who .split { grid-template-columns:1fr; row-gap:20px; } }
 </style>
 </head>
 <body>
@@ -507,7 +548,7 @@ section { scroll-margin-top:var(--bar); }
 <header class="mast">
   <div class="w mast-in">
     <a class="name" href="#top">Tiara Stewart</a>
-    <nav aria-label="Sections"><a href="#framework">Sign and Thrive</a><a href="#hq">The IntentionalTeaHQ</a><a href="#snowballs">Superior Snowballs</a><a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ink" href="mailto:theintentionaltea@gmail.com">Email me</a></nav>
+    <nav aria-label="Sections"><a href="#framework">Sign and Thrive</a><a href="#hq">The Intentional Tea</a><a href="#snowballs">Superior Snowballs</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -521,7 +562,7 @@ section { scroll-margin-top:var(--bar); }
         <p class="pos">Business operations and AI implementation. I build the operations a small business runs on, and I put AI to work inside&nbsp;them.</p>
         <p class="lead">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
         <p class="bio2">Before that I spent six and a half years at Dell Financial Services in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
-        <div class="cta"><a class="btn btn-blush" href="#framework">See the work</a><a class="btn btn-line" href="mailto:theintentionaltea@gmail.com">Email me</a></div>
+        <div class="cta"><a class="btn btn-blush" href="#framework">See the work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
       </div>
       <div class="hero-side">
         <figure class="hero-photo"><img src="/images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200" fetchpriority="high"></figure>
@@ -535,18 +576,19 @@ section { scroll-margin-top:var(--bar); }
     <div class="w">
       <ol class="trail" id="work" aria-label="The work">
         <li><a href="#framework"><b>Sign and Thrive Notary Services</b><span>My first business&nbsp;· 2022 to 2025</span></a></li>
-        <li><a href="#hq"><b>The IntentionalTeaHQ</b><span>My own business, run with AI&nbsp;· 2025 to now</span></a></li>
-        <li><a href="#snowballs"><b>Superior Snowballs</b><span>Client&nbsp;· 2026</span></a></li>
+        <li><a href="#hq"><b>The Intentional Tea</b><span>My own business, run with AI&nbsp;· 2025 to now</span></a></li>
+        <li><a href="#snowballs"><b>Superior Snowballs</b><span>Client showcase&nbsp;· 2026</span></a></li>
       </ol>
     </div>
   </section>
 
-  <!-- 3 · 01 · Sign and Thrive: my first business, then the process written down -->
+  <!-- 3 · 01 · Sign and Thrive: where the framework began -->
   <section class="proj first" id="framework">
     <div class="w"><div class="inner">
-      <header class="p-head g12 reveal">
+      <header class="p-head reveal">
         <span class="p-no" aria-hidden="true">01</span>
         <div class="p-ttl">
+          <p class="p-kick">The foundation</p>
           <h2 class="p-name">Sign and Thrive Notary Services</h2>
           <p class="p-title">My first business, built from scratch with no&nbsp;AI.</p>
           <dl class="pf-facts"><div><dt>Role</dt><dd>Founder. Built it alone</dd></div><div><dt>When</dt><dd>2022 to 2025</dd></div><div><dt>What it is</dt><dd>A notary business, Texas</dd></div></dl>
@@ -554,21 +596,22 @@ section { scroll-margin-top:var(--bar); }
       </header>
 
       <div class="stage reveal">
-        <div class="st-top">
+        <div class="fd">
           <div class="logo-box logo-sage"><img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Online Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async"></div>
-          <div class="st-intro">
-            <p class="st-lead">I started a notary business and built all of it myself: the brand, the website, the booking and the client&nbsp;process.</p>
+          <div class="fd-text">
+            <p class="d-label">Where my framework began</p>
+            <h3>I started a notary business and built all of it&nbsp;myself.</h3>
+            <p>The brand, the website, the booking and the client process, every decision made by hand. Then I wrote the whole process down. That write-up became my business framework, and later my three business&nbsp;workbooks.</p>
           </div>
         </div>
-        <div class="st-body wrote">
-          <p class="d-label">My framework</p>
-          <p class="wrote-h">Then I wrote down the whole&nbsp;process.</p>
+        <div class="fd-fw">
+          <p class="d-label">The framework I wrote down</p>
           <ol class="fw">
             <li><span>01</span><b>The brand</b></li>
             <li><span>02</span><b>The offer and its pricing</b></li>
             <li><span>03</span><b>The operations behind it</b></li>
           </ol>
-          <p class="wrote-p">Every step of building Sign and Thrive went on paper. That write-up became my business framework. Doing every job by hand is how I know which ones to give AI and which ones need&nbsp;me.</p>
+          <p class="fd-close">Doing every job by hand is how I know which ones to give AI and which ones need&nbsp;me.</p>
         </div>
       </div>
     </div></div>
@@ -577,22 +620,25 @@ section { scroll-margin-top:var(--bar); }
   <!-- 4 · 02 · The IntentionalTeaHQ: the system that runs The Intentional Tea -->
   <section class="proj" id="hq">
     <div class="w"><div class="inner">
-      <header class="p-head g12 reveal">
+      <header class="p-head reveal">
         <span class="p-no" aria-hidden="true">02</span>
         <div class="p-ttl">
-          <h2 class="p-name">The IntentionalTeaHQ</h2>
+          <p class="p-kick">The main body of work</p>
+          <h2 class="p-name">The Intentional Tea</h2>
           <p class="p-title">My own business, run on my framework with&nbsp;AI.</p>
-          <dl class="pf-facts"><div><dt>Role</dt><dd>Designed it and built it with AI</dd></div><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>What it is</dt><dd>The system behind The Intentional Tea, Austin</dd></div></dl>
+          <dl class="pf-facts"><div><dt>Role</dt><dd>Founder. Designed the system, built it with AI</dd></div><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>What it is</dt><dd>Business operations and intentional living, Austin</dd></div></dl>
+          <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
         </div>
-        <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
       </header>
 
       <div class="stage reveal">
         <div class="st-top">
           <div class="logo-box"><img class="logo-tea" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async"></div>
           <div class="st-intro">
+            <p class="d-label">The brand</p>
+            <p class="st-lead">Run your life like a business you&nbsp;love.</p>
+            <p class="st-sub">Planners, systems and resets for women building their own thing. The Intentional Tea brings business operations and intentional living together in one&nbsp;brand.</p>
             <p class="d-label">What it runs</p>
-            <p class="st-lead">The Intentional Tea is my products and services business. The IntentionalTeaHQ is the system I built to run it on my framework.</p>
             <ul class="runs">
               <li><b>Digital products</b><span>Planners, business workbooks, templates and sticker books</span></li>
               <li><b>Astrology Report</b><span>A personal report built from the natal chart and Human Design</span></li>
@@ -604,6 +650,8 @@ section { scroll-margin-top:var(--bar); }
         </div>
         <div class="st-body">
           <p class="d-label">How it all connects</p>
+          <h3 class="hub-h">The IntentionalTeaHQ Project&nbsp;Hub</h3>
+          <p class="hub-p">The system I designed to run The Intentional Tea on my framework, and built with AI. Every project, tool and agent connects back to&nbsp;it.</p>
           <div class="hub-wrap"><svg class="hub-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><line x1="150" y1="150" x2="50" y2="50"/><line x1="150" y1="150" x2="150" y2="50"/><line x1="150" y1="150" x2="250" y2="50"/><line x1="150" y1="150" x2="50" y2="150"/><line x1="150" y1="150" x2="250" y2="150"/><line x1="150" y1="150" x2="50" y2="250"/><line x1="150" y1="150" x2="150" y2="250"/><line x1="150" y1="150" x2="250" y2="250"/></svg>
             <ul class="hub" aria-label="The IntentionalTeaHQ in the middle, connected to every project and tool it runs">
             <li><span class="tag">Project</span><b>The website</b><span>theintentionaltea.com: the shop, the services, the fit quiz and the client forms.</span></li>
@@ -611,7 +659,7 @@ section { scroll-margin-top:var(--bar); }
             <li><span class="tag">On my phone</span><b>Pocket HQ</b><span>Questions for me with yes and no buttons, the week’s posts, ideas I capture.</span></li>
             <li><span class="tag">Project</span><b>The Astrology Report</b><span>Its own pipeline: chart, Human Design, writing, fill and a final voice edit.</span></li>
             <li class="core"><b>The IntentionalTeaHQ</b></li>
-            <li><span class="tag">The team</span><b>37 AI roles</b><span>11 departments, each with a lead and a written job description.</span></li>
+            <li><span class="tag">The agents</span><b>37 AI agents</b><span>11 departments, each with a lead agent and a written job description.</span></li>
             <li><span class="tag">Project</span><b>Products and design</b><span>Product files, covers, listing images and the content bank.</span></li>
             <li><span class="tag">Connected</span><b>Shops</b><span>Etsy and Gumroad listings, checked against one pricing table.</span></li>
             <li><span class="tag">Connected</span><b>Scheduling and email</b><span>Metricool for posting and numbers. Brevo for the email flows.</span></li>
@@ -642,11 +690,11 @@ section { scroll-margin-top:var(--bar); }
 
       <div class="stage reveal">
         <div class="st-body" style="border-top:0;margin-top:0;padding-top:24px">
-          <p class="d-label">The team map</p>
-          <div class="map" role="group" aria-label="The team: Tiara, the chief of staff, and 11 departments with every role named">
+          <p class="d-label">The agent map</p>
+          <div class="map" role="group" aria-label="The agent map: Tiara, the chief of staff agent, and 11 departments of AI agents, every agent named">
             <div class="m-node m-me"><b>Tiara</b><span>Sets the direction. Makes every call.</span></div>
             <div class="m-stem" aria-hidden="true"></div>
-            <div class="m-node m-cos"><b>Chief of staff</b><span>Routes every request to the right department</span></div>
+            <div class="m-node m-cos"><b>Chief of staff agent</b><span>Routes every request to the right department</span></div>
             <div class="m-stem" aria-hidden="true"></div>
             <ul class="m-row r6">
               <li class="m-dept"><h4>Strategy and Revenue</h4><ul><li class="lead">Strategist</li><li>Growth strategist</li><li>Launch and seasonal planner</li></ul></li>
@@ -672,7 +720,7 @@ section { scroll-margin-top:var(--bar); }
             <li><b>A mistakes log.</b><span>Every mistake I have called out, why it happened, and the rule that stops it happening again.</span></li>
             <li><b>Two quality gates.</b><span>Words pass an editor and visuals pass a design reviewer before anything reaches me.</span></li>
             <li><b>Nothing goes live without my yes.</b><span>Posting, publishing the site, sending email and changing a live listing all wait for me.</span></li>
-            <li><b>Every hand-off logged.</b><span>Each time one role passes work to another, it is written to the team log.</span></li>
+            <li><b>Every hand-off logged.</b><span>Each time one agent passes work to another, it is written to the hand-off log.</span></li>
             <li><b>Nothing I say gets lost.</b><span>Every message I type is saved, so a new session starts from where the last one stopped.</span></li>
           </ul>
         </div>
@@ -682,11 +730,11 @@ section { scroll-margin-top:var(--bar); }
           <div>
             <p class="d-label">Pocket HQ</p>
             <h3>The decisions come to my&nbsp;phone.</h3>
-            <p class="lead">I built Pocket HQ so the business never waits on me sitting at a desk. When the team needs a call, it lands here as a question with buttons. I tap an answer and the next session acts on&nbsp;it.</p>
+            <p class="lead">I built Pocket HQ so the business never waits on me sitting at a desk. When an agent needs a call, it lands here as a question with buttons. I tap an answer and the next session acts on&nbsp;it.</p>
             <ul class="pk-list">
               <li><b>Needs you.</b> Questions for me, answered with one tap.</li>
               <li><b>Week.</b> What is posting, and where.</li>
-              <li><b>Capture.</b> An idea on the go goes straight to the team to file.</li>
+              <li><b>Capture.</b> An idea on the go goes straight to the agents to file.</li>
               <li><b>Look.</b> The pages waiting on my review.</li>
             </ul>
           </div>
@@ -700,19 +748,20 @@ section { scroll-margin-top:var(--bar); }
   <!-- 5 · 03 · Superior Snowballs: the framework, used on a client's business with AI -->
   <section class="proj" id="snowballs">
     <div class="w"><div class="inner">
-      <header class="p-head g12 reveal">
+      <header class="p-head reveal">
         <span class="p-no" aria-hidden="true">03</span>
         <div class="p-ttl">
+          <p class="p-kick">Client showcase</p>
           <h2 class="p-name">Superior Snowballs</h2>
-          <p class="p-title">Six price lists became one booking&nbsp;site.</p>
+          <p class="p-title">Six booking forms became one&nbsp;website.</p>
           <dl class="pf-facts"><div><dt>Role</dt><dd>Operations and AI implementation</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>What it is</dt><dd>A family-run mobile shaved ice business, ten years, Richmond, Texas</dd></div></dl>
+          <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
         </div>
-        <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
       </header>
 
       <div class="site reveal">
         <figure class="site-desk"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-1.webp" alt="Superior Snowballs homepage on desktop: the headline The sweetest treat at your next event, a rainbow header bar and the palm-tree island logo." width="1600" height="1000" loading="lazy" decoding="async"></div></figure>
-        <figure class="site-phone phone"><img src="/images/portfolio/next/snow-site-phone-2.webp" alt="Superior Snowballs packages on a phone: the pink Sweet Starter card with its checklist and Book button." width="780" height="1688" loading="lazy" decoding="async"></figure>
+        <figure class="site-phone phone"><img src="/images/portfolio/next/snow-site-phone-1.webp" alt="Superior Snowballs homepage on a phone: The sweetest treat at your next event, with See Our Packages and Request a Quote buttons." width="780" height="1688" loading="lazy" decoding="async"></figure>
       </div>
 
       <div class="stage reveal">
@@ -721,7 +770,7 @@ section { scroll-margin-top:var(--bar); }
             <p class="d-label">The problem</p>
             <p class="sn-big">The owner had the cart, the product and repeat customers. Running it had become&nbsp;stressful.</p>
             <ul class="sn-list">
-              <li>Six booking forms in circulation, each with its own prices</li>
+              <li>Six booking forms in circulation, each one different</li>
               <li>No website and no Google Business Profile</li>
               <li>Every booking by text or phone: quote, confirm, deposit and reminder, all by hand</li>
               <li>No set pay for family who helped at events</li>
@@ -731,9 +780,9 @@ section { scroll-margin-top:var(--bar); }
             <p class="d-label">The result</p>
             <p class="sn-big">One menu and one website that takes bookings. The only cost to the business was the&nbsp;domain.</p>
             <ul class="sn-list">
-              <li>One five-package menu with add-ons, sent to everyone</li>
+              <li>One clear menu, the same for every customer</li>
               <li>A mobile-first site at superiorsnowballs.com with a quote request form</li>
-              <li>Online booking for every package, on her calendar at any hour</li>
+              <li>Online booking that lands on her calendar at any hour</li>
               <li>A written flat rate for anyone who works an event</li>
             </ul>
           </div>
@@ -741,64 +790,42 @@ section { scroll-margin-top:var(--bar); }
         <div class="st-body">
           <p class="d-label">How I solved it with AI</p>
           <ol class="flow">
-            <li><span class="fl-no">01</span><b>Rebuilt the pricing history</b><span>Went through all eight Google Forms in the business Drive. Six were booking forms, each with its own prices.</span></li>
-            <li><span class="fl-no">02</span><b>Researched the market</b><span>Six local competitors, their published prices and how they take bookings.</span></li>
-            <li><span class="fl-no">03</span><b>Wrote the report</b><span>Eight sections: the market, pricing, packages, add-ons, event pay, a website plan and the tools to run it.</span></li>
-            <li><span class="fl-no">04</span><b>Put the owner in charge</b><span>An 18-question questionnaire, so the menu and the policies were her calls.</span></li>
-            <li><span class="fl-no">05</span><b>Built and launched the site</b><span>Packages, add-ons, flavors, a quote form, online booking for every package and four printable price sheets.</span></li>
+            <li><span class="fl-no">01</span><b>Read every form</b><span>Went through all eight Google Forms in the business Drive to see how bookings really came in.</span></li>
+            <li><span class="fl-no">02</span><b>Researched the market</b><span>Six local competitors and how they take bookings.</span></li>
+            <li><span class="fl-no">03</span><b>Wrote the report</b><span>An eight-part plan for the business: the market, the offer, the website and the tools to run it.</span></li>
+            <li><span class="fl-no">04</span><b>Put the owner in charge</b><span>An 18-question questionnaire, so every decision about her business stayed hers.</span></li>
+            <li><span class="fl-no">05</span><b>Built and launched the site</b><span>A mobile-first website with a quote form and online booking, live in June.</span></li>
           </ol>
         </div>
-        <div class="st-body sn-bottom">
-          <div>
-            <p class="d-label">The pricing change</p>
-            <table class="price">
-              <thead><tr><th scope="col">Package</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Closest competitor</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Entry, 1 hour</th><td>$175</td><td class="new">$225</td><td>$325</td></tr>
-                <tr><th scope="row">Classic, 2 hours</th><td>$295</td><td class="new">$350</td><td>$425</td></tr>
-                <tr><th scope="row">Premium, 2 to 3 hours</th><td>$350 to $395</td><td class="new">$450</td><td>$525</td></tr>
-                <tr><th scope="row">Corporate, 2 hours</th><td>$375 to $420</td><td class="new">$475+</td><td>$475</td></tr>
-              </tbody>
-            </table>
-            <p class="p-note">Entry sits under the closest competitor to win first bookings. Corporate was already at market and stayed there. Report delivered in May, site live in June.</p>
+        <div class="st-body sn-who">
+          <div class="split">
+            <div><p class="d-label">What AI did</p><p>The research, the report draft and the website&nbsp;code.</p></div>
+            <div class="me"><p class="d-label">What I did</p><p>Directed the work, made every call with the owner, and checked everything before it reached&nbsp;her.</p></div>
           </div>
-          <div class="sn-side">
-            <div class="split">
-              <div><p class="d-label">What AI did</p><p>The research, the report draft and the website&nbsp;code.</p></div>
-              <div class="me"><p class="d-label">What I did</p><p>Directed the work, made every pricing and design call with the owner, and checked everything before it reached&nbsp;her.</p></div>
-            </div>
-            <ul class="tools" aria-label="Tools used">
-              <li>Claude Code</li><li>Google Workspace</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
-            </ul>
-          </div>
+          <ul class="tools" aria-label="Tools used">
+            <li>Claude Code</li><li>Google Workspace</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
+          </ul>
         </div>
       </div>
     </div></div>
   </section>
 
-  <!-- 6 · Contact (ink) -->
+  <!-- 6 · Contact (ink): small, two ways to reach her -->
   <section class="contact on-ink" id="contact">
-    <div class="w reveal">
-      <h2>Get in touch</h2>
-      <div class="contact-row g12">
-        <p class="lead">Email is the fastest way to reach me. My work history is on&nbsp;LinkedIn.</p>
-        <div class="contact-cta"><a class="btn btn-blush" href="mailto:theintentionaltea@gmail.com">Email me</a><a class="btn btn-line" href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></div>
+    <div class="w ct">
+      <div class="ct-who">
+        <p class="label">Get in touch</p>
+        <p class="ct-name">Tiara Stewart</p>
+        <p class="ct-sub">Austin, Texas&nbsp;· Business operations and AI implementation</p>
       </div>
+      <ul class="ct-links">
+        <li><span>Email</span><a class="link" href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></li>
+        <li><span>LinkedIn</span><a class="link" href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">linkedin.com/in/tiarastewart</a></li>
+      </ul>
     </div>
   </section>
 
 </main>
-
-<footer class="foot on-ink">
-  <div class="w foot-in">
-    <span class="name">Tiara Stewart</span>
-    <span aria-hidden="true">·</span>
-    <span>© 2026</span>
-    <span aria-hidden="true">·</span>
-    <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a>
-    <p>Superior Snowballs figures come from the May 2026 report and the live site, and nothing on this page is a revenue claim.</p>
-  </div>
-</footer>
 
 <script>
 (function () {
@@ -817,7 +844,7 @@ section { scroll-margin-top:var(--bar); }
   function sync() { if (more.scrollWidth - more.clientWidth > 8) more.setAttribute('tabindex', '0'); else more.removeAttribute('tabindex'); }
   if (more) { sync(); window.addEventListener('resize', sync); }
   // mark the section in view in the top bar
-  var map = { framework: 'framework', hq: 'hq', notion: 'hq', snowballs: 'snowballs', contact: '' };
+  var map = { framework: 'framework', hq: 'hq', notion: 'hq', snowballs: 'snowballs', contact: 'contact' };
   var links = {}, secs = [].slice.call(document.querySelectorAll('main section[id], main .stage[id]')), queued = false;
   document.querySelectorAll('.mast nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
   function spy() {
