@@ -25,7 +25,7 @@
 .pvc-cart{display:inline-flex;align-items:center;gap:8px}
 .pvc-cart svg{transition:transform .3s cubic-bezier(.16,.8,.24,1)}
 .pvc-cart:hover svg{transform:translateY(-2px)}
-.pvc-fit{display:none;font:700 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:#1a1a1a;color:#FAF7F2;border:0;padding:15px 24px;cursor:pointer;transition:background-color .3s ease,color .3s ease,transform .1s ease}
+.pvc-fit{display:none;font:700 10px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;background:#1a1a1a;color:#FAF7F2;border:0;padding:13px 24px;cursor:pointer;transition:background-color .3s ease,color .3s ease,transform .1s ease}
 .pvc-fit:hover{background:#E2C0B9;color:#1a1a1a}.pvc-fit:active{transform:scale(.97)}
 /* phone and tablet menu: a full-width sheet under the bar */
 .pvc-mobile{display:none;border-top:1px solid rgba(26,26,26,.08);background:#FAF7F2;padding:8px 24px 28px}
