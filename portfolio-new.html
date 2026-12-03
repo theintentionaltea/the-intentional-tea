@@ -72,13 +72,16 @@ section{position:relative}
 .nav .dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--cream);opacity:.6}
 .nav .mono{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.04em;text-transform:none;background:none;line-height:1}
 .hero-in{position:relative;z-index:2;flex:1;display:flex;align-items:center;width:100%}
-.hero-copy{max-width:min(600px,calc(50vw - max((100vw - var(--w)) / 2, 0px) - var(--pad) - 48px));padding:56px 0 72px}
-.hero h1{font-size:clamp(64px,7.4vw,124px);line-height:.92;letter-spacing:-.035em}
-.hero h1 span{display:block;color:var(--blush)}
-.hero .role{margin-top:30px;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hero-copy{max-width:min(600px,calc(50vw - max((100vw - var(--w)) / 2, 0px) - var(--pad) - 48px));padding:48px 0 64px}
+.hero h1{font-size:clamp(52px,4.6vw,84px);line-height:1;letter-spacing:-.035em}
+.hero h1 span{color:var(--blush)}
+.hero .stmt{margin-top:28px;padding-top:28px;border-top:1px solid var(--cline);font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.5vw,25px);line-height:1.45;letter-spacing:-.015em;color:var(--cream)}
+.hero .bio{margin-top:16px;font-size:17px;line-height:1.7;color:rgba(250,247,242,.78)}
+.hero .stmt+.bio{margin-top:22px}
+.hero .role{margin-top:20px;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .hero .pos{margin-top:26px;padding-top:26px;border-top:1px solid var(--cline);font-size:19px;line-height:1.6;color:rgba(250,247,242,.86);max-width:520px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero .soc{display:flex;gap:22px;margin-top:30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero .soc{display:flex;gap:22px;margin-top:26px}
 .soc a{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;opacity:.9}
 .soc a:hover{opacity:1;color:var(--blush)}
 .soc svg{width:24px;height:24px}
@@ -107,9 +110,6 @@ section{position:relative}
 .copy .btn{margin-top:36px;align-self:flex-start}
 
 /* 3 · ABOUT */
-.about{background:var(--cream)}
-.about .media{margin:0 0 0 0}
-.about .copy .serif.big{font-size:24px;line-height:1.45;letter-spacing:-.015em;margin-top:26px;color:var(--ink)}
 
 /* 4 · 01 FOUNDATION (sand) */
 .found{background:var(--sand)}
@@ -282,11 +282,12 @@ section{position:relative}
   .nav ul{height:72px}
   .nav ul li:not(.keep){display:none}
   .nav .mono{font-size:26px}
-  .hero-bg{width:100%}
-  .hero-bg img{object-position:50% 18%}
-  .hero-bg::after{background:linear-gradient(0deg,rgba(26,26,26,.9) 0%,rgba(26,26,26,.6) 45%,rgba(26,26,26,.1) 75%,rgba(26,26,26,.45) 100%)}
+  .hero-bg{position:relative;width:100%;height:62svh;min-height:380px;order:1;top:auto;right:auto;bottom:auto}
+  .hero-bg img{object-position:50% 15%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(26,26,26,.55) 0,rgba(26,26,26,0) 22%,rgba(26,26,26,0) 78%,var(--ink) 100%)}
+  .nav{position:absolute;top:0;left:0;right:0}
+  .hero-in{order:2}
   .hero-copy{max-width:none}
-  .hero-in{align-items:flex-end}
   .hero-copy{padding:40px 0 48px}
   .facts dl{grid-template-columns:1fr 1fr;gap:32px 20px}
   .split{grid-template-columns:1fr}
@@ -318,7 +319,7 @@ section{position:relative}
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to the work</a>
+<a class="skip" href="#foundation">Skip to the work</a>
 
 <!-- 1 · HERO: her photo, the name, the only navigation -->
 <section class="hero on-dark" id="top">
@@ -338,7 +339,10 @@ section{position:relative}
     <div class="hero-copy">
       <h1>Tiara <span>Stewart</span></h1>
       <p class="role">Business operations and AI implementation</p>
-      <div class="cta"><a class="btn btn-cream" href="#about">See the work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
+      <p class="stmt">I build the operations a small business runs on, and I put AI to work inside&nbsp;them.</p>
+      <p class="bio">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
+      <p class="bio">Before that I spent six and a half years at Dell Technologies in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
+      <div class="cta"><a class="btn btn-cream" href="#foundation">See the work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
       <div class="soc">
         <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
         <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
@@ -356,19 +360,6 @@ section{position:relative}
       <div class="rv"><dt>CAPM</dt><dd>Project Management<br>Institute</dd></div>
       <div class="rv"><dt>6½ years</dt><dd>Dell Technologies</dd></div>
     </dl>
-  </div>
-</section>
-
-<!-- 3 · ABOUT -->
-<section class="about split" id="about">
-  <div class="media"><img class="fill" src="/images/portfolio/v2/tiara-desk.webp" alt="Tiara at a desk in a black top, smiling, pen in hand over a bound document." width="1080" height="1350" loading="lazy" decoding="async"></div>
-  <div class="copy rv">
-    <p class="label">About me</p>
-    <h2 class="h2">Operations first. <span>AI inside them.</span></h2>
-    <p class="serif big">Business operations and AI implementation. I build the operations a small business runs on, and I put AI to work inside&nbsp;them.</p>
-    <p class="body">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
-    <p class="body">Before that I spent six and a half years at Dell Technologies in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
-    <a class="btn btn-ink" href="#foundation">See the work</a>
   </div>
 </section>
 
