@@ -1,11 +1,21 @@
-// The Start Here suite (3 Dec 2026, her call 28): every Start Here guide from ONE document template that sits beside the
-// redesigned site and portfolio. Built from the site's own parts: the label logo, tracked taupe labels, Lora headlines with
-// the second line in the site's soft pink, hairline rules, a full-bleed sand section, big Lora numerals in pink (the
-// portfolio's "Three parts" columns), square corners, the blush button. One Letter page each, white paper (her 2 Dec
-// "a little too cream" call), no black bar, no photo header: the product's own shop image sits beside the headline.
+// The Start Here guides (3 Dec 2026, rebuilt after her 0/10 call, MISTAKES-LOG -104).
 //
-// Renders all 16 guides: the 5 website guides (deliverables/start-here-*.pdf, linked from the site), the 8 Final Products
-// cards and the 3 HQ sheets (deliverables/suite/). Words: each guide's own, cut down; no new claims.
+// ONE professional reference, recreated and measured: MARA Design Co., "Client Welcome Guide Template" (The Ellis Collection),
+// page "Let's get started / Project Prep Checklist"  https://creativemarket.com/maradesignco/292294499-Client-Welcome-Guide-Template
+// Saved: D:/HQ-research/start-here-refs-2026-12-03/ (REFERENCES.md has the measurements and the other candidates).
+//
+// The reference page is US Letter LANDSCAPE (measured 1.293:1), so every guide is too: 11 x 8.5 in = 1056 x 816 CSS px.
+// Its grid, measured and scaled to 1056 px (factor 0.7765 from the 1360 px measuring crop):
+//   eyebrow (tracked sans caps) top 53 · title (light serif caps, cap height 41) cap top 103 · full-bleed hairline at 214
+//   intro row 214-357, text centred, 3 lines at a 24 px pitch · full-bleed hairline at 357 · centre hairline x 528, 357 to the foot
+//   left cell: checklist, square box at x 81, text at x 106, first line 63 below the rule, 21 px line pitch, 22 px between items,
+//              a small serif note 62 px off the foot · right cell: one photo 437 x 370 at x 574, y 404 (inset about 46 all round)
+// Her calls applied: PDFs, one page each; no photo header, no black bar; far fewer words; pink as an accent only (the boxes and the
+// link underline); palette #1a1a1a / #FAF7F2 / #E2C0B9 / #7A5C53 / #C99B92; Lora upright (never italic) + Instrument Sans;
+// "The Intentional Tea" one line, one colour. The reference's italic note is set in Lora upright.
+//
+// THE SET (her 3 Dec call 33: most guides are shared; the Astrology Report is individual; the Life Reset card exists because the
+// file is too big to download). Six guides; the five website PDFs are the same documents under their site names.
 // Run with the preview server up on :8080:   node tools/build-start-here.mjs
 import { writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
@@ -18,294 +28,199 @@ const SUITE = resolve(ROOT, 'deliverables/suite');
 const SHOTS = resolve(ROOT, 'deliverables/preview/suite');
 mkdirSync(SUITE, { recursive: true }); mkdirSync(SHOTS, { recursive: true });
 
-const EMAIL = '<a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a>';
+const MAIL = 'theintentionaltea@gmail.com';
+const EMAIL = `<a href="mailto:${MAIL}">${MAIL}</a>`;
 const SITE_INTAKE = 'https://theintentionaltea.com/intake/astrology/';
 const NOTION_INTAKE = 'https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105';
 const DRIVE = 'https://drive.google.com/uc?export=download&amp;id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7';
+const IMG = (n) => `/images/shop/${n}-1200.webp`;
 
-// shared steps (the words every guide already used)
-const DIRECT = { title: 'Direct import', steps: ['Save the PDF to your iPad', 'Open GoodNotes and tap the + icon', 'Select “Import” and choose your file', 'GoodNotes makes it a new notebook'] };
-const FILES = { title: 'Files app', steps: ['Save the PDF to your Files app', 'Open Files and find it', 'Long-press it and tap “Share”', 'Choose GoodNotes'] };
-const STK_LIB = { title: 'Sticker library', steps: ['Save the PNGs to your Files app', 'Open any GoodNotes notebook', 'Tap the sticker icon', 'Tap + and “New Collection”', 'Name it, then “Add Images”', 'Select your stickers from Files'] };
-const STK_IMG = { title: 'Insert as image', steps: ['Save the PNGs to your Files app', 'Open your GoodNotes notebook', 'Tap the Insert icon', 'Choose “Image” and pick a sticker', 'Resize and place it on the page'] };
-const IPAD = { cap: 'iPad or iPhone', title: 'In a notes app', steps: ['Save the PDF to your Files app', 'Long-press it and tap “Share”', 'Open in GoodNotes, Notability or Acrobat', 'Write, type or print as you go'] };
-const DESK = { cap: 'Desktop', title: 'On your computer', steps: ['Save the PDF to your computer', 'Open in Acrobat or Preview (Mac)', 'Print it, or work through it on screen'] };
-
-const N = {
-  notability: ['Notability or another app?', 'In Files, long-press the PDF, tap Share, then choose your app.'],
-  twoFiles: ['Two files, one planner', 'One starts the week on Monday, the other on Sunday. Use the one that fits. You never need both.'],
-  undated: ['Yours, year after year', 'It’s undated, so it never expires. Reimport the same file for a fresh start.'],
-  where: ['Where is my download?', 'Etsy: You, then Purchases and reviews, then Download Files. Gumroad: your receipt email.'],
-  personal: ['For your personal use', 'Please don’t share the file or the download link.'],
-  safari: ['Downloading on an iPad', 'Use Safari, not Chrome. Chrome and the Etsy download page tend to argue.'],
-  licence: ['One person, one business', 'Please don’t resell, share or upload the file. Terms: <a href="https://theintentionaltea.com/terms.html">theintentionaltea.com/terms</a>'],
-};
-const IMG = (n, alt) => ({ src: `/images/shop/${n}-1200.webp`, alt });
-const STICKER_BOOKS = [IMG('warm-neutral-stickers', 'The Warm Neutral Sticker Book'), IMG('pastel-stickers', 'The Pastel Sticker Book'), IMG('dark-stickers', 'The Dark Sticker Book'), IMG('essential-stickers', 'The Essential Sticker Book')];
-const PLANNERS = [IMG('calendar', 'The Intentional Calendar and Life Planner on an iPad'), IMG('financial', 'The Intentional Financial Planner on an iPad')];
-const HELP = `Questions? ${EMAIL}`;
-
+// Words: each guide's own facts from its 1 Dec editor-checked card, cut down. Nothing added.
 const guides = [
-  // ---------- the five website guides (deliverables/, linked from the site) ----------
-  { slug: 'start-here-planner', out: 'site', set: 'Website', product: 'The Intentional Calendar & Life Planner',
-    imgs: [IMG('calendar', 'The Intentional Calendar and Life Planner on an iPad')],
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Two ways to open your planner in GoodNotes. Pick one.',
-    cols: [DIRECT, FILES], notes: [N.notability, N.twoFiles, N.undated], close: 'Tag me if you share it. <b>@theintentionaltea</b>' },
-  { slug: 'start-here-templates', out: 'site', set: 'Website', product: 'Planning Templates',
-    imgs: [IMG('essential-templates', 'Planning templates shown on iPads')],
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Two ways to open your templates in GoodNotes. Pick one.',
-    cols: [DIRECT, FILES], notes: [N.notability], close: HELP },
-  { slug: 'start-here-stickers', out: 'site', set: 'Website', product: 'Your Sticker Book', imgs: STICKER_BOOKS,
-    h1: ['You’re all set.', 'Let’s add your stickers.'], sub: 'Two ways to use them in GoodNotes. Method 01 keeps them in your library.',
-    cols: [STK_LIB, STK_IMG], notes: [['Using Notability?', 'Add each sticker as an image from Files, then resize and place it.'], ['Good to know', 'The PNGs have transparent backgrounds, so they sit on any page colour.']], close: HELP },
-  { slug: 'start-here-life-reset', out: 'site', set: 'Website', product: 'The Intentional Life Reset',
-    imgs: [IMG('life-reset', 'The Intentional Life Reset cover on an iPad')],
-    h1: ['You’re all set.', 'Your reset starts here.'], sub: 'Open it on your iPad or your computer, whichever you’ll actually use.',
-    button: ['Download a backup copy', DRIVE], cols: [IPAD, DESK], notes: [N.where, N.personal], close: HELP },
-  { slug: 'start-here-astrology', out: 'site', set: 'Website', product: 'The Intentional Astrology Report',
-    imgs: [IMG('astrology-report', 'The Intentional Astrology Report cover on an iPad')],
-    h1: ['It’s on its way.', 'Your report is being made.'], sub: 'One thing I need from you first: your birth details.',
-    button: ['Complete the intake form', SITE_INTAKE],
-    cols: [{ title: 'Fill in your intake form', steps: ['Full birth date', 'Exact birth time (check your birth certificate)', 'Birth city and country'] },
-      { title: 'Wait for your report', steps: ['Submit the form', 'Your report arrives by email', '5-7 business days, to your checkout email'] }],
-    notes: [['Your birth time', 'The more exact your birth time, the more accurate your report.']], close: `Questions? ${EMAIL}. I reply within 48 hours.` },
+  { key: 'shared', site: 'start-here-templates', final: 'how-to-open',
+    serves: ['Essential Planning Templates', 'Business Planning Templates', 'Astrology Basics Booklet', 'Idea to Income', 'Open For Business', 'Built to Run', 'The Intentional Business Build (the three workbooks)'],
+    eyebrow: 'Start here · your new download', title: 'You’re all set.',
+    intro: 'Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer.',
+    items: ['Save the PDF to your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. It opens as a new notebook',
+      'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
+      'On a computer, open it in Acrobat, or Preview on a Mac. Type into it, write on it or print it'],
+    note: `Questions about setup? ${EMAIL}`,
+    photos: ['astrology-basics', 'essential-templates', 'business-templates', 'business-build-bundle'] },
 
-  // ---------- the eight Final Products cards (1 Dec editor-checked words, cut) ----------
-  { slug: 'start-here-planner', out: 'final', set: 'Final Products', file: 'start-here-planner.pdf', product: 'The Intentional Calendar & Life Planner',
-    imgs: [IMG('calendar', 'The Intentional Calendar and Life Planner on an iPad')],
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Two ways to get your planner into GoodNotes. Pick whichever fits.',
-    cols: [DIRECT, FILES],
-    notes: [N.notability, N.twoFiles, ['Your bonus stickers', 'The Warm Neutral Sticker Book is in your download as a zip (two on Etsy: open 1 of 2), with its own Start Here card inside.'], N.undated],
-    close: 'Tag me if you share it. <b>@theintentionaltea</b>' },
-  { slug: 'start-here-financial', out: 'final', set: 'Final Products', file: 'start-here-financial.pdf', product: 'The Intentional Financial Planner',
-    imgs: [IMG('financial', 'The Intentional Financial Planner on an iPad')],
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Two ways to get your planner into GoodNotes. Pick whichever fits.',
-    cols: [DIRECT, FILES],
-    notes: [N.notability, N.twoFiles, ['Your bonus stickers', 'The Essential Sticker Book is in your download as a zip, with its own Start Here card inside.'], N.undated],
-    close: 'Tag me if you share it. <b>@theintentionaltea</b>' },
-  { slug: 'how-to-open-2027', out: 'final', set: 'Final Products', file: 'how-to-open-2027.pdf', product: 'The 2027 Dated Planners', imgs: PLANNERS,
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Your 2027 planner is dated: every month of 2027 is already set up, so open it and start.',
-    cols: [DIRECT, FILES],
-    notes: [N.notability, ['Tap to move around', 'Every tab and index entry is a link.'], N.twoFiles,
-      ['Your bonus stickers', 'In your download as a zip: Warm Neutral with the Calendar 2027 (two zips on Etsy, open 1 of 2), Essential with the Financial Planner 2027.']],
-    close: 'Tag me if you share it. <b>@theintentionaltea</b>' },
-  { slug: 'how-to-open', out: 'final', set: 'Final Products', file: 'how-to-open.pdf', product: 'Your new download',
-    imgs: [IMG('astrology-basics', 'Astrology Basics on an iPad'), IMG('essential-templates', 'Essential Planning Templates'), IMG('business-templates', 'Business Planning Templates'), IMG('business-build-bundle', 'The three business workbooks')],
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Two ways to get your file into GoodNotes. Pick whichever fits the way you work.',
-    cols: [DIRECT, FILES], notes: [N.notability], close: `Questions about setup? ${EMAIL}` },
-  { slug: 'start-here-stickers', out: 'final', set: 'Final Products', file: 'start-here-stickers.pdf', product: 'The Sticker Books', imgs: STICKER_BOOKS,
-    h1: ['You’re all set.', 'Let’s add your stickers.'], sub: 'Two ways to use them in GoodNotes or Notability. Method 01 saves them to your library.',
-    cols: [STK_LIB, STK_IMG],
-    notes: [['Using Notability?', 'Add each sticker as an image from your Files app, then resize and place it.'],
-      ['Good to know', 'The PNGs have transparent backgrounds, so they layer on any page colour.'],
-      ['Warm Neutral on Etsy', 'Two zips. 1 of 2: the sticker book PDF and full sheets. 2 of 2: the single PNGs. Open both.']],
-    close: `Questions about setup? ${EMAIL}` },
-  { slug: 'Intentional_Life_Reset_Download', out: 'final', set: 'Final Products', file: 'Intentional_Life_Reset_Download.pdf', product: 'The Intentional Life Reset',
-    imgs: [IMG('life-reset', 'The Intentional Life Reset cover on an iPad')],
-    h1: ['You’re all set.', 'Your reset starts here.'], sub: 'The Life Reset PDF is in this same download. This card is your backup if it ever goes missing or won’t open.',
-    button: ['Download a backup copy', DRIVE], btnNote: 'Won’t start? Right-click and choose “Save As.”',
-    cols: [IPAD, DESK],
-    notes: [['Where is my download?', 'Etsy: sign in at etsy.com, then You, Purchases and reviews, Download Files. Gumroad: your receipt email, View content.'], ['A note on sharing', 'This file is for your personal use. Please don’t share the link or the file.']],
-    close: HELP },
-  { slug: 'Start_Here_Astrology_Report_Intake', out: 'final', set: 'Final Products', file: 'Start_Here_Astrology_Report_Intake.pdf', product: 'The Intentional Astrology Report',
-    imgs: [IMG('astrology-report', 'The Intentional Astrology Report cover on an iPad')],
-    h1: ['It’s on its way.', 'Your report is being made.'], sub: 'Your report is made for you. Before I can begin, I need a few birth details.',
-    button: ['Complete the intake form', NOTION_INTAKE],
-    cols: [{ title: 'Complete your intake form', steps: ['Full birth date (month, day, year)', 'Exact birth time (check your birth certificate if you’re unsure)', 'Birth city and country'] },
-      { title: 'Wait for your report', steps: ['Submit the form', 'Your report arrives in 5-7 business days', 'To the email you used at checkout'] }],
-    notes: [['Be precise', 'The more precise your information, the more accurate your report.']], close: `Questions? ${EMAIL}. I’ll reply within 48 hours.` },
-  { slug: 'Start_Here_The_Intentional_Collection', out: 'final', set: 'Final Products', file: 'Start_Here_The_Intentional_Collection.pdf', product: 'The Intentional Collection',
-    imgs: [IMG('intentional-collection', 'The Intentional Collection: the Life Reset, the Calendar and the Astrology Report on iPads')],
-    h1: ['You’re all set.', 'Welcome to the Collection.'], sub: 'Here is what you have, and the order to use it in.',
-    button: ['Complete the intake form', NOTION_INTAKE], grid: true,
-    cols: [{ title: 'Your report', p: 'Send me your birth date, exact birth time and birth city through the intake form. It arrives by email in 5 to 7 business days.' },
-      { title: 'The Intentional Life Reset', p: 'One PDF, 81 pages, 12 modules. Work through it while you wait.' },
-      { title: 'The Calendar & Life Planner', p: 'Open Intentional_Calendar_and_Life_Planner.zip: two PDFs (Monday and Sunday start) and the planner’s own Start Here card.' },
-      { title: 'Your bonus stickers', p: 'The Warm Neutral Sticker Book, 1,001 stickers on 25 sheets. Zip 1 of 2: the book, sheets and Start Here card. 2 of 2: the single PNGs.' }],
-    notes: [['Getting your files', 'Etsy: sign in at etsy.com in a browser, then You, Purchases and reviews, Download Files.'], ['Opening a zip', 'One tap in the iPad Files app. Double-click on a Mac; on Windows, right-click and Extract All. Import the PDFs inside, never the zip.']],
-    close: `Questions about setup? ${EMAIL}` },
+  { key: 'planner', site: 'start-here-planner', final: 'start-here-planner',
+    replaces: ['start-here-financial.pdf', 'how-to-open-2027.pdf'],
+    serves: ['The Intentional Calendar & Life Planner', 'The Intentional Financial Planner', 'The 2027 dated editions of both'],
+    eyebrow: 'Start here · your planner', title: 'You’re all set.',
+    intro: 'Your download has two planners: one starts the week on Monday, the other on Sunday. Use the one that fits; you never need both. Every tab and index entry is a link, and an undated planner never expires: reimport the same file for a fresh start.',
+    items: ['Save the PDF to your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. GoodNotes makes it a new notebook',
+      'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
+      'Your bonus stickers are the zip in your download, with their own Start Here card: Warm Neutral with the Calendar (two zips on Etsy, open 1 of 2), Essential with the Financial Planner'],
+    note: 'Tag me if you share it. <b>@theintentionaltea</b>',
+    photos: ['calendar'] },
 
-  // ---------- the three HQ sheets (BUSINESS-OPERATIONS/start-here, Sep words, cut) ----------
-  { slug: 'hq-start-here-planner', out: 'hq', set: 'HQ sheets', file: 'start-here-planner.pdf', product: 'The Undated Planners', imgs: PLANNERS,
-    h1: ['You’re all set.', 'Let’s get you in.'], sub: 'Save the file somewhere you can find it again, then bring it into GoodNotes.',
-    cols: [DIRECT, { title: 'Through the Files app', steps: ['Save the PDF to your iPad Files app', 'Find the file and press and hold it', 'Tap “Share”, then choose GoodNotes', 'It opens as a new notebook'] }],
-    notes: [['Yours, year after year', 'Your planner is undated, so it never expires. Reimport the same file for a clean start.'], N.safari,
-      ['Notability, Noteshelf, Samsung Notes', 'All three import a PDF the same way. Only the menu names differ.'], N.licence],
-    close: HELP },
-  { slug: 'hq-start-here-stickers', out: 'hq', set: 'HQ sheets', file: 'start-here-stickers.pdf', product: 'The Sticker Books', imgs: STICKER_BOOKS,
-    h1: ['You’re all set.', 'Let’s add your stickers.'], sub: 'Your stickers download as a ZIP. Unzip it and you have PNGs with transparent backgrounds.',
-    cols: [{ title: 'Into your sticker library', steps: ['Save the ZIP to Files, then tap it to unzip', 'Open any notebook in GoodNotes', 'Tap the sticker icon in the toolbar', 'Tap + and choose “New Collection”', 'Name it, then tap “Add Images”', 'Pick your stickers from the folder'] },
-      { title: 'One at a time, as an image', steps: ['Unzip the file in your Files app', 'Open your notebook and tap Insert', 'Choose “Image” and pick your sticker', 'Resize and drag it where you want it'] }],
-    notes: [['Build the library once', 'A collection opens from inside any notebook, so you stop hunting through Files.'], N.safari,
-      ['A white box behind a sticker?', 'That file was converted somewhere. Use the unzipped PNG from your order, not a screenshot.'], N.licence],
-    close: HELP },
-  { slug: 'hq-start-here', out: 'hq', set: 'HQ sheets', file: 'start-here.pdf', product: 'Your new download',
-    imgs: [IMG('life-reset', 'The Intentional Life Reset'), IMG('astrology-basics', 'Astrology Basics'), IMG('essential-templates', 'Essential Planning Templates'), IMG('business-build-bundle', 'The three business workbooks')],
-    h1: ['You’re all set.', 'Let’s open your file.'], sub: 'Your file came with the order. Save it somewhere you can find it, then open it in what you already use.',
-    cols: [DIRECT, { title: 'On a computer', steps: ['Save the PDF where you keep your files', 'Open it in Acrobat, or Preview on a Mac', 'Type into it, annotate it, or print it'] }],
-    notes: [['Yours to write in', 'Type straight into it, write on it by hand, or print it and fill it in with a pen.'], N.safari,
-      ['If it won’t open', 'Update your PDF app and try again. Still stuck? Email me and I’ll send a working file the same day.'], N.licence],
-    close: HELP },
+  { key: 'stickers', site: 'start-here-stickers', final: 'start-here-stickers',
+    serves: ['The Warm Neutral Sticker Book', 'The Pastel Sticker Book', 'The Dark Sticker Book', 'The Essential Sticker Book'],
+    eyebrow: 'Start here · your sticker book', title: 'You’re all set.',
+    intro: 'Your stickers are PNGs with transparent backgrounds, so they sit on any page colour. Save them to a GoodNotes collection once and they open from inside any notebook.',
+    items: ['Save the PNGs to your Files app', 'Open any GoodNotes notebook and tap the sticker icon', 'Tap +, choose “New Collection” and name it',
+      'Tap “Add Images” and select your stickers from Files',
+      'One at a time, or in Notability? Insert it as an image from Files, then resize and place it',
+      'Warm Neutral on Etsy comes as two zips: 1 of 2 holds the book and full sheets, 2 of 2 the single PNGs. Open both'],
+    note: `Questions about setup? ${EMAIL}`,
+    photos: ['warm-neutral-stickers', 'pastel-stickers', 'dark-stickers', 'essential-stickers'] },
+
+  { key: 'life-reset', site: 'start-here-life-reset', final: 'Intentional_Life_Reset_Download',
+    serves: ['The Intentional Life Reset (its backup download card: the file is too big for a direct download)'],
+    eyebrow: 'Start here · the Intentional Life Reset', title: 'You’re all set.',
+    intro: 'Your Life Reset PDF came with your order. This card is your backup if it ever goes missing or won’t open.',
+    button: ['Download a backup copy', DRIVE], buttonNote: 'Won’t start? Right-click and choose “Save As.”',
+    items: ['On an iPad, save it to Files, long-press it, tap “Share” and open it in GoodNotes, Notability or Acrobat',
+      'On a computer, open it in Acrobat, or Preview on a Mac. Print it, or work through it on screen',
+      'Can’t find your download? Etsy: You, then Purchases and reviews, then Download Files. Gumroad: your receipt email'],
+    note: `For your personal use, so please don’t share the file or the link. Questions? ${EMAIL}`,
+    photos: ['life-reset'] },
+
+  { key: 'astrology', site: 'start-here-astrology', final: 'Start_Here_Astrology_Report_Intake', intake: true,
+    serves: ['The Intentional Astrology Report (individual: the birth-details intake)'],
+    eyebrow: 'Start here · the Intentional Astrology Report', title: 'It’s on its way.',
+    intro: 'Your report is made for you. Before I can begin, I need a few birth details.',
+    button: ['Complete the intake form', '{INTAKE}'],
+    items: ['Your full birth date: month, day and year', 'Your exact birth time. Check your birth certificate if you’re unsure: the more exact, the more accurate your report',
+      'Your birth city and country', 'Submit the form. Your report arrives in 5-7 business days, at the email you used at checkout'],
+    note: `Questions? ${EMAIL}. I’ll reply within 48 hours.`,
+    photos: ['astrology-report'] },
+
+  { key: 'collection', final: 'Start_Here_The_Intentional_Collection', intake: true,
+    serves: ['The Intentional Collection (routes the buyer to its three parts and the intake form)'],
+    eyebrow: 'Start here · the Intentional Collection', title: 'You’re all set.',
+    intro: 'Here is what you have, and the order to use it in. On Etsy, your files are under You, then Purchases and reviews, then Download Files. A zip opens with one tap in the iPad Files app (double-click on a Mac, Extract All on Windows): import the PDFs inside, never the zip.',
+    button: ['Complete the intake form', '{INTAKE}'],
+    items: ['Your report: send your birth date, exact birth time and birth city through the form. It arrives by email in 5-7 business days',
+      'The Life Reset: one PDF, 81 pages, 12 modules. Work through it while you wait',
+      'The Calendar & Life Planner: open its zip for the Monday and Sunday PDFs and its own Start Here card',
+      'Your bonus stickers: the Warm Neutral Sticker Book. Zip 1 of 2 holds the book and sheets, 2 of 2 the single PNGs'],
+    note: `Questions about setup? ${EMAIL}`,
+    photos: ['intentional-collection'] },
 ];
 
 const CSS = `
-@font-face { font-family: 'Lora'; src: url('/fonts/lora-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
-@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
-@page { size: Letter; margin: 0; }
-:root { --ink: #1a1a1a; --text: #2D2826; --soft: #4F4642; --taupe: #7A5C53; --tone: #C99B92; --blush: #E2C0B9; --sand: #F3EDE6;
-  --line: rgba(26,26,26,.13); --x: 64px; --k: 0; }
+/* static instances (Google Fonts, OFL) so the PDF embeds real TrueType fonts; the site's variable woff2 prints as Type 3 outlines */
+@font-face { font-family: 'Lora'; src: url('/fonts/static/Lora-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@page { size: 11in 8.5in; margin: 0; }
+:root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --rule: rgba(26,26,26,.38); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #EADFD6; }
+html, body { background: #E9E2DA; }
 body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
 @media screen { body { padding: 40px 0; } .page { box-shadow: 0 24px 60px -34px rgba(26,26,26,.45); } }
-@media print { html, body { background: #fff; } body { padding: 0; } }
+@media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
-.page { width: 816px; height: 1056px; margin: 0 auto; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
-.page > * { flex: none; }
-.cap { font-size: 10px; line-height: 1.4; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--taupe); }
-.serif { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); font-variant-numeric: lining-nums; }
+.page { position: relative; width: 1056px; height: 816px; margin: 0 auto; background: var(--cream); overflow: hidden; }
 
-/* masthead: the site header as a document (label logo centred, hairline under) */
-.mast { margin: 0 var(--x); padding: 36px 0 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid var(--line); }
-.mast .l { color: var(--ink); }
-.mast .r { text-align: right; }
-.mast img { display: block; height: 28px; width: auto; }
+/* head: eyebrow + title, centred (reference: top 53 / cap top 103) */
+.eyebrow { position: absolute; left: 0; right: 0; top: 49px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; color: var(--ink); }
+h1 { position: absolute; left: 0; right: 0; top: 88px; text-align: center; font-family: 'Lora', serif; font-weight: 500; font-size: 56px; line-height: 72px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); font-variant-numeric: lining-nums; }
 
-/* opening: words left, the product's own image flush to the right edge (the portfolio's split) */
-.open { display: grid; grid-template-columns: minmax(0, 1fr) 256px; gap: 40px; margin-top: calc(34px + 14px * var(--k)); padding-left: var(--x); align-items: start; }
-.open .words { margin-top: -3px; }
-.open h1 { font-size: 37px; line-height: 1.12; margin-top: 16px; }
-.open h1 span { display: block; white-space: nowrap; }
-.open h1 span + span { color: var(--tone); }
-.open .sub { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
-.btnrow { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
-.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; background: var(--blush); color: var(--ink); text-decoration: none; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.btnrow small { font-size: 12px; line-height: 1.45; color: var(--soft); }
-.imgs { display: grid; background: var(--sand); }
-.imgs img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.imgs.one { height: 256px; }
-.imgs.two { grid-template-columns: 1fr 1fr; height: 196px; }
-.imgs.four { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; height: 256px; background: #fff; }
+/* the grid: two full-bleed hairlines and the centre hairline */
+.rule { position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); }
+.r1 { top: 214px; } .r2 { top: 357px; }
+.vrule { position: absolute; left: 528px; top: 357px; bottom: 0; width: 1px; background: var(--rule); }
 
-/* the steps: a full-bleed sand section with hairline columns and big pink numerals (the portfolio's "Three parts") */
-.band { background: var(--sand); margin-top: calc(30px + 16px * var(--k)); padding: calc(28px + 16px * var(--k)) var(--x); }
-.cols { display: grid; grid-template-columns: 1fr 1fr; }
-.col { padding-right: 34px; }
-.col:nth-child(2n) { padding: 0 0 0 34px; border-left: 1px solid var(--line); }
-.cols.grid .col:nth-child(n+3) { margin-top: calc(18px + 10px * var(--k)); padding-top: calc(18px + 10px * var(--k)); border-top: 1px solid var(--line); }
-.num { font-family: 'Lora', serif; font-weight: 500; font-size: 34px; line-height: 1; letter-spacing: -0.02em; color: var(--tone); font-variant-numeric: lining-nums; }
-.col .cap { margin-top: 12px; }
-.col h2 { font-size: 21px; line-height: 1.22; margin-top: 12px; }
-.col .cap + h2 { margin-top: 4px; }
-.col p.body { margin-top: 10px; font-size: calc(13.5px + 1px * var(--k)); line-height: 1.6; color: var(--soft); }
-.steps { list-style: none; margin-top: calc(14px + 6px * var(--k)); }
-.steps li { display: grid; grid-template-columns: 24px 1fr; padding: calc(8px + 6px * var(--k)) 0; border-top: 1px solid var(--line); font-size: calc(13.5px + 1px * var(--k)); line-height: 1.45; color: var(--text); }
-.steps li:last-child { border-bottom: 1px solid var(--line); }
-.steps li > span:last-child { text-wrap: balance; }
-.steps .n { font-family: 'Lora', serif; font-weight: 500; font-size: 12.5px; color: var(--taupe); line-height: 1.6; font-variant-numeric: lining-nums; }
+/* intro row: centred, airy (reference 24 px pitch) */
+.intro { position: absolute; left: 0; right: 0; top: 215px; height: 142px; display: flex; align-items: center; justify-content: center; }
+.intro p { max-width: 980px; padding: 0 48px; text-align: center; font-size: 15px; line-height: 25px; color: var(--text); text-wrap: balance; }
 
-/* side notes: label + one line each, a hairline over each (the portfolio's facts row) */
-.notes { margin: calc(26px + 14px * var(--k)) var(--x) 0; display: grid; gap: calc(16px + 8px * var(--k)) 34px; }
-.notes.n1 { grid-template-columns: 1fr; } .notes.n2, .notes.n4 { grid-template-columns: 1fr 1fr; } .notes.n3 { grid-template-columns: 1fr 1fr 1fr; }
-.note { border-top: 1px solid var(--line); padding-top: 14px; }
-.note h3 { font-size: 15.5px; line-height: 1.3; }
-.note p { margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--soft); text-wrap: balance; }
+/* left cell: the checklist */
+.left { position: absolute; left: 81px; top: 357px; width: 405px; bottom: 0; }
+.list { list-style: none; margin-top: 59px; }
+.list li { position: relative; padding-left: 25px; font-size: 13px; line-height: 21px; color: var(--text); text-wrap: pretty; }
+.list li + li { margin-top: 21px; }
+.list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border: 1px solid var(--pink); }
+.left.has-btn .list { margin-top: 22px; }
+.btnrow { margin-top: 47px; display: flex; align-items: center; gap: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 26px; border: 1px solid var(--ink); border-radius: 50%; text-decoration: none; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.btnrow small { font-size: 11.5px; line-height: 16px; color: var(--taupe); }
+.note { position: absolute; left: 0; right: 0; bottom: 56px; font-family: 'Lora', serif; font-weight: 500; font-size: 12.5px; line-height: 19px; letter-spacing: -0.005em; color: var(--taupe); }
+.note a, .note b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* close: one centred line, the address underlined in blush */
-.close { margin: auto var(--x) 0; padding: 20px 0 38px; text-align: center; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); }
-.close a, .close b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--blush); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+/* right cell: one photo, inset ~46 px (reference 437 x 370 at 574, 404) */
+.photo { position: absolute; left: 574px; top: 404px; width: 437px; height: 370px; overflow: hidden; background: #EDE6DE; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
+.photo.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--cream); }
+.photo.four img { min-height: 0; min-width: 0; }
+.photo.four img { object-position: 50% 52%; }
 `;
 
 // line-break glue (design-qa rules): a function word never ends a line, "1 of 2" and "5-7 business days" stay whole,
-// and the last two words of a sentence block stay together so no word sits alone on the last line.
+// and the last two words of a 4+ word block stay together so no word sits alone on the last line.
 const FUNC = 'a an the of to in on for and or but nor so yet is are was were be been am at by with as from into onto then than if it its your you my me i our their this that these those any each every no not'.split(' ');
 const NB = '\u00A0';
 const FW = new RegExp('(^|[\\s\\u00A0])(' + FUNC.join('|') + ') (?=\\S)', 'gi');
-const PHRASES = ['Extract All', 'Download Files', 'Start Here', 'View content', 'Warm Neutral', 'Sticker Book', 'Files app', 'Save As'];
-const glueText = (t) => PHRASES.reduce((o, p) => o.split(p).join(p.replace(' ', NB)), t).replace(/(\d) (of|to) (\d)/g, '$1' + NB + '$2' + NB + '$3').replace(/(\d) (business|pages|modules|sheets|stickers)/g, '$1' + NB + '$2')
-  .replace(FW, '$1$2' + NB).replace(FW, '$1$2' + NB); // twice, for runs like "in a"
+const PHRASES = ['Extract All', 'Download Files', 'Start Here', 'Save As', 'Warm Neutral', 'Sticker Book', 'Files app', 'New Collection', 'Add Images', 'Life Reset', 'Purchases and reviews'];
+const glueText = (t) => PHRASES.reduce((o, p) => o.split(p).join(p.replaceAll(' ', NB)), t)
+  .replace(/(\d) (of|to) (\d)/g, '$1' + NB + '$2' + NB + '$3').replace(/(\d) (business|pages|modules|sheets|stickers|hours)/g, '$1' + NB + '$2')
+  .replace(FW, '$1$2' + NB).replace(FW, '$1$2' + NB);
 const glueEnd = (t) => (t.replace(/<[^>]+>/g, '').trim().split(/\s+/).length >= 4 ? t.replace(/ ([^ <>]+)$/, NB + '$1') : t);
 const glue = (html) => glueEnd(html.replace(/(^|>)([^<]+)/g, (m, x, txt) => x + glueText(txt)));
-const esc = (s) => s.replace(/&(?!amp;|#)/g, '&amp;');
-const imgClass = (n) => (n === 1 ? 'one' : n === 2 ? 'two' : 'four');
-const col = (c, i) => `<section class="col">
-        <p class="num">0${i + 1}</p>${c.cap ? `\n        <p class="cap">${c.cap}</p>` : ''}
-        <h2 class="serif">${esc(c.title)}</h2>
-        ${c.steps ? `<ol class="steps">${c.steps.map((s, n) => `<li><span class="n">${n + 1}</span><span>${glue(s)}</span></li>`).join('')}</ol>` : `<p class="body">${glue(c.p)}</p>`}
-      </section>`;
 
-const page = (g) => `<!DOCTYPE html>
+const page = (g, intake) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Start Here | ${esc(g.product)}</title>
+<title>Start Here | The Intentional Tea</title>
 <meta name="robots" content="noindex">
 <style>${CSS}</style>
 </head>
 <body>
 <main class="page">
-  <header class="mast">
-    <p class="cap l">Start Here</p>
-    <img src="/images/logo-label.webp" alt="The Intentional Tea" width="172" height="28">
-    <p class="cap r"><a href="https://theintentionaltea.com" style="text-decoration:none">theintentionaltea.com</a></p>
-  </header>
-  <section class="open">
-    <div class="words">
-      <p class="cap">${esc(g.product)}</p>
-      <h1 class="serif"><span>${g.h1[0]}</span><span>${g.h1[1]}</span></h1>
-      <p class="sub">${glue(g.sub)}</p>
-      ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1]}">${g.button[0]}</a>${g.btnNote ? `<small>${g.btnNote}</small>` : ''}</div>` : ''}
-    </div>
-    <div class="imgs ${imgClass(g.imgs.length)}">${g.imgs.map((m) => `<img src="${m.src}" alt="${m.alt}">`).join('')}</div>
+  <p class="eyebrow">${g.eyebrow}</p>
+  <h1>${g.title}</h1>
+  <div class="rule r1"></div>
+  <section class="intro"><p>${glue(g.intro)}</p></section>
+  <div class="rule r2"></div>
+  <div class="vrule"></div>
+  <section class="left${g.button ? ' has-btn' : ''}">
+    ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1].replace('{INTAKE}', intake)}">${g.button[0]}</a>${g.buttonNote ? `<small>${glue(g.buttonNote)}</small>` : ''}</div>` : ''}
+    <ul class="list">${g.items.map((s) => `<li>${glue(s)}</li>`).join('')}</ul>
+    <p class="note">${glue(g.note)}</p>
   </section>
-  <section class="band">
-    <div class="cols${g.grid ? ' grid' : ''}">
-      ${g.cols.map(col).join('\n      ')}
-    </div>
-  </section>
-  ${g.notes.length ? `<section class="notes n${g.notes.length}">${g.notes.map(([h, t]) => `<div class="note"><h3 class="serif">${h}</h3><p>${glue(t)}</p></div>`).join('')}</section>` : ''}
-  <p class="close">${g.close}</p>
+  <figure class="photo${g.photos.length === 4 ? ' four' : ''}">${g.photos.map((p) => `<img src="${IMG(p)}" alt="">`).join('')}</figure>
 </main>
 </body>
 </html>
 `;
 
-const where = (g) => (g.out === 'site' ? { dir: SITE, name: g.slug, url: `deliverables/${g.slug}` } : { dir: SUITE, name: `${g.out}-${g.file.replace(/\.pdf$/, '')}`, url: `deliverables/suite/${g.out}-${g.file.replace(/\.pdf$/, '')}` });
+// every output: the website copy (site name) and the Final Products copy (suite/final-<name>)
+const outs = [];
+for (const g of guides) {
+  if (g.site) outs.push({ g, dir: SITE, name: g.site, url: `deliverables/${g.site}`, intake: SITE_INTAKE, label: `Website · ${g.site}.pdf` });
+  outs.push({ g, dir: SUITE, name: `final-${g.final}`, url: `deliverables/suite/final-${g.final}`, intake: NOTION_INTAKE, label: `Final Products · ${g.final}.pdf` });
+}
 
 const browser = await puppeteer.launch();
 const tab = await browser.newPage();
-await tab.setViewport({ width: 816, height: 1056, deviceScaleFactor: 2 });
+await tab.setViewport({ width: 1056, height: 816, deviceScaleFactor: 2 });
 const report = [];
-for (const g of guides) {
-  const w = where(g);
-  writeFileSync(resolve(w.dir, `${w.name}.html`), page(g));
-  await tab.goto(`http://localhost:8080/${w.url}.html`, { waitUntil: 'networkidle0' });
+for (const o of outs) {
+  writeFileSync(resolve(o.dir, `${o.name}.html`), page(o.g, o.intake));
+  await tab.goto(`http://localhost:8080/${o.url}.html`, { waitUntil: 'networkidle0' });
   await tab.evaluate(() => document.fonts.ready);
-  await tab.addStyleTag({ content: 'body{padding:0!important}' });
-  // fill the page: the largest spacing step (k) that still leaves the close line its room
-  const spare = (k) => tab.evaluate((k) => { document.documentElement.style.setProperty('--k', k);
-    const c = document.querySelector('.close'); const prev = c.previousElementSibling.getBoundingClientRect();
-    return Math.round(c.getBoundingClientRect().top - prev.bottom); }, k);
-  let lo = 0, hi = 1.6;
-  if ((await spare(0)) < 22) hi = 0;
-  for (let i = 0; i < 12 && hi > 0; i++) { const mid = (lo + hi) / 2; if ((await spare(mid)) >= 26) lo = mid; else hi = mid; }
-  const k = Math.round(lo * 100) / 100; const left = await spare(k);
-  // keep the fitted spacing in the saved page too, so the HTML copy matches the PDF
-  writeFileSync(resolve(w.dir, `${w.name}.html`), page(g).replace('<html lang="en">', `<html lang="en" style="--k: ${k}">`));
+  await tab.addStyleTag({ content: 'body{padding:0!important}.page{box-shadow:none!important}' });
   const m = await tab.evaluate(() => {
-    const over = [...document.querySelectorAll('h1 span, .steps li, .note p, .sub, .btn, .close, .col h2, .cap')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 40));
-    const pg = document.querySelector('.page').getBoundingClientRect();
-    const off = [...document.querySelectorAll('.page *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.bottom > pg.bottom + 0.5 || r.right > pg.right + 0.5); }).map((e) => e.className || e.tagName);
-    const imgs = [...document.images].map((i) => ({ src: i.src.split('/').pop(), shown: Math.round(i.getBoundingClientRect().width), natural: i.naturalWidth, ok: i.complete && i.naturalWidth > 0 }));
-    return { over, off, imgs };
+    const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left), right: Math.round(b.right) }; };
+    const list = r('.list'); const note = r('.note'); const intro = r('.intro p');
+    return { listBottom: list.bottom, noteTop: note.top, gap: note.top - list.bottom, intro, h1: r('h1'),
+      imgs: [...document.images].map((i) => ({ src: i.src.split('/').pop(), ok: i.complete && i.naturalWidth > 0 })) };
   });
-  report.push({ guide: `${g.set} · ${g.file || g.slug + '.pdf'}`, k, spare: left, ...m });
-  await tab.screenshot({ path: resolve(SHOTS, `${w.name}.png`), clip: { x: 0, y: 0, width: 816, height: 1056 } });
+  report.push({ guide: o.label, ...m });
+  await tab.screenshot({ path: resolve(SHOTS, `${o.name}.png`), clip: { x: 0, y: 0, width: 1056, height: 816 } });
   await tab.emulateMediaType('print');
-  await tab.pdf({ path: resolve(w.dir, `${w.name}.pdf`), format: 'Letter', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  await tab.pdf({ path: resolve(o.dir, `${o.name}.pdf`), width: '11in', height: '8.5in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   await tab.emulateMediaType('screen');
 }
 await browser.close();
-writeFileSync(resolve(SHOTS, '_build.json'), JSON.stringify(report, null, 1));
-for (const r of report) console.log(r.guide.padEnd(62), 'k', r.k, 'spare', r.spare, r.over.length ? 'OVERFLOW ' + r.over.join(' | ') : '', r.off.length ? 'OFFPAGE ' + r.off.join(',') : '', r.imgs.filter((i) => !i.ok).length ? 'IMG MISSING' : '');
+writeFileSync(resolve(SHOTS, '_build.json'), JSON.stringify({ guides: guides.map((g) => ({ final: g.final + '.pdf', site: g.site ? g.site + '.pdf' : null, replaces: g.replaces || [], serves: g.serves })), report }, null, 1));
+for (const r of report) console.log(r.guide.padEnd(56), 'list->note gap', r.gap, r.gap < 24 ? 'TOO TIGHT' : '', r.imgs.filter((i) => !i.ok).length ? 'IMG MISSING' : '');

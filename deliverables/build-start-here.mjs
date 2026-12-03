@@ -6,6 +6,8 @@
 import { writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+// RETIRED 3 Dec 2026 (her 0/10 call, MISTAKES-LOG -104): superseded by tools/build-start-here.mjs. Running this would overwrite the new guides.
+console.log("Retired: use node tools/build-start-here.mjs"); process.exit(0);
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ── line icons (24px grid, 1.5 stroke) ──
