@@ -540,6 +540,53 @@ section { scroll-margin-top:var(--bar); }
 .sn-who .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gap); }
 .sn-who .tools { margin-top:24px; }
 @media (max-width:900px) { .sn-who .split { grid-template-columns:1fr; row-gap:20px; } }
+/* 3 Dec late (ChatGPT structure): section heads = number | kicker, statement, intro | link */
+.sh { display:grid; grid-template-columns:96px minmax(0,1fr) auto; column-gap:32px; align-items:start; }
+.sh .p-no { grid-column:1; }
+.sh-txt { grid-column:2; }
+.sh h2 { font-size:48px; line-height:1.1; margin-bottom:16px; }
+.sh-intro { font-size:18px; line-height:30px; color:var(--ink-2); max-width:780px; }
+.sh .p-visit { grid-column:3; margin:28px 0 0; white-space:nowrap; }
+.hero .label { margin-bottom:16px; }
+.meta { display:flex; flex-wrap:wrap; gap:16px 40px; margin-top:28px; padding-top:20px; border-top:1px solid var(--cream-line); }
+.meta dt { font-size:15px; line-height:22px; font-weight:600; color:var(--cream); }
+.meta dd { font-size:14px; line-height:22px; color:var(--cream-2); }
+.found { margin-top:48px; display:grid; grid-template-columns:280px minmax(0,1fr); column-gap:40px; align-items:center; background:#EFE8DD; border-radius:8px; padding:32px; }
+.found-logo { background:#999C87; border-radius:6px; overflow:hidden; }
+.found-logo img { width:100%; }
+.found h3 { font-size:28px; line-height:36px; margin-bottom:10px; }
+.found p:not(.p-kick) { font-size:16px; line-height:27px; color:var(--ink-2); max-width:760px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px 10px; margin:-8px 0 32px; }
+.chips li { font-size:13px; line-height:20px; font-weight:600; padding:5px 12px; border:1px solid var(--cream-rule); border-radius:999px; color:var(--cream-2); }
+.practice { margin:64px 0 40px; }
+.practice h3 { font-size:30px; line-height:38px; }
+.pr-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:24px; }
+.pr-grid li { border-top:2px solid var(--ink); padding-top:16px; }
+.pr-grid span { display:block; font-size:12px; line-height:18px; font-weight:600; letter-spacing:.16em; color:var(--ink-2); margin-bottom:8px; }
+.pr-grid b { display:block; font-family:var(--serif); font-weight:500; font-size:22px; line-height:28px; letter-spacing:-0.015em; margin-bottom:6px; }
+.pr-grid p { font-size:16px; line-height:26px; color:var(--ink-2); }
+.case { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); column-gap:56px; align-items:start; }
+.case h3 { font-size:30px; line-height:38px; margin-bottom:12px; }
+.case-p { font-size:17px; line-height:28px; color:var(--cream-2); max-width:640px; }
+.case-list { margin-top:20px; }
+.case-list li { border-top:1px solid var(--cream-line); padding:12px 0; font-size:16px; line-height:25px; }
+.results li { border-top:1px solid var(--cream-line); padding:16px 0 18px; }
+.results b { display:block; font-family:var(--serif); font-weight:500; font-size:40px; line-height:1.1; color:var(--blush); }
+.results span { display:block; font-size:15px; line-height:23px; color:var(--cream-2); margin-top:4px; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; margin-top:32px; padding-top:28px; border-top:1px solid var(--cream-line); }
+.two h3 { font-size:24px; line-height:32px; margin-bottom:8px; }
+.two p:not(.d-label) { font-size:16px; line-height:26px; color:var(--cream-2); }
+@media (max-width:900px) {
+  .sh { grid-template-columns:1fr; }
+  .sh .p-no, .sh-txt, .sh .p-visit { grid-column:1; }
+  .sh .p-no { font-size:56px; margin-bottom:16px; }
+  .sh h2 { font-size:34px; }
+  .sh .p-visit { margin-top:20px; justify-self:start; }
+  .found { grid-template-columns:1fr; row-gap:24px; padding:24px; }
+  .found-logo { max-width:280px; }
+  .pr-grid, .case, .two { grid-template-columns:1fr; row-gap:24px; }
+  .results { margin-top:16px; }
+}
 </style>
 </head>
 <body>
@@ -582,36 +629,25 @@ section { scroll-margin-top:var(--bar); }
     </div>
   </section>
 
-  <!-- 3 · 01 · Sign and Thrive: where the framework began -->
+  <!-- 3 · 01 · The foundation: built through doing -->
   <section class="proj first" id="framework">
     <div class="w"><div class="inner">
-      <header class="p-head reveal">
+      <header class="sh reveal">
         <span class="p-no" aria-hidden="true">01</span>
-        <div class="p-ttl">
+        <div class="sh-txt">
           <p class="p-kick">The foundation</p>
-          <h2 class="p-name">Sign and Thrive Notary Services</h2>
-          <p class="p-title">My first business, built from scratch with no&nbsp;AI.</p>
-          <dl class="pf-facts"><div><dt>Role</dt><dd>Founder. Built it alone</dd></div><div><dt>When</dt><dd>2022 to 2025</dd></div><div><dt>What it is</dt><dd>A notary business, Texas</dd></div></dl>
+          <h2>Built through doing, not&nbsp;theory.</h2>
+          <p class="sh-intro">My approach began with starting and running my own business, with no AI. I worked through the decisions, built the processes, connected the moving parts and learned what it takes to make a small business function. That experience became the framework I use&nbsp;today.</p>
         </div>
+        
       </header>
 
-      <div class="stage reveal">
-        <div class="fd">
-          <div class="logo-box logo-sage"><img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Online Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async"></div>
-          <div class="fd-text">
-            <p class="d-label">Where my framework began</p>
-            <h3>I started a notary business and built all of it&nbsp;myself.</h3>
-            <p>The brand, the website, the booking and the client process, every decision made by hand. Then I wrote the whole process down. That write-up became my business framework, and later my three business&nbsp;workbooks.</p>
-          </div>
-        </div>
-        <div class="fd-fw">
-          <p class="d-label">The framework I wrote down</p>
-          <ol class="fw">
-            <li><span>01</span><b>The brand</b></li>
-            <li><span>02</span><b>The offer and its pricing</b></li>
-            <li><span>03</span><b>The operations behind it</b></li>
-          </ol>
-          <p class="fd-close">Doing every job by hand is how I know which ones to give AI and which ones need&nbsp;me.</p>
+      <div class="found reveal">
+        <div class="found-logo"><img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="p-kick">First business&nbsp;· Built from scratch&nbsp;· 2022 to 2025</p>
+          <h3>Where the framework&nbsp;began.</h3>
+          <p>I started Sign and Thrive, a notary business, and built its operations by hand: the brand, the offer and its pricing, the booking and the client process. Then I wrote the whole process down. That write-up became my business framework, and later three business workbooks. The framework carried&nbsp;forward.</p>
         </div>
       </div>
     </div></div>
@@ -620,15 +656,14 @@ section { scroll-margin-top:var(--bar); }
   <!-- 4 · 02 · The IntentionalTeaHQ: the system that runs The Intentional Tea -->
   <section class="proj" id="hq">
     <div class="w"><div class="inner">
-      <header class="p-head reveal">
+      <header class="sh reveal">
         <span class="p-no" aria-hidden="true">02</span>
-        <div class="p-ttl">
-          <p class="p-kick">The main body of work</p>
-          <h2 class="p-name">The Intentional Tea</h2>
-          <p class="p-title">My own business, run on my framework with&nbsp;AI.</p>
-          <dl class="pf-facts"><div><dt>Role</dt><dd>Founder. Designed the system, built it with AI</dd></div><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>What it is</dt><dd>Business operations and intentional living, Austin</dd></div></dl>
-          <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
+        <div class="sh-txt">
+          <p class="p-kick">The main body of work&nbsp;· 2025 to now</p>
+          <h2>The Intentional&nbsp;Tea</h2>
+          <p class="sh-intro">My own business, run on my framework with AI. I took the framework from my first business and built an operating system around it, The IntentionalTeaHQ. The website, the Notion workspace, Pocket HQ, the products and the AI agents are connected parts of one business, not separate&nbsp;experiments.</p>
         </div>
+        <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
       </header>
 
       <div class="stage reveal">
@@ -649,9 +684,10 @@ section { scroll-margin-top:var(--bar); }
           </div>
         </div>
         <div class="st-body">
-          <p class="d-label">How it all connects</p>
+          <p class="d-label">Business ecosystem&nbsp;· AI-supported</p>
           <h3 class="hub-h">The IntentionalTeaHQ Project&nbsp;Hub</h3>
-          <p class="hub-p">The system I designed to run The Intentional Tea on my framework, and built with AI. Every project, tool and agent connects back to&nbsp;it.</p>
+          <p class="hub-p">A connected operating system for a small business. It joins the customer-facing side to the internal workspace, the products, the content and the repeatable operations, so the business runs as one system instead of a pile of separate&nbsp;tasks.</p>
+          <ul class="chips"><li>Website and customer journey</li><li>Notion HQ</li><li>Pocket HQ</li><li>Digital products</li><li>AI agents</li></ul>
           <div class="hub-wrap"><svg class="hub-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><line x1="150" y1="150" x2="50" y2="50"/><line x1="150" y1="150" x2="150" y2="50"/><line x1="150" y1="150" x2="250" y2="50"/><line x1="150" y1="150" x2="50" y2="150"/><line x1="150" y1="150" x2="250" y2="150"/><line x1="150" y1="150" x2="50" y2="250"/><line x1="150" y1="150" x2="150" y2="250"/><line x1="150" y1="150" x2="250" y2="250"/></svg>
             <ul class="hub" aria-label="The IntentionalTeaHQ in the middle, connected to every project and tool it runs">
             <li><span class="tag">Project</span><b>The website</b><span>theintentionaltea.com: the shop, the services, the fit quiz and the client forms.</span></li>
@@ -665,6 +701,16 @@ section { scroll-margin-top:var(--bar); }
             <li><span class="tag">Connected</span><b>Scheduling and email</b><span>Metricool for posting and numbers. Brevo for the email flows.</span></li>
           </ul></div>
         </div>
+      </div>
+
+      <div class="practice reveal">
+        <p class="p-kick">The framework, put into practice</p>
+        <h3>The work is connected by&nbsp;design.</h3>
+        <ol class="pr-grid">
+          <li><span>01</span><b>The brand</b><p>The website, the brand kit and the content on seven platforms, all speaking one&nbsp;way.</p></li>
+          <li><span>02</span><b>The offer and its pricing</b><p>Planners, workbooks, the Astrology Report and services, priced from one table on the website, Etsy and&nbsp;Gumroad.</p></li>
+          <li><span>03</span><b>The operations behind it</b><p>Notion, Pocket HQ and the AI agents. Every decision logged, every hand-off tracked, nothing live without my&nbsp;yes.</p></li>
+        </ol>
       </div>
 
       <div class="stage reveal" id="notion">
@@ -748,15 +794,14 @@ section { scroll-margin-top:var(--bar); }
   <!-- 5 · 03 · Superior Snowballs: the framework, used on a client's business with AI -->
   <section class="proj" id="snowballs">
     <div class="w"><div class="inner">
-      <header class="p-head reveal">
+      <header class="sh reveal">
         <span class="p-no" aria-hidden="true">03</span>
-        <div class="p-ttl">
-          <p class="p-kick">Client showcase</p>
-          <h2 class="p-name">Superior Snowballs</h2>
-          <p class="p-title">Six booking forms became one&nbsp;website.</p>
-          <dl class="pf-facts"><div><dt>Role</dt><dd>Operations and AI implementation</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>What it is</dt><dd>A family-run mobile shaved ice business, ten years, Richmond, Texas</dd></div></dl>
-          <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
+        <div class="sh-txt">
+          <p class="p-kick">Client showcase&nbsp;· 2026</p>
+          <h2>Superior&nbsp;Snowballs</h2>
+          <p class="sh-intro">A family-run mobile shaved ice business, ten years in Richmond, Texas. I helped turn scattered business information into one clear booking experience, with AI doing the research and the&nbsp;build.</p>
         </div>
+        <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit the website</a>
       </header>
 
       <div class="site reveal">
