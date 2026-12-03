@@ -66,7 +66,7 @@
   btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   document.body.appendChild(btn);
 
-  var AVOID = '#tit-consent, .pvc-news, dialog[open], [role="dialog"], [aria-modal="true"], form input, form select, form textarea, form button';
+  var AVOID = '#tit-consent, .pvc-news, dialog[open], [role="dialog"], [aria-modal="true"], form input, form select, form textarea, form button, .pvc-footer a';
   var PAD = 8, SIZE = 44, INSET = 24;
   var covers = function () {
     var w = document.documentElement.clientWidth, h = window.innerHeight;
