@@ -41,4 +41,14 @@ function shell({ kicker, line1, line2, body }) {
 </table></td></tr></table></body></html>`;
 }
 
-module.exports = { shell, p, small, who, qa, esc, C };
+// Send a note to Tiara (never a client). lines are plain text; every one is escaped.
+async function tellTiara(key, { kicker, who: name, what, lines }) {
+  const { brevo } = require('./brevo');
+  const to = process.env.INTAKE_TO_EMAIL || 'theintentionaltea@gmail.com';
+  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'theintentionaltea@gmail.com' };
+  const html = shell({ kicker, line1: name, line2: what, body: lines.map((l) => p(l)).join('') });
+  const r = await brevo('/smtp/email', { sender: from, to: [{ email: to, name: 'Tiara' }], subject: `${kicker}: ${name} · ${what}`, htmlContent: html }, key).catch(() => null);
+  return !!(r && r.ok);
+}
+
+module.exports = { shell, p, small, who, qa, esc, C, tellTiara };

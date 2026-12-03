@@ -24,9 +24,9 @@ const ENV = {
   NOTION_ASTRO_DB: 'db-astro-0003',
   CAL_WEBHOOK_SECRET: 'test-cal-secret-abcdef',
 };
-const SECRETS = [ENV.BREVO_API_KEY, ENV.NOTION_TOKEN, ENV.CAL_WEBHOOK_SECRET];
+const SECRETS = [ENV.BREVO_API_KEY, ENV.NOTION_TOKEN, ENV.CAL_WEBHOOK_SECRET, 'sk_test_stripe_key_0123', 'whsec_test_0123456789'];
 function setEnv(over = {}) {
-  for (const k of [...Object.keys(ENV), 'FORM_GUARD_SECRET', 'NETLIFY_DEV', 'URL', 'DEPLOY_PRIME_URL', 'DEPLOY_URL', 'INTAKE_TO_EMAIL', 'INTAKE_FROM_EMAIL']) delete process.env[k];
+  for (const k of [...Object.keys(ENV), 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'FORM_GUARD_SECRET', 'NETLIFY_DEV', 'URL', 'DEPLOY_PRIME_URL', 'DEPLOY_URL', 'INTAKE_TO_EMAIL', 'INTAKE_FROM_EMAIL']) delete process.env[k];
   Object.assign(process.env, ENV, over);
   for (const [k, v] of Object.entries(over)) if (v === undefined) delete process.env[k];
 }
@@ -47,7 +47,9 @@ globalThis.fetch = async (url, init = {}) => {
   // cal-booking's client check (GET one contact): by default the booker is a client on list 9.
   if (/^https:\/\/api\.brevo\.com\/v3\/contacts\/[^/?]+$/.test(call.url) && call.method === 'GET') return resp(200, { email: decodeURIComponent(call.url.split('/').pop()), listIds: [9] });
   // cal-booking's template-by-name lookup: the template the push-day swap creates for the Build review call.
-  if (/^https:\/\/api\.brevo\.com\/v3\/smtp\/templates\?/.test(call.url) && call.method === 'GET') return resp(200, { count: 2, templates: [{ id: 24, name: 'ops-02-call-confirmation' }, { id: 44, name: 'build-review-01-confirmation' }] });
+  if (/^https:\/\/api\.brevo\.com\/v3\/smtp\/templates\?/.test(call.url) && call.method === 'GET') return resp(200, { count: 2, templates: [{ id: 24, name: 'ops-02-call-confirmation' }, { id: 44, name: 'build-review-01-confirmation' }, { id: 45, name: 'clarity-00-welcome' }] });
+  // stripe-paid's once-only check: by default no welcome has gone to anyone yet.
+  if (/^https:\/\/api\.brevo\.com\/v3\/smtp\/statistics\/events\?/.test(call.url)) return resp(200, { events: [] });
   return resp(404, { error: 'unmocked ' + call.url });
 };
 
@@ -360,7 +362,7 @@ await test('Brevo refuses the contact -> 502, no Brevo text in the response', as
   expect(r.statusCode === 502 && !r.body.includes('Key not found') && sent().length === 0, 'status ' + r.statusCode + ' ' + r.body);
 });
 // 3 Dec 2026 (services lead): paid clients book $0 client-only calls; nothing they book after paying carries a price.
-const freshCal = () => { delete require.cache[require.resolve('../netlify/functions/cal-booking.js')]; return fn('cal-booking'); };
+const freshCal = () => { require('../netlify/lib/brevo.js')._resetTemplateCache(); delete require.cache[require.resolve('../netlify/functions/cal-booking.js')]; return fn('cal-booking'); };
 const book = async (slug, handler = cal) => { const raw = calPayload(slug); return handler(calEvent(raw, sig(raw))); };
 const tiaraSends = () => sent().filter((s) => s.body.to[0].email === 'theintentionaltea@gmail.com');
 const clientSends = () => sent().filter((s) => s.body.to[0].email === 'client@example.com');
@@ -474,6 +476,106 @@ await test('a retry the same day sends nothing twice', async () => {
   const marked = fixture.map((c) => ({ ...c, attributes: { ...c.attributes, REMINDED_AT: day(0), FOLLOWED_UP_AT: day(0), CHECKED_IN_AT: day(0) } }));
   responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: marked } } : null);
   await reminders(SCHED); expect(sent().length === 0, 'sent ' + sent().length);
+});
+
+// ====================================================================================================
+currentGroup = 'stripe-paid';
+const stripePaid = fn('stripe-paid');
+const WH = 'whsec_test_0123456789', SK = 'sk_test_stripe_key_0123';
+const inv = (over = {}) => ({ id: 'evt_1Abc', type: 'invoice.paid', data: { object: { object: 'invoice', customer_email: 'Payer@Example.com', customer_name: 'Pat Payer', description: '', metadata: {}, lines: { data: [] }, ...over } } });
+const stripeSig = (raw, secret = WH, t = Math.floor(Date.now() / 1000)) => `t=${t},v1=${crypto.createHmac('sha256', secret).update(`${t}.${raw}`).digest('hex')}`;
+const stripeEvent = (obj, { sigHeader, secret = WH } = {}) => { const raw = JSON.stringify(obj); return { httpMethod: 'POST', headers: { 'stripe-signature': sigHeader ?? stripeSig(raw, secret) }, body: raw, isBase64Encoded: false }; };
+const payerSends = () => sent().filter((s) => s.body.to[0].email === 'payer@example.com');
+const toTiara = () => sent().filter((s) => s.body.to[0].email === 'theintentionaltea@gmail.com');
+await test('neither STRIPE_WEBHOOK_SECRET nor STRIPE_SECRET_KEY -> 503, nothing read or sent', async () => {
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } }))); expect(r.statusCode === 503 && calls.length === 0, 'status ' + r.statusCode);
+});
+await test('Audit invoice paid (signed) -> payer on Clients (9), clarity-00-welcome (found by name)', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const c = brevoContacts(); expect(c.length === 1 && JSON.stringify(c[0].body.listIds) === '[9]' && c[0].body.email === 'payer@example.com', 'contact');
+  expect(JSON.stringify(c[0].body.attributes) === '{}', 'an existing contact keeps the names from the quote');
+  const s = payerSends(); expect(s.length === 1 && s[0].body.templateId === 45, 'sent ' + JSON.stringify(s.map((x) => x.body.templateId)));
+});
+await test('wrong signature -> 401, nothing sent', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  const raw = JSON.stringify(inv({ metadata: { service: 'audit' } }));
+  const r = await stripePaid({ httpMethod: 'POST', headers: { 'stripe-signature': stripeSig(raw, 'whsec_other') }, body: raw });
+  expect(r.statusCode === 401 && calls.length === 0, 'status ' + r.statusCode);
+});
+await test('signature older than five minutes -> 401', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  const raw = JSON.stringify(inv({ metadata: { service: 'audit' } }));
+  const r = await stripePaid({ httpMethod: 'POST', headers: { 'stripe-signature': stripeSig(raw, WH, Math.floor(Date.now() / 1000) - 900) }, body: raw });
+  expect(r.statusCode === 401 && calls.length === 0, 'status ' + r.statusCode);
+});
+await test('no webhook secret: the event is fetched back from Stripe and the posted body is ignored', async () => {
+  setEnv({ STRIPE_SECRET_KEY: SK });
+  const real = inv({ description: 'Deposit: Custom Operations & Systems Hub. Work begins on receipt.' });
+  responder = (c) => (c.url === 'https://api.stripe.com/v1/events/evt_1Abc' ? { status: 200, body: real } : null);
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } }), { sigHeader: '' }));
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const s = payerSends(); expect(s.length === 1 && s[0].body.templateId === 23, 'Hub welcome from the real event, got ' + JSON.stringify(s.map((x) => x.body.templateId)));
+  expect(calls.some((c) => c.url.startsWith('https://api.stripe.com/v1/events/') && c.method === 'GET'), 'read from Stripe');
+});
+await test('no webhook secret, event Stripe does not know -> 401, nothing written', async () => {
+  setEnv({ STRIPE_SECRET_KEY: SK });
+  responder = (c) => (c.url.startsWith('https://api.stripe.com/') ? { status: 404, body: { error: { message: 'No such event' } } } : null);
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } }), { sigHeader: '' }));
+  expect(r.statusCode === 401 && brevoContacts().length === 0 && sent().length === 0 && !r.body.includes('No such'), 'status ' + r.statusCode);
+});
+await test('Hub milestone 2 -> stays on Clients, no welcome', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  await stripePaid(stripeEvent(inv({ metadata: { service: 'operations', milestone: '2' } })));
+  expect(brevoContacts().length === 1 && payerSends().length === 0, 'no welcome');
+});
+await test('memo only: "Final payment: Systems Hub" -> no welcome; "Deposit: ... Systems Hub" -> ops-01 (23)', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  await stripePaid(stripeEvent(inv({ description: 'Final payment: Custom Operations & Systems Hub' }))); expect(payerSends().length === 0, 'final');
+  calls = [];
+  await stripePaid(stripeEvent(inv({ description: 'Deposit: Custom Operations & Systems Hub' }))); expect(payerSends().length === 1 && payerSends()[0].body.templateId === 23, 'deposit');
+});
+await test('Build deposit with no PORTAL_LINK -> held, Tiara told, nothing to the client', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'build', milestone: '1' } })));
+  expect(body(r).welcome === 'held for PORTAL_LINK' && payerSends().length === 0 && toTiara().length === 1 && !/9B4F4A/i.test(toTiara()[0].body.htmlContent), r.body);
+});
+await test('Build deposit with PORTAL_LINK on the contact -> build-01 (30)', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  responder = (c) => (c.method === 'GET' && /\/v3\/contacts\/[^/?]+$/.test(c.url) ? { status: 200, body: { listIds: [10], attributes: { FIRSTNAME: 'Pat', PORTAL_LINK: 'https://notion.so/x' } } } : null);
+  await stripePaid(stripeEvent(inv({ metadata: { service: 'build', milestone: '1' } })));
+  expect(payerSends().length === 1 && payerSends()[0].body.templateId === 30, 'sent ' + JSON.stringify(payerSends().map((x) => x.body.templateId)));
+});
+await test('welcome already sent in the last 90 days (retry, replay, second invoice) -> not sent again', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  responder = (c) => (/smtp\/statistics\/events/.test(c.url) ? { status: 200, body: { events: [{ event: 'requests' }] } } : null);
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
+  expect(body(r).welcome === 'already sent' && payerSends().length === 0, r.body);
+});
+await test('new contact (not in Brevo yet) -> names from the Stripe customer', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  responder = (c) => (c.method === 'GET' && /\/v3\/contacts\/[^/?]+$/.test(c.url) ? { status: 404, body: {} } : null);
+  await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
+  const a = brevoContacts()[0].body.attributes; expect(a.FIRSTNAME === 'Pat' && a.LASTNAME === 'Payer', JSON.stringify(a));
+});
+await test('a Hub Check-in invoice, or any other event type -> 200, nothing written', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  let r = await stripePaid(stripeEvent(inv({ description: 'Hub Check-in', lines: { data: [{ description: 'Hub Check-in' }] } })));
+  expect(r.statusCode === 200 && brevoContacts().length === 0 && sent().length === 0, 'check-in');
+  r = await stripePaid(stripeEvent({ id: 'evt_2', type: 'customer.created', data: { object: { email: 'x@example.com' } } }));
+  expect(r.statusCode === 200 && brevoContacts().length === 0, 'other type');
+});
+await test('checkout.session.completed with metadata.service audit -> clarity-00', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  await stripePaid(stripeEvent({ id: 'evt_3', type: 'checkout.session.completed', data: { object: { payment_status: 'paid', metadata: { service: 'audit' }, customer_details: { email: 'payer@example.com', name: 'Pat Payer' } } } }));
+  expect(payerSends().length === 1 && payerSends()[0].body.templateId === 45, 'sent');
+});
+await test('Brevo refuses the send -> 502 (Stripe retries), no Brevo text returned', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH });
+  responder = (c) => (c.url.endsWith('/smtp/email') ? { status: 400, body: { message: 'Template inactive' } } : null);
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
+  expect(r.statusCode === 502 && !r.body.includes('inactive'), 'status ' + r.statusCode + ' ' + r.body);
 });
 
 // ---- report ------------------------------------------------------------------------------------------

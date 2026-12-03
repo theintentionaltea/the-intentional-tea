@@ -56,53 +56,11 @@ const EVENTS = {
 // Deliberately absent: 30min (Discovery Call). RETIRED 2026-09-28: the free intro call is no longer offered. The slug is
 // left unmapped so any straggler booking on an old link still lands here without throwing.
 
-const note = require('../lib/tiara-note');
-
-// Template names -> ids, read once per warm instance. Only active templates count.
-// A name missing from the cache triggers one fresh read, so a template created after this instance started (the push-day
-// swap runs after the deploy) is found without waiting for a cold start.
-let templateIds = null;
-async function templateIdByName(name, key) {
-  if (templateIds && !templateIds.has(name)) templateIds = null;
-  if (!templateIds) {
-    const found = new Map();
-    for (let offset = 0; offset < 1000; offset += 100) {
-      const r = await brevo(`/smtp/templates?templateStatus=true&limit=100&offset=${offset}`, null, key, 'GET');
-      if (!r.ok) return null; // do not cache a failed read
-      const list = ((await r.json().catch(() => ({}))).templates) || [];
-      for (const t of list) if (!found.has(t.name)) found.set(t.name, t.id);
-      if (list.length < 100) break;
-    }
-    templateIds = found;
-  }
-  return templateIds.get(name) || null;
-}
+const { tellTiara } = require('../lib/tiara-note');
+const { brevo, resolveTemplate, getContact } = require('../lib/brevo');
 
 // Is this address already a client (on the Clients list)? true, false, or null when Brevo could not be read.
-async function isClient(email, key) {
-  const r = await brevo(`/contacts/${encodeURIComponent(email)}`, null, key, 'GET').catch(() => null);
-  if (!r) return null;
-  if (r.status === 404) return false;
-  if (!r.ok) return null;
-  const c = await r.json().catch(() => ({}));
-  return Array.isArray(c.listIds) && c.listIds.includes(CLIENTS_LIST);
-}
-
-// A note to Tiara (never the client) when a booking needs her eye.
-async function tellTiara(key, { kicker, who, what, lines }) {
-  const to = process.env.INTAKE_TO_EMAIL || 'theintentionaltea@gmail.com';
-  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'theintentionaltea@gmail.com' };
-  const html = note.shell({ kicker, line1: who, line2: what, body: lines.map((l) => note.p(l)).join('') });
-  const r = await brevo('/smtp/email', { sender: from, to: [{ email: to, name: 'Tiara' }], subject: `${kicker}: ${who} · ${what}`, htmlContent: html }, key).catch(() => null);
-  return !!(r && r.ok);
-}
-
-const brevo = (path, body, key, method = 'POST') =>
-  fetch(`https://api.brevo.com/v3${path}`, {
-    method,
-    headers: { accept: 'application/json', 'api-key': key, 'content-type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+const isClient = async (email, key) => { const c = await getContact(email, key); return c ? c.client : null; };
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
@@ -201,7 +159,7 @@ exports.handler = async (event) => {
   if (!ev) {
     return { statusCode: 200, body: JSON.stringify({ ok: true, contact: 'saved', email: 'none for ' + slug, notes }) };
   }
-  const templateId = typeof ev.template === 'number' ? ev.template : await templateIdByName(ev.template, apiKey);
+  const templateId = await resolveTemplate(ev.template, apiKey);
   if (!templateId) {
     // A named template that is not in Brevo (the push-day swap has not run): the client would hear nothing, so Tiara hears.
     const told = await tellTiara(apiKey, {
