@@ -20,7 +20,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-p
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
 /* 3 Dec (her calls): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; instructions first, no product pictures;
-   drawn sticker illustrations (tools/start-here-icons.mjs) carry the look: a cluster in the sand header and one beside every step */
+   fine line icons (tools/start-here-icons.mjs) carry the look: one large on the blush circle in the sand header, one in a hairline ring beside every step */
 .page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
 .hero { position: relative; background: var(--sand); padding: 62px 56px 50px 64px; display: grid; grid-template-columns: 1fr 248px; column-gap: 30px; align-items: center; border-bottom: 1px solid rgba(26,26,26,.1); }
 .eyebrow { white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
@@ -29,9 +29,11 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .intro p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
 .cluster { position: relative; width: 248px; height: 232px; }
 .cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
-.cluster .stk { position: absolute; display: block; }
-/* 3 Dec (her call): ONE sticker in the header, centred on the blush circle; three was too busy */
-.cluster .s1 { left: 46px; top: 38px; transform: rotate(-6deg); }
+/* line icons (3 Dec): one hairline weight; filled with the ground they sit on */
+.ico { display: block; overflow: visible; }
+.ico * { stroke: var(--ic, #1a1a1a) !important; stroke-width: var(--iw, 2.6) !important; fill: var(--ib, #FAF7F2) !important; stroke-linejoin: round; stroke-linecap: round; }
+.ico [fill="none"] { fill: none !important; }
+.cluster .hero-ico { position: absolute; left: 62px; top: 56px; --iw: 0.95; --ib: #E2C0B9; }
 .body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
 .label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
 .label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
@@ -39,12 +41,13 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 30px; background: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
 .btnrow small { font-size: 12.5px; line-height: 18px; color: var(--taupe); }
 .list { list-style: none; counter-reset: step; margin-top: 8px; }
+.ico-wrap { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(26,26,26,.16); display: flex; align-items: center; justify-content: center; }
 .list li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; column-gap: 24px; align-items: center; padding: var(--pad, 11px) 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--text); text-wrap: pretty; }
 .list li:last-child { border-bottom: 0; }
 .list .t { display: block; }
 .list .t::before { content: 'Step ' counter(step, decimal-leading-zero); display: block; margin-bottom: 3px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9A6E64; }
 .note { position: relative; margin-top: auto; margin-bottom: 30px; background: var(--ink); color: var(--cream); padding: 22px 28px 22px 92px; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 22px; text-wrap: balance; }
-.note .stk { position: absolute; left: 18px; top: 50%; margin: 0 !important; transform: translateY(-50%); }
+.note .note-ico { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); --ic: #E2C0B9; --ib: #1a1a1a; --iw: 2.4; }
 .note a, .note b { font-weight: 500; color: var(--blush); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .foot { padding: 0 64px 30px; display: flex; justify-content: center; }
 .foot img { height: 28px; width: auto; display: block; }
@@ -54,13 +57,18 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 <main class="page" style="--pad:19px">
   <header class="hero">
     <div><p class="eyebrow">Start here · the Intentional Astrology Report</p><h1>It’s on its way.</h1><div class="intro"><p>Your report is made for you. Before I can begin, I need a few birth details.</p></div></div>
-    <div class="cluster"><img class="stk s1" src="/deliverables/start-here-art/moon.png" width="195" height="195" alt="" style="width:195px;height:195px;margin:-20px"></div>
+    <div class="cluster"><svg class="ico hero-ico" width="124" height="124" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 8a24 24 0 1 0 16 38A19 19 0 1 1 40 8z" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M48 10c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6z" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
   </header>
   <section class="body">
     <div class="btnrow"><a class="btn" href="https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105">Complete the intake form</a></div>
     <p class="label">What the form asks for</p>
-    <ol class="list"><li><img class="stk " src="/deliverables/start-here-art/calendar.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Your full birth date: month, day and year</span></li><li><img class="stk " src="/deliverables/start-here-art/clock.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Your exact birth time. Check your birth certificate if you’re unsure: the more exact, the more accurate your report</span></li><li><img class="stk " src="/deliverables/start-here-art/pin.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Your birth city and country</span></li><li><img class="stk " src="/deliverables/start-here-art/check.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Submit the form. Your report arrives in 5-7 business days, at the email you used at checkout</span></li></ol>
-    <p class="note"><img class="stk " src="/deliverables/start-here-art/mail.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px">Questions? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a>. I’ll reply within 48 hours.</p>
+    <ol class="list"><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="12" width="46" height="44" rx="4" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 16a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v9H9z" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M21 7v10M43 7v10" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#E2C0B9"><rect x="15" y="31" width="7" height="6"/><rect x="28.5" y="31" width="7" height="6"/><rect x="42" y="31" width="7" height="6"/><rect x="15" y="42" width="7" height="6"/><rect x="28.5" y="42" width="7" height="6" fill="#C99B92"/></g></svg></span><span class="t">Your full birth date: month, day and year</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="18" fill="#E2C0B9"/>
+    <path d="M32 19v13l9 6" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="2.4" fill="#1a1a1a"/></svg></span><span class="t">Your exact birth time. Check your birth certificate if you’re unsure: the more exact, the more accurate your report</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58C22 45 14 37 14 26a18 18 0 0 1 36 0c0 11-8 19-18 32z" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="26" r="7" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">Your birth city and country</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 33l8 8 15-16" fill="none" stroke="#1a1a1a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">Submit the form. Your report arrives in 5-7 business days, at the email you used at checkout</span></li></ol>
+    <p class="note"><svg class="ico note-ico" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="3" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7.5 16.5L32 35L56.5 16.5" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="32" cy="35" r="5" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Questions? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a>. I’ll reply within 48 hours.</p>
   </section>
   <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>

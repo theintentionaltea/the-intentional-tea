@@ -1,7 +1,4 @@
-// Sticker-style illustrations for the Start Here guides (3 Dec 2026, her call: "draw up some kind of icons or
-// sticker-esque type clip art type things elements that go with these guides").
-// Drawn here, in the house palette only: ink #1a1a1a outlines, blush #E2C0B9, pink #C99B92, sand #F3EDE6, cream #FAF7F2.
-// Each is a 64 x 64 drawing; the "die" filter gives it the white die-cut edge and a soft drop shadow of a real sticker.
+// Line icons for the Start Here guides (3 Dec 2026). Drawn here, in the house palette; the page sets them as hairline icons.
 const K = '#1a1a1a', B = '#E2C0B9', P = '#C99B92', S = '#F3EDE6', C = '#FAF7F2';
 const st = `stroke="${K}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
 const ln = (w = 2.6) => `fill="none" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -64,12 +61,9 @@ const ART = {
     <path d="M15 7v50" ${ln(2)}/><path d="M22 19h18M22 26h12" fill="none" stroke="${P}" stroke-width="2.4" stroke-linecap="round"/>`,
 };
 
-// Each sticker is drawn once to a transparent PNG (tools/build-start-here.mjs does it) and placed as an image, so the PDF
-// carries plain pictures, never live SVG filters (those rasterise unpredictably in PDF readers).
-// The PNG canvas is 80 units around the 64-unit drawing (8 each side) so the white edge and shadow are never cut off.
-export const stickerDoc = (name, px = 480) => `<!DOCTYPE html><html><body style="margin:0;background:transparent">${DEFS}<svg width="${px}" height="${px}" viewBox="-8 -8 80 80" style="display:block"><g filter="url(#die)">${ART[name]}</g></svg></body></html>`;
-export const sticker = (name, size, cls = '') => {
-  const box = Math.round(size * 1.25), off = Math.round(size * 0.125);
-  return `<img class="stk ${cls}" src="/deliverables/start-here-art/${name}.png" width="${box}" height="${box}" alt="" style="width:${box}px;height:${box}px;margin:-${off}px">`;
-};
+// 3 Dec (her call): the sticker look read "childish anime"; the site and portfolio are more serious. The same drawings are
+// now set as fine line icons: one even hairline weight, no die-cut edge, no shadow, filled with the ground they sit on so
+// overlapping parts read as layers. The page's CSS (.ico) sets the line colour, weight and fill per place.
+export const icon = (name, size, cls = '') =>
+  `<svg class="ico ${cls}" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${ART[name]}</svg>`;
 export const NAMES = Object.keys(ART);

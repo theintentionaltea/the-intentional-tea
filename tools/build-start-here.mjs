@@ -21,9 +21,9 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
-import { sticker, stickerDoc, NAMES } from './start-here-icons.mjs';
+import { icon } from './start-here-icons.mjs';
 
-// which drawn stickers go with which guide: hero[0] is the ONE header sticker (her 3 Dec call: three was too busy), then one per step (same order as items)
+// which drawn stickers go with which guide: hero[0] is the ONE header icon (her 3 Dec calls: one, not three; line icons, not stickers), then one per step (same order as items)
 const ART = {
   shared: { hero: ['ipad', 'book', 'sparkle'], icons: ['folder', 'plus', 'book', 'share', 'laptop'] },
   planner: { hero: ['calendar', 'ipad', 'sparkle'], icons: ['folder', 'plus', 'tabs', 'share', 'sticker'] },
@@ -129,7 +129,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-p
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
 /* 3 Dec (her calls): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; instructions first, no product pictures;
-   drawn sticker illustrations (tools/start-here-icons.mjs) carry the look: a cluster in the sand header and one beside every step */
+   fine line icons (tools/start-here-icons.mjs) carry the look: one large on the blush circle in the sand header, one in a hairline ring beside every step */
 .page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
 .hero { position: relative; background: var(--sand); padding: 62px 56px 50px 64px; display: grid; grid-template-columns: 1fr 248px; column-gap: 30px; align-items: center; border-bottom: 1px solid rgba(26,26,26,.1); }
 .eyebrow { white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
@@ -138,9 +138,11 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .intro p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
 .cluster { position: relative; width: 248px; height: 232px; }
 .cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
-.cluster .stk { position: absolute; display: block; }
-/* 3 Dec (her call): ONE sticker in the header, centred on the blush circle; three was too busy */
-.cluster .s1 { left: 46px; top: 38px; transform: rotate(-6deg); }
+/* line icons (3 Dec): one hairline weight; filled with the ground they sit on */
+.ico { display: block; overflow: visible; }
+.ico * { stroke: var(--ic, #1a1a1a) !important; stroke-width: var(--iw, 2.6) !important; fill: var(--ib, #FAF7F2) !important; stroke-linejoin: round; stroke-linecap: round; }
+.ico [fill="none"] { fill: none !important; }
+.cluster .hero-ico { position: absolute; left: 62px; top: 56px; --iw: 0.95; --ib: #E2C0B9; }
 .body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
 .label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
 .label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
@@ -148,12 +150,13 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 30px; background: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
 .btnrow small { font-size: 12.5px; line-height: 18px; color: var(--taupe); }
 .list { list-style: none; counter-reset: step; margin-top: 8px; }
+.ico-wrap { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(26,26,26,.16); display: flex; align-items: center; justify-content: center; }
 .list li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; column-gap: 24px; align-items: center; padding: var(--pad, 11px) 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--text); text-wrap: pretty; }
 .list li:last-child { border-bottom: 0; }
 .list .t { display: block; }
 .list .t::before { content: 'Step ' counter(step, decimal-leading-zero); display: block; margin-bottom: 3px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9A6E64; }
 .note { position: relative; margin-top: auto; margin-bottom: 30px; background: var(--ink); color: var(--cream); padding: 22px 28px 22px 92px; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 22px; text-wrap: balance; }
-.note .stk { position: absolute; left: 18px; top: 50%; margin: 0 !important; transform: translateY(-50%); }
+.note .note-ico { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); --ic: #E2C0B9; --ib: #1a1a1a; --iw: 2.4; }
 .note a, .note b { font-weight: 500; color: var(--blush); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .foot { padding: 0 64px 30px; display: flex; justify-content: center; }
 .foot img { height: 28px; width: auto; display: block; }
@@ -184,13 +187,13 @@ const page = (g, intake, pad = 11, A = ART[g.key]) => `<!DOCTYPE html>
 <main class="page" style="--pad:${pad}px">
   <header class="hero">
     <div><p class="eyebrow">${g.eyebrow}</p><h1>${g.title}</h1><div class="intro"><p>${glue(g.intro)}</p></div></div>
-    <div class="cluster">${sticker(A.hero[0], 156, 's1')}</div>
+    <div class="cluster">${icon(A.hero[0], 124, 'hero-ico')}</div>
   </header>
   <section class="body">
     ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1].replace('{INTAKE}', intake)}">${g.button[0]}</a>${g.buttonNote ? `<small>${glue(g.buttonNote)}</small>` : ''}</div>` : ''}
     <p class="label">${g.steps || 'How to open it'}</p>
-    <ol class="list">${g.items.map((x, i) => `<li>${sticker(A.icons[i], 50)}<span class="t">${glue(x)}</span></li>`).join('')}</ol>
-    <p class="note">${sticker('mail', 50)}${glue(g.note)}</p>
+    <ol class="list">${g.items.map((x, i) => `<li><span class="ico-wrap">${icon(A.icons[i], 28)}</span><span class="t">${glue(x)}</span></li>`).join('')}</ol>
+    <p class="note">${icon('mail', 30, 'note-ico')}${glue(g.note)}</p>
   </section>
   <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>
@@ -207,13 +210,6 @@ for (const g of guides) {
 
 const browser = await puppeteer.launch();
 const tab = await browser.newPage();
-// draw every sticker to a transparent PNG first (480 px square: at least 2.5x at its largest size on the page)
-const ART_DIR = resolve(ROOT, 'deliverables/start-here-art'); mkdirSync(ART_DIR, { recursive: true });
-await tab.setViewport({ width: 480, height: 480, deviceScaleFactor: 1 });
-for (const n of NAMES) {
-  await tab.setContent(stickerDoc(n));
-  await tab.screenshot({ path: resolve(ART_DIR, `${n}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 480, height: 480 } });
-}
 await tab.setViewport({ width: 816, height: 1056, deviceScaleFactor: 2 });
 const report = [];
 for (const o of outs) {

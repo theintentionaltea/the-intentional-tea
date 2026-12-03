@@ -20,7 +20,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-p
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
 /* 3 Dec (her calls): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; instructions first, no product pictures;
-   drawn sticker illustrations (tools/start-here-icons.mjs) carry the look: a cluster in the sand header and one beside every step */
+   fine line icons (tools/start-here-icons.mjs) carry the look: one large on the blush circle in the sand header, one in a hairline ring beside every step */
 .page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
 .hero { position: relative; background: var(--sand); padding: 62px 56px 50px 64px; display: grid; grid-template-columns: 1fr 248px; column-gap: 30px; align-items: center; border-bottom: 1px solid rgba(26,26,26,.1); }
 .eyebrow { white-space: nowrap; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); }
@@ -29,9 +29,11 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .intro p { font-size: 15px; line-height: 24px; color: var(--text); text-wrap: pretty; }
 .cluster { position: relative; width: 248px; height: 232px; }
 .cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
-.cluster .stk { position: absolute; display: block; }
-/* 3 Dec (her call): ONE sticker in the header, centred on the blush circle; three was too busy */
-.cluster .s1 { left: 46px; top: 38px; transform: rotate(-6deg); }
+/* line icons (3 Dec): one hairline weight; filled with the ground they sit on */
+.ico { display: block; overflow: visible; }
+.ico * { stroke: var(--ic, #1a1a1a) !important; stroke-width: var(--iw, 2.6) !important; fill: var(--ib, #FAF7F2) !important; stroke-linejoin: round; stroke-linecap: round; }
+.ico [fill="none"] { fill: none !important; }
+.cluster .hero-ico { position: absolute; left: 62px; top: 56px; --iw: 0.95; --ib: #E2C0B9; }
 .body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
 .label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
 .label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
@@ -39,28 +41,37 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 30px; background: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
 .btnrow small { font-size: 12.5px; line-height: 18px; color: var(--taupe); }
 .list { list-style: none; counter-reset: step; margin-top: 8px; }
+.ico-wrap { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(26,26,26,.16); display: flex; align-items: center; justify-content: center; }
 .list li { counter-increment: step; display: grid; grid-template-columns: 50px 1fr; column-gap: 24px; align-items: center; padding: var(--pad, 11px) 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--text); text-wrap: pretty; }
 .list li:last-child { border-bottom: 0; }
 .list .t { display: block; }
 .list .t::before { content: 'Step ' counter(step, decimal-leading-zero); display: block; margin-bottom: 3px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #9A6E64; }
 .note { position: relative; margin-top: auto; margin-bottom: 30px; background: var(--ink); color: var(--cream); padding: 22px 28px 22px 92px; font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 22px; text-wrap: balance; }
-.note .stk { position: absolute; left: 18px; top: 50%; margin: 0 !important; transform: translateY(-50%); }
+.note .note-ico { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); --ic: #E2C0B9; --ib: #1a1a1a; --iw: 2.4; }
 .note a, .note b { font-weight: 500; color: var(--blush); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .foot { padding: 0 64px 30px; display: flex; justify-content: center; }
 .foot img { height: 28px; width: auto; display: block; }
 </style>
 </head>
 <body>
-<main class="page" style="--pad:19px">
+<main class="page" style="--pad:20px">
   <header class="hero">
     <div><p class="eyebrow">Start here · your new download</p><h1>You’re all set.</h1><div class="intro"><p>Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer. A zip, like the Business Build, opens with one tap in the iPad Files app: import the PDFs inside, never the zip.</p></div></div>
-    <div class="cluster"><img class="stk s1" src="/deliverables/start-here-art/ipad.png" width="195" height="195" alt="" style="width:195px;height:195px;margin:-20px"></div>
+    <div class="cluster"><svg class="ico hero-ico" width="124" height="124" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="6" width="40" height="52" rx="5" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="11" width="30" height="42" rx="1.5" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M19 19h18M19 25h12M19 31h15" fill="none" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round"/>
+    <g transform="rotate(32 50 40)"><rect x="46.5" y="18" width="7" height="30" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M46.5 48 L50 56 L53.5 48Z" fill="#F3EDE6" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="46.5" y="18" width="7" height="5" fill="#F3EDE6" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></svg></div>
   </header>
   <section class="body">
     
     <p class="label">How to open it</p>
-    <ol class="list"><li><img class="stk " src="/deliverables/start-here-art/folder.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Save the PDF to the Files app on your iPad</span></li><li><img class="stk " src="/deliverables/start-here-art/plus.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Open GoodNotes, tap + and choose “Import”</span></li><li><img class="stk " src="/deliverables/start-here-art/book.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Pick your file. It opens as a new notebook</span></li><li><img class="stk " src="/deliverables/start-here-art/share.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">Notability or another app? In Files, long-press the PDF, tap “Share” and choose it</span></li><li><img class="stk " src="/deliverables/start-here-art/laptop.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px"><span class="t">On a computer, open it in Acrobat, or Preview on a Mac. Type into it, write on it or print it</span></li></ol>
-    <p class="note"><img class="stk " src="/deliverables/start-here-art/mail.png" width="63" height="63" alt="" style="width:63px;height:63px;margin:-6px">Questions about setup? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></p>
+    <ol class="list"><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 17a3 3 0 0 1 3-3h14l5 5h27a3 3 0 0 1 3 3v27a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M6 26h52v23a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">Save the PDF to the Files app on your iPad</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="6" width="38" height="38" rx="7" fill="#F3EDE6" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="9" y="15" width="40" height="40" rx="7" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M29 25v20M19 35h20" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">Open GoodNotes, tap + and choose “Import”</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 15C24 9 14 9 5 11v38c9-2 19-2 27 4z" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 15c8-6 18-6 27-4v38c-9-2-19-2-27 4z" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M11 20c5-1 10-1 15 1M11 27c5-1 10-1 15 1M11 34c5-1 10-1 15 1" fill="none" stroke="#C99B92" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="t">Pick your file. It opens as a new notebook</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 22h-6a4 4 0 0 0-4 4v26a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V26a4 4 0 0 0-4-4h-6" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M32 6v30M23 15l9-9 9 9" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">Notability or another app? In Files, long-press the PDF, tap “Share” and choose it</span></li><li><span class="ico-wrap"><svg class="ico " width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="11" width="40" height="29" rx="3" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 19h16M18 25h22M18 31h12" fill="none" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M5 44h54l-4 8H9z" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="t">On a computer, open it in Acrobat, or Preview on a Mac. Type into it, write on it or print it</span></li></ol>
+    <p class="note"><svg class="ico note-ico" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="3" fill="#FAF7F2" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7.5 16.5L32 35L56.5 16.5" fill="#E2C0B9" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="32" cy="35" r="5" fill="#C99B92" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Questions about setup? <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></p>
   </section>
   <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>

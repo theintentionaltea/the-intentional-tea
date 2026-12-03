@@ -19,61 +19,13 @@
   ],
   "minFont": 11,
   "introLines": 2,
-  "listToNote": 40,
+  "listToNote": 42,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "moon.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "calendar.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "clock.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "pin.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "check.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -115,46 +67,6 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "book.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "laptop.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "receipt.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
     "src": "logo-label.webp",
     "shown": "172x28",
     "natural": "1200x195",
@@ -184,69 +96,13 @@
   "links": [],
   "minFont": 11,
   "introLines": 5,
-  "listToNote": 46,
+  "listToNote": 40,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "calendar.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "tabs.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "share.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sticker.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -279,77 +135,13 @@
   ],
   "minFont": 11,
   "introLines": 3,
-  "listToNote": 42,
+  "listToNote": 47,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "sticker.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "zip.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "star.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "import.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "image.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -382,69 +174,13 @@
   ],
   "minFont": 11,
   "introLines": 4,
-  "listToNote": 46,
+  "listToNote": 41,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "ipad.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "share.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "laptop.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -477,69 +213,13 @@
   ],
   "minFont": 11,
   "introLines": 4,
-  "listToNote": 46,
+  "listToNote": 41,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "ipad.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "share.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "laptop.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -581,46 +261,6 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "book.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "laptop.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "receipt.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
     "src": "logo-label.webp",
     "shown": "172x28",
     "natural": "1200x195",
@@ -650,69 +290,13 @@
   "links": [],
   "minFont": 11,
   "introLines": 5,
-  "listToNote": 46,
+  "listToNote": 40,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "calendar.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "tabs.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "share.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sticker.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -745,77 +329,13 @@
   ],
   "minFont": 11,
   "introLines": 3,
-  "listToNote": 42,
+  "listToNote": 47,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "sticker.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "zip.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "star.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "plus.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "import.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "image.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "folder.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -849,61 +369,13 @@
   ],
   "minFont": 11,
   "introLines": 2,
-  "listToNote": 40,
+  "listToNote": 42,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "moon.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "calendar.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "clock.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "pin.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "check.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
@@ -937,61 +409,13 @@
   ],
   "minFont": 11,
   "introLines": 5,
-  "listToNote": 46,
+  "listToNote": 47,
   "breaks": [],
   "quotes": [],
   "over": [],
   "off": [],
   "overlap": [],
   "imgs": [
-   {
-    "src": "moon.png",
-    "shown": "214x214",
-    "natural": "480x480",
-    "srcPxPerCssPx": 2.24,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "moon.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "calendar.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sticker.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "mail.png",
-    "shown": "63x63",
-    "natural": "480x480",
-    "srcPxPerCssPx": 7.62,
-    "sharp2x": true,
-    "ok": true
-   },
    {
     "src": "logo-label.webp",
     "shown": "172x28",
