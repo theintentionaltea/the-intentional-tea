@@ -361,6 +361,15 @@ section { scroll-margin-top:var(--bar); }
 .nt-price td:nth-child(2) { text-align:left; color:var(--cream-2); } .nt-price th:nth-child(2) { text-align:left; }
 .site { margin-bottom:0; }
 
+/* research pass: name-first intro; one project header for all three */
+.hero h1 { font-size:56px; line-height:1.05; margin-bottom:16px; }
+.pos { font-family:var(--serif); font-weight:500; font-size:24px; line-height:32px; letter-spacing:-0.015em; color:var(--cream); max-width:600px; margin-bottom:24px; text-wrap:balance; }
+.p-ttl .p-title { margin-top:12px; }
+.pf-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:24px; margin-top:28px; }
+.pf-facts > div { border-top:1px solid var(--ink-rule); padding-top:12px; }
+.pf-facts dt { font-size:12px; line-height:18px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:4px; }
+.pf-facts dd { font-size:15px; line-height:23px; font-weight:500; }
+
 /* 6 · contact + footer (ink) */
 .contact { padding:144px 0 128px; }
 .contact h2 { font-size:60px; line-height:1.08; }
@@ -426,9 +435,10 @@ section { scroll-margin-top:var(--bar); }
   .hub-lines { display:none; }
   .hub > li.core { order:-1; }
   .pocket, .ba, .rules, .split, .start-row { grid-template-columns:1fr; }
-  .books, .sn-top, .flow, .sn-bottom, .built, .trail, .site, .site-more, .nt-top, .nt-more, .fw, .sn-two { grid-template-columns:1fr; }
+  .books, .sn-top, .flow, .sn-bottom, .built, .trail, .site, .site-more, .nt-top, .nt-more, .fw, .sn-two, .pf-facts { grid-template-columns:1fr; }
+  .pf-facts { row-gap:12px; } .pos { font-size:20px; line-height:28px; }
   .nt-more, .fw { row-gap:24px; } .flow3, .built4 { grid-template-columns:1fr; } .nt-price td:nth-child(2) { display:none; } .nt-price th:nth-child(2) { display:none; } .nt-top { row-gap:28px; }
-  .hero { padding-top:56px; } .hero h1 { font-size:40px; }
+  .hero { padding-top:56px; } .hero h1 { font-size:44px; }
   .trail { margin-top:56px; } .trail a { padding:16px 0 18px; border-bottom:1px solid var(--cream-line); }
   .site-phone { grid-column:1; width:min(240px,70%); margin:24px auto 0; } .site-more { row-gap:24px; }
   .wrote-h { font-size:26px; line-height:34px; } .contact h2 { font-size:28px; }
@@ -507,8 +517,8 @@ section { scroll-margin-top:var(--bar); }
   <section class="hero on-ink">
     <div class="w g12">
       <div class="hero-text">
-        <p class="label">Business operations + AI implementation</p>
-        <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
+        <h1>Tiara Stewart</h1>
+        <p class="pos">Business operations and AI implementation. I build the operations a small business runs on, and I put AI to work inside&nbsp;them.</p>
         <p class="lead">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
         <p class="bio2">Before that I spent six and a half years at Dell Financial Services in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
         <div class="cta"><a class="btn btn-blush" href="#framework">See the work</a><a class="btn btn-line" href="mailto:theintentionaltea@gmail.com">Email me</a></div>
@@ -524,22 +534,22 @@ section { scroll-margin-top:var(--bar); }
     </div>
     <div class="w">
       <ol class="trail" id="work" aria-label="The work">
-        <li><a href="#framework"><b>Sign and Thrive Notary Services</b><span>Remote online notary&nbsp;· 2022 to 2025</span></a></li>
+        <li><a href="#framework"><b>Sign and Thrive Notary Services</b><span>My first business&nbsp;· 2022 to 2025</span></a></li>
         <li><a href="#hq"><b>The IntentionalTeaHQ</b><span>My own business, run with AI&nbsp;· 2025 to now</span></a></li>
         <li><a href="#snowballs"><b>Superior Snowballs</b><span>Client&nbsp;· 2026</span></a></li>
       </ol>
     </div>
   </section>
 
-  <!-- 3 · 01 · Sign and Thrive: an entire remote online notary business, then the process written down -->
+  <!-- 3 · 01 · Sign and Thrive: my first business, then the process written down -->
   <section class="proj first" id="framework">
     <div class="w"><div class="inner">
       <header class="p-head g12 reveal">
         <span class="p-no" aria-hidden="true">01</span>
         <div class="p-ttl">
           <h2 class="p-name">Sign and Thrive Notary Services</h2>
-          <p class="label">My first business&nbsp;· Texas&nbsp;· 2022 to 2025</p>
-          <p class="p-title">Built from scratch, with no&nbsp;AI.</p>
+          <p class="p-title">My first business, built from scratch with no&nbsp;AI.</p>
+          <dl class="pf-facts"><div><dt>Role</dt><dd>Founder. Built it alone</dd></div><div><dt>When</dt><dd>2022 to 2025</dd></div><div><dt>What it is</dt><dd>A notary business, Texas</dd></div></dl>
         </div>
       </header>
 
@@ -571,8 +581,8 @@ section { scroll-margin-top:var(--bar); }
         <span class="p-no" aria-hidden="true">02</span>
         <div class="p-ttl">
           <h2 class="p-name">The IntentionalTeaHQ</h2>
-          <p class="label">My own business, The Intentional Tea&nbsp;· Austin, Texas&nbsp;· 2025 to now</p>
-          <p class="p-title">My framework, run with&nbsp;AI.</p>
+          <p class="p-title">My own business, run on my framework with&nbsp;AI.</p>
+          <dl class="pf-facts"><div><dt>Role</dt><dd>Designed it and built it with AI</dd></div><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>What it is</dt><dd>The system behind The Intentional Tea, Austin</dd></div></dl>
         </div>
         <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
       </header>
@@ -694,8 +704,8 @@ section { scroll-margin-top:var(--bar); }
         <span class="p-no" aria-hidden="true">03</span>
         <div class="p-ttl">
           <h2 class="p-name">Superior Snowballs</h2>
-          <p class="label">Client&nbsp;· Family-run mobile shaved ice business, ten years&nbsp;· Richmond, Texas&nbsp;· 2026</p>
-          <p class="p-title">Six price lists down to one booking&nbsp;site.</p>
+          <p class="p-title">Six price lists became one booking&nbsp;site.</p>
+          <dl class="pf-facts"><div><dt>Role</dt><dd>Operations and AI implementation</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>What it is</dt><dd>A family-run mobile shaved ice business, ten years, Richmond, Texas</dd></div></dl>
         </div>
         <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
       </header>
