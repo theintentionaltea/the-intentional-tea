@@ -1,0 +1,1001 @@
+[
+ {
+  "file": "deliverables/start-here-astrology.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://theintentionaltea.com/intake/astrology/",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "astrology-report-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Your report is being made.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/start-here-life-reset.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Your reset starts here.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/start-here-planner.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/start-here-stickers.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s add your stickers.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/start-here-templates.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-how-to-open-2027.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": "128x196",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": "128x196",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-how-to-open.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "astrology-basics-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "business-templates-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "business-build-bundle-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-Intentional_Life_Reset_Download.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Your reset starts here.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-start-here-financial.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-start-here-planner.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-start-here-stickers.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s add your stickers.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-Start_Here_Astrology_Report_Intake.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "astrology-report-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Your report is being made.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/final-Start_Here_The_Intentional_Collection.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "intentional-collection-1200.webp",
+    "shown": "256x256",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Welcome to the Collection.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "03",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "04",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/hq-start-here-planner.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://theintentionaltea.com/terms.html",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": "128x196",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": "128x196",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s get you in.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/hq-start-here-stickers.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://theintentionaltea.com/terms.html",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s add your stickers.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ },
+ {
+  "file": "deliverables/suite/hq-start-here.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "links": [
+   "https://theintentionaltea.com/",
+   "https://theintentionaltea.com/terms.html",
+   "mailto:theintentionaltea@gmail.com"
+  ],
+  "minFont": 10,
+  "breaks": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "astrology-basics-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   },
+   {
+    "src": "business-build-bundle-1200.webp",
+    "shown": "126x126",
+    "natural": "1200x1200",
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [
+   {
+    "text": "Let’s open your file.",
+    "ratio": 2.45,
+    "size": 37,
+    "pass": false
+   },
+   {
+    "text": "01",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   },
+   {
+    "text": "02",
+    "ratio": 2.1,
+    "size": 34,
+    "pass": false
+   }
+  ],
+  "pass": true
+ }
+]

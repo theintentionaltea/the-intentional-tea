@@ -1,0 +1,440 @@
+[
+ {
+  "guide": "Website · start-here-planner.pdf",
+  "k": 1,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Website · start-here-templates.pdf",
+  "k": 1.3,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Website · start-here-stickers.pdf",
+  "k": 0.51,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Website · start-here-life-reset.pdf",
+  "k": 0.91,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Website · start-here-astrology.pdf",
+  "k": 1.56,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "astrology-report-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · start-here-planner.pdf",
+  "k": 0.28,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · start-here-financial.pdf",
+  "k": 0.42,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · how-to-open-2027.pdf",
+  "k": 0.64,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": 128,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": 128,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · how-to-open.pdf",
+  "k": 1.3,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "astrology-basics-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "business-templates-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "business-build-bundle-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · start-here-stickers.pdf",
+  "k": 0.39,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · Intentional_Life_Reset_Download.pdf",
+  "k": 0.76,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · Start_Here_Astrology_Report_Intake.pdf",
+  "k": 1.44,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "astrology-report-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "Final Products · Start_Here_The_Intentional_Collection.pdf",
+  "k": 0.37,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "intentional-collection-1200.webp",
+    "shown": 256,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "HQ sheets · start-here-planner.pdf",
+  "k": 0.78,
+  "spare": 25,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "calendar-1200.webp",
+    "shown": 128,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "financial-1200.webp",
+    "shown": 128,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "HQ sheets · start-here-stickers.pdf",
+  "k": 0,
+  "spare": 11,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "warm-neutral-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "pastel-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "dark-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-stickers-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "guide": "HQ sheets · start-here.pdf",
+  "k": 0.42,
+  "spare": 26,
+  "over": [],
+  "off": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": 172,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "life-reset-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "astrology-basics-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "essential-templates-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   },
+   {
+    "src": "business-build-bundle-1200.webp",
+    "shown": 126,
+    "natural": 1200,
+    "ok": true
+   }
+  ]
+ }
+]
