@@ -49,7 +49,7 @@ ${siteStyle}
 .tl { font-family: 'Instrument Sans', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .h-page { text-align: inherit !important; font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; font-size: 32px; margin: 0; }
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
-main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
+main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 ${css}
 </style>
 </head>

@@ -221,3 +221,7 @@ h1, h2, h3, .lib-card .cname, p.lora-italic { text-wrap: balance; }
 .svc-row>.svc-photo{height:220px;overflow:hidden;position:relative;background:#141210}.svc-photo picture{display:block;width:100%;height:100%}.svc-photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.94;filter:saturate(.95)}
 .svc-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,18,16,.16) 0%,rgba(20,18,16,.04) 45%,rgba(20,18,16,.24) 100%)}
 @media (min-width:768px){.svc-row{display:grid;grid-template-columns:300px 1fr}.svc-row>.svc-photo{height:auto}}
+
+/* 2 Dec 2026 accessibility pass: services.html FAQ answers use text-white/80, which the compiled tailwind.css
+   does not contain, so the answers drew dark on black (1.2:1). Same colour the class names, 80% white. */
+.text-white\/80 { color: rgb(255 255 255 / 0.8); }

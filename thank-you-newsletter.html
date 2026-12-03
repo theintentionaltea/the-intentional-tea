@@ -138,7 +138,7 @@
 .tl { font-family: 'Instrument Sans', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .h-page { text-align: inherit !important; font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.12; font-size: 32px; margin: 0; }
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
-main a:focus-visible, main button:focus-visible { outline: 2px solid #9B4F4A; outline-offset: 3px; }
+main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Layout = the 2 Dec 6:05pm build she screenshotted (64px above the label, photo as tall as the text, nothing resized).
    Only change: the thin footer sits at the bottom of the window and the black runs down to it, so no white block shows under the footer. */
@@ -208,7 +208,7 @@ body > header, body > footer { flex: none; }
             </div>
 
             <!-- Desktop nav left -->
-            <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
+            <nav aria-label="Main" class="hidden xl:flex w-2/5 justify-start space-x-6">
                 <a class='header-link' href='/'>Home</a>
                 <a class='header-link' href='/about'>About</a>
                 <a class='header-link' href='/services'>Services</a>
@@ -233,7 +233,7 @@ body > header, body > footer { flex: none; }
         </div>
 
         <!-- Mobile nav -->
-        <nav id="mobile-nav" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
+        <nav id="mobile-nav" aria-label="Mobile menu" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
             <a class='header-link block' href='/'>Home</a>
             <a class='header-link block' href='/about'>About</a>
             <a class='header-link block' href='/services'>Services</a>

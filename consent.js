@@ -56,7 +56,7 @@
       'text-transform:uppercase;padding:11px 16px;border-radius:999px;border:1px solid #2D2826;' +
       'background:transparent;color:#2D2826;cursor:pointer;min-height:44px}' +
       '#tit-consent .tit-c-yes{background:#2D2826;color:#FAF7F2}' +
-      '#tit-consent button:focus-visible,#tit-consent a:focus-visible{outline:2px solid #9B4F4A;outline-offset:0;box-shadow:0 0 0 4px #E2C0B9}';
+      '#tit-consent button:focus-visible,#tit-consent a:focus-visible{outline:2px solid #1a1a1a;outline-offset:0;box-shadow:0 0 0 4px #E2C0B9}';
     document.head.appendChild(css);
     box.addEventListener('click', function (e) {
       var c = e.target.getAttribute && e.target.getAttribute('data-c');

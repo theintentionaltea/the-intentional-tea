@@ -74,7 +74,7 @@ footer > div > div:nth-child(3) a:hover { color: #000; }
   --paper: #FFFFFF;
   --stone: #EDE6DE;
   --muted: rgba(45, 40, 38, 0.68);
-  --faint: rgba(45, 40, 38, 0.5);
+  --faint: rgba(45, 40, 38, 0.66);
   --rose: #1a1a1a;
   --hair: rgba(26, 26, 26, 0.09);
   --line: rgba(26, 26, 26, 0.17);
@@ -193,7 +193,7 @@ input::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
 input::placeholder, textarea::placeholder { color: rgba(45, 40, 38, 0.42); }
 textarea { height: auto; min-height: 132px; padding: 13px 16px; line-height: 1.6; resize: vertical; display: block; }
 input:hover, textarea:hover { border-color: rgba(26, 26, 26, 0.3); }
-input:focus, textarea:focus { outline: none; border-color: var(--rose); background: #fff; box-shadow: 0 0 0 4px rgba(155, 79, 74, 0.14); }
+input:focus, textarea:focus { outline: none; border-color: var(--rose); background: #fff; box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.14); }
 input:focus-visible, textarea:focus-visible { outline: none; }
 .invalid { border-color: var(--rose) !important; box-shadow: 0 0 0 4px rgba(155, 79, 74, 0.14) !important; }
 .fld-err { display: none; margin-top: 8px; font-size: 13.5px; color: #7E3D39; }

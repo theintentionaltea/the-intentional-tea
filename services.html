@@ -104,8 +104,8 @@
         .faq-dark .faq-item { border-bottom-color: rgba(255,255,255,0.16); }
         .faq-dark .faq-btn { color: #fff; }
         .faq-btn { width: 100%; text-align: left; padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: none; border: none; }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
-        .faq-answer.open { max-height: 300px; padding-bottom: 18px; }
+        .faq-answer { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.4s ease, padding 0.3s ease, visibility 0s linear 0.4s; }
+        .faq-answer.open { max-height: 300px; padding-bottom: 18px; visibility: visible; transition: max-height 0.4s ease, padding 0.3s ease, visibility 0s; }
         .faq-chevron { transition: transform 0.3s; flex-shrink: 0; }
         .faq-chevron.open { transform: rotate(180deg); }
 
@@ -131,7 +131,7 @@
 <!-- HEADER -->
 <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <nav class="hidden xl:flex w-2/5 justify-start space-x-6">
+        <nav aria-label="Main" class="hidden xl:flex w-2/5 justify-start space-x-6">
             <a class='header-link' href='/'>Home</a>
             <a class='header-link' href='/about'>About</a>
             <a class='header-link' href='/services' style='color:#9B4F4A;'>Services</a>
@@ -151,7 +151,7 @@
             <button type="button" data-fit-open aria-haspopup="dialog" class="btn-press hidden lg:inline-block bg-black text-white px-6 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300 cursor-pointer border-0" style="border-radius:8px;">Find Your Fit</button>
         </div>
     </div>
-    <nav id="mobile-nav" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
+    <nav id="mobile-nav" aria-label="Mobile menu" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
         <a class='header-link block' href='/'>Home</a>
         <a class='header-link block' href='/about'>About</a>
         <a class='header-link block' href='/services' style='color:#9B4F4A;'>Services</a>
@@ -417,47 +417,47 @@
         </div>
         <div>
             <div class="faq-item">
-                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a1">
                     <span class="lora text-base text-white text-left pr-6">Do I need to know which service I need before reaching out?</span>
-                    <svg class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="faq-answer">
+                <div class="faq-answer" id="faq-a1">
                     <p class="text-sm text-white/80 font-normal leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#fff;text-decoration:underline;text-decoration-color:#E2C0B9;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks, about three minutes, point you to the right next step. You don't need to arrive with a plan.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a2">
                     <span class="lora text-base text-white text-left pr-6">How long does a build take?</span>
-                    <svg class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="faq-answer">
+                <div class="faq-answer" id="faq-a2">
                     <p class="text-sm text-white/80 font-normal leading-relaxed">Timeline is scoped at intake for the Custom Operations &amp; Systems Hub and the Full Business Build, and it's confirmed before the deposit.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a3">
                     <span class="lora text-base text-white text-left pr-6">What do I need to have ready before starting?</span>
-                    <svg class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="faq-answer">
+                <div class="faq-answer" id="faq-a3">
                     <p class="text-sm text-white/80 font-normal leading-relaxed">Not much. An existing business, a sense of what's not working, and availability to complete the intake form and attend the kickoff. I don't require brand assets upfront.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a4">
                     <span class="lora text-base text-white text-left pr-6">What industries do you work with?</span>
-                    <svg class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="faq-answer">
+                <div class="faq-answer" id="faq-a4">
                     <p class="text-sm text-white/80 font-normal leading-relaxed">Operations problems don't belong to one industry. What matters more than industry is that you have a real business with real clients and a real need for structure.</p>
                 </div>
             </div>
             <div class="faq-item">
-                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+                <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a5">
                     <span class="lora text-base text-white text-left pr-6">How does payment work?</span>
-                    <svg class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div class="faq-answer">
+                <div class="faq-answer" id="faq-a5">
                     <p class="text-sm text-white/80 font-normal leading-relaxed">A deposit locks your spot. The Custom Operations &amp; Systems Hub and the Full Business Build use a milestone-based payment schedule.</p>
                 </div>
             </div>

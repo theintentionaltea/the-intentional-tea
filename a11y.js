@@ -105,6 +105,29 @@
     });
   }
 
-  function init() { addPauseButtons(); markNewTabLinks(); }
+  /* ---------- 4. mobile menu closes on Escape (2 Dec 2026) ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || active) return;
+    var nav = document.getElementById('mobile-nav');
+    if (!nav || !nav.classList.contains('active')) return;
+    nav.classList.remove('active');
+    var btn = document.querySelector('[aria-controls="mobile-nav"]');
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+
+  /* ---------- 5. repeated 'Get It' links name their product (WCAG 2.4.4, 2 Dec 2026) ---------- */
+  function nameGetLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (a.hasAttribute('aria-label') || a.closest('header,footer,nav')) return;
+      var t = (a.textContent || '').replace(/\s+/g, ' ').replace(/[→>]/g, '').trim();
+      if (!/^(get it|get)$/i.test(t)) return;
+      var n = a.parentElement, h = null, i = 0;
+      while (n && i < 6 && !h) { h = n.querySelector('h1,h2,h3,h4,p.lora-italic'); n = n.parentElement; i++; }
+      var name = h && h.textContent.replace(/\s+/g, ' ').trim();
+      if (name && name.length < 90) a.setAttribute('aria-label', t + ': ' + name);
+    });
+  }
+
+  function init() { nameGetLinks(); addPauseButtons(); markNewTabLinks(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
