@@ -65,21 +65,26 @@
 # 28 Nov 2026: /quote/clarity and /onboarding/clarity now hold the Business Audit quote and onboarding forms
 # (data-service="audit"), so neither path is redirected any more (a forced rule hid the Audit onboarding form).
 
-# No blog on the site (her 17 Nov call: long form is Substack). Old blog addresses go to the home page.
+# No blog on the site (her 17 Nov call: long form is Substack). Her 3 Dec call: anyone who goes to /blog gets the 404
+# page. Every old blog address (/blog, /blog.html, /blog/<post>/) shows the site's own 404.html with a 404 status.
+# force = true so the rule wins even if a stale blog file were ever in the publish folder.
 [[redirects]]
   from = "/blog"
-  to = "/"
-  status = 301
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/blog/*"
-  to = "/"
-  status = 301
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/blog.html"
-  to = "/"
-  status = 301
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[headers]]
   for = "/*"
