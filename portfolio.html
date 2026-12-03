@@ -123,7 +123,7 @@ section { scroll-margin-top:var(--bar); }
 .line a span:last-child { display:block; color:var(--ink-2); max-width:264px; margin:0 auto; text-wrap:balance; }
 .line a:hover b { text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
 
-/* 3 · work: each project = header, one stage (logo half + system half), three facts. Straight on the cream, divided by rules. */
+/* 3 · work: each project = header, one ink stage (white logo box + intro, then the diagram), three facts. Both projects use the same stage. */
 .proj { padding:var(--sec) 0; }
 .proj > .w > .inner { border-top:1px solid var(--ink-rule); padding-top:var(--sec); }
 .p-head { align-items:end; }
@@ -134,70 +134,154 @@ section { scroll-margin-top:var(--bar); }
 .p-title { font-size:52px; line-height:1.1; }
 .p-visit { grid-column:10 / 13; justify-self:end; margin-bottom:6px; white-space:nowrap; }
 
-.stage { display:grid; grid-template-columns:5fr 7fr; min-height:548px; border-radius:8px; overflow:hidden; margin-top:64px; }
-.stage.s-ink { background:var(--ink); color:var(--cream); }
-.s-logo { display:flex; padding:32px; }
-.logo-box { flex:1; display:grid; place-items:center; background:var(--white); border-radius:6px; padding:48px 32px; }
-.s-logo img { transition:transform .35s cubic-bezier(.2,.7,.2,1); }
-.stage:hover .s-logo img { transform:translateY(-4px); }
+.stage { background:var(--ink); color:var(--cream); border-radius:8px; padding:32px; margin-top:64px; }
+.stage + .stage { margin-top:24px; }
+.st-top { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:56px; }
+.logo-box { display:grid; place-items:center; background:var(--white); border-radius:6px; padding:48px 40px; min-height:400px; }
+.logo-box img { transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+.stage:hover .logo-box img { transform:translateY(-4px); }
 .logo-tea { width:min(440px, 100%); }
-.logo-snow { width:min(340px, 84%); }
-.s-sys { display:flex; flex-direction:column; justify-content:center; padding:56px; border-left:1px solid var(--cream-line); }
-.d-label { font-size:12px; line-height:20px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
-.s-ink .d-label { color:var(--blush); }
-.s-note { margin-top:24px; font-size:17px; line-height:28px; text-wrap:balance; }
-.ar { fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+.logo-snow { width:min(380px, 86%); }
+.st-intro { padding:16px 24px 8px 0; display:flex; flex-direction:column; justify-content:center; }
+.d-label { font-size:12px; line-height:20px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blush); margin-bottom:16px; }
+.st-lead { font-family:var(--serif); font-weight:500; font-size:28px; line-height:36px; letter-spacing:-0.02em; text-wrap:balance; margin-bottom:24px; }
+.runs li { display:grid; grid-template-columns:184px minmax(0,1fr); column-gap:20px; border-top:1px solid var(--cream-line); padding:12px 0; }
+.runs li:last-child { border-bottom:1px solid var(--cream-line); }
+.runs b { font-weight:600; font-size:15px; line-height:24px; }
+.runs span { font-size:15px; line-height:24px; color:var(--cream-2); }
+.did { counter-reset:did; }
+.did li { counter-increment:did; display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:12px; border-top:1px solid var(--cream-line); padding:12px 0; font-size:16px; line-height:24px; }
+.did li:last-child { border-bottom:1px solid var(--cream-line); }
+.did li::before { content:counter(did, decimal-leading-zero); font-family:var(--serif); font-weight:500; font-size:16px; color:var(--blush); font-variant-numeric:lining-nums; }
+.did b { font-weight:600; }
+.st-body { border-top:1px solid var(--cream-line); margin-top:32px; padding:40px 24px 16px; }
+.st-body > .d-label { text-align:center; margin-bottom:24px; }
+.tools { margin-top:32px; padding-top:20px; border-top:1px solid var(--cream-line); display:flex; flex-wrap:wrap; justify-content:center; gap:8px 10px; }
+.tools li { font-size:13px; line-height:20px; font-weight:600; padding:5px 12px; border:1px solid var(--cream-rule); border-radius:999px; color:var(--cream-2); }
 
-/* 01 · org chart: one bar, a connector, eleven ruled cells */
-.org { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid var(--cream-rule); }
-.org .cos { grid-column:1 / -1; position:relative; display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; column-gap:16px; background:var(--blush); color:var(--ink); border-radius:6px; padding:18px 24px; margin-bottom:32px; }
-.org .cos::after { content:""; position:absolute; left:50%; top:100%; width:1px; height:32px; background:var(--cream-rule); }
-.org .cos b { font-family:var(--serif); font-weight:500; font-size:26px; line-height:32px; letter-spacing:-0.02em; }
-.org .cos span { font-size:15px; line-height:24px; color:var(--ink-2); }
-.org li:not(.cos) { border-top:1px solid var(--cream-rule); padding:14px 12px 18px 0; display:flex; flex-direction:column; gap:6px; }
-.org li:last-child { grid-column:span 2; }
-.org li:not(.cos) b { font-family:var(--serif); font-weight:500; font-size:40px; line-height:1; letter-spacing:-0.025em; font-variant-numeric:lining-nums; }
-.org li:not(.cos) span { font-size:14px; line-height:20px; font-weight:500; color:var(--cream-2); }
+/* 01 · the team map: Tiara > chief of staff > 11 departments, every role named */
+.m-node { width:max-content; max-width:100%; margin:0 auto; text-align:center; border-radius:6px; padding:12px 28px; }
+.m-node b { display:block; font-family:var(--serif); font-weight:500; font-size:24px; line-height:30px; letter-spacing:-0.02em; }
+.m-node span { display:block; font-size:14px; line-height:20px; }
+.m-me { border:1px solid var(--cream-rule); } .m-me span { color:var(--cream-2); }
+.m-cos { background:var(--blush); color:var(--ink); } .m-cos span { color:var(--ink-2); }
+.m-stem { width:0; height:28px; margin:0 auto; border-left:1px solid var(--cream-rule); }
+.m-row { position:relative; display:grid; column-gap:16px; align-items:start; padding-top:28px; }
+.m-row.r6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.m-row.r5 { grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:28px; }
+.m-row::before { content:""; position:absolute; top:0; height:1px; background:var(--cream-rule); }
+.m-row.r6::before { left:calc((100% - 80px) / 12); right:calc((100% - 80px) / 12); }
+.m-row.r5::before { left:calc((100% - 64px) / 10); right:calc((100% - 64px) / 10); }
+.m-row.r6::after { content:""; position:absolute; left:50%; top:0; bottom:-28px; width:1px; background:var(--cream-rule); }
+.m-dept { position:relative; border:1px solid var(--cream-rule); border-radius:6px; padding:14px 14px 16px; }
+.m-dept::before { content:""; position:absolute; left:50%; top:-29px; width:1px; height:28px; background:var(--cream-rule); }
+.m-dept h4 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:19px; line-height:24px; letter-spacing:-0.015em; padding-bottom:10px; border-bottom:1px solid var(--cream-line); }
+.m-dept li { font-size:13.5px; line-height:19px; color:var(--cream-2); padding:3px 0; }
+.m-dept li.lead { color:var(--cream); font-weight:600; }
+.m-dept li.lead::before { content:"Lead"; display:block; font-size:11px; line-height:16px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blush); }
+.m-note { margin-top:32px; text-align:center; font-size:16px; line-height:26px; color:var(--cream-2); }
 
-/* 02 · six price lists into one, then the quote form and booking */
-.six { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:12px; margin-top:16px; }
-.six li { position:relative; aspect-ratio:5 / 6; border:1px solid var(--cream-rule); border-radius:4px; }
-.six li::after { content:""; position:absolute; left:18%; top:20%; width:32%; height:2px; background:var(--blush); }
-.six li::before { content:""; position:absolute; left:18%; top:42%; width:64%; height:1px; background:var(--cream-rule); box-shadow:0 12px 0 var(--cream-rule), 0 24px 0 var(--cream-rule); }
-.six li:nth-child(2n)::before { width:48%; }
-.six li:nth-child(3n)::before { width:56%; }
-.merge { width:100%; height:52px; fill:none; stroke:var(--cream-rule); stroke-width:1; }
-.merge path { vector-effect:non-scaling-stroke; }
-.one { background:var(--blush); color:var(--ink); border-radius:6px; padding:18px 24px; text-align:center; font-family:var(--serif); font-weight:500; font-size:28px; line-height:36px; letter-spacing:-0.02em; }
-.down { width:12px; height:36px; margin:6px auto; color:var(--cream-rule); }
-.chain { display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1.5fr); align-items:center; }
-.chain li { border:1px solid var(--cream-rule); border-radius:6px; padding:16px 16px; text-align:center; font-family:var(--serif); font-weight:500; font-size:20px; line-height:26px; letter-spacing:-0.015em; }
-.chain li.to { border:0; padding:0; color:var(--cream-rule); }
-.chain li.to svg { width:28px; height:12px; margin:0 auto; }
-.dates { margin-top:28px; padding-top:16px; border-top:1px solid var(--cream-line); font-size:14px; line-height:22px; font-weight:500; color:var(--cream-2); text-align:center; }
-
-
-.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:64px; }
-.facts > div { border-top:1px solid var(--ink-rule); padding:20px 24px 0 0; }
-.facts dt { font-size:12px; line-height:20px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:12px; }
-.facts dd { font-size:17px; line-height:28px; }
-
-/* 4 · Notion (ink band): the one place the page shows screens */
-.notion { padding:144px 0; margin-top:64px; }
-.n-top { align-items:center; }
-.n-text { grid-column:1 / 6; }
-.n-text .label { margin-bottom:24px; }
-.n-text .lead { margin-top:28px; color:var(--cream-2); }
-.n-shot { grid-column:6 / 13; margin-right:calc(-1 * var(--bleed)); }
+/* 01 · Notion, inside The Intentional Tea */
+.n-top { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:56px; align-items:center; padding:24px 0 8px 24px; }
+.n-text h3 { font-size:40px; line-height:1.1; }
+.n-text .lead { margin-top:20px; color:var(--cream-2); font-size:17px; line-height:28px; }
 .browser { background:var(--ink); border-radius:8px; overflow:hidden; box-shadow:0 0 0 1px rgba(250,247,242,.26), 0 30px 60px -20px rgba(0,0,0,.8); transition:transform .35s cubic-bezier(.2,.7,.2,1); }
 .browser:hover { transform:translateY(-4px); }
 .chrome { display:flex; align-items:center; gap:6px; height:28px; padding:0 12px; background:rgba(250,247,242,.1); }
 .chrome span { width:7px; height:7px; border-radius:50%; background:rgba(250,247,242,.42); }
 .chrome::after { content:""; flex:0 1 38%; height:10px; margin:0 auto; border-radius:5px; background:rgba(250,247,242,.12); transform:translateX(-14px); }
 .browser img { width:100%; aspect-ratio:16 / 10; object-fit:cover; object-position:top center; background:var(--white); }
-.n-calls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:96px; }
-.n-calls li { border-top:1px solid var(--cream); padding:20px 24px 0 0; font-family:var(--serif); font-weight:500; font-size:32px; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance; }
-.n-more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; }
+.n-calls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin:48px 24px 0; }
+.n-calls li { border-top:1px solid var(--cream-rule); padding:16px 16px 0 0; font-family:var(--serif); font-weight:500; font-size:24px; line-height:1.25; letter-spacing:-0.02em; text-wrap:balance; }
+.n-more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin:48px 24px 16px; }
+
+/* 02 · six price lists into one, then the quote form and booking; the price table beside it */
+.sn-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start; }
+.six { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:10px; }
+.six li { position:relative; aspect-ratio:5 / 6; border:1px solid var(--cream-rule); border-radius:4px; }
+.six li::after { content:""; position:absolute; left:18%; top:20%; width:32%; height:2px; background:var(--blush); }
+.six li::before { content:""; position:absolute; left:18%; top:42%; width:64%; height:1px; background:var(--cream-rule); box-shadow:0 10px 0 var(--cream-rule), 0 20px 0 var(--cream-rule); }
+.six li:nth-child(2n)::before { width:48%; }
+.six li:nth-child(3n)::before { width:56%; }
+.merge { width:100%; height:44px; fill:none; stroke:var(--cream-rule); stroke-width:1; }
+.merge path { vector-effect:non-scaling-stroke; }
+.one { background:var(--blush); color:var(--ink); border-radius:6px; padding:14px 20px; text-align:center; font-family:var(--serif); font-weight:500; font-size:24px; line-height:32px; letter-spacing:-0.02em; }
+.ar { fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+.down { width:12px; height:32px; margin:6px auto; color:var(--cream-rule); }
+.chain { display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1.4fr); align-items:center; }
+.chain li { border:1px solid var(--cream-rule); border-radius:6px; padding:12px; text-align:center; font-family:var(--serif); font-weight:500; font-size:18px; line-height:24px; }
+.chain li.to { border:0; padding:0; color:var(--cream-rule); }
+.chain li.to svg { width:26px; height:12px; margin:0 auto; }
+.price { width:100%; border-collapse:collapse; font-size:15px; line-height:22px; font-variant-numeric:tabular-nums lining-nums; }
+.price caption { text-align:left; }
+.price th, .price td { padding:11px 8px 11px 0; border-bottom:1px solid var(--cream-line); text-align:left; vertical-align:top; }
+.price thead th { font-size:12px; line-height:18px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--cream-2); border-bottom-color:var(--cream-rule); }
+.price td:nth-child(n+2), .price th:nth-child(n+2) { text-align:right; }
+.price tbody th { font-weight:500; }
+.price .new { color:var(--blush); font-weight:600; }
+.p-note { margin-top:14px; font-size:14px; line-height:22px; color:var(--cream-2); }
+.stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:16px; margin-top:40px; }
+.stats li { border-top:1px solid var(--cream-rule); padding-top:14px; }
+.stats b { display:block; font-family:var(--serif); font-weight:500; font-size:36px; line-height:1.1; letter-spacing:-0.02em; font-variant-numeric:lining-nums; }
+.stats span { display:block; margin-top:4px; font-size:14px; line-height:20px; color:var(--cream-2); }
+
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:64px; }
+.facts > div { border-top:1px solid var(--ink-rule); padding:20px 24px 0 0; }
+.facts dt { font-size:12px; line-height:20px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:12px; }
+.facts dd { font-size:17px; line-height:28px; }
+
+/* HQ · the connected-projects map: HQ in the middle, every project wired to it */
+.hub-wrap { position:relative; }
+.hub { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; gap:40px 56px; }
+.hub-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.hub-lines line { stroke:var(--cream-rule); stroke-width:1; vector-effect:non-scaling-stroke; }
+.hub > li { position:relative; z-index:1; background:var(--ink); border:1px solid var(--cream-rule); border-radius:8px; padding:20px 22px 22px; }
+.hub > li .tag { display:block; font-size:12px; line-height:18px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blush); margin-bottom:8px; }
+.hub > li b { display:block; font-family:var(--serif); font-weight:500; font-size:22px; line-height:28px; letter-spacing:-0.015em; margin-bottom:8px; }
+.hub > li span:last-child { display:block; font-size:15px; line-height:23px; color:var(--cream-2); }
+.hub > li.core { background:var(--blush); color:var(--ink); border-color:var(--blush); display:flex; flex-direction:column; justify-content:center; text-align:center; }
+.hub > li.core .tag { color:var(--ink-2); }
+.hub > li.core b { font-size:30px; line-height:36px; }
+.hub > li.core span:last-child { color:var(--ink-2); }
+
+/* HQ · Pocket HQ: phone + words */
+.pocket { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); column-gap:56px; align-items:center; padding:16px 24px; }
+.pocket h3 { font-size:40px; line-height:1.1; }
+.pocket .lead { margin-top:20px; color:var(--cream-2); font-size:17px; line-height:28px; }
+.pk-list { margin-top:28px; }
+.pk-list li { border-top:1px solid var(--cream-line); padding:12px 0; font-size:15px; line-height:23px; color:var(--cream-2); }
+.pk-list li:last-child { border-bottom:1px solid var(--cream-line); }
+.pk-list b { color:var(--cream); font-weight:600; }
+.phone { justify-self:center; width:min(300px, 100%); border-radius:40px; padding:10px; background:#0d0d0d; box-shadow:0 0 0 1px rgba(250,247,242,.26), 0 30px 60px -20px rgba(0,0,0,.8); }
+.phone img { width:100%; border-radius:31px; aspect-ratio:390 / 844; object-fit:cover; object-position:top; }
+
+/* HQ · the rules that keep me in charge */
+.rules { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; }
+.rules li { border-top:1px solid var(--cream-line); padding:18px 0 20px; }
+.rules b { display:block; font-family:var(--serif); font-weight:500; font-size:22px; line-height:28px; letter-spacing:-0.015em; margin-bottom:6px; }
+.rules span { display:block; font-size:15px; line-height:24px; color:var(--cream-2); }
+
+/* Snowballs · before and after; AI and me */
+.ba { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; }
+.ba ul li { border-top:1px solid var(--cream-line); padding:12px 0; font-size:15px; line-height:24px; color:var(--cream-2); }
+.ba ul li:last-child { border-bottom:1px solid var(--cream-line); }
+.ba .after li { color:var(--cream); }
+.split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:40px; }
+.split > div { border:1px solid var(--cream-rule); border-radius:8px; padding:20px 22px; }
+.split > div.me { background:var(--blush); color:var(--ink); border-color:var(--blush); }
+.split .d-label { margin-bottom:8px; }
+.split .me .d-label { color:var(--ink-2); }
+.split p:last-child { font-family:var(--serif); font-weight:500; font-size:22px; line-height:30px; letter-spacing:-0.015em; }
+
+/* 03 · where it started (Sign and Thrive, on the cream, small) */
+.start { padding:var(--sec) 0 144px; }
+.start .inner { border-top:1px solid var(--ink-rule); padding-top:var(--sec); }
+.start-row { display:grid; grid-template-columns:240px minmax(0,1fr); column-gap:56px; align-items:center; margin-top:48px; }
+.start-row .logo-box { min-height:0; padding:0; background:none; }
+.start-row .logo-box img { width:100%; border-radius:50%; }
+.start-text p + p { margin-top:16px; }
+.start-text .big { font-family:var(--serif); font-weight:500; font-size:30px; line-height:38px; letter-spacing:-0.02em; text-wrap:balance; }
+.start-text p:not(.big) { color:var(--ink-2); max-width:720px; }
 
 /* 5 · process (back on the cream) */
 .how { padding:144px 0; }
@@ -229,9 +313,6 @@ section { scroll-margin-top:var(--bar); }
   .contact h2 { font-size:48px; }
   .line .yr { font-size:52px; } .line li::before { top:79px; } .line li::after { top:72px; }
   .cred { left:-12px; width:268px; }
-  .s-sys { padding:48px 40px; }
-  .logo-box { padding:40px 32px; }
-  .n-calls li { font-size:28px; }
 }
 @media (max-width:900px) {
   :root { --sec:56px; --gap:20px; }
@@ -239,7 +320,7 @@ section { scroll-margin-top:var(--bar); }
   h2 { font-size:38px; }
   h3 { font-size:26px; }
   .hero { min-height:0; padding:64px 0 72px; }
-  .hero-text, .story h2, .story-lead, .p-ttl, .n-text, .n-shot, .how-side, .steps { grid-column:1 / -1; }
+  .hero-text, .story h2, .story-lead, .p-ttl, .how-side, .steps { grid-column:1 / -1; }
   .hero-side { grid-column:1 / -1; padding-left:0; margin-top:56px; max-width:440px; display:flex; flex-direction:column; }
   .cred { position:relative; left:auto; right:auto; bottom:auto; width:auto; margin:-56px 16px 0; }
   .story { padding-top:96px; }
@@ -255,18 +336,36 @@ section { scroll-margin-top:var(--bar); }
   .p-name { font-size:26px; line-height:32px; }
   .p-title { font-size:36px; }
   .p-visit { grid-column:1 / -1; justify-self:start; margin:24px 0 0; }
-  .stage { grid-template-columns:1fr; min-height:0; margin-top:40px; }
-  .s-logo { padding:24px 24px 0; }
-  .logo-box { padding:48px 24px; }
-  .logo-tea { width:min(320px, 88%); } .logo-snow { width:min(240px, 70%); }
-  .s-sys { padding:36px 24px 40px; border-left:0; }
   .facts { grid-template-columns:1fr; row-gap:32px; margin-top:48px; }
   .facts > div { padding-right:0; }
-  .notion { padding:96px 0; margin-top:40px; }
-  .n-shot { margin:48px 0 0; }
-  .n-calls { grid-template-columns:1fr; row-gap:28px; margin-top:64px; }
-  .n-calls li { padding-right:0; }
-  .n-more { display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 1px 20px; margin-top:56px; scrollbar-width:thin; scrollbar-color:var(--blush) transparent; }
+  .stage { padding:20px; margin-top:40px; }
+  .st-top, .n-top, .sn-body { grid-template-columns:1fr; }
+  .logo-box { min-height:0; padding:40px 24px; }
+  .logo-tea { width:min(340px, 90%); } .logo-snow { width:min(240px, 70%); }
+  .st-intro { padding:32px 4px 0; }
+  .st-lead { font-size:24px; line-height:32px; }
+  .runs li { grid-template-columns:1fr; row-gap:2px; }
+  .st-body { padding:32px 4px 8px; }
+  .m-row.r6, .m-row.r5 { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:12px; margin-top:12px; padding-top:20px; }
+  .m-row::before, .m-row::after, .m-dept::before { display:none; }
+  .n-top { padding:16px 4px 0; row-gap:32px; }
+  .n-text h3 { font-size:32px; }
+  .n-calls { grid-template-columns:1fr; row-gap:20px; margin:40px 4px 0; }
+  .n-calls li { font-size:22px; }
+  .sn-body { row-gap:40px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px; }
+  .hub { grid-template-columns:1fr; gap:12px; grid-auto-rows:auto; }
+  .hub-lines { display:none; }
+  .hub > li.core { order:-1; }
+  .pocket, .ba, .rules, .split, .start-row { grid-template-columns:1fr; }
+  .pocket { padding:16px 4px; row-gap:40px; }
+  .pocket .phone { order:-1; }
+  .pocket h3 { font-size:32px; }
+  .ba { row-gap:32px; }
+  .start-row { row-gap:32px; }
+  .start-row .logo-box { width:200px; min-height:0; }
+  .start-text .big { font-size:24px; line-height:32px; }
+  .n-more { margin:40px 0 8px; display:flex; gap:var(--gap); overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 1px 20px; margin-top:56px; scrollbar-width:thin; scrollbar-color:var(--blush) transparent; }
   .n-more figure { flex:0 0 78%; scroll-snap-align:start; }
   .how { padding:96px 0; }
   .how-side { position:static; }
@@ -294,17 +393,13 @@ section { scroll-margin-top:var(--bar); }
   .line .yr { font-size:48px; }
   .p-no { font-size:72px; }
   .p-title { font-size:30px; }
-  .org { grid-template-columns:1fr 1fr; }
-  .org li:last-child { grid-column:span 2; }
-  .org .cos { padding:16px; }
-  .org .cos b { font-size:24px; }
-  .org li:not(.cos) b { font-size:30px; }
-  .six { column-gap:8px; }
+  .six { column-gap:6px; }
+  .m-row.r6, .m-row.r5 { grid-template-columns:1fr; }
   .six li::before { box-shadow:0 8px 0 var(--cream-rule), 0 16px 0 var(--cream-rule); }
-  .one { font-size:24px; line-height:32px; padding:16px; }
+  .one { font-size:22px; line-height:30px; padding:14px; }
+  .price { font-size:14px; }
   .chain { grid-template-columns:1fr; row-gap:0; }
   .chain li.to svg { transform:rotate(90deg); margin:14px auto; }
-  .n-calls li { font-size:26px; }
   .steps li { grid-template-columns:76px minmax(0,1fr); padding:32px 0 40px; }
   .steps .num { font-size:48px; }
   .contact h2 { font-size:34px; }
@@ -318,7 +413,7 @@ section { scroll-margin-top:var(--bar); }
 <header class="mast">
   <div class="w mast-in">
     <a class="name" href="#top">Tiara Stewart</a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#notion">Notion</a><a href="#process">Process</a><a href="#contact">Contact</a><a class="btn btn-ink" href="mailto:theintentionaltea@gmail.com">Email me</a></nav>
+    <nav aria-label="Sections"><a href="#hq">HQ</a><a href="#notion">Notion</a><a href="#snowballs">Snowballs</a><a href="#process">Process</a><a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ink" href="mailto:theintentionaltea@gmail.com">Email me</a></nav>
   </div>
 </header>
 
@@ -330,7 +425,7 @@ section { scroll-margin-top:var(--bar); }
       <div class="hero-text">
         <p class="label">Business operations + AI implementation</p>
         <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
-        <p class="lead">I’m Tiara. I fix how small businesses run: pricing, booking, written procedures and the website that ties them together.</p>
+        <p class="lead">I’m Tiara. I fix how small businesses run: pricing, booking, written procedures and the website that ties them together. For my own business I built IntentionalTeaHQ, an AI-run command center behind my website, products, content and client&nbsp;work.</p>
         <p class="bio2">Before that I spent six and a half years at Dell Financial Services in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
         <div class="cta"><a class="btn btn-blush" href="#work">See the work</a><a class="btn btn-line" href="#contact">Contact me</a></div>
       </div>
@@ -378,121 +473,214 @@ section { scroll-margin-top:var(--bar); }
   <!-- 2 · The story in one glance (cream) -->
   <section class="story" id="work">
     <div class="w g12 reveal">
-      <h2>Digital products and event catering.</h2>
-      <p class="lead story-lead">Two different businesses. The same three gaps: prices people could trust, booking without the <span style="white-space:nowrap">back-and-forth</span>, and procedures in writing. I closed all three in each one. AI did the research, the drafting and the&nbsp;code.</p>
+      <h2>Three businesses. One way of running&nbsp;them.</h2>
+      <p class="lead story-lead">I built my first business by hand, with no AI. That is where my framework comes from. Now AI does the research, the drafting and the code, and I make the&nbsp;calls.</p>
     </div>
     <div class="w reveal">
       <ol class="line">
-        <li><a href="#tea"><span class="yr">2025</span><b>The Intentional Tea</b><span>Built a 37-role AI team that runs my content, products and website.</span></a></li>
+        <li><a href="#start"><span class="yr">2022</span><b>Sign and Thrive</b><span>My first business. Built from scratch with no&nbsp;AI.</span></a></li>
+        <li><a href="#hq"><span class="yr">2025</span><b>IntentionalTeaHQ</b><span>The AI-run command center behind my whole business.</span></a></li>
         <li><a href="#snowballs"><span class="yr">2026</span><b>Superior Snowballs</b><span>Took a ten-year family business from six price lists to one booking site.</span></a></li>
         <li><a href="#contact"><span class="yr">2027</span><b>The next build</b><span>Booking operations projects for small businesses now.</span></a></li>
       </ol>
     </div>
   </section>
 
-  <!-- 3 · Project 01 · The Intentional Tea -->
-  <section class="proj" id="tea">
+  <!-- 3 · Project 01 · IntentionalTeaHQ: the system that runs The Intentional Tea -->
+  <section class="proj" id="hq">
     <div class="w"><div class="inner">
       <header class="p-head g12 reveal">
         <span class="p-no" aria-hidden="true">01</span>
         <div class="p-ttl">
-          <h2 class="p-name">The Intentional Tea</h2>
-          <p class="label">My own business&nbsp;· Digital products and services&nbsp;· Austin, Texas&nbsp;· 2025 to now</p>
-          <p class="p-title">One person, 37 roles, every job written&nbsp;down.</p>
+          <h2 class="p-name">IntentionalTeaHQ</h2>
+          <p class="label">My own business, The Intentional Tea&nbsp;· Austin, Texas&nbsp;· 2025 to now</p>
+          <p class="p-title">One command center that runs my whole&nbsp;business.</p>
         </div>
         <a class="link p-visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit theintentionaltea.com</a>
       </header>
 
-      <div class="stage s-ink reveal">
-        <div class="s-logo"><div class="logo-box"><img class="logo-tea" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async"></div></div>
-        <div class="s-sys">
-          <ul class="org" aria-label="A chief of staff and 11 departments, with the number of roles in each">
-            <li class="cos"><b>Chief of staff</b><span>Routes every request</span></li>
-            <li><b>3</b><span>Strategy and Revenue</span></li>
-            <li><b>9</b><span>Content</span></li>
-            <li><b>4</b><span>Design</span></li>
-            <li><b>4</b><span>Web and Tech</span></li>
-            <li><b>3</b><span>Products and Shops</span></li>
-            <li><b>3</b><span>Services</span></li>
-            <li><b>5</b><span>Research</span></li>
-            <li><b>2</b><span>Quality</span></li>
-            <li><b>1</b><span>Email</span></li>
-            <li><b>2</b><span>Partnerships</span></li>
-            <li><b>1</b><span>Leadership</span></li>
-          </ul>
-          <p class="s-note">I ask for something in plain words. The chief of staff sends it to the right department.</p>
+      <div class="stage reveal">
+        <div class="st-top">
+          <div class="logo-box"><img class="logo-tea" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async"></div>
+          <div class="st-intro">
+            <p class="d-label">What it runs</p>
+            <p class="st-lead">The Intentional Tea is my products and services business. IntentionalTeaHQ is the system I built to run it.</p>
+            <ul class="runs">
+              <li><b>Digital products</b><span>Planners, business workbooks, templates and sticker books</span></li>
+              <li><b>Astrology Report</b><span>A personal report built from the natal chart and Human Design</span></li>
+              <li><b>Services</b><span>Business operations work for small businesses</span></li>
+              <li><b>Shops</b><span>The website, Etsy and Gumroad, all priced from one table</span></li>
+              <li><b>Content and email</b><span>Instagram, TikTok, Pinterest, Threads, Lemon8, Substack and the newsletter</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="st-body">
+          <p class="d-label">How it all connects</p>
+          <div class="hub-wrap"><svg class="hub-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><line x1="150" y1="150" x2="50" y2="50"/><line x1="150" y1="150" x2="150" y2="50"/><line x1="150" y1="150" x2="250" y2="50"/><line x1="150" y1="150" x2="50" y2="150"/><line x1="150" y1="150" x2="250" y2="150"/><line x1="150" y1="150" x2="50" y2="250"/><line x1="150" y1="150" x2="150" y2="250"/><line x1="150" y1="150" x2="250" y2="250"/></svg>
+            <ul class="hub" aria-label="IntentionalTeaHQ in the middle, connected to every project and tool it runs">
+            <li><span class="tag">Project</span><b>The website</b><span>theintentionaltea.com: the shop, the services, the fit quiz and the client forms.</span></li>
+            <li><span class="tag">Visual layer</span><b>Notion dashboard</b><span>Every finished piece is logged here, and logged again when it is scheduled.</span></li>
+            <li><span class="tag">On my phone</span><b>Pocket HQ</b><span>Questions for me with yes and no buttons, the week’s posts, ideas I capture.</span></li>
+            <li><span class="tag">Project</span><b>The Astrology Report</b><span>Its own pipeline: chart, Human Design, writing, fill and a final voice edit.</span></li>
+            <li class="core"><span class="tag">The hub</span><b>IntentionalTeaHQ</b><span>Routes every job, holds every rule, logs every hand-off.</span></li>
+            <li><span class="tag">The team</span><b>37 AI roles</b><span>11 departments, each with a lead and a written job description.</span></li>
+            <li><span class="tag">Project</span><b>Products and design</b><span>Product files, covers, listing images and the content bank.</span></li>
+            <li><span class="tag">Connected</span><b>Shops</b><span>Etsy and Gumroad listings, checked against one pricing table.</span></li>
+            <li><span class="tag">Connected</span><b>Scheduling and email</b><span>Metricool for posting and numbers. Brevo for the email flows.</span></li>
+          </ul></div>
         </div>
       </div>
 
-      <dl class="facts reveal">
-        <div><dt>The problem</dt><dd>One person doing the research, writing, design, product listings, email and website.</dd></div>
-        <div><dt>What I built</dt><dd>A 37-role AI team in 11 departments. Every role has a written job description. A chief of staff routes the work. An editor and a design reviewer check it before it reaches me.</dd></div>
-        <div><dt>What changed</dt><dd>21 listings run off one pricing table. The team builds and checks a six-week content schedule. Nothing posts without my yes.</dd></div>
-      </dl>
+      <div class="stage reveal" id="notion">
+        <div class="n-top">
+          <div class="n-text">
+            <p class="d-label">What HQ looks like</p>
+            <h3>The Notion dashboard I run it&nbsp;from.</h3>
+            <p class="lead">I designed the dashboard and its frameworks, then built it with AI. Every finished piece is logged there, and logged again when it is scheduled. One page shows me where the business&nbsp;stands.</p>
+          </div>
+          <figure class="n-shot"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></figure>
+        </div>
+        <ul class="n-calls">
+          <li>Seven content pillars</li>
+          <li>A seven-part content system</li>
+          <li>One master database for every post</li>
+        </ul>
+        <div class="n-more" role="group" aria-label="More pages from the Notion dashboard">
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-all-content.webp" alt="The dashboard’s Upcoming Content block: the All Content database in calendar view for December 2026, with posts tagged by platform and status." width="960" height="600" loading="lazy" decoding="async"></div></figure>
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-content.webp" alt="The Content page in Notion, with the same banner, the five folder links and the Content Planner." width="960" height="600" loading="lazy" decoding="async"></div></figure>
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-creative-studio.webp" alt="The Creative Studio page in Notion: cards for the ABCD Caption Framework, Content Bank, Substack Writing Studio, Video Studio, Keywords and SEO, and Audio." width="960" height="600" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
+
+      <div class="stage reveal">
+        <div class="pocket">
+          <div>
+            <p class="d-label">Pocket HQ</p>
+            <h3>The decisions come to my&nbsp;phone.</h3>
+            <p class="lead">I built Pocket HQ so the business never waits on me sitting at a desk. When the team needs a call, it lands here as a question with buttons. I tap an answer and the next session acts on&nbsp;it.</p>
+            <ul class="pk-list">
+              <li><b>Needs you.</b> Questions for me, answered with one tap.</li>
+              <li><b>Week.</b> What is posting, and where.</li>
+              <li><b>Capture.</b> An idea on the go goes straight to the team to file.</li>
+              <li><b>Look.</b> The pages waiting on my review.</li>
+            </ul>
+          </div>
+          <figure class="phone"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: the Needs you list with questions for Tiara and Yes, Go and Wait buttons, and a bottom bar for Today, Week, Capture and Look." width="780" height="1688" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+
+      <div class="stage reveal">
+        <div class="st-body" style="border-top:0;margin-top:0;padding-top:24px">
+          <p class="d-label">The team map</p>
+          <div class="map" role="group" aria-label="The team: Tiara, the chief of staff, and 11 departments with every role named">
+            <div class="m-node m-me"><b>Tiara</b><span>Sets the direction. Makes every call.</span></div>
+            <div class="m-stem" aria-hidden="true"></div>
+            <div class="m-node m-cos"><b>Chief of staff</b><span>Routes every request to the right department</span></div>
+            <div class="m-stem" aria-hidden="true"></div>
+            <ul class="m-row r6">
+              <li class="m-dept"><h4>Strategy and Revenue</h4><ul><li class="lead">Strategist</li><li>Growth strategist</li><li>Launch and seasonal planner</li></ul></li>
+              <li class="m-dept"><h4>Research</h4><ul><li class="lead">Researcher</li><li>Comment miner</li><li>Competitor tracker</li><li>Remix scout</li><li>Video analyzer</li></ul></li>
+              <li class="m-dept"><h4>Content</h4><ul><li class="lead">Content lead</li><li>Copywriter</li><li>Social strategist</li><li>Pinterest specialist</li><li>Substack editor</li><li>Hook finder</li><li>Script tightener</li><li>Video producer</li><li>Community manager</li></ul></li>
+              <li class="m-dept"><h4>Design</h4><ul><li class="lead">Creative director</li><li>Brand designer</li><li>Production designer</li><li>Design QA</li></ul></li>
+              <li class="m-dept"><h4>Products and Shops</h4><ul><li class="lead">Product manager</li><li>Product designer</li><li>Shop manager</li></ul></li>
+              <li class="m-dept"><h4>Services</h4><ul><li class="lead">Services lead</li><li>Client experience</li><li>Report producer</li></ul></li>
+            </ul>
+            <ul class="m-row r5">
+              <li class="m-dept"><h4>Web and Tech</h4><ul><li class="lead">Web developer</li><li>Conversion copywriter</li><li>SEO specialist</li><li>Automation engineer</li></ul></li>
+              <li class="m-dept"><h4>Email</h4><ul><li class="lead">Email marketer</li></ul></li>
+              <li class="m-dept"><h4>Quality</h4><ul><li class="lead">Editor and fact-checker</li><li>Compliance</li></ul></li>
+              <li class="m-dept"><h4>Partnerships</h4><ul><li>Affiliate manager</li><li>Brand deal scout</li></ul></li>
+              <li class="m-dept"><h4>Leadership</h4><ul><li>Executive assistant</li></ul></li>
+            </ul>
+          </div>
+        </div>
+        <div class="st-body">
+          <p class="d-label">How HQ keeps me in charge</p>
+          <ul class="rules">
+            <li><b>My calls, in my words.</b><span>Every decision I make is saved word for word, with the date. When two calls disagree, the newer one wins.</span></li>
+            <li><b>A mistakes log.</b><span>Every mistake I have called out, why it happened, and the rule that stops it happening again.</span></li>
+            <li><b>Two quality gates.</b><span>Words pass an editor and visuals pass a design reviewer before anything reaches me.</span></li>
+            <li><b>Nothing goes live without my yes.</b><span>Posting, publishing the site, sending email and changing a live listing all wait for me.</span></li>
+            <li><b>Every hand-off logged.</b><span>Each time one role passes work to another, it is written to the team log.</span></li>
+            <li><b>Nothing I say gets lost.</b><span>Every message I type is saved, so a new session starts from where the last one stopped.</span></li>
+          </ul>
+        </div>
+      </div>
     </div></div>
   </section>
 
-  <!-- 4 · Project 02 · Superior Snowballs -->
+  <!-- 4 · Project 02 · Superior Snowballs: how I solved it with AI -->
   <section class="proj" id="snowballs">
     <div class="w"><div class="inner">
       <header class="p-head g12 reveal">
         <span class="p-no" aria-hidden="true">02</span>
         <div class="p-ttl">
           <h2 class="p-name">Superior Snowballs</h2>
-          <p class="label">Client&nbsp;· Established mobile shaved ice business&nbsp;· Richmond, Texas&nbsp;· 2026</p>
+          <p class="label">Client&nbsp;· Family-run mobile shaved ice business, ten years&nbsp;· Richmond, Texas&nbsp;· 2026</p>
           <p class="p-title">Six price lists down to one booking&nbsp;site.</p>
         </div>
         <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
       </header>
 
-      <div class="stage s-ink reveal">
-        <div class="s-logo"><div class="logo-box"><img class="logo-snow" src="/images/portfolio/next/logo-snowballs.webp" alt="Superior Snowballs logo: the name in pink script with a gold crown." width="720" height="472" loading="lazy" decoding="async"></div></div>
-        <div class="s-sys">
-          <p class="d-label">Six price lists</p>
-          <ul class="six" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul>
-          <svg class="merge" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 30 300 22 300 52"/><path d="M150 0C150 30 300 22 300 52"/><path d="M250 0C250 30 300 22 300 52"/><path d="M350 0C350 30 300 22 300 52"/><path d="M450 0C450 30 300 22 300 52"/><path d="M550 0C550 30 300 22 300 52"/></svg>
-          <p class="one">One price list</p>
-          <svg class="ar down" viewBox="0 0 12 36" aria-hidden="true"><path d="M6 0v35M1 30l5 5 5-5"/></svg>
-          <ol class="chain">
-            <li>Quote form</li>
-            <li class="to" aria-hidden="true"><svg class="ar" viewBox="0 0 28 12"><path d="M0 6h27M22 1l5 5-5 5"/></svg></li>
-            <li>Booking for every package</li>
-          </ol>
-          <p class="dates">Report: May · Site live: June</p>
+      <div class="stage reveal">
+        <div class="st-top">
+          <div class="logo-box"><img class="logo-snow" src="/images/portfolio/next/logo-snowballs-island.webp" alt="Superior Snowballs logo: the name in pink script with a gold crown, above a smiling snow cone on a palm-tree island." width="800" height="809" loading="lazy" decoding="async"></div>
+          <div class="st-intro">
+            <p class="d-label">How I solved it with AI</p>
+            <p class="st-lead">The owner had the cart, the product and repeat customers. Running it had become stressful. I used Claude and Claude Code for the whole job.</p>
+            <ol class="did">
+              <li><span><b>Rebuilt the pricing history.</b> Went through all eight Google Forms in the business Drive. Six were booking forms, each with its own prices.</span></li>
+              <li><span><b>Researched the market.</b> Six local competitors, their published prices and how they take bookings.</span></li>
+              <li><span><b>Wrote the report.</b> Eight sections: the market, pricing, packages, add-ons, event pay, a website plan and the tools to run it.</span></li>
+              <li><span><b>Put the owner in charge.</b> An 18-question questionnaire, so the menu and the policies were her calls.</span></li>
+              <li><span><b>Built and launched the site.</b> Packages, add-ons, flavors, a quote form and online booking for every package. Four printable price sheets.</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="st-body">
+          <div class="ba">
+            <div>
+              <p class="d-label">Before</p>
+              <ul>
+                <li>Six booking forms in circulation, each with its own prices.</li>
+                <li>No website and no Google Business Profile.</li>
+                <li>Every booking by text or phone: quote, confirm, deposit and reminder, all by hand.</li>
+                <li>No set pay for family who helped at events.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="d-label">After</p>
+              <ul class="after">
+                <li>One five-package menu with add-ons, sent to everyone.</li>
+                <li>A mobile-first site at superiorsnowballs.com with a quote request form.</li>
+                <li>Online booking for every package. It lands on her calendar at any hour.</li>
+                <li>A written flat rate for anyone who works an event.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="split">
+            <div><p class="d-label">What AI did</p><p>The research, the report draft and the website&nbsp;code.</p></div>
+            <div class="me"><p class="d-label">What I did</p><p>Directed the work, made every pricing and design call with the owner, and checked everything before it reached&nbsp;her.</p></div>
+          </div>
+        </div>
+        <div class="st-body">
+          <p class="d-label">The pricing change</p>
+          <table class="price">
+            <thead><tr><th scope="col">Package</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Closest competitor</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Entry, 1 hour</th><td>$175</td><td class="new">$225</td><td>$325</td></tr>
+              <tr><th scope="row">Classic, 2 hours</th><td>$295</td><td class="new">$350</td><td>$425</td></tr>
+              <tr><th scope="row">Premium, 2 to 3 hours</th><td>$350 to $395</td><td class="new">$450</td><td>$525</td></tr>
+              <tr><th scope="row">Corporate, 2 hours</th><td>$375 to $420</td><td class="new">$475+</td><td>$475</td></tr>
+            </tbody>
+          </table>
+          <p class="p-note">Entry sits under the closest competitor to win first bookings. Corporate was already at market and stayed there. Report delivered in May, site live in June. The only cost to the business was the domain.</p>
+          <ul class="tools" aria-label="Tools used">
+            <li>Claude Code</li><li>Google Workspace</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
+          </ul>
         </div>
       </div>
-
-      <dl class="facts reveal">
-        <div><dt>The problem</dt><dd>Six booking forms in circulation, each with its own prices. No website. Every booking came in by text or phone.</dd></div>
-        <div><dt>What I built</dt><dd>A written report the owner could decide from. Then the business’s first website, with a quote form and booking for every package. AI did the research and the code.</dd></div>
-        <div><dt>What changed</dt><dd>One price list instead of six. Report delivered in May. Site live in June. The only cost to the business was the domain.</dd></div>
-      </dl>
     </div></div>
-  </section>
-
-
-  <!-- 6 · Notion (ink band): her real dashboard -->
-  <section class="notion on-ink" id="notion">
-    <div class="w">
-      <div class="n-top g12 reveal">
-        <div class="n-text">
-          <p class="label">The system behind it</p>
-          <h2>The Notion dashboard I run it&nbsp;from.</h2>
-          <p class="lead">I designed the dashboard and its frameworks, then built it with AI. Every finished piece is logged there, and logged again when it is scheduled. One page shows me where the business&nbsp;stands.</p>
-        </div>
-        <figure class="n-shot"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></figure>
-      </div>
-      <ul class="n-calls reveal">
-        <li>Seven content pillars</li>
-        <li>A seven-part content system</li>
-        <li>One master database for every post</li>
-      </ul>
-      <div class="n-more reveal" role="group" aria-label="More pages from the Notion dashboard">
-        <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-all-content.webp" alt="The dashboard’s Upcoming Content block: the All Content database in calendar view for December 2026, with posts tagged by platform and status." width="960" height="600" loading="lazy" decoding="async"></div></figure>
-        <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-content.webp" alt="The Content page in Notion, with the same banner, the five folder links and the Content Planner." width="960" height="600" loading="eager" fetchpriority="low" decoding="async"></div></figure>
-        <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notion-creative-studio.webp" alt="The Creative Studio page in Notion: cards for the ABCD Caption Framework, Content Bank, Substack Writing Studio, Video Studio, Keywords and SEO, and Audio." width="960" height="600" loading="eager" fetchpriority="low" decoding="async"></div></figure>
-      </div>
-    </div>
   </section>
 
   <!-- 7 · How I work (cream) -->
@@ -510,13 +698,28 @@ section { scroll-margin-top:var(--bar); }
     </div>
   </section>
 
+  <!-- Where it started · Sign and Thrive (no AI) -->
+  <section class="start" id="start">
+    <div class="w"><div class="inner reveal">
+      <p class="label">Where it started&nbsp;· 2022 to 2025</p>
+      <div class="start-row">
+        <div class="logo-box"><img src="/images/portfolio/next/logo-sign-and-thrive.webp" alt="Sign and Thrive Online Notary Services logo: a round seal with a gold notary stamp." width="720" height="720" loading="lazy" decoding="async"></div>
+        <div class="start-text">
+          <p class="big">Sign and Thrive Notary Services was my first business. I built it from scratch, with no&nbsp;AI.</p>
+          <p>A three-page site with prices in the open. A Book Now button on every service that went straight into my calendar. Signer prep before every session.</p>
+          <p>Doing every task by hand is where my framework was built. It is how I know which jobs to give AI, and which ones need&nbsp;me.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
   <!-- 8 · Contact (ink) -->
   <section class="contact on-ink" id="contact">
     <div class="w reveal">
       <h2><span class="sent">I find what’s slowing a business down.</span> <span class="sent">Then I build the&nbsp;fix.</span></h2>
       <div class="contact-row g12">
         <p class="lead">Pricing, booking, written procedures and the website. AI where it saves the owner&nbsp;time.</p>
-        <div class="contact-cta"><a class="btn btn-blush" href="mailto:theintentionaltea@gmail.com">Email me</a><a class="link" href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></div>
+        <div class="contact-cta"><a class="btn btn-blush" href="mailto:theintentionaltea@gmail.com">Email me</a><a class="btn btn-line" href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></div>
       </div>
     </div>
   </section>
@@ -528,6 +731,8 @@ section { scroll-margin-top:var(--bar); }
     <span class="name">Tiara Stewart</span>
     <span aria-hidden="true">·</span>
     <span>© 2026</span>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a>
     <p>Superior Snowballs figures come from the May 2026 report and the live site, and nothing on this page is a revenue claim.</p>
   </div>
 </footer>
@@ -549,8 +754,8 @@ section { scroll-margin-top:var(--bar); }
   function sync() { if (more.scrollWidth - more.clientWidth > 8) more.setAttribute('tabindex', '0'); else more.removeAttribute('tabindex'); }
   if (more) { sync(); window.addEventListener('resize', sync); }
   // mark the section in view in the top bar
-  var map = { work: 'work', tea: 'work', snowballs: 'work', notion: 'notion', process: 'process', contact: 'contact' };
-  var links = {}, secs = [].slice.call(document.querySelectorAll('main section[id]')), queued = false;
+  var map = { hq: 'hq', notion: 'notion', snowballs: 'snowballs', start: '', process: 'process', contact: 'contact' };
+  var links = {}, secs = [].slice.call(document.querySelectorAll('main section[id], main .stage[id]')), queued = false;
   document.querySelectorAll('.mast nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
   function spy() {
     queued = false;
