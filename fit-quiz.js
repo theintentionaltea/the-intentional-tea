@@ -269,6 +269,7 @@
   }
 
   function build() {
+    if (document.getElementById('fit-quiz')) return; // never build twice, even if the script is on the page twice
     overlay = document.createElement('div');
     overlay.className = 'fq-overlay';
     overlay.id = 'fit-quiz';
