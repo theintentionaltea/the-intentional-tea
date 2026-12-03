@@ -86,72 +86,37 @@ ${extra}<script src="/events.js" defer></script>
 //    centred, top space = bottom space. Type: label 10 / h1 60 / body 18 / small 15. Spacing: 4px
 //    grid (16, 24, 36, 48, 72). Ground: the site's black #1a1a1a, white type, blush only on the label. ──
 const PG_CSS = `
-/* Layout = the 2 Dec 6:05pm build she screenshotted (64px above the label, photo as tall as the text, nothing resized).
-   Only change: the thin footer sits at the bottom of the window and the black runs down to it, so no white block shows under the footer. */
-html, body { height: 100%; }
-body { min-height: 100vh; display: flex; flex-direction: column; }
-body > header, body > footer { flex: none; }
-/* 2 Dec late call ("why do you keep adding all this extra black space above and below, it just needs to be like a small
-   cushion"): the black is a panel that hugs the message (72px cushion), centred on the site's cream page. */
-.pg { flex: 1 0 auto; background: #FAF7F2; color: #fff; display: flex; align-items: center; justify-content: center; padding: 40px 64px; }
-.pg .in { width: 100%; max-width: 1232px; margin: 0 auto; padding: 72px 80px; background: #1a1a1a; border-radius: 12px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
-.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; align-self: center; }
+/* RESTORED 2 Dec late ("Go back to the last time I said the 404 page looked good" / "Why are you changing the design?"):
+   this is the 5:32pm build (commit 1cde96b) she called better: black band, words in columns 1-7, a 4:3 photo inset in
+   columns 8-12, the band capped at 620px so the space above and below is trimmed, the footer straight under the band.
+   Only her later calls are applied on top: no 1-2-3 steps, the thank-you page says only "Thank you. You're all set.",
+   Welcome uses the smaller laptop photo. DO NOT restyle these pages again; change only the thing she names. */
+.pg { background: #1a1a1a; color: #fff; min-height: min(calc(100vh - 82px - 56px), 620px); display: flex; align-items: center; }
+.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
+.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
 .pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
 .pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
-/* the photo is exactly as tall as the text beside it */
-.pg .ph { grid-column: 8 / 13; min-height: 236px; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.pg ol { grid-column: 1 / 13; list-style: none; margin: var(--om, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
-.pg li { text-align: left; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-.pg li .th { display: block; height: var(--th, 150px); background-size: cover; background-position: center; background-color: #2a2623; }
-.pg li .bd { display: grid; grid-template-columns: 36px 1fr; padding: var(--cp, 24px) 24px calc(var(--cp, 24px) + 2px); }
-.pg .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 28px; color: #E2C0B9; }
-.pg .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #fff; margin: 0 0 8px; }
-.pg .d { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.68); margin: 0; }
-.pg .t a { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .pg .t a:hover { color: #E2C0B9; }
-.pg .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pg .ph { grid-column: 8 / 13; aspect-ratio: 4 / 3; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.pg .ph.ph-sm { grid-column: 9 / 13; }
 .pg .code { margin-top: 36px; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .pg .code .k { color: rgba(255,255,255,.6); display: block; margin: 0 0 4px; }
 .pg .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: .06em; color: #fff; margin: 0; user-select: all; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
 .pg .code button:hover { background: #fff; color: #1a1a1a; }
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
-/* Light ground (her 2 Dec ~10pm call: no giant black space around a little text): cream page, ink type */
-.pg.pg-light { background: #FAF7F2; color: #1a1a1a; }
-.pg-light .label-text { color: #1a1a1a; }
-.pg-light .label-text::after { content: ""; display: block; width: 40px; height: 3px; background: #E2C0B9; margin-top: 14px; }
-.pg-plain.pg-light .label-text::after { margin-left: auto; margin-right: auto; }
-.pg-light .h-page { color: #1a1a1a; }
-.pg-light .sub { color: rgba(45,40,38,.82); }
-.pg-light .tl { color: #1a1a1a; } .pg-light .tl:hover { color: #1a1a1a; text-decoration-color: #E2C0B9; }
-.pg-light .sb-blush { background: #1a1a1a; color: #fff; } .pg-light .sb-blush:hover { background: #E2C0B9; color: #1a1a1a; }
-.pg-light .code { border-color: rgba(26,26,26,.25); background: #fff; }
-.pg-light .code .k { color: rgba(45,40,38,.75); }
-.pg-light .code .label-text::after { display: none; }
-.pg-light .code .c { color: #1a1a1a; }
-.pg-light .code button { border-color: #1a1a1a; color: #1a1a1a; } .pg-light .code button:hover { background: #1a1a1a; color: #fff; }
-.pg-light .fine { color: rgba(45,40,38,.75); }
-/* 404: a plain centred message, nothing else */
-.pg-plain .in { display: block; max-width: 880px; padding: 88px 48px 96px; }
-.pg-plain .h-page { font-size: 72px; line-height: 76px; }
-.pg-plain .msg { text-align: center; }
-.pg-plain .sub { margin-left: auto; margin-right: auto; }
-.pg-plain .acts { justify-content: center; }
-/* Welcome: a smaller photo that does not stretch to the text */
-.pg .ph.ph-sm { grid-column: 9 / 13; align-self: center; min-height: 0; aspect-ratio: 4 / 3; }
 @media (max-width: 1023px) {
-  .pg { display: block; min-height: 0; padding: 24px 16px 32px; }
+  .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }
-  .pg .h-page, .pg-plain .h-page { font-size: 40px; line-height: 44px; }
-  .pg .ph { margin-top: 40px; aspect-ratio: 4 / 3; }
-  .pg ol { grid-template-columns: 1fr; margin-top: 40px; row-gap: 16px; }
+  .pg .h-page { font-size: 40px; line-height: 44px; }
+  .pg .ph { margin-top: 40px; }
   .pg .acts .sb { width: 100%; }
 }
 `;
 
-const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain">
+const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg">
         <div class="in">
             <div class="msg">
                 <span class="label-text">404</span>
@@ -159,16 +124,18 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
                 <p class="sub">The rest of the site still does.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
+            <div class="ph" style="background-image:url('/images/pages/notfound-vases.webp'); background-position:center 60%;" role="img" aria-label="Clay vases on a stone floor in soft light"></div>
         </div>
     </main>` + tail();
 
-const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain">
+const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
         <div class="in">
             <div class="msg">
                 <span class="label-text">Thank you</span>
                 <h1 class="h-page">You’re all set.</h1>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
+            <div class="ph" style="background-image:url('/images/pages/confirmed-chair-land.webp');" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
         </div>
     </main>` + tail();
 
