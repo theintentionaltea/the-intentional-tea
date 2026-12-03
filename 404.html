@@ -153,6 +153,9 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outli
 .pg .num.num-w { font-size: clamp(72px, 6.2vw, 120px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 28px; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
+/* 10:40pm call: one set of sizes on every short page (Welcome is the model: blush caps label, 60px heading, 18px text).
+   The 404 numerals may stay large; the line under them is the small heading. */
+.pg .h-page.h-sm { font-size: 32px; line-height: 40px; }
 .pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
 .pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
@@ -231,7 +234,7 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outli
     <main id="main-content" class="pg">
             <div class="msg">
                 <p class="num" aria-hidden="true">404</p>
-                <h1 class="h-page">This page doesn’t exist.</h1>
+                <h1 class="h-page h-sm">This page doesn’t exist.</h1>
                 <p class="sub">The rest of the site still does.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>

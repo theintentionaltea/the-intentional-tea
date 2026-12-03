@@ -100,6 +100,9 @@ const PG_CSS = `
 .pg .num.num-w { font-size: clamp(72px, 6.2vw, 120px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 28px; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
+/* 10:40pm call: one set of sizes on every short page (Welcome is the model: blush caps label, 60px heading, 18px text).
+   The 404 numerals may stay large; the line under them is the small heading. */
+.pg .h-page.h-sm { font-size: 32px; line-height: 40px; }
 .pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
 .pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
@@ -123,7 +126,7 @@ const PG_CSS = `
 const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg">
             <div class="msg">
                 <p class="num" aria-hidden="true">404</p>
-                <h1 class="h-page">This page doesn’t exist.</h1>
+                <h1 class="h-page h-sm">This page doesn’t exist.</h1>
                 <p class="sub">The rest of the site still does.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
@@ -132,12 +135,32 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
 
 const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
             <div class="msg">
-                <p class="num num-w">Thank you.</p>
+                <span class="label-text">Thank you</span>
                 <h1 class="h-page">Consider it handled.</h1>
                 <p class="sub">Your confirmation is on its way to your inbox. If it isn’t there in a few minutes, check your spam or promotions folder.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/confirmed-chair.webp'); background-position:center 40%;" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
+    </main>` + tail();
+
+const quoteDone = head({ title: 'Request Received | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
+            <div class="msg">
+                <span class="label-text">Request received</span>
+                <h1 class="h-page">Your quote is in the works.</h1>
+                <p class="sub">I’ll review your answers and email your quote. If you have anything to add in the meantime, reply to the confirmation email.</p>
+                <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a><a class="tl" href="/services">Back to services</a></div>
+            </div>
+            <div class="ph" style="background-image:url('/images/pages/welcome-folder.webp'); background-position:center;" role="img" aria-label="A folder on a linen seat"></div>
+    </main>` + tail();
+
+const intakeDone = head({ title: 'Intake Received | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
+            <div class="msg">
+                <span class="label-text">Intake received</span>
+                <h1 class="h-page">Your intake is in.</h1>
+                <p class="sub">Check your inbox. The next email has the link to book your call.</p>
+                <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a><a class="tl" href="/services">Back to services</a></div>
+            </div>
+            <div class="ph" style="background-image:url('/images/pages/quiz-desk.webp'); background-position:18% center;" role="img" aria-label="A vase, a bowl and an open notebook on a desk"></div>
     </main>` + tail();
 
 const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
@@ -171,4 +194,6 @@ const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: '
 writeFileSync(resolve(ROOT, '404.html'), p404);
 writeFileSync(resolve(ROOT, 'thank-you-booking.html'), booking);
 writeFileSync(resolve(ROOT, 'thank-you-newsletter.html'), signup);
+writeFileSync(resolve(ROOT, 'thank-you-quote.html'), quoteDone);
+writeFileSync(resolve(ROOT, 'thank-you-intake.html'), intakeDone);
 console.log('built 404.html, thank-you-booking.html, thank-you-newsletter.html on the about.html shell');

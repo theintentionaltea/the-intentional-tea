@@ -8,7 +8,10 @@
   var err = form.querySelector('.err');
   var done = document.querySelector('.done');
   // ?preview=done shows the finished state without sending anything (for checking the page)
-  if (done && /[?&]preview=done(&|$)/.test(location.search)) { form.style.display = 'none'; done.classList.add('show'); return; }
+  // After a successful send the visitor lands on the matching thank-you page (same family as the 404 and Welcome pages).
+  var kind = form.getAttribute('data-kind');
+  var donePage = kind === 'quote' ? '/thank-you-quote.html' : kind === 'onboarding' ? '/thank-you-intake.html' : '';
+  if (/[?&]preview=done(&|$)/.test(location.search)) { if (donePage) { location.replace(donePage); return; } if (done) { form.style.display = 'none'; done.classList.add('show'); return; } }
 
   function showError(msg) { err.textContent = msg; err.classList.add('show'); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
@@ -79,6 +82,7 @@
           e.fix = !!(res.body && res.body.fix); // a message the sender can act on (too many links, a missing field)
           throw e;
         }
+        if (donePage) { location.href = donePage; return; }
         form.style.display = 'none';
         done.classList.add('show');
         window.scrollTo({ top: 0 });
