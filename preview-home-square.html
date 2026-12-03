@@ -131,7 +131,7 @@
 .pv-sand .grid img,.pv-cream .card img,.pv-ink .card img{transition:transform .9s cubic-bezier(.16,.8,.24,1)!important}
 .pv-sand .grid>div:hover img,.pv-cream .card:hover img,.pv-ink .card:hover img{transform:scale(1.045)}
 /* bundle split */
-.pv-split{display:grid;grid-template-columns:1fr 1fr;background:#EADFD6;min-height:600px}
+.pv-split{display:grid;grid-template-columns:9fr 11fr;background:#EADFD6;min-height:520px}
 .pv-media{position:relative;overflow:hidden;min-height:420px}
 .pv-media.reveal{opacity:1!important;transform:none!important}
 .pv-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 2s cubic-bezier(.16,.8,.24,1)}
@@ -139,14 +139,6 @@
 .pv-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:112px clamp(28px,6vw,120px)}
 .pv-copy>*{max-width:560px}
 .pv-body{margin:22px 0 32px;font-size:17px;line-height:1.75;color:rgba(45,40,38,.82);font-weight:300}
-/* bundle: sits at the scale of the workbook covers above it, full cover always visible (3 Dec note: it was too big) */
-.pv-bundle{background:#EADFD6;padding:96px 24px}
-.pv-bundle-in{max-width:64rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
-.pv-bundle .pv-media{min-height:0;aspect-ratio:16/9}
-.pv-bundle .pv-media img{object-fit:contain;transform:scale(1.04)}
-.pv-bundle .pv-media.visible img{transform:scale(1)}
-.pv-bundle .pv-copy{padding:0}
-@media (max-width:767px){.pv-bundle{padding:64px 24px}.pv-bundle-in{grid-template-columns:1fr;gap:36px}}
 /* stronger motion, section to section */
 .reveal{transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,.8,.24,1),transform 1.15s cubic-bezier(.16,.8,.24,1)}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
@@ -319,15 +311,13 @@
 </section>
 
 <!-- PREVIEW · Bundle as an edge-to-edge split -->
-<section class="pv-bundle">
-    <div class="pv-bundle-in">
+<section class="pv-split">
     <div class="pv-media reveal"><img width="1200" height="675" loading="lazy" src="images/shop/business-build-bundle-wide.webp" alt="The Intentional Business Build: all three workbooks on tablets"></div>
     <div class="pv-copy reveal d1">
         <p class="pv-kick">Bundle</p>
         <h2 class="lora-italic h-sec text-[#1a1a1a]">All three workbooks, <span class="pv-pink">for one price.</span></h2>
         <p class="pv-body">Idea to Income, Open For Business and Built to Run together for $42. Bought one at a time, they come to $57.</p>
         <a class='btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300' href='/preview-shop.html' style='border-radius:0;'>Get the Bundle</a>
-    </div>
     </div>
 </section>
 
