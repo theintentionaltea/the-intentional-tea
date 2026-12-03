@@ -87,14 +87,6 @@
      "ok": true
     },
     {
-     "src": "book.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
      "src": "folder.png",
      "ok": true
     },
@@ -144,14 +136,6 @@
    "imgs": [
     {
      "src": "ipad.png",
-     "ok": true
-    },
-    {
-     "src": "book.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
      "ok": true
     },
     {
@@ -207,14 +191,6 @@
      "ok": true
     },
     {
-     "src": "ipad.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
      "src": "folder.png",
      "ok": true
     },
@@ -267,14 +243,6 @@
      "ok": true
     },
     {
-     "src": "ipad.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
      "src": "folder.png",
      "ok": true
     },
@@ -324,14 +292,6 @@
    "imgs": [
     {
      "src": "sticker.png",
-     "ok": true
-    },
-    {
-     "src": "star.png",
-     "ok": true
-    },
-    {
-     "src": "ipad.png",
      "ok": true
     },
     {
@@ -391,14 +351,6 @@
      "ok": true
     },
     {
-     "src": "star.png",
-     "ok": true
-    },
-    {
-     "src": "ipad.png",
-     "ok": true
-    },
-    {
      "src": "zip.png",
      "ok": true
     },
@@ -455,14 +407,6 @@
      "ok": true
     },
     {
-     "src": "teacup.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
      "src": "ipad.png",
      "ok": true
     },
@@ -507,14 +451,6 @@
      "ok": true
     },
     {
-     "src": "teacup.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
      "src": "ipad.png",
      "ok": true
     },
@@ -556,14 +492,6 @@
    "imgs": [
     {
      "src": "moon.png",
-     "ok": true
-    },
-    {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
-     "src": "butterfly.png",
      "ok": true
     },
     {
@@ -615,14 +543,6 @@
      "ok": true
     },
     {
-     "src": "sparkle.png",
-     "ok": true
-    },
-    {
-     "src": "butterfly.png",
-     "ok": true
-    },
-    {
      "src": "calendar.png",
      "ok": true
     },
@@ -668,14 +588,6 @@
    "imgs": [
     {
      "src": "moon.png",
-     "ok": true
-    },
-    {
-     "src": "book.png",
-     "ok": true
-    },
-    {
-     "src": "calendar.png",
      "ok": true
     },
     {

@@ -23,7 +23,7 @@ import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
 import { sticker, stickerDoc, NAMES } from './start-here-icons.mjs';
 
-// which drawn stickers go with which guide: three for the header cluster, one per step (same order as items)
+// which drawn stickers go with which guide: hero[0] is the ONE header sticker (her 3 Dec call: three was too busy), then one per step (same order as items)
 const ART = {
   shared: { hero: ['ipad', 'book', 'sparkle'], icons: ['folder', 'plus', 'book', 'share', 'laptop'] },
   planner: { hero: ['calendar', 'ipad', 'sparkle'], icons: ['folder', 'plus', 'tabs', 'share', 'sticker'] },
@@ -139,9 +139,8 @@ h1 { margin-top: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 
 .cluster { position: relative; width: 248px; height: 232px; }
 .cluster::before { content: ''; position: absolute; left: 26px; top: 20px; width: 196px; height: 196px; border-radius: 50%; background: var(--blush); opacity: .42; }
 .cluster .stk { position: absolute; display: block; }
-.cluster .s1 { left: 54px; top: 46px; transform: rotate(-7deg); }
-.cluster .s2 { right: -2px; top: -6px; transform: rotate(10deg); }
-.cluster .s3 { left: -4px; bottom: -2px; transform: rotate(-12deg); }
+/* 3 Dec (her call): ONE sticker in the header, centred on the blush circle; three was too busy */
+.cluster .s1 { left: 46px; top: 38px; transform: rotate(-6deg); }
 .body { flex: 1; padding: 38px 64px 0; display: flex; flex-direction: column; }
 .label { display: flex; align-items: center; gap: 16px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
 .label::after { content: ''; flex: 1; height: 1px; background: rgba(26,26,26,.2); }
@@ -185,7 +184,7 @@ const page = (g, intake, pad = 11, A = ART[g.key]) => `<!DOCTYPE html>
 <main class="page" style="--pad:${pad}px">
   <header class="hero">
     <div><p class="eyebrow">${g.eyebrow}</p><h1>${g.title}</h1><div class="intro"><p>${glue(g.intro)}</p></div></div>
-    <div class="cluster">${sticker(A.hero[0], 150, 's1')}${sticker(A.hero[1], 104, 's2')}${sticker(A.hero[2], 80, 's3')}</div>
+    <div class="cluster">${sticker(A.hero[0], 156, 's1')}</div>
   </header>
   <section class="body">
     ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1].replace('{INTAKE}', intake)}">${g.button[0]}</a>${g.buttonNote ? `<small>${glue(g.buttonNote)}</small>` : ''}</div>` : ''}

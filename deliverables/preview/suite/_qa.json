@@ -28,25 +28,9 @@
   "imgs": [
    {
     "src": "moon.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "butterfly.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -132,25 +116,9 @@
   "imgs": [
    {
     "src": "book.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "teacup.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -225,25 +193,9 @@
   "imgs": [
    {
     "src": "calendar.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -336,25 +288,9 @@
   "imgs": [
    {
     "src": "sticker.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "star.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -455,25 +391,9 @@
   "imgs": [
    {
     "src": "ipad.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -566,25 +486,9 @@
   "imgs": [
    {
     "src": "ipad.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -678,25 +582,9 @@
   "imgs": [
    {
     "src": "book.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "teacup.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -771,25 +659,9 @@
   "imgs": [
    {
     "src": "calendar.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -882,25 +754,9 @@
   "imgs": [
    {
     "src": "sticker.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "star.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "ipad.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -1002,25 +858,9 @@
   "imgs": [
    {
     "src": "moon.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "sparkle.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "butterfly.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
@@ -1106,25 +946,9 @@
   "imgs": [
    {
     "src": "moon.png",
-    "shown": "210x210",
+    "shown": "214x214",
     "natural": "480x480",
-    "srcPxPerCssPx": 2.29,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "book.png",
-    "shown": "151x151",
-    "natural": "480x480",
-    "srcPxPerCssPx": 3.19,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "calendar.png",
-    "shown": "119x119",
-    "natural": "480x480",
-    "srcPxPerCssPx": 4.05,
+    "srcPxPerCssPx": 2.24,
     "sharp2x": true,
     "ok": true
    },
