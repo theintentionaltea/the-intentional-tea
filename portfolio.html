@@ -82,10 +82,16 @@ section { scroll-margin-top:72px; }
 .line { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; border-top:2px solid var(--ink); }
 .line li { position:relative; }
 .line li::before { content:""; position:absolute; left:0; top:-9px; width:16px; height:16px; border-radius:50%; background:var(--blush); border:2px solid var(--ink); }
-.line a { display:block; padding:32px 24px 0 0; text-decoration:none; }
+.line a { display:flex; flex-direction:column; height:100%; padding:32px 0 0; text-decoration:none; }
+.line .yr i { font-style:normal; font-family:var(--sans, inherit); font-size:15px; letter-spacing:0; font-weight:500; color:var(--ink-2); margin-left:10px; }
+.line .th { display:block; aspect-ratio:16 / 10; overflow:hidden; border-radius:10px; border:1px solid rgba(26,26,26,.12); background:#fff; margin-bottom:24px; }
+.line .th img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .5s ease; }
+.line a:hover .th img { transform:scale(1.03); }
+.line .ds { color:var(--ink-2); flex:1; }
+.line .go { display:inline-block; align-self:flex-start; margin-top:20px; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:4px; }
 .line .yr { display:block; font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.025em; font-variant-numeric:lining-nums; margin-bottom:20px; }
 .line b { display:block; font-size:20px; font-weight:600; line-height:1.3; margin-bottom:4px; }
-.line a span:last-child { color:var(--ink-2); }
+
 .line a:hover b { text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
 
 /* 3-5 · one project layout: head, three facts, one image with a note */
@@ -148,7 +154,7 @@ section { scroll-margin-top:72px; }
 .contact h2 { margin-bottom:32px; }
 .contact-text p { color:var(--cream-2); max-width:680px; margin-bottom:20px; }
 .contact .btn { margin-top:20px; }
-.cv { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--gap); margin-top:80px; border-top:1px solid var(--cream-line); padding:28px 0 56px; }
+.cv { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:80px; border-top:1px solid var(--cream-line); padding:28px 0 56px; }
 .cv > div { padding-right:24px; }
 .cv dt { font-size:15px; font-weight:600; color:var(--blush); margin-bottom:8px; }
 .cv dd { font-size:17px; line-height:1.45; }
@@ -235,7 +241,7 @@ section { scroll-margin-top:72px; }
       <div class="hero-text">
         <p class="label">Business operations + AI implementation</p>
         <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
-        <p class="lead">I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first and The Intentional Tea since 2025. The notary work wasn’t my passion. What I liked was starting the business and setting up its operations, so that’s what I leaned into. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
+        <p class="lead">I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice from 2022 to 2025 and The Intentional Tea since 2025. The notary work wasn’t my passion. What I liked was starting the business and setting up its operations, so that’s what I leaned into. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
         <p class="lead bio2">Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
         <div class="cta"><a class="btn btn-fill" href="#work">See the work</a><a class="btn btn-line" href="#contact">Contact me</a></div>
       </div>
@@ -246,7 +252,6 @@ section { scroll-margin-top:72px; }
         <div><dt>Based</dt><dd>Austin, Texas</dd></div>
         <div><dt>Education</dt><dd>BBA, Computer Information Systems, Texas State</dd></div>
         <div><dt>Certification</dt><dd>CAPM, Project Management Institute</dd></div>
-        <div><dt>Licensed</dt><dd>Texas notary, remote online and loan signing</dd></div>
       </dl>
     </div>
   </section>
@@ -259,9 +264,9 @@ section { scroll-margin-top:72px; }
     </div>
     <div class="w">
       <ol class="line">
-        <li><a href="#notary"><span class="yr">2022</span><b>Sign and Thrive Notary Services</b><span>My first business, built by hand.</span></a></li>
-        <li><a href="#tea"><span class="yr">2025</span><b>The Intentional Tea</b><span>My own business, run with an AI team I&nbsp;set&nbsp;up.</span></a></li>
-        <li><a href="#snowballs"><span class="yr">2026</span><b>Superior Snowballs</b><span>A client. A family business of ten-plus years; I rebuilt its pricing and booking.</span></a></li>
+        <li><a href="#notary"><span class="yr">2022<i> to 2025</i></span><span class="th"><img src="/images/portfolio/st-home.jpg" alt="" loading="lazy" decoding="async"></span><b>Sign and Thrive Notary Services</b><span class="ds">My first business, built by hand. Closed in 2025.</span><span class="go">See the project</span></a></li>
+        <li><a href="#tea"><span class="yr">2025<i> to now</i></span><span class="th"><img src="/images/portfolio/tea-home.jpg" alt="" loading="lazy" decoding="async"></span><b>The Intentional Tea</b><span class="ds">My own business, run with an AI team I&nbsp;set&nbsp;up.</span><span class="go">See the project</span></a></li>
+        <li><a href="#snowballs"><span class="yr">2026</span><span class="th"><img src="/images/portfolio/ss-home.jpg" alt="" loading="lazy" decoding="async"></span><b>Superior Snowballs</b><span class="ds">A client. A family business of ten-plus years; I rebuilt its pricing and booking.</span><span class="go">See the project</span></a></li>
       </ol>
     </div>
   </section>
@@ -329,12 +334,12 @@ section { scroll-margin-top:72px; }
   <section class="proj lt" id="notary">
     <div class="w">
       <header class="p-head">
-        <p class="label"><span class="no">03</span>My first business, remote online notary, Texas, 2022 to now</p>
+        <p class="label"><span class="no">03</span>My first business, remote online notary, Texas, 2022 to 2025</p>
         <h2>Sign and Thrive Notary Services, the business I built by hand</h2>
       </header>
       <dl class="facts">
         <div><dt>The problem</dt><dd>I got my Texas notary commission in 2022 and set up every part of the practice myself, with no AI.</dd></div>
-        <div><dt>What I built</dt><dd>A three-page site with prices in the open, a Book Now button for each service that goes straight into my calendar, and signer prep before the session.</dd></div>
+        <div><dt>What I built</dt><dd>A three-page site with prices in the open, a Book Now button for each service that went straight into my calendar, and signer prep before the session.</dd></div>
         <div><dt>What changed</dt><dd>It’s where I worked out how I do operations. Doing it all by hand showed me which tasks I wanted AI to take on next time.</dd></div>
       </dl>
       <div class="shot">
