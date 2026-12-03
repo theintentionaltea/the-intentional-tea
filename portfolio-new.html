@@ -19,8 +19,8 @@
    fact cells; a photo close. Her house rules kept: Lora upright 500 + Instrument Sans, no italics, blush as the accent,
    the second line of a heading in a softer tone (the site's own move). */
 :root{
-  --cream:#FAF7F2; --sand:#F1EBE2; --stone:#E5DCD0; --taupe:#8C8379; --ink:#1a1a1a; --blush:#E2C0B9;
-  --text:#57504A; --soft:#9A8F84; --line:rgba(26,26,26,.12); --cline:rgba(250,247,242,.28);
+  --cream:#FAF7F2; --sand:#F3EDE6; --stone:#EADFD6; --taupe:#8A6A60; --ink:#1a1a1a; --blush:#E2C0B9; --pink:#C99B92;
+  --text:#4F4642; --soft:#C99B92; --line:rgba(26,26,26,.12); --cline:rgba(250,247,242,.28);
   --serif:'Lora',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
   --w:1280px; --pad:clamp(20px,5vw,72px);
 }
@@ -47,14 +47,22 @@ h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;font-style:normal;lette
 section{position:relative}
 
 /* reveal on scroll */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,.8,.24,1);transition-delay:var(--d,0s)}
+.js .split .media img.fill{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.16,.8,.24,1)}
+.js .split .media.in img.fill{transform:scale(1)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1)}}
+.js .hero-copy>*{animation:up 1s cubic-bezier(.16,.8,.24,1) both}
+.js .hero-copy>*:nth-child(2){animation-delay:.12s}.js .hero-copy>*:nth-child(3){animation-delay:.24s}.js .hero-copy>*:nth-child(4){animation-delay:.34s}.js .hero-copy>*:nth-child(5){animation-delay:.44s}.js .hero-copy>*:nth-child(6){animation-delay:.54s}.js .hero-copy>*:nth-child(7){animation-delay:.64s}
+.js .hero-bg img{animation:settle 2.4s cubic-bezier(.16,.8,.24,1) both}
+.js .nav{animation:up .9s ease both}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .hero-copy>*,.js .hero-bg img,.js .nav{animation:none}.js .split .media img.fill{transform:none;transition:none}}
 
 /* device frames */
 .browser{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(40,30,20,.08),0 18px 40px -12px rgba(40,30,20,.28)}
-.browser .bar{height:26px;background:#EDE7DF;display:flex;align-items:center;gap:6px;padding:0 12px}
-.browser .bar i{width:8px;height:8px;border-radius:50%;background:#CFC5B9}
+.browser .bar{height:26px;background:#EFE6E1;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:var(--blush)}
 .browser img{width:100%}
 .phone{border-radius:34px;padding:7px;background:#F7F3EE;box-shadow:0 1px 2px rgba(40,30,20,.1),0 24px 44px -14px rgba(40,30,20,.38)}
 .phone img{border-radius:28px;width:100%}
@@ -116,9 +124,9 @@ section{position:relative}
 .found .no,.hd .no{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.02em;color:var(--taupe)}
 .built{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;margin-top:30px}
 .built li{position:relative;padding-left:20px;font-size:18px;color:var(--text)}
-.built li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--taupe)}
+.built li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
 .tagline{margin-top:34px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
-.found .media{overflow:clip} .found .media .fill{position:absolute} .framed{position:sticky;top:0;height:100vh;max-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+.found .media{overflow:clip;background:var(--stone)} .found .media .fill{position:absolute} .framed{position:sticky;top:0;height:100vh;max-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
 .framed .card{background:var(--cream);padding:14px;box-shadow:0 20px 50px -18px rgba(40,30,20,.4);width:min(78%,500px)}
 .framed .card .in{border:1px solid var(--line);padding:56px 40px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
 .framed .card img{width:100%;max-width:340px}
@@ -142,7 +150,7 @@ section{position:relative}
 .brand-row .logo{width:240px;margin-top:8px}
 .brand-row .line{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.25;letter-spacing:-.02em;margin-top:22px}
 
-.runs{background:var(--taupe);color:var(--cream);padding:72px 0 80px}
+.runs{background:var(--ink);color:var(--cream);padding:72px 0 80px}
 .runs h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:center}
 .runs ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:40px}
 .runs li{background:var(--cream);color:var(--ink);padding:34px 26px 30px;text-align:center}
@@ -211,7 +219,7 @@ section{position:relative}
 .rules .top{text-align:center}
 .rules ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}
 .rules li{background:var(--sand);padding:38px 34px 36px}
-.rules li .n{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--taupe)}
+.rules li .n{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--pink)}
 .rules b{display:block;margin-top:14px;font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.3;letter-spacing:-.015em}
 .rules li>span:not(.n){display:block;margin-top:10px;font-size:16px;line-height:1.65;color:var(--text)}
 
@@ -238,7 +246,7 @@ section{position:relative}
 .pb ul{margin-top:26px}
 .pb ul li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line);font-size:17px;color:var(--text)}
 .pb .after ul li{border-color:var(--cline);color:rgba(250,247,242,.82)}
-.pb ul li::before{content:"";position:absolute;left:0;top:1.35em;width:6px;height:6px;border-radius:50%;background:var(--taupe)}
+.pb ul li::before{content:"";position:absolute;left:0;top:1.35em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
 .pb .after ul li::before{background:var(--blush)}
 .pb .after .label{color:var(--blush)}
 .steps{background:var(--stone);padding:112px 0}
@@ -248,9 +256,9 @@ section{position:relative}
 .steps .n{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;color:var(--soft);letter-spacing:-.03em}
 .steps b{display:block;margin-top:22px;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.015em}
 .steps li>span:not(.n){display:block;margin-top:10px;font-size:15px;line-height:1.6;color:var(--text)}
-.who{background:var(--taupe);color:var(--cream);padding:96px 0}
+.who{background:var(--ink);color:var(--cream);padding:96px 0}
 .who .grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.who .label{color:rgba(250,247,242,.78)}
+.who .label{color:var(--blush)}
 .who p.q{margin-top:16px;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,32px);line-height:1.35;letter-spacing:-.02em}
 .who .me p.q{color:var(--cream)}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:64px;padding-top:40px;border-top:1px solid var(--cline)}
@@ -319,7 +327,7 @@ section{position:relative}
 </style>
 </head>
 <body>
-<a class="skip" href="#foundation">Skip to the work</a>
+<a class="skip" href="#foundation">Skip to my work</a>
 
 <!-- 1 · HERO: her photo, the name, the only navigation -->
 <section class="hero on-dark" id="top">
@@ -339,10 +347,10 @@ section{position:relative}
     <div class="hero-copy">
       <h1>Tiara <span>Stewart</span></h1>
       <p class="role">Business operations and AI implementation</p>
-      <p class="stmt">I build the operations a small business runs on, and I put AI to work inside&nbsp;them.</p>
-      <p class="bio">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
-      <p class="bio">Before that I spent six and a half years at Dell Technologies in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
-      <div class="cta"><a class="btn btn-cream" href="#foundation">See the work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
+      <p class="stmt">I build operations for small businesses and put AI to work inside&nbsp;them.</p>
+      <p class="bio">I built my first business by hand and wrote down how I did it, which became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
+      <p class="bio">Before that I spent six and a half years at Dell Technologies in its small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
+      <div class="cta"><a class="btn btn-cream" href="#foundation">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
       <div class="soc">
         <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
         <a href="mailto:theintentionaltea@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
@@ -366,7 +374,7 @@ section{position:relative}
 <!-- 4 · 01 THE FOUNDATION -->
 <section class="found split rev" id="foundation">
   <div class="media">
-    <img class="fill" src="/images/pages/welcome-folder-land.webp" alt="" width="1024" height="768" loading="lazy" decoding="async">
+    <img class="fill" src="/images/portfolio/v2/still-clay-vases.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async">
     <div class="framed"><div class="card rv"><div class="in">
       <img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async">
       <p>First business · 2022 to 2025</p>
@@ -375,24 +383,24 @@ section{position:relative}
   <div class="copy rv">
     <p class="no">01 · <span class="label" style="color:inherit">The foundation</span></p>
     <h2 class="h2">Built through doing, <span>not theory.</span></h2>
-    <p class="body">My approach began with starting and running my own business, with no AI. I worked through the decisions, built the processes, connected the moving parts and learned what it takes to make a small business function. That experience became the framework I use&nbsp;today.</p>
+    <p class="body">My approach started with running my own business, with no AI. I made every decision, built each process from scratch and learned what a small business needs to function. Everything in my framework today grew out of that&nbsp;work.</p>
     <p class="body">I started Sign and Thrive, a notary business, and built its operations by&nbsp;hand:</p>
     <ul class="built">
-      <li>The brand</li>
-      <li>The offer and its pricing</li>
-      <li>The booking</li>
-      <li>The client process</li>
+      <li>Its brand</li>
+      <li>Offer and pricing</li>
+      <li>Bookings</li>
+      <li>Client process</li>
     </ul>
-    <p class="body">Then I wrote the whole process down. That write-up became my business framework, and later three business workbooks. The framework carried&nbsp;forward.</p>
+    <p class="body">Then I wrote down every step, and that write-up became my business framework and, later, three business&nbsp;workbooks.</p>
   </div>
 </section>
 
 <!-- 5 · 02 THE INTENTIONAL TEA -->
 <section class="tea hd" id="tea">
   <div class="w rv">
-    <p class="no">02 · <span class="label" style="color:inherit">The main body of work · 2025 to now</span></p>
+    <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
     <h2 class="h2">The Intentional <span class="il">Tea</span></h2>
-    <p class="intro">My own business, run on my framework with AI. I took the framework from my first business and built an operating system around it, The IntentionalTeaHQ. The website, the Notion workspace, Pocket HQ, the products and the AI agents are connected parts of one business, not separate&nbsp;experiments.</p>
+    <p class="intro">My own business, run on my framework with AI. I took that framework and built an operating system around it, The IntentionalTeaHQ. My website, Notion workspace, Pocket HQ, products and AI agents all work as one connected&nbsp;business.</p>
     <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
   </div>
 </section>
@@ -405,10 +413,10 @@ section{position:relative}
     </div>
   </div>
   <div class="copy rv">
-    <p class="label">The brand</p>
+    <p class="label">My brand</p>
     <img class="logo" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async">
     <p class="line">Run your life like a business you&nbsp;love.</p>
-    <p class="body">Planners, systems and resets for women building their own thing. The Intentional Tea brings business operations and intentional living together in one&nbsp;brand.</p>
+    <p class="body">Planners, systems and resets for women building their own thing, with business operations and intentional living under one&nbsp;brand.</p>
   </div>
 </section>
 
@@ -417,10 +425,10 @@ section{position:relative}
     <h3 id="runs-h">What it runs</h3>
     <ul>
       <li class="rv"><b>Digital products</b><span>Planners, business workbooks, templates and sticker books</span></li>
-      <li class="rv"><b>Astrology Report</b><span>A personal report built from the natal chart and Human Design</span></li>
+      <li class="rv"><b>Astrology Report</b><span>A personal report built from a natal chart and Human Design</span></li>
       <li class="rv"><b>Services</b><span>Business operations work for small businesses</span></li>
-      <li class="rv"><b>Shops</b><span>The website, Etsy and Gumroad, all priced from one table</span></li>
-      <li class="rv"><b>Content and email</b><span>Instagram, TikTok, Pinterest, Threads, Lemon8, Substack and the newsletter</span></li>
+      <li class="rv"><b>Shops</b><span>My website, Etsy and Gumroad, all priced from one table</span></li>
+      <li class="rv"><b>Content and email</b><span>Instagram, TikTok, Pinterest, Threads, Lemon8, Substack and a newsletter</span></li>
     </ul>
   </div>
 </section>
@@ -428,26 +436,26 @@ section{position:relative}
 <section class="hub" aria-labelledby="hub-h">
   <div class="w">
     <div class="top rv">
-      <p class="label">Business ecosystem · AI-supported</p>
+      <p class="label">Operating system · AI-supported</p>
       <h2 class="h2" id="hub-h">The IntentionalTeaHQ <span>Project Hub</span></h2>
-      <p class="body">A connected operating system for a small business. It joins the customer-facing side to the internal workspace, the products, the content and the repeatable operations, so the business runs as one system instead of a pile of separate&nbsp;tasks.</p>
+      <p class="body">One operating system for a small business. Everything customers see links to my internal workspace, products, content and repeatable operations, so the whole business runs&nbsp;together.</p>
     </div>
     <div class="gal">
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-services.webp" alt="The services page of theintentionaltea.com." width="1440" height="900" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>The website</b><span>The shop, the services, the fit quiz and the client forms.</span></figcaption></figure>
+        <figcaption><b>Website</b><span>Shop, services, fit quiz and client forms.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard with five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Notion dashboard</b><span>Every finished piece is logged here, and logged again when it is scheduled.</span></figcaption></figure>
+        <figcaption><b>Notion dashboard</b><span>Each post logged here, from finished to scheduled.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="phone"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: questions with Yes, Go and Wait buttons." width="780" height="1688" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Pocket HQ</b><span>Questions for me with yes and no buttons, the week’s posts, ideas I capture.</span></figcaption></figure>
+        <figcaption><b>Pocket HQ</b><span>Questions for me with yes and no buttons, this week’s posts and ideas I capture.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/astrology-report-1200.webp" alt="The Intentional Astrology Report cover." width="1200" height="1200" loading="lazy" decoding="async"></div>
-        <figcaption><b>The Astrology Report</b><span>Its own pipeline: chart, Human Design, writing, fill and a final voice edit.</span></figcaption></figure>
-      <figure class="rv"><div class="mat ink"><b>37</b><span>AI agents</span><small>11 departments, each with a lead agent and a written job description.</small></div>
-        <figcaption><b>The agents</b><span>Mapped below, every agent named.</span></figcaption></figure>
+        <figcaption><b>Astrology Report</b><span>Its own pipeline: chart, Human Design, writing, fill and a final voice edit.</span></figcaption></figure>
+      <figure class="rv"><div class="mat ink"><b>37</b><span>AI agents</span><small>11 departments, and every agent has a written job description.</small></div>
+        <figcaption><b>Agent map</b><span>Every agent named, further down.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/business-build-bundle-1200.webp" alt="The Intentional Business Build: three business workbooks." width="1200" height="1200" loading="lazy" decoding="async"></div>
-        <figcaption><b>Products and design</b><span>Product files, covers, listing images and the content bank.</span></figcaption></figure>
+        <figcaption><b>Products and design</b><span>Product files, covers, listing images and my content bank.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-shop.webp" alt="The shop page of theintentionaltea.com: Run your life like a business you love." width="1440" height="900" loading="lazy" decoding="async"></div></div>
         <figcaption><b>Shops</b><span>Etsy and Gumroad listings, checked against one pricing table.</span></figcaption></figure>
-      <figure class="rv"><div class="mat ink"><b>7</b><span>Platforms</span><small>Metricool for posting and numbers. Brevo for the email flows.</small></div>
+      <figure class="rv"><div class="mat ink"><b>7</b><span>Platforms</span><small>Metricool for posting and numbers, Brevo for email flows.</small></div>
         <figcaption><b>Scheduling and email</b><span>Connected to the same hub.</span></figcaption></figure>
     </div>
   </div>
@@ -456,13 +464,13 @@ section{position:relative}
 <section class="practice on-dark" aria-labelledby="pr-h">
   <div class="w">
     <div class="top rv">
-      <p class="label">The framework, put into practice</p>
-      <h2 class="h2" id="pr-h">The work is connected <span>by design.</span></h2>
+      <p class="label">My framework, in practice</p>
+      <h2 class="h2" id="pr-h">One business, <span>connected by design.</span></h2>
     </div>
     <ol class="pr">
-      <li class="rv"><span class="n">01</span><b>The brand</b><p>The website, the brand kit and the content on seven platforms, all speaking one&nbsp;way.</p></li>
-      <li class="rv"><span class="n">02</span><b>The offer and its pricing</b><p>Planners, workbooks, the Astrology Report and services, priced from one table on the website, Etsy and&nbsp;Gumroad.</p></li>
-      <li class="rv"><span class="n">03</span><b>The operations behind it</b><p>Notion, Pocket HQ and the AI agents. Every decision logged, every hand-off tracked, nothing live without my&nbsp;yes.</p></li>
+      <li class="rv"><span class="n">01</span><b>Brand</b><p>My website, brand kit and content across seven platforms all sound like one&nbsp;brand.</p></li>
+      <li class="rv"><span class="n">02</span><b>Offer and pricing</b><p>Planners, workbooks, the Astrology Report and services, priced from one table across my website, Etsy and&nbsp;Gumroad.</p></li>
+      <li class="rv"><span class="n">03</span><b>Operations behind it</b><p>Notion, Pocket HQ and my AI agents. Decisions and hand-offs get logged, and nothing goes live without my&nbsp;yes.</p></li>
     </ol>
   </div>
 </section>
@@ -471,8 +479,8 @@ section{position:relative}
   <div class="media"><div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
   <div class="copy rv">
     <p class="label">What HQ looks like</p>
-    <h2 class="h2">The Notion dashboard <span>I run it from.</span></h2>
-    <p class="body">I designed the dashboard and its frameworks, then built it with AI. Every finished piece is logged there, and logged again when it is scheduled. One page shows me where the business&nbsp;stands.</p>
+    <h2 class="h2">Notion is where <span>I run it all.</span></h2>
+    <p class="body">I designed this dashboard and its frameworks, then built it with AI. Every finished piece gets logged here, then logged again once it’s scheduled, so one page shows me where my business&nbsp;stands.</p>
     <ul class="calls">
       <li><b>Seven</b><span>Content pillars</span></li>
       <li><b>Seven-part</b><span>Content system</span></li>
@@ -491,13 +499,13 @@ section{position:relative}
 <section class="agents on-dark" aria-labelledby="ag-h">
   <div class="w">
     <div class="top rv">
-      <p class="label">The agent map</p>
+      <p class="label">Agent map</p>
       <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
     </div>
     <div class="chain" role="group" aria-label="The agent map: Tiara, the chief of staff agent, and 11 departments of AI agents, every agent named">
-      <div class="node rv"><b>Tiara</b><span>Sets the direction. Makes every call.</span></div>
+      <div class="node rv"><b>Tiara</b><span>Sets direction, makes every call.</span></div>
       <div class="stem" aria-hidden="true"></div>
-      <div class="node cos rv"><b>Chief of staff agent</b><span>Routes every request to the right department</span></div>
+      <div class="node cos rv"><b>Chief of staff agent</b><span>Sends each request to its department</span></div>
       <div class="stem" aria-hidden="true"></div>
       <ul class="depts">
         <li class="rv"><h4>Strategy and Revenue</h4><ul><li class="lead">Strategist</li><li>Growth strategist</li><li>Launch and seasonal planner</li></ul></li>
@@ -522,15 +530,15 @@ section{position:relative}
   <div class="w">
     <div class="top rv">
       <p class="label">How HQ keeps me in charge</p>
-      <h2 class="h2" id="ru-h">Six rules <span>the system runs on.</span></h2>
+      <h2 class="h2" id="ru-h">Six rules <span>HQ runs on.</span></h2>
     </div>
     <ul>
-      <li class="rv"><span class="n">01</span><b>My calls, in my words.</b><span>Every decision I make is saved word for word, with the date. When two calls disagree, the newer one wins.</span></li>
-      <li class="rv"><span class="n">02</span><b>A mistakes log.</b><span>Every mistake I have called out, why it happened, and the rule that stops it happening again.</span></li>
+      <li class="rv"><span class="n">01</span><b>My calls, in my words.</b><span>Every decision I make is saved word for word and dated. When two calls disagree, the newer one wins.</span></li>
+      <li class="rv"><span class="n">02</span><b>A mistakes log.</b><span>Each mistake I’ve called out, why it happened and what rule stops it next time.</span></li>
       <li class="rv"><span class="n">03</span><b>Two quality gates.</b><span>Words pass an editor and visuals pass a design reviewer before anything reaches me.</span></li>
-      <li class="rv"><span class="n">04</span><b>Nothing goes live without my yes.</b><span>Posting, publishing the site, sending email and changing a live listing all wait for me.</span></li>
-      <li class="rv"><span class="n">05</span><b>Every hand-off logged.</b><span>Each time one agent passes work to another, it is written to the hand-off log.</span></li>
-      <li class="rv"><span class="n">06</span><b>Nothing I say gets lost.</b><span>Every message I type is saved, so a new session starts from where the last one stopped.</span></li>
+      <li class="rv"><span class="n">04</span><b>Nothing goes live without my yes.</b><span>Posting, publishing my site, sending email and changing a live listing all wait for me.</span></li>
+      <li class="rv"><span class="n">05</span><b>Hand-offs on record.</b><span>When one agent passes work to another, it goes in a hand-off log.</span></li>
+      <li class="rv"><span class="n">06</span><b>Every message saved.</b><span>Whatever I type is kept, so each new session starts where the last one stopped.</span></li>
     </ul>
   </div>
 </section>
@@ -539,13 +547,13 @@ section{position:relative}
   <div class="media"><div class="phone rv"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: the Needs you list with questions for Tiara and Yes, Go and Wait buttons, and a bottom bar for Today, Week, Capture and Look." width="780" height="1688" loading="lazy" decoding="async"></div></div>
   <div class="copy rv">
     <p class="label">Pocket HQ</p>
-    <h2 class="h2" id="pk-h">The decisions come <span>to my phone.</span></h2>
-    <p class="body">I built Pocket HQ so the business never waits on me sitting at a desk. When an agent needs a call, it lands here as a question with buttons. I tap an answer and the next session acts on&nbsp;it.</p>
+    <h2 class="h2" id="pk-h">Decisions come <span>to my phone.</span></h2>
+    <p class="body">I built Pocket HQ so my business never waits on me sitting at a desk. When an agent needs a call, it lands here as a question with buttons, and the next session acts on whatever I&nbsp;tap.</p>
     <ul class="pk">
       <li><b>Needs you</b><span>Questions for me, answered with one tap.</span></li>
-      <li><b>Week</b><span>What is posting, and where.</span></li>
-      <li><b>Capture</b><span>An idea on the go goes straight to the agents to file.</span></li>
-      <li><b>Look</b><span>The pages waiting on my review.</span></li>
+      <li><b>Week</b><span>What’s posting, and where.</span></li>
+      <li><b>Capture</b><span>Ideas on the go, sent straight to the agents to file.</span></li>
+      <li><b>Look</b><span>Pages waiting on my review.</span></li>
     </ul>
   </div>
 </section>
@@ -555,8 +563,8 @@ section{position:relative}
   <div class="w rv">
     <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
     <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
-    <p class="intro">A family-run mobile shaved ice business, ten years in Richmond, Texas. I helped turn scattered business information into one clear booking experience, with AI doing the research and the&nbsp;build.</p>
-    <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit the website</a>
+    <p class="intro">A family-run mobile shaved ice business, ten years in Richmond, Texas. I helped turn scattered business information into one clear way to book, with AI doing research and the&nbsp;build.</p>
+    <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
   </div>
 </section>
 <section class="snow-site" aria-label="The Superior Snowballs website">
@@ -569,23 +577,23 @@ section{position:relative}
 <section class="pb" aria-label="The problem and the result">
   <div class="w"><div class="two">
     <div class="col rv">
-      <p class="label">The problem</p>
-      <p class="big">The owner had the cart, the product and repeat customers. Running it had become&nbsp;stressful.</p>
+      <p class="label">Before</p>
+      <p class="big">Its owner had a cart, a product and repeat customers, but running it had become&nbsp;stressful.</p>
       <ul>
         <li>Six booking forms in circulation, each one different</li>
         <li>No website and no Google Business Profile</li>
         <li>Every booking by text or phone: quote, confirm, deposit and reminder, all by hand</li>
-        <li>No set pay for family who helped at events</li>
+        <li>Family who helped at events had no set pay</li>
       </ul>
     </div>
     <div class="col after rv">
-      <p class="label">The result</p>
-      <p class="big">One menu and one website that takes bookings. The only cost to the business was the&nbsp;domain.</p>
+      <p class="label">After</p>
+      <p class="big">One menu and one website that takes bookings. Her only cost was the&nbsp;domain.</p>
       <ul>
-        <li>One clear menu, the same for every customer</li>
+        <li>Every customer sees the same clear menu</li>
         <li>A mobile-first site at superiorsnowballs.com with a quote request form</li>
         <li>Online booking that lands on her calendar at any hour</li>
-        <li>A written flat rate for anyone who works an event</li>
+        <li>Anyone who works an event gets a written flat rate</li>
       </ul>
     </div>
   </div></div>
@@ -598,11 +606,11 @@ section{position:relative}
       <h2 class="h2" id="st-h">Five steps, <span>start to launch.</span></h2>
     </div>
     <ol>
-      <li class="rv"><span class="n">01</span><b>Read every form</b><span>Went through all eight Google Forms in the business Drive to see how bookings really came in.</span></li>
+      <li class="rv"><span class="n">01</span><b>Read every form</b><span>Went through all eight Google Forms in her business Drive to see how bookings came in.</span></li>
       <li class="rv"><span class="n">02</span><b>Researched the market</b><span>Six local competitors and how they take bookings.</span></li>
-      <li class="rv"><span class="n">03</span><b>Wrote the report</b><span>An eight-part plan for the business: the market, the offer, the website and the tools to run it.</span></li>
-      <li class="rv"><span class="n">04</span><b>Put the owner in charge</b><span>An 18-question questionnaire, so every decision about her business stayed hers.</span></li>
-      <li class="rv"><span class="n">05</span><b>Built and launched the site</b><span>A mobile-first website with a quote form and online booking, live in June.</span></li>
+      <li class="rv"><span class="n">03</span><b>Wrote a report</b><span>An eight-part plan covering her market, offer, website and the tools to run it.</span></li>
+      <li class="rv"><span class="n">04</span><b>Kept her in charge</b><span>An 18-question questionnaire, so every decision about her business stayed hers.</span></li>
+      <li class="rv"><span class="n">05</span><b>Built and launched her site</b><span>A mobile-first website with a quote form and online booking, live in June.</span></li>
     </ol>
   </div>
 </section>
@@ -610,11 +618,11 @@ section{position:relative}
 <section class="who on-dark" aria-label="What AI did and what I did">
   <div class="w">
     <div class="grid">
-      <div class="rv"><p class="label">What AI did</p><p class="q">The research, the report draft and the website&nbsp;code.</p></div>
-      <div class="me rv"><p class="label">What I did</p><p class="q">Directed the work, made every call with the owner, and checked everything before it reached&nbsp;her.</p></div>
+      <div class="rv"><p class="label">What AI did</p><p class="q">Researched, drafted the report and wrote the website&nbsp;code.</p></div>
+      <div class="me rv"><p class="label">What I did</p><p class="q">Directed it, made every call with the owner and checked everything before she saw&nbsp;it.</p></div>
     </div>
     <ul class="tools" aria-label="Tools used">
-      <li>Claude Code</li><li>Google Workspace</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
+      <li>Google Workspace</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
     </ul>
   </div>
 </section>
@@ -636,7 +644,9 @@ section{position:relative}
 
 <script>
 (function () {
-  var els = document.querySelectorAll('.rv');
+  document.querySelectorAll('.split .media').forEach(function (m) { m.classList.add('rv-media'); });
+  var els = document.querySelectorAll('.rv, .rv-media');
+  els.forEach(function (e) { var sib = e.parentElement ? [].filter.call(e.parentElement.children, function (c) { return c.classList.contains('rv'); }) : []; var i = sib.indexOf(e); if (i > 0 && sib.length > 2) e.style.setProperty('--d', Math.min(i, 7) * 0.09 + 's'); });
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
