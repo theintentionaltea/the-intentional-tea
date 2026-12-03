@@ -3,7 +3,7 @@
 // Clean URLs work like on Netlify: /about -> about.html, /quote/clarity/ -> quote/clarity/index.html.
 // No auto-reload: refresh the browser tab to see a change. Run: node tools/preview-server.mjs
 import http from 'http';
-import { readFile, stat } from 'fs/promises';
+import { readFile, stat, readdir } from 'fs/promises';
 import { resolve, dirname, extname, join, normalize } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -15,8 +15,13 @@ const BLOCK = /^\/(node_modules|\.git|\.claude|netlify|tools|docs|emails|_site)\
 
 const exists = async (p) => { try { return (await stat(p)).isFile(); } catch { return false; } };
 
+// Open tabs refresh themselves: each page asks every 2s whether any page or stylesheet changed (preview only; nothing is written into the site's files).
+const stamp = async () => { let m = 0; for (const f of await readdir(ROOT)) if (/.(html|css|js)$/.test(f)) { try { m = Math.max(m, (await stat(join(ROOT, f))).mtimeMs); } catch {} } return String(Math.round(m)); };
+const RELOAD = '<script>(function(){var v=null;setInterval(function(){fetch("/__stamp",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){if(v===null)v=t;else if(t!==v)location.reload()}).catch(function(){})},2000)})();</script>';
+
 http.createServer(async (req, res) => {
   try {
+    if (req.url.startsWith('/__stamp')) { res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); return res.end(await stamp()); }
     let url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (ALIAS[url]) url = ALIAS[url];
     if (BLOCK.test(url)) { res.writeHead(404); return res.end('Not found'); }
@@ -27,7 +32,8 @@ http.createServer(async (req, res) => {
     for (const t of tries) if (await exists(t)) { file = t; break; }
     let code = 200;
     if (!file) { file = join(ROOT, '404.html'); code = 404; }
-    const body = await readFile(file);
+    let body = await readFile(file);
+    if (extname(file).toLowerCase() === '.html') body = Buffer.from(body.toString('utf8').replace('</body>', RELOAD + '</body>'));
     res.writeHead(code, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(body);
   } catch (e) { res.writeHead(500); res.end('Server error'); }

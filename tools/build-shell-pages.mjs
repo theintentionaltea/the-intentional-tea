@@ -86,16 +86,14 @@ ${extra}<script src="/events.js" defer></script>
 //    centred, top space = bottom space. Type: label 10 / h1 60 / body 18 / small 15. Spacing: 4px
 //    grid (16, 24, 36, 48, 72). Ground: the site's black #1a1a1a, white type, blush only on the label. ──
 const PG_CSS = `
-/* No empty block anywhere: the thin footer sits at the bottom of the window and the black section fills down to it.
-   Inside: 64px above the label, 64px below the last line, at every window height. The photo runs the full height;
-   the text stays together as one group at the top of the left column. */
+/* Layout = the 2 Dec 6:05pm build she screenshotted (64px above the label, photo as tall as the text, nothing resized).
+   Only change: the thin footer sits at the bottom of the window and the black runs down to it, so no white block shows under the footer. */
 html, body { height: 100%; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 body > header, body > footer { flex: none; }
-.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; }
-.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; grid-template-rows: 1fr; grid-auto-rows: auto; align-items: stretch; }
-.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.pg .code { width: 100%; }
+.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; align-items: flex-start; }
+.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
+.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; align-self: center; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
 .pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
@@ -176,7 +174,7 @@ const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: '
                     <a class="tl" href="/resources">Grab the free resources</a>
                 </div>
             </div>
-            <div class="ph" style="background-image:url('/images/pages/welcome-folder.webp');" role="img" aria-label="A linen folder resting on a linen seat"></div>
+            <div class="ph" style="background-image:url('/images/pages/welcome-folder-land.webp');" role="img" aria-label="A linen folder resting on a linen seat"></div>
         </div>
     </main>` + tail(`<script>
   (function () {
