@@ -91,7 +91,7 @@ const PG_CSS = `
 html, body { height: 100%; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 body > header, body > footer { flex: none; }
-.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; align-items: flex-start; }
+.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; align-items: center; }
 .pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; align-self: center; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
@@ -107,6 +107,7 @@ body > header, body > footer { flex: none; }
 .pg .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 28px; color: #E2C0B9; }
 .pg .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #fff; margin: 0 0 8px; }
 .pg .d { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.68); margin: 0; }
+.pg .t a { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .pg .t a:hover { color: #E2C0B9; }
 .pg .d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .pg .code { margin-top: 36px; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .pg .code .k { color: rgba(255,255,255,.6); display: block; margin: 0 0 4px; }
@@ -135,6 +136,11 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/notfound-vases.webp'); background-position:center 60%;" role="img" aria-label="Clay vases on a stone floor in soft light"></div>
+            <ol>
+                <li><span class="n" aria-hidden="true">01</span><div><p class="t"><a href="/shop">Shop the collection</a></p><p class="d">Planners, workbooks, templates and sticker books.</p></div></li>
+                <li><span class="n" aria-hidden="true">02</span><div><p class="t"><a href="/resources">Free resources</a></p><p class="d">The Starter Kit, the Diagnostic and the Essential Sticker Book.</p></div></li>
+                <li><span class="n" aria-hidden="true">03</span><div><p class="t"><a href="/services">Business Operations</a></p><p class="d">Done-for-you systems for a small business.</p></div></li>
+            </ol>
         </div>
     </main>` + tail();
 
