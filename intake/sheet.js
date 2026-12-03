@@ -7,8 +7,13 @@
    at its own address (/quote/build/ etc.) the same sheet sits between the site header and footer.
    Sending is unchanged: the business forms post { kind, service, serviceName, name, business, email, answers[{q,a}],
    website, page, _t } to /.netlify/functions/intake (as intake/intake.js did) and the astrology intake posts its named
-   fields to /.netlify/functions/astro-intake (as astro-intake.js did). After a send the visitor lands on the thank-you
-   page. ?preview=done opens that page without sending anything; ?step=N opens a given screen (for checking). */
+   fields to /.netlify/functions/astro-intake (as astro-intake.js did).
+   3 Dec 2026 (her calls on the quote forms): the business forms open on a welcome screen that is a cover, not a list
+   (no "What I'll ask"); the questions use the quiz's own lines untouched; a sent quote or intake ends on a finish screen
+   inside the sheet (built like the quiz's result), in the pop-up and at the form's own address. The astrology intake is
+   unchanged for now: its intro list, and its landing on thank-you-astrology.html.
+   Checking without sending: ?preview=done on a form's address shows the finish; services.html?form=quote/clarity opens
+   that pop-up (add &preview=done for its finish); ?step=N opens a given screen at a form's address. */
 (function () {
   'use strict';
 
@@ -63,6 +68,26 @@
   var O_FILES = { t: 'text', name: 'files', q: 'Share your files', label: 'A link to your files', help: 'A folder with anything useful: pricing, forms, photos, logos. Google Drive, Dropbox, iCloud, whatever you use.' };
   var O_ELSE = { t: 'long', name: 'else', q: 'Anything I should know', label: 'Anything else', rows: 4 };
   var O_FINE = [PRIVACY];
+
+  // Welcome photos (3 Dec 2026): one desk still a service, from her own photo set, so the welcome screen is a cover page
+  // and never the quiz's first screen again. imgLabel is the photo's text for screen readers.
+  var PHOTO = {
+    audit: ['/images/pages/form-audit.webp', 'A stack of books, a pen cup and a stone lamp on a desk in soft light'],
+    build: ['/images/pages/form-build.webp', 'A laptop, a notebook with a pen and a vase of leaves on a desk'],
+    operations: ['/images/pages/form-hub.webp', 'Books, a business card holder and an open laptop on a tidy desk']
+  };
+  // The finish (3 Dec 2026, her call "what does the page refresh to? Do they just close this and it's over?"): a sent
+  // quote or intake ends inside the sheet on a confirmation screen built like the quiz's result screen, in the pop-up
+  // and at the form's own address alike. Words from thank-you-quote.html and thank-you-intake.html where they exist.
+  var FINISH = {
+    quote: { label: 'Request received', title: 'Your quote is in the works.', steps: [
+      function (m) { return m ? 'A confirmation email is on its way to <b>' + esc(m) + '</b>.' : 'A confirmation email is on its way to you.'; },
+      function () { return 'I’ll review your answers and email your quote.'; },
+      function () { return 'If you have anything to add in the meantime, reply to the confirmation email.'; }] },
+    onboarding: { label: 'Intake received', title: 'Your intake is in.', steps: [
+      function (m) { return m ? 'Check your inbox at <b>' + esc(m) + '</b>. The next email has the link to book your call.' : 'Check your inbox. The next email has the link to book your call.'; },
+      function () { return 'If you have anything to add before the call, reply to that email.'; }] }
+  };
 
   var FORMS = {
     'quote/build': { kind: 'quote', service: 'build', serviceName: 'Full Business Build', label: 'Request a quote', title: 'Full Business Build',
@@ -181,7 +206,8 @@
         return '<div class="ff-f ff-doors fq-doors" role="group" aria-labelledby="' + uid + '-t">' +
           '<input type="hidden" name="' + f.name + '" id="' + id + '">' +
           f.opts.map(function (o, k) { o = opt(o);
-            return '<button type="button" class="fq-door" data-door="' + f.name + '" data-v="' + esc(o.v) + '" aria-pressed="false"><span class="ff-door__k" aria-hidden="true">' + (k + 1) + '</span><span class="fq-door__t">' + esc(o.t) + '</span><span class="ff-door__m">' + ARROW + '<span class="ff-door__dot">' + TICK + '</span></span></button>';
+            // The quiz's doors carry no number; the business forms match it (keys 1-9 still pick). Astrology keeps its numbers.
+            return '<button type="button" class="fq-door" data-door="' + f.name + '" data-v="' + esc(o.v) + '" aria-pressed="false">' + (cfg.astro ? '<span class="ff-door__k" aria-hidden="true">' + (k + 1) + '</span>' : '') + '<span class="fq-door__t">' + esc(o.t) + '</span><span class="ff-door__m">' + ARROW + '<span class="ff-door__dot">' + TICK + '</span></span></button>';
           }).join('') + err + '</div>';
       }
       if (f.t === 'rows' || f.t === 'radio') {
@@ -204,7 +230,7 @@
       return '<section class="ff-step" data-i="' + si + '" hidden>' +
         (s.kicker ? '<p class="fq-kicker">' + esc(s.kicker) + '</p>' : '') +
         '<div class="ff-fields' + (last ? ' ff-fields--contact' : '') + '">' + s.fields.map(function (f, fi) { return fieldHtml(f, si, fi); }).join('') + '</div>' +
-        (s.fields.length === 1 && (s.fields[0].t === 'door' || s.fields[0].t === 'rows') ? '<p class="fq-keys" aria-hidden="true">Keys 1 to ' + s.fields[0].opts.length + (s.fields[0].t === 'door' ? ' pick a line.' : ' mark a line. Enter goes on.') + '</p>' : '') +
+        (s.fields.length === 1 && ((s.fields[0].t === 'door' && cfg.astro) || s.fields[0].t === 'rows') ? '<p class="fq-keys" aria-hidden="true">Keys 1 to ' + s.fields[0].opts.length + (s.fields[0].t === 'door' ? ' pick a line.' : ' mark a line. Enter goes on.') + '</p>' : '') +
         (s.fine ? s.fine.map(function (t) { return '<p class="ff-fine">' + t + '</p>'; }).join('') : '') +
         '</section>';
     }
@@ -212,7 +238,7 @@
     var formId = uid + '-form';
     var dialogAttrs = inline ? 'role="region" aria-labelledby="' + uid + '-t"' : 'role="dialog" aria-modal="true" aria-labelledby="' + uid + '-t"';
     host.innerHTML =
-      '<div class="fq-dialog ff-dialog' + (n >= 7 ? ' ff-many' : '') + '" ' + dialogAttrs + ' data-screen="intro">' +
+      '<div class="fq-dialog ff-dialog ' + (cfg.astro ? 'ff-astro' : 'ff-biz') + (n >= 7 ? ' ff-many' : '') + '" ' + dialogAttrs + ' data-screen="' + (cfg.astro ? 'intro' : 'welcome') + '">' +
         '<div class="fq-scroll">' +
           '<div class="fq-side"></div>' +
           '<div class="fq-panel"><div class="fq-main">' +
@@ -248,7 +274,34 @@
     function render(focus) {
       var sd, f;
       gerr.textContent = '';
-      if (cur < 0) {
+      dialog.classList.remove('ff-has-keys');
+      if (cur >= n) {
+        // The finish: the request is in. Built like the quiz's result screen (black panel = the outcome, cream panel = the steps).
+        var fin = FINISH[cfg.kind], mail = val('email');
+        dialog.setAttribute('data-screen', 'done');
+        sd = '<p class="fq-side__label">' + esc(fin.label) + '</p>' +
+          '<h2 id="' + uid + '-t" class="fq-display" tabindex="-1">' + esc(fin.title) + '</h2>' +
+          '<div class="fq-side__lines"><p>' + esc(cfg.serviceName) + '</p></div>';
+        intro.hidden = false;
+        intro.innerHTML = '<h3 class="fq-h3">What happens next</h3><ol class="fq-steps">' + fin.steps.map(function (t, i) {
+          return '<li><span class="fq-steps__n" aria-hidden="true">' + two(i + 1) + '</span><span>' + t(mail) + '</span></li>';
+        }).join('') + '</ol>';
+        f = '<span></span>' + (inline ? '<a class="fq-btn" href="/services.html">Back to services ' + ARROW + '</a>'
+                                      : '<button type="button" class="fq-btn" data-ff="close">Back to services ' + ARROW + '</button>');
+      } else if (cur < 0 && !cfg.astro) {
+        // The welcome (3 Dec 2026, her call: "we don't need to say what I'll ask" … "this intro page … looks exactly like
+        // question 1"). A cover page, not a question: the whole sheet black, the offer name, one line, the Start button in
+        // blush, and the service's own photo. No list, no numbers, no Back / Next bar.
+        dialog.setAttribute('data-screen', 'welcome');
+        var ph = PHOTO[cfg.service] || PHOTO.build;
+        sd = '<p class="fq-side__label">' + esc(cfg.label) + '</p>' +
+          '<h2 id="' + uid + '-t" class="fq-display" tabindex="-1">' + esc(cfg.title) + '</h2>' +
+          '<p class="fq-side__sub">' + esc(WORDS[n] + ' quick questions. ' + (cfg.kind === 'quote' ? 'Your quote comes to you by email, in writing.' : 'Nothing has to be polished, and the more you give me, the more we get done on the call.')) + '</p>' +
+          '<button type="button" class="ff-start" data-ff="next">' + (cfg.kind === 'quote' ? 'Start my request' : 'Start my intake') + ' ' + ARROW + '</button>';
+        intro.hidden = false;
+        intro.innerHTML = '<div class="ff-cover" role="img" aria-label="' + esc(ph[1]) + '" style="background-image:url(\'' + ph[0] + '\')"></div>';
+        f = '';
+      } else if (cur < 0) {
         dialog.setAttribute('data-screen', 'intro');
         var sub = cfg.sub || (WORDS[n] + ' quick questions. ' + (cfg.kind === 'quote' ? 'Your quote comes to you by email, in writing.' : 'Nothing has to be polished, and the more you give me, the more we get done on the call.'));
         sd = '<div class="fq-side__img"' + (cfg.img ? ' style="background-image:url(\'' + cfg.img + '\')"' : '') + ' role="img" aria-label="' + esc(cfg.imgLabel || 'A vase, an open journal and a laptop on a desk in soft light') + '"></div>' +
@@ -274,6 +327,7 @@
         dialog.classList.toggle('ff-has-keys', hasKeys);
       }
       sections.forEach(function (sec, i) { sec.hidden = i !== cur; });
+      form.hidden = cur >= n;
       side.innerHTML = sd;
       foot.innerHTML = f;
       glue(side); glue(main);
@@ -285,7 +339,7 @@
         if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
       }
       if (focus !== false) {
-        var first = cur >= 0 && sections[cur].querySelector('input:not([type=hidden]), textarea, .fq-door');
+        var first = cur >= 0 && cur < n && sections[cur].querySelector('input:not([type=hidden]), textarea, .fq-door');
         // A step that is typed into takes focus straight in its field; door and line steps announce their question first.
         var typed = first && (first.tagName === 'TEXTAREA' || (first.tagName === 'INPUT' && /^(text|email)$/.test(first.type)));
         var tgt = typed && !window.matchMedia('(max-width: 820px)').matches ? first : dialog.querySelector('#' + uid + '-t');
@@ -333,11 +387,13 @@
       if (t) t.focus();
     }
     function go(i, focus) { cur = Math.max(-1, Math.min(n - 1, i)); render(focus); }
+    function finish(focus) { cur = n; self.done = true; render(focus); }
     function next() {
       if (cur >= 0) { var bad = check(cur); if (bad) { focusField(bad); return; } }
       go(cur + 1);
     }
     this.go = go;
+    this.finish = finish;
 
     // ---------- sending ----------
     function collect() {
@@ -384,8 +440,11 @@
             x.fix = !!(res.body && res.body.fix); // a message the sender can act on (too many links, a missing field)
             throw x;
           }
-          // A short pause so the lead event (events.js) is sent before the page changes.
-          setTimeout(function () { location.href = donePage(cfg); }, 300);
+          sending = false;
+          // Astrology still lands on its thank-you page (untouched in the 3 Dec forms job). A quote or intake ends on the
+          // confirmation screen inside the sheet, so the visitor is never left at a closed box.
+          if (cfg.astro) setTimeout(function () { location.href = donePage(cfg); }, 300); // the pause lets the lead event go first
+          else finish();
         })
         .catch(function (x) {
           sending = false; if (btn) btn.disabled = false; if (label) label.textContent = old;
@@ -400,6 +459,7 @@
         var a = b.getAttribute('data-ff');
         if (a === 'next') { e.preventDefault(); next(); }
         else if (a === 'back') { e.preventDefault(); go(cur - 1); }
+        else if (a === 'close') { e.preventDefault(); closeSheet(); }
         return;
       }
       var d = e.target.closest('[data-door]');
@@ -412,12 +472,12 @@
       }
     });
     host.addEventListener('change', function (e) {
-      var t = e.target; if (!t.name || cur < 0) return;
+      var t = e.target; if (!t.name || cur < 0 || cur >= n) return;
       var f = steps[cur].fields.filter(function (x) { return x.name === t.name; })[0];
       if (f && (f.t === 'rows' || f.t === 'radio' || f.t === 'tick') && host.querySelector('#' + uid + '-' + f.name + '-err:not([hidden])')) mark(f, problem(f));
     });
     host.addEventListener('input', function (e) {
-      var t = e.target; if (!t.name || cur < 0 || t.getAttribute('aria-invalid') !== 'true') return;
+      var t = e.target; if (!t.name || cur < 0 || cur >= n || t.getAttribute('aria-invalid') !== 'true') return;
       var f = steps[cur].fields.filter(function (x) { return x.name === t.name; })[0]; if (f && !problem(f)) mark(f, '');
     });
     host.addEventListener('keydown', function (e) {
@@ -425,7 +485,7 @@
       var t = e.target, typing = t.matches && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea');
       if (e.key === 'Enter' && t.matches && t.matches('input:not([type=checkbox]):not([type=radio])') && cur < n - 1) { e.preventDefault(); next(); return; }
       if (cur < 0 && e.key === 'Enter' && !t.closest('button, a')) { e.preventDefault(); next(); return; }
-      if (typing || cur < 0 || !/^[1-9]$/.test(e.key)) return;
+      if (typing || cur < 0 || cur >= n || !/^[1-9]$/.test(e.key)) return;
       var only = steps[cur].fields.length === 1 ? steps[cur].fields[0] : null;
       if (!only) return;
       var k = +e.key - 1;
@@ -484,6 +544,7 @@
     document.documentElement.classList.remove('fq-lock');
     if (window.titDialog) window.titDialog.close(overlay);
     closing = setTimeout(function () { overlay.hidden = true; overlay.classList.remove('is-closing'); }, 200);
+    if (sheet && sheet.done) sheet = null; // a sent request opens on a fresh welcome next time
   }
 
   function start() {
@@ -491,9 +552,10 @@
     if (host) {
       var key = host.getAttribute('data-form-sheet'), cfg = FORMS[key];
       if (!cfg) return;
-      if (/[?&]preview=done(&|$)/.test(location.search)) { location.replace(donePage(cfg)); return; }
+      if (cfg.astro && /[?&]preview=done(&|$)/.test(location.search)) { location.replace(donePage(cfg)); return; }
       host.classList.add('fq-overlay', 'ff', 'ff-inline', 'is-open');
-      new Sheet(key, host, true);
+      var one = new Sheet(key, host, true);
+      if (/[?&]preview=done(&|$)/.test(location.search)) one.finish(false); // shows the finish without sending anything
       fit(host);
       window.addEventListener('resize', function () { fit(host); });
       return;
@@ -509,6 +571,11 @@
       e.preventDefault();
       openSheet(key);
     });
+    var q = /[?&]form=([a-z]+\/[a-z]+)/.exec(location.search);
+    if (q && FORMS[q[1]] && !FORMS[q[1]].astro && openSheet(q[1]) && /[?&]preview=done(&|$)/.test(location.search)) {
+      sheet.finish(false);
+      var h = overlay.querySelector('.fq-display'); if (h) h.focus({ preventScroll: true });
+    }
   }
   window.titForms = { open: openSheet, close: closeSheet, go: function (i) { if (sheet) sheet.go(i); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
