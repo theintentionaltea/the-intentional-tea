@@ -34,7 +34,7 @@
             <a class='header-link' href='/shop'>Shop</a>
             <a class='header-link' href='/resources'>Freebies</a>
             </nav>
-            <div class="logo"><a href="/"><img src="/images/logo-label.webp" width="1200" height="195" alt="The Intentional Tea Logo"></a></div>
+            <div class="logo"><a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea Logo"></a></div>
             <div class="right">
                 <a href="https://gumroad.com/checkout" class="gumroad-scroll cart">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -51,30 +51,39 @@
         </nav>
     </header>
 
-<nav class="stepper stepper-q" aria-label="Form progress" data-mode="questions">
+<nav class="stepper" aria-label="Form progress">
   <div class="in">
-    <p class="now"><strong>Question <span data-k>1</span> of 8</strong></p>
+    <ol>
+      <li data-step="1" class="is-current"><a href="#s1" aria-current="step"><span class="mk" aria-hidden="true"><b>1</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>The business</span></a></li>
+      <li data-step="2"><a href="#s2"><span class="mk" aria-hidden="true"><b>2</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Right now</span></a></li>
+      <li data-step="3"><a href="#s3"><span class="mk" aria-hidden="true"><b>3</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Scope</span></a></li>
+      <li data-step="4"><a href="#s4"><span class="mk" aria-hidden="true"><b>4</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Where I reply</span></a></li>
+    </ol>
+    <p class="now" aria-hidden="true"><strong>Step <span data-k>1</span> of 4</strong><span class="dot">·</span><span data-name>The business</span></p>
   </div>
-  <div class="track"><div class="fill" style="width:12.50%"></div></div>
+  <div class="track"><div class="fill" style="width:25.00%"></div></div>
 </nav>
 
-<main id="main-content">
-<header class="band">
-  <div class="band-in">
-    <p class="label">Request a Quote</p>
-    <h1>Business <em>Audit.</em></h1>
-    <p class="lede">Thanks for your interest. Fill this out and your quote comes to you by email.</p>
-  </div>
-</header>
-
 <div class="ground">
-<div class="sheet">
+<main id="main-content" class="sheet">
+    <header class="shead">
+      <div>
+        <p class="label"><span class="eb-long">Business Operations · </span>Request a Quote</p>
+        <h1>Request a quote for the<br>Business <em>Audit.</em></h1>
+        <p class="lede">One recorded call through your business and a written audit you keep. No pricing on this page: every service is quoted from your answers.</p>
+      </div>
+      <aside class="shead-note">
+        <p class="label">Business Audit</p>
+        <h2>A few questions, then I take it from here.</h2>
+        <p>Thanks for your interest. Fill this out and I’ll follow up by email with next steps.</p>
+      </aside>
+    </header>
 
   <div class="done" role="status" aria-live="polite">
     <p class="label">Request received</p>
-    <h2 tabindex="-1">Thank you. You’re all set.</h2>
-    <p>Your quote will be emailed to you.</p>
-    <a class="btn" href="/services">Back to services</a>
+    <h2 tabindex="-1">Got it.</h2>
+    <p>I’ll review your answers and follow up by email with a recommendation and next steps. If you have anything to add in the meantime, reply to the confirmation email.</p>
+    <a class="btn" href="/services">Back to the site</a>
   </div>
 
   <form data-guard data-kind="quote" data-service="audit" data-service-name="Business Audit" novalidate>
@@ -148,9 +157,8 @@
       </div>
     </section>
   </form>
-</div>
-</div>
 </main>
+</div>
 
 <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">

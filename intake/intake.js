@@ -1,27 +1,14 @@
 /* intake.js — collects a Business Operations form and posts it to /.netlify/functions/intake.
    The page's <form> carries data-kind (quote | onboarding), data-service (clarity | operations | build)
-   and data-service-name. Each question is a .q with data-q (the question text).
-   ?preview=done on any form page (the Astrology intake loads this file for that alone) shows the finished state the way a
-   successful send does, with no network call. */
+   and data-service-name. Each question is a .q with data-q (the question text). */
 (function () {
-  // The finished state: the form goes, the message shows, focus lands on it.
-  function showDone(f, d) {
-    f.style.display = 'none';
-    d.classList.add('show');
-    window.scrollTo({ top: 0 });
-    var dh = d.querySelector('h2[tabindex]') || (d.hasAttribute('tabindex') ? d : null);
-    if (dh) dh.focus(); // keyboard and screen-reader users land on the confirmation
-  }
-  if (/[?&]preview=done(&|$)/.test(location.search)) {
-    var pf = document.querySelector('form[data-guard]'), pd = document.querySelector('.done');
-    if (pf && pd) showDone(pf, pd);
-  }
-
   var form = document.querySelector('form[data-kind]');
   if (!form) return;
   var btn = form.querySelector('button[type=submit]');
   var err = form.querySelector('.err');
   var done = document.querySelector('.done');
+  // ?preview=done shows the finished state without sending anything (for checking the page)
+  if (done && /[?&]preview=done(&|$)/.test(location.search)) { form.style.display = 'none'; done.classList.add('show'); return; }
 
   function showError(msg) { err.textContent = msg; err.classList.add('show'); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
@@ -92,7 +79,10 @@
           e.fix = !!(res.body && res.body.fix); // a message the sender can act on (too many links, a missing field)
           throw e;
         }
-        showDone(form, done);
+        form.style.display = 'none';
+        done.classList.add('show');
+        window.scrollTo({ top: 0 });
+        var dh = done.querySelector('h2'); if (dh) dh.focus(); // keyboard and screen-reader users land on the confirmation
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = old;

@@ -140,22 +140,23 @@
 @media (min-width: 768px) { .h-page { font-size: 44px; } }
 main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* RESTORED 2 Dec late ("Go back to the last time I said the 404 page looked good" / "Why are you changing the design?"):
-   this is the 5:32pm build (commit 1cde96b) she called better: black band, words in columns 1-7, a 4:3 photo inset in
-   columns 8-12, the band capped at 620px so the space above and below is trimmed, the footer straight under the band.
-   Only her later calls are applied on top: no 1-2-3 steps, the thank-you page says only "Thank you. You're all set.",
-   Welcome uses the smaller laptop photo. DO NOT restyle these pages again; change only the thing she names. */
-.pg { background: #1a1a1a; color: #fff; min-height: min(calc(100vh - 82px - 56px), 620px); display: flex; align-items: center; }
-.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: center; }
-.pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; }
+/* 2 Dec late, her call: "I asked for A to be slightly updated ... Make this match my website better. Don't have a giant
+   picture." and "We have the header for my website. We have a footer for the website. Those two things should never
+   change." So this is version A's layout (3:50pm, commit 5efd18a: words beside a photo that runs the full height, big
+   404 numerals, the section fills the window so the footer sits at the bottom with nothing under it), updated only in
+   two ways: the site's colours (black, white, blush, as on the home and About heroes) instead of stone, and the photo
+   is the narrow column (one third, on the right) so the words are the focal point. DO NOT restyle; change only what she names. */
+.pg { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); min-height: calc(100vh - 82px - 56px); background: #1a1a1a; color: #fff; }
+.pg .msg { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; padding: 64px 64px 64px max(64px, calc((100vw - 1280px) / 2 + 64px)); }
+.pg .num { font-family: 'Lora', serif; font-weight: 500; font-size: 148px; line-height: 126px; letter-spacing: -0.04em; color: #E2C0B9; margin: 0 0 32px; }
+.pg .num.num-w { font-size: clamp(72px, 6.2vw, 120px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 28px; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
 .pg .sub { font-size: 18px; line-height: 30px; color: rgba(255,255,255,.74); margin: 24px 0 0; max-width: 46ch; }
 .pg .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 36px; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
-.pg .ph { grid-column: 8 / 13; aspect-ratio: 4 / 3; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.pg .ph.ph-sm { grid-column: 9 / 13; }
-.pg .code { margin-top: 36px; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.pg .ph { min-height: 280px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.pg .code { margin-top: 36px; width: 100%; max-width: 520px; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .pg .code .k { color: rgba(255,255,255,.6); display: block; margin: 0 0 4px; }
 .pg .code .c { font-family: 'Lora', serif; font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: .06em; color: #fff; margin: 0; user-select: all; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
@@ -163,9 +164,10 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outli
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
 @media (max-width: 1023px) {
   .pg { display: block; min-height: 0; }
-  .pg .in { display: block; padding: 48px 24px 56px; }
+  .pg .msg { padding: 48px 24px 56px; }
+  .pg .num { font-size: 96px; line-height: 84px; margin-bottom: 24px; }
+  .pg .num.num-w { font-size: 56px; line-height: 60px; margin-bottom: 16px; }
   .pg .h-page { font-size: 40px; line-height: 44px; }
-  .pg .ph { margin-top: 40px; }
   .pg .acts .sb { width: 100%; }
 }
 
@@ -226,14 +228,12 @@ main a:focus-visible, main button:focus-visible { outline: 2px solid #fff; outli
     </header>
 
     <main id="main-content" class="pg">
-        <div class="in">
             <div class="msg">
-                <span class="label-text">Thank you</span>
+                <p class="num num-w">Thank you.</p>
                 <h1 class="h-page">You’re all set.</h1>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
-            <div class="ph" style="background-image:url('/images/pages/confirmed-chair-land.webp');" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
-        </div>
+            <div class="ph" style="background-image:url('/images/pages/confirmed-chair.webp'); background-position:center 40%;" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
     </main>
 
     <!-- Footer -->
