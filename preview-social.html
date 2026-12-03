@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link in Bio | The Intentional Tea</title>
+    <meta name="description" content="Everything from The Intentional Tea in one place: the shop, the Amazon storefront, Etsy, and where to find me.">
+    <meta property="og:title" content="The Intentional Tea | Link in Bio">
+    <meta property="og:description" content="Digital planners, business workbooks and Business Operations from The Intentional Tea, all in one place.">
+    <meta property="og:image" content="https://theintentionaltea.com/images/Hero_Home.jpg">
+    <meta property="og:url" content="https://theintentionaltea.com/link-in-bio">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://theintentionaltea.com/link-in-bio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@theintentionaltea">
+    <meta name="twitter:title" content="The Intentional Tea | Link in Bio">
+    <meta name="twitter:description" content="Digital planners, business workbooks and Business Operations from The Intentional Tea, all in one place.">
+    <meta name="twitter:image" content="https://theintentionaltea.com/images/Hero_Home.jpg">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="style.css">
+
+    
+
+    <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
+    <script src="/consent.js" defer></script>
+    <script src="/form-guard.js" defer></script>
+    <script src="/a11y.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
+
+<style>
+        /* ── Link in bio ──────────────────────────────────────────────────────────────
+           Built to behave like a Stan Store or Beacons page rather than a site page with
+           a list of links on it. What makes those work is that they are VISUAL: a face at
+           the top, covers on the products, prices on the cards. A column of text rows
+           gives someone arriving from TikTok nothing to want.
+             - No site nav. The page has one job.
+             - Every social labelled, with its real mark. The old row was unlabelled custom
+               glyphs and could not be read.
+             - Platforms are called by their names. "The Newsletter" was wrong: that is
+               Tiara's monthly email with the backgrounds and stickers, not Substack.
+             - Order is the order things get tapped: free, buy, follow.
+        */
+        body { background:#FAF7F2; color:#1a1a1a; font-family:'Instrument Sans',-apple-system,sans-serif; }
+
+        .lib-wrap { max-width:520px; margin:0 auto; padding:0 20px 56px; }
+
+        /* Profile */
+        .lib-top { text-align:center; padding:36px 0 22px; }
+        .lib-photo { width:96px; height:96px; border-radius:50%; object-fit:cover; display:block;
+                     margin:0 auto 16px; border:3px solid #fff;
+                     box-shadow:0 6px 20px -8px rgba(26,26,26,0.28); }
+        .lib-name { font-family:'Lora',Georgia,serif; font-size:22px; letter-spacing:0.2em;
+                    text-transform:uppercase; margin:0 0 6px; }
+        .lib-handle { font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:#8A6A60;
+                      font-weight:700; margin:0 0 10px; }
+        .lib-tag  { font-size:13px; color:#6E675C; margin:0 auto; max-width:330px; line-height:1.55; }
+
+        /* Section label */
+        .lib-label { font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:#8A6A60;
+                     font-weight:700; margin:28px 0 12px; display:flex; align-items:center; gap:10px; }
+        .lib-label::after { content:""; flex:1; height:1px; background:rgba(138,106,96,0.22); }
+
+        /* Link rows, now with a thumbnail */
+        .lib-link { display:flex; align-items:center; gap:14px; width:100%;
+                    background:#FFFFFF; border:1px solid rgba(26,26,26,0.10); border-radius:14px;
+                    padding:12px 16px 12px 12px; margin-bottom:10px; text-decoration:none;
+                    color:#1a1a1a;
+                    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        .lib-link:hover { transform:translateY(-2px); border-color:#E2C0B9;
+                          box-shadow:0 8px 22px -10px rgba(26,26,26,0.22); }
+        .lib-link .thumb { width:52px; height:52px; flex:none; border-radius:10px; overflow:hidden;
+                           background:#FAF7F2; display:flex; align-items:center; justify-content:center; }
+        .lib-link .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+        .lib-link .thumb.flat svg { width:20px; height:20px; }
+        .lib-link .txt { flex:1; min-width:0; }
+        .lib-link .t1 { display:block; font-size:12px; font-weight:700; letter-spacing:0.12em;
+                        text-transform:uppercase; }
+        .lib-link .t2 { display:block; font-size:12px; color:#6E675C; margin-top:3px; line-height:1.45; }
+        .lib-link .arw { font-size:14px; color:#8A6A60; flex:none; }
+
+        /* The free row: the easiest yes on the page, so it gets the only dark treatment. */
+        .lib-link.feature { background:#1a1a1a; border-color:#1a1a1a; color:#FFFFFF; }
+        .lib-link.feature .thumb { background:rgba(255,255,255,0.08); }
+        .lib-link.feature .t2 { color:rgba(255,255,255,0.62); }
+        .lib-link.feature .arw { color:#E2C0B9; }
+
+        /* Product cards. This is the part a text list cannot do. */
+        .lib-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+        .lib-card { background:#FFFFFF; border:1px solid rgba(26,26,26,0.10); border-radius:14px;
+                    padding:10px 10px 12px; text-decoration:none; color:#1a1a1a; display:block;
+                    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+        .lib-card:hover { transform:translateY(-3px); border-color:#E2C0B9;
+                          box-shadow:0 10px 26px -12px rgba(26,26,26,0.26); }
+        .lib-card .cover { display:block; aspect-ratio:1/1; border-radius:10px; overflow:hidden;
+                           background:#FAF7F2; margin-bottom:9px; }
+        .lib-card .cover img { width:100%; height:100%; object-fit:cover; display:block; }
+        .lib-card .cname { display:block; font-size:11.5px; font-weight:700; letter-spacing:0.06em;
+                           line-height:1.35; }
+        .lib-card .cprice { display:block; font-family:'Lora',Georgia,serif; font-size:14px;
+                            color:#8A6A60; margin-top:4px; }
+
+        /* Socials: labelled, four across, wrapping to a second row. */
+        .lib-socials { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+        .lib-soc { display:flex; flex-direction:column; align-items:center; gap:7px;
+                   background:#FFFFFF; border:1px solid rgba(26,26,26,0.10); border-radius:12px;
+                   padding:13px 4px; text-decoration:none; color:#1a1a1a;
+                   transition:transform .15s ease, border-color .15s ease; }
+        .lib-soc:hover { transform:translateY(-2px); border-color:#E2C0B9; }
+        .lib-soc svg { width:18px; height:18px; }
+        .lib-soc span { font-size:8px; letter-spacing:0.14em; text-transform:uppercase;
+                        font-weight:700; color:#6E675C; }
+
+        /* Email capture */
+        .lib-mail { background:#1a1a1a; border-radius:16px; padding:26px 22px; margin-top:30px;
+                    text-align:center; }
+        .lib-mail h2 { font-family:'Lora',Georgia,serif; font-style:normal; font-size:21px;
+                       color:#FFFFFF; margin:0 0 6px; }
+        .lib-mail p { font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+                      color:rgba(255,255,255,0.55); margin:0 0 16px; }
+        .lib-mail input { width:100%; background:transparent; border:1px solid rgba(255,255,255,0.22);
+                          border-radius:10px; padding:13px 16px; font-size:11px; color:#fff;
+                          letter-spacing:0.16em; text-transform:uppercase; outline:none;
+                          font-family:'Instrument Sans',sans-serif; }
+        .lib-mail input::placeholder { color:rgba(255,255,255,0.32); }
+        .lib-mail button { width:100%; margin-top:9px; background:#E2C0B9; color:#1a1a1a;
+                           border:none; border-radius:10px; padding:14px; font-size:10px;
+                           font-weight:700; letter-spacing:0.3em; text-transform:uppercase;
+                           cursor:pointer; font-family:'Instrument Sans',sans-serif; }
+        .lib-mail small { display:block; margin-top:10px; font-size:8.5px; letter-spacing:0.2em;
+                          text-transform:uppercase; color:rgba(255,255,255,0.62); }
+
+        .lib-foot { text-align:center; margin-top:24px; font-size:8.5px; letter-spacing:0.2em;
+                    text-transform:uppercase; color:rgba(26,26,26,0.7); }
+        .lib-foot a { color:inherit; text-decoration:none; }
+        .lib-foot a:hover { color:#8A6A60; }
+
+    </style>
+<style id="pv-site">
+/* PREVIEW SITE LAYER (3 Dec 2026): one standard on every page */
+/* square corners everywhere; only true circles stay round */
+*,*::before,*::after{border-radius:0!important}
+.marquee-sep,.bullet-dot,.step-circle,.step-badge,.fq-row__dot,.ff-door__dot,.ff-ferr::before,.lib-photo,.pv-round{border-radius:50%!important}
+.ff-tick .fq-row__dot{border-radius:0!important}
+/* no italics anywhere; Lora replaces the fonts the site never loads (Playfair, Baskerville) */
+.lora-italic,.playfair,.playfair-italic,.baskerville,.italic,em,i{font-style:normal!important}
+.playfair-italic,.baskerville,.philo-num{font-family:'Lora',serif!important}
+/* type floor: nothing under 12px in the page content (header, footer and the ticker stay as they are) */
+:is(main,#download-gate,#tit-consent) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"],.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn,.step-badge,.resource-bullet){font-size:12px!important}
+:is(main,#download-gate) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"]).uppercase,:is(main,#download-gate) :is(.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn){letter-spacing:.2em!important}
+#download-gate [style*="font-size:9px"]{font-size:12px!important;letter-spacing:.2em!important}
+/* utilities the compiled tailwind.css does not carry (it was built before the taupe swap) */
+.text-\[\#8A6A60\]{color:#8A6A60}.hover\:text-\[\#8A6A60\]:hover{color:#8A6A60}.group:hover .group-hover\:text-\[\#8A6A60\]{color:#8A6A60}
+
+body{background:#FAF7F2}
+.pv-lib-band.pv-lib-top{background:#F3EDE6;border-bottom:1px solid rgba(26,26,26,.06)}
+.lib-top{padding:48px 0 36px}
+.lib-handle{font-size:12px;letter-spacing:.2em;color:#8A6A60}
+.lib-tag{font-size:14px;color:#5E574E}
+.lib-label{font-size:12px;letter-spacing:.2em;color:#8A6A60;margin:36px 0 14px}
+.lib-wrap{padding-bottom:0}
+.lib-link .t2,.lib-card .cname{font-size:12px}
+.lib-link .thumb img,.lib-card .cover img{transition:transform .9s cubic-bezier(.16,.8,.24,1)}
+.lib-link:hover .thumb img,.lib-card:hover .cover img{transform:scale(1.06)}
+.lib-card .cprice{color:#C99B92;font-size:15px}
+.lib-link .arw{color:#C99B92}
+.lib-socials{grid-template-columns:repeat(3,1fr)}
+.lib-soc span{font-size:12px;letter-spacing:.08em}
+.pv-lib-band.pv-lib-mail{background:#1a1a1a;margin-top:48px}
+.lib-mail{border-radius:0;margin:0;padding:56px 0}
+.lib-mail h2{font-size:26px;font-weight:500;letter-spacing:-.01em}
+.lib-mail p,.lib-mail small{font-size:12px;letter-spacing:.16em}
+.lib-mail input{font-size:16px;letter-spacing:.02em;text-transform:none;padding:14px 16px}
+.lib-mail button{font-size:12px;letter-spacing:.2em;padding:16px}
+.lib-foot{font-size:12px;letter-spacing:.14em;margin:0;padding:24px 0 32px}
+/* rows rise in, one after another */
+@keyframes pvUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.lib-top>*{animation:pvUp 1s cubic-bezier(.16,.8,.24,1) both}.lib-top>*:nth-child(2){animation-delay:.1s}.lib-top>*:nth-child(3){animation-delay:.18s}.lib-top>*:nth-child(4){animation-delay:.26s}
+.pv-r{animation:pvUp .9s cubic-bezier(.16,.8,.24,1) both;animation-delay:calc(.3s + var(--i,0) * .06s)}
+@media (prefers-reduced-motion:reduce){.lib-top>*,.pv-r{animation:none}.lib-link:hover .thumb img,.lib-card:hover .cover img{transform:none}}
+</style>
+</head>
+<body class="antialiased">
+
+<div class="pv-lib-band pv-lib-top">
+<div class="lib-wrap">
+
+    <!-- ── Profile ─────────────────────────────────────────────────────────
+         A real photo, not a logo mark. Every Stan Store and Beacons page leads with a
+         face, because the link comes from a person's bio and the visitor is checking
+         they landed in the right place. -->
+    <header class="lib-top">
+        <img src="/images/Founder_Portrait.webp" alt="Tiara, founder of The Intentional Tea" class="lib-photo">
+        <h1 class="lib-name">The Intentional Tea</h1>
+        <p class="lib-handle">@theintentionaltea</p>
+        <p class="lib-tag">Digital planners, workbooks, and the systems behind the business.</p>
+    </header>
+</div>
+</div>
+<div class="lib-wrap">
+
+    <!-- ── The free one, first ─────────────────────────────────────────── -->
+    <a class='lib-link feature pv-r' href='/preview-freebies.html'>
+        <span class="thumb"><img src="/images/shop/diagnostic.webp" alt=""></span>
+        <span class="txt"><span class="t1">Start here. On us.</span><span class="t2">Three free resources, including the Backend Diagnostic</span></span>
+        <span class="arw">&rarr;</span>
+    </a>
+
+    <!-- ── Where else to buy ───────────────────────────────────────────── -->
+    <p class="lib-label">Also find me on</p>
+
+    <a href="https://www.amazon.com/shop/tiarastewart" target="_blank" rel="noopener" class="lib-link pv-r">
+        <span class="thumb flat"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6A60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c4 3 14 3 18 0"/><path d="M19 17c1-1 1.5-2.5 1.5-4"/><path d="M4 7h16l-1 6H5z"/></svg></span>
+        <span class="txt"><span class="t1">Amazon Storefront</span><span class="t2">The things I actually use</span></span>
+        <span class="arw">&#8599;</span>
+    </a>
+
+    <a href="https://www.etsy.com/shop/TheIntentionalTea" target="_blank" rel="noopener" class="lib-link pv-r">
+        <span class="thumb flat"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6A60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z"/><path d="M9 7h7"/><path d="M9 12h5"/><path d="M9 17h7"/></svg></span>
+        <span class="txt"><span class="t1">Etsy Shop</span><span class="t2">Printables, templates and sticker books</span></span>
+        <span class="arw">&#8599;</span>
+    </a>
+
+    <!-- [THIN — LTK. The account exists but the public profile URL has not been supplied,
+         so there is nothing to link. It belongs here, next to Amazon and Etsy.] -->
+
+    <!-- ── Work with me: services only ─────────────────────────────────── -->
+    <p class="lib-label">Work with me</p>
+
+    <a class='lib-link pv-r' href='/preview-services.html'>
+        <span class="thumb"><img src="/images/suite/hub-band.webp" alt=""></span>
+        <span class="txt"><span class="t1">Business Operations</span><span class="t2">Systems, Notion hubs and the build behind the business</span></span>
+        <span class="arw">&rarr;</span>
+    </a>
+
+    <!-- ── Follow. Substack lives here, under its own name ──────────────────
+         It was labelled "The Newsletter" under Work with me, which is wrong twice: it is
+         not a service, and "the newsletter" is Tiara's monthly email with the free
+         backgrounds and stickers, which is a different thing entirely. Platforms get
+         called by their names. -->
+    <p class="lib-label">Follow along</p>
+
+    <div class="lib-socials">
+        <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" class="lib-soc" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#1a1a1a" stroke="none"/></svg>
+            <span>Instagram</span>
+        </a>
+        <a href="https://www.tiktok.com/@theintentionaltea_" target="_blank" rel="noopener" class="lib-soc" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="#1a1a1a" stroke="none"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.79-2.46V9.8a5.87 5.87 0 1 0 4.88 5.78V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
+            <span>TikTok</span>
+        </a>
+        <a href="https://www.pinterest.com/theintentionaltea/" target="_blank" rel="noopener" class="lib-soc" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="#1a1a1a" stroke="none"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.09-.78-.17-1.98.03-2.83.18-.78 1.19-4.97 1.19-4.97s-.3-.61-.3-1.5c0-1.41.82-2.46 1.83-2.46.86 0 1.28.65 1.28 1.42 0 .87-.55 2.17-.84 3.37-.24 1.01.5 1.84 1.5 1.84 1.8 0 3.19-1.9 3.19-4.65 0-2.43-1.75-4.13-4.24-4.13-2.89 0-4.59 2.17-4.59 4.4 0 .87.34 1.81.76 2.32a.3.3 0 0 1 .07.29c-.08.32-.25 1.01-.28 1.15-.05.19-.15.23-.35.14-1.3-.61-2.11-2.5-2.11-4.03 0-3.28 2.38-6.29 6.87-6.29 3.61 0 6.41 2.57 6.41 6.01 0 3.58-2.26 6.47-5.4 6.47-1.05 0-2.04-.55-2.38-1.2l-.65 2.47c-.23.9-.86 2.03-1.28 2.72A10 10 0 1 0 12 2z"/></svg>
+            <span>Pinterest</span>
+        </a>
+        <a href="https://www.lemon8-app.com/@theintentionaltea_" target="_blank" rel="noopener" class="lib-soc" aria-label="Lemon8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-7 3-7 6.5 0 2 1 3.5 2.5 4.5L7 21l5-2.5L17 21l-.5-7c1.5-1 2.5-2.5 2.5-4.5C19 6 16 3 12 3z"/></svg>
+            <span>Lemon8</span>
+        </a>
+        <a href="https://theintentionaltea.substack.com" target="_blank" rel="noopener" class="lib-soc" aria-label="Substack">
+            <svg viewBox="0 0 24 24" fill="#1a1a1a" stroke="none"><path d="M4 3h16v2.5H4z"/><path d="M4 8.2h16v2.5H4z"/><path d="M4 13.4 12 18l8-4.6V21l-8-4.6L4 21z"/></svg>
+            <span>Substack</span>
+        </a>
+        <a href="mailto:theintentionaltea@gmail.com" class="lib-soc" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email</span>
+        </a>
+    </div>
+
+    <!-- ── Shop the products, visually ─────────────────────────────────────
+         This is the part a plain link list cannot do. Someone arriving from TikTok is
+         deciding whether to buy, and a row of words gives them nothing to want. Cards
+         carry the cover, the name and the price, and go straight to checkout. -->
+    <p class="lib-label">Shop the best sellers</p>
+
+    <div class="lib-grid">
+        <a href="https://intentionaltea.gumroad.com/l/kqmktr" target="_blank" rel="noopener" class="lib-card pv-r">
+            <span class="cover"><img src="/images/shop/life-reset.webp" alt="The Intentional Life Reset"></span>
+            <span class="cname">The Intentional Life Reset</span>
+            <span class="cprice">$35</span>
+        </a>
+        <a href="https://intentionaltea.gumroad.com/l/grjtk" target="_blank" rel="noopener" class="lib-card pv-r">
+            <span class="cover"><img src="/images/shop/astrology-report.webp" alt="The Intentional Astrology Report"></span>
+            <span class="cname">Astrology Report</span>
+            <span class="cprice">$65</span>
+        </a>
+        <a href="https://intentionaltea.gumroad.com/l/fjkybc" target="_blank" rel="noopener" class="lib-card pv-r">
+            <span class="cover"><img src="/images/shop/calendar.webp" alt="The Intentional Calendar and Life Planner"></span>
+            <span class="cname">Calendar &amp; Life Planner</span>
+            <span class="cprice">$10</span>
+        </a>
+        <a href="https://intentionaltea.gumroad.com/l/yonbmp" target="_blank" rel="noopener" class="lib-card pv-r">
+            <span class="cover"><img src="/images/shop/business-build-bundle.webp" alt="The Intentional Business Build"></span>
+            <span class="cname">Business Build</span>
+            <span class="cprice">$42</span>
+        </a>
+    </div>
+
+    <!-- Named by its domain, not "The Shop". Sitting above "Etsy Shop", a row called
+         "The Shop" reads as a second, separate store rather than as this website. -->
+    <a class='lib-link pv-r' href='/preview-shop.html'>
+        <span class="thumb"><img src="/images/shop/intentional-collection.webp" alt=""></span>
+        <span class="txt"><span class="t1">theintentionaltea.com</span><span class="t2">Every planner, workbook and bundle</span></span>
+        <span class="arw">&rarr;</span>
+    </a>
+
+</div>
+<div class="pv-lib-band pv-lib-mail">
+<div class="lib-wrap">
+    <!-- ── Email ───────────────────────────────────────────────────────── -->
+    <div class="lib-mail">
+        <h2>Get a 20% off code.</h2>
+        <p>New products, updates, and resources. Straight to your inbox.</p>
+        <form data-guard onsubmit="return handleNewsletterSubmit(event)">
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label for="lib-email" class="sr-only">Your email address</label>
+            <input id="lib-email" name="EMAIL" type="email" placeholder="Your email address" required aria-label="Email address">
+            <button type="submit">Join the list</button>
+        </form>
+        <small>No spam. Unsubscribe anytime.</small>
+    </div>
+
+</div>
+</div>
+<div class="lib-wrap">
+    <p class="lib-foot">
+        &copy; 2026 The Intentional Tea &nbsp;&middot;&nbsp;
+        <a href='/privacy'>Privacy</a> &nbsp;&middot;&nbsp;
+        <a href='/terms'>Terms</a>
+    </p>
+
+</div>
+
+<script>
+    // Same newsletter path as the rest of the site: the Netlify function, then the thank-you page.
+    // The function returns a real status now, so a failure is shown rather than swallowed.
+    async function handleNewsletterSubmit(e) {
+        e.preventDefault();
+        var form = e.target;
+        var email = form.querySelector('input[type="email"]').value;
+        var btn = form.querySelector('button');
+        var original = btn.textContent;
+        btn.textContent = 'Joining...';
+        btn.disabled = true;
+        try {
+            var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, website: (document.querySelector('form [name=website]') || {}).value || '', _t: await window.titGuard.token() })
+            });
+            if (!res.ok) throw new Error('signup failed');
+            window.location.href = '/thank-you-newsletter.html';
+        } catch (err) {
+            btn.textContent = 'Something went wrong, try again';
+            btn.disabled = false;
+            setTimeout(function () { btn.textContent = original; }, 3500);
+        }
+        return false;
+    }
+</script>
+
+<script src="/events.js" defer></script>
+<script>document.querySelectorAll('.pv-r').forEach(function(el,i){el.style.setProperty('--i',i)});</script>
+</body>
+</html>

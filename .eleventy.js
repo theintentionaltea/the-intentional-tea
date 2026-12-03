@@ -93,6 +93,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("portfolio-next.html");
   eleventyConfig.ignores.add("portfolio-6pm.html");
   eleventyConfig.ignores.add("preview/**");
+  // Whole-site matching previews (3 Dec 2026): local review copies only, never published
+  eleventyConfig.ignores.add("preview-*.html");
   eleventyConfig.ignores.add("content-audit/**");
 
   // Internal/operational files — never publish

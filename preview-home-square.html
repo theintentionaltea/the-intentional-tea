@@ -125,8 +125,8 @@
 .pv-ink h2{color:#FAF7F2!important}
 .pv-ink .text-center>p.text-lg{color:rgba(250,247,242,.72)!important}
 .pv-ink .card{background:#FAF7F2;border-color:transparent}
-.pv-ink a[href="/services"]{color:#FAF7F2;border-color:rgba(250,247,242,.4)!important}
-.pv-ink a[href="/services"]:hover{color:#E2C0B9;border-color:#E2C0B9!important}
+.pv-ink a[href="/preview-services.html"]{color:#FAF7F2;border-color:rgba(250,247,242,.4)!important}
+.pv-ink a[href="/preview-services.html"]:hover{color:#E2C0B9;border-color:#E2C0B9!important}
 /* product images ease in and lift on hover */
 .pv-sand .grid img,.pv-cream .card img,.pv-ink .card img{transition:transform .9s cubic-bezier(.16,.8,.24,1)!important}
 .pv-sand .grid>div:hover img,.pv-cream .card:hover img,.pv-ink .card:hover img{transform:scale(1.045)}
@@ -151,6 +151,22 @@
 @media (prefers-reduced-motion:reduce){#hero-copy>*,#hero-pin>img{animation:none}.pv-media img{transform:none;transition:none}}
 </style>
 <style id="pv-square">.filter-btn,.modal-content,button:not(.header-link),input,textarea,select,a[class*=gumroad-scroll],div.shadow-2xl,.pill,.pp-cover,.pp-peek-grid img,.card,.card-static,[style*="border-radius:12px"]{border-radius:0!important}</style>
+<style id="pv-site">
+/* PREVIEW SITE LAYER (3 Dec 2026): one standard on every page */
+/* square corners everywhere; only true circles stay round */
+*,*::before,*::after{border-radius:0!important}
+.marquee-sep,.bullet-dot,.step-circle,.step-badge,.fq-row__dot,.ff-door__dot,.ff-ferr::before,.lib-photo,.pv-round{border-radius:50%!important}
+.ff-tick .fq-row__dot{border-radius:0!important}
+/* no italics anywhere; Lora replaces the fonts the site never loads (Playfair, Baskerville) */
+.lora-italic,.playfair,.playfair-italic,.baskerville,.italic,em,i{font-style:normal!important}
+.playfair-italic,.baskerville,.philo-num{font-family:'Lora',serif!important}
+/* type floor: nothing under 12px in the page content (header, footer and the ticker stay as they are) */
+:is(main,#download-gate,#tit-consent) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"],.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn,.step-badge,.resource-bullet){font-size:12px!important}
+:is(main,#download-gate) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"]).uppercase,:is(main,#download-gate) :is(.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn){letter-spacing:.2em!important}
+#download-gate [style*="font-size:9px"]{font-size:12px!important;letter-spacing:.2em!important}
+/* utilities the compiled tailwind.css does not carry (it was built before the taupe swap) */
+.text-\[\#8A6A60\]{color:#8A6A60}.hover\:text-\[\#8A6A60\]:hover{color:#8A6A60}.group:hover .group-hover\:text-\[\#8A6A60\]{color:#8A6A60}
+</style>
 </head>
 <body class="antialiased">
 
@@ -160,11 +176,11 @@
 <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <nav aria-label="Main" class="hidden xl:flex w-2/5 justify-start space-x-6">
-            <a class='header-link' href='/' style='color:#8A6A60;'>Home</a>
-            <a class='header-link' href='/about'>About</a>
-            <a class='header-link' href='/services'>Services</a>
-            <a class='header-link' href='/shop'>Shop</a>
-            <a class='header-link' href='/freebies'>Freebies</a>
+            <a class='header-link' href='/preview-home-square.html' style='color:#8A6A60;'>Home</a>
+            <a class='header-link' href='/preview-about.html'>About</a>
+            <a class='header-link' href='/preview-services.html'>Services</a>
+            <a class='header-link' href='/preview-shop.html'>Shop</a>
+            <a class='header-link' href='/preview-freebies.html'>Freebies</a>
         </nav>
         <div class="xl:hidden w-1/3">
             <button onclick="document.getElementById('mobile-nav').classList.toggle('active'); this.setAttribute('aria-expanded', document.getElementById('mobile-nav').classList.contains('active'))" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="header-link flex items-center gap-2">
@@ -173,7 +189,7 @@
             </button>
         </div>
         <div class="w-1/3 xl:w-1/5 flex justify-center">
-            <a href='/'><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195" class="h-8 md:h-12 w-auto object-contain"></a>
+            <a href='/preview-home-square.html'><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195" class="h-8 md:h-12 w-auto object-contain"></a>
         </div>
         <div class="w-1/3 xl:w-2/5 flex justify-end space-x-6 items-center">
             <a href="https://gumroad.com/checkout" class="gumroad-scroll flex items-center space-x-2 group">
@@ -183,11 +199,11 @@
         </div>
     </div>
     <nav id="mobile-nav" aria-label="Mobile menu" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
-        <a class='header-link block' href='/' style='color:#8A6A60;'>Home</a>
-        <a class='header-link block' href='/about'>About</a>
-        <a class='header-link block' href='/services'>Services</a>
-        <a class='header-link block' href='/shop'>Shop</a>
-        <a class='header-link block' href='/freebies'>Freebies</a>
+        <a class='header-link block' href='/preview-home-square.html' style='color:#8A6A60;'>Home</a>
+        <a class='header-link block' href='/preview-about.html'>About</a>
+        <a class='header-link block' href='/preview-services.html'>Services</a>
+        <a class='header-link block' href='/preview-shop.html'>Shop</a>
+        <a class='header-link block' href='/preview-freebies.html'>Freebies</a>
     </nav>
 </header>
 
@@ -208,8 +224,8 @@
             Planners, templates, and done-for-you systems, all built from one idea: structure has to fit how you function.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <a class='btn-press inline-block bg-[#E2C0B9] text-black px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white transition-all duration-300' href='/services' style='border-radius:0;'>Work With Me</a>
-            <a class='btn-press inline-block border border-white/35 text-white px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white/10 transition-all duration-300' href='/shop' style='border-radius:0;'>Shop the Collection</a>
+            <a class='btn-press inline-block bg-[#E2C0B9] text-black px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white transition-all duration-300' href='/preview-services.html' style='border-radius:0;'>Work With Me</a>
+            <a class='btn-press inline-block border border-white/35 text-white px-10 py-4 text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-white/10 transition-all duration-300' href='/preview-shop.html' style='border-radius:0;'>Shop the Collection</a>
         </div>
     </div>
 
@@ -312,7 +328,7 @@
         <p class="pv-kick">Bundle</p>
         <h2 class="lora-italic h-sec text-[#1a1a1a]">All three workbooks, <span class="pv-pink">one complete system.</span></h2>
         <p class="pv-body">Everything you need to build your brand, launch your business, and set up your operations, all in one place, at your own pace, without hiring anyone to do it for you.</p>
-        <a class='btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300' href='/shop' style='border-radius:0;'>Get the Bundle</a>
+        <a class='btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300' href='/preview-shop.html' style='border-radius:0;'>Get the Bundle</a>
     </div>
 </section>
 
@@ -330,7 +346,7 @@
 
         <div class="grid md:grid-cols-3 gap-5 items-stretch">
 
-            <a class='group card flex flex-col reveal d1' href='/services#audit' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
+            <a class='group card flex flex-col reveal d1' href='/preview-services.html#audit' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
                     <img width="1080" height="720" loading="lazy" src="images/suite/audit-band.webp" alt="A tan folder resting on a linen seat" class="w-full h-full object-cover" style="opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
                     <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
@@ -356,7 +372,7 @@
                 </div>
             </a>
 
-            <a class='group card flex flex-col reveal d2' href='/services#operations' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
+            <a class='group card flex flex-col reveal d2' href='/preview-services.html#operations' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
                     <img width="1080" height="720" loading="lazy" src="images/suite/hub-band.webp" alt="A desk with dried stems in a dark vase, an open journal and a laptop" class="w-full h-full object-cover" style="opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
                     <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
@@ -381,7 +397,7 @@
                 </div>
             </a>
 
-            <a class='group card flex flex-col reveal d3' href='/services#foundation' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
+            <a class='group card flex flex-col reveal d3' href='/preview-services.html#foundation' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
                     <img width="1080" height="720" loading="lazy" src="images/suite/build-band.webp" alt="A desk with open notebooks and a laptop" class="w-full h-full object-cover" style="object-position:center 32%; opacity:0.94; filter:saturate(0.95); transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
                     <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(160deg, rgba(20,18,16,0.16) 0%, rgba(20,18,16,0.04) 45%, rgba(20,18,16,0.24) 100%);"></div>
@@ -411,7 +427,7 @@
         </div>
 
         <div class="text-center pt-2 reveal">
-            <a class='text-[10px] uppercase tracking-[0.3em] font-bold border-b border-black/25 pb-0.5 hover:text-[#8A6A60] hover:border-[#C99B92] transition-colors' href='/services'>See all services &rarr;</a>
+            <a class='text-[10px] uppercase tracking-[0.3em] font-bold border-b border-black/25 pb-0.5 hover:text-[#8A6A60] hover:border-[#C99B92] transition-colors' href='/preview-services.html'>See all services &rarr;</a>
         </div>
 
     </div>
@@ -429,7 +445,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-            <a class='group card flex flex-col reveal d1' href='/shop'>
+            <a class='group card flex flex-col reveal d1' href='/preview-shop.html'>
                 <div class="overflow-hidden" style="border-radius:0; aspect-ratio:16/9;">
                     <img width="1200" height="675" loading="lazy" src="images/shop/life-reset-wide.webp" alt="The Intentional Life Reset" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                 </div>
@@ -447,7 +463,7 @@
                 </div>
             </a>
 
-            <a class='group card flex flex-col reveal d2' href='/shop'>
+            <a class='group card flex flex-col reveal d2' href='/preview-shop.html'>
                 <div class="overflow-hidden" style="border-radius:0; aspect-ratio:16/9;">
                     <img width="1200" height="675" loading="lazy" src="images/shop/astrology-report-wide.webp" alt="The Intentional Astrology Report" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                 </div>
