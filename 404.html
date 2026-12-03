@@ -154,9 +154,10 @@ body > header, body > footer { flex: none; }
 .pg .tl { color: #fff; } .pg .tl:hover { color: #E2C0B9; }
 /* the photo is exactly as tall as the text beside it */
 .pg .ph { grid-column: 8 / 13; min-height: 236px; border-radius: 4px; background-color: #2a2623; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.pg ol { grid-column: 1 / 13; list-style: none; margin: 56px 0 0; padding: 36px 0 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
-.pg li { display: grid; grid-template-columns: 36px 1fr; text-align: left; }
-.pg li + li { border-left: 1px solid rgba(255,255,255,.12); padding-left: 32px; }
+.pg ol { grid-column: 1 / 13; list-style: none; margin: var(--om, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+.pg li { text-align: left; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.pg li .th { display: block; height: var(--th, 150px); background-size: cover; background-position: center; background-color: #2a2623; }
+.pg li .bd { display: grid; grid-template-columns: 36px 1fr; padding: var(--cp, 24px) 24px calc(var(--cp, 24px) + 2px); }
 .pg .n { font-family: 'Lora', serif; font-weight: 500; font-size: 15px; line-height: 28px; color: #E2C0B9; }
 .pg .t { font-family: 'Lora', serif; font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: #fff; margin: 0 0 8px; }
 .pg .d { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.68); margin: 0; }
@@ -173,9 +174,7 @@ body > header, body > footer { flex: none; }
   .pg .in { display: block; padding: 48px 24px 56px; }
   .pg .h-page { font-size: 40px; line-height: 44px; }
   .pg .ph { margin-top: 40px; aspect-ratio: 4 / 3; }
-  .pg ol { grid-template-columns: 1fr; margin-top: 40px; padding-top: 0; }
-  .pg li { padding: 20px 0 !important; border-left: 0 !important; }
-  .pg li + li { border-top: 1px solid rgba(255,255,255,.12); }
+  .pg ol { grid-template-columns: 1fr; margin-top: 40px; row-gap: 16px; }
   .pg .acts .sb { width: 100%; }
 }
 
@@ -235,7 +234,7 @@ body > header, body > footer { flex: none; }
         </nav>
     </header>
 
-    <main id="main-content" class="pg">
+    <main id="main-content" class="pg" style="--th:196px">
         <div class="in">
             <div class="msg">
                 <span class="label-text">404</span>
@@ -245,9 +244,9 @@ body > header, body > footer { flex: none; }
             </div>
             <div class="ph" style="background-image:url('/images/pages/notfound-vases.webp'); background-position:center 60%;" role="img" aria-label="Clay vases on a stone floor in soft light"></div>
             <ol>
-                <li><span class="n" aria-hidden="true">01</span><div><p class="t"><a href="/shop">Shop the collection</a></p><p class="d">Planners, workbooks, templates and sticker books.</p></div></li>
-                <li><span class="n" aria-hidden="true">02</span><div><p class="t"><a href="/resources">Free resources</a></p><p class="d">The Starter Kit, the Diagnostic and the Essential Sticker Book.</p></div></li>
-                <li><span class="n" aria-hidden="true">03</span><div><p class="t"><a href="/services">Business Operations</a></p><p class="d">Done-for-you systems for a small business.</p></div></li>
+                <li><span class="th" style="background-image:url('/images/suite/audit-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">01</span><div><p class="t"><a href="/shop">Shop the collection</a></p><p class="d">Planners, workbooks, templates and sticker books.</p></div></div></li>
+                <li><span class="th" style="background-image:url('/images/suite/hub-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">02</span><div><p class="t"><a href="/resources">Free resources</a></p><p class="d">The Starter Kit, the Diagnostic and the Essential Sticker Book.</p></div></div></li>
+                <li><span class="th" style="background-image:url('/images/suite/build-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">03</span><div><p class="t"><a href="/services">Business Operations</a></p><p class="d">Done-for-you systems for a small business.</p></div></div></li>
             </ol>
         </div>
     </main>

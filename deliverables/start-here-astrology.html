@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Start Here | The Intentional Astrology Report</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://theintentionaltea.com/deliverables/start-here-astrology.html">
-<link rel="icon" type="image/png" href="/images/favicon.png">
 <style>
 @font-face { font-family: 'Lora'; src: url('../fonts/lora-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
 @font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
@@ -14,90 +12,100 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #E9E2DA; }
 body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { width: 816px; height: 1056px; margin: 0 auto; background: #FAF7F2; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.page { width: 816px; height: 1056px; margin: 0 auto; background: #FAF7F2; padding: 48px 56px 30px; display: flex; flex-direction: column; overflow: hidden; }
+.page > * { flex: none; }
 @media screen { body { padding: 32px 0; } .page { box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); } }
 @media print { html, body { background: #FAF7F2; } body { padding: 0; } }
-.band { background: #1a1a1a; color: #fff; padding: 32px 56px 28px; }
-.band .row { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
-.band .row .b { color: rgba(255,255,255,.5); font-size: 7.5px; } .band .row .s { color: #E2C0B9; font-size: 10px; }
-.band h1 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; font-size: 30px; line-height: 1.15; margin-top: 22px; white-space: nowrap; }
-.band h1 span { color: #E2C0B9; }
-.band .intro { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.74); margin-top: 12px; text-wrap: balance; }
-.body { flex: 1; padding: 28px 56px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-.body > * { margin-top: 0 !important; }
-.m { background: #F2ECE5; border-radius: 14px; padding: 14px 20px 16px; flex: 1 1 auto; max-height: 250px; display: flex; flex-direction: column; justify-content: center; }
-.ml { font-size: 8.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #9B4F4A; margin-bottom: 4px; }
-.m .flow { margin-top: 12px; }
-.m .dot { background: #FAF7F2; }
-.kicker { font-size: 8.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #9B4F4A; }
-.h2 { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.02em; font-size: 22px; line-height: 1.2; color: #1a1a1a; margin-top: 6px; }
-.lede { font-size: 12.5px; line-height: 1.55; color: rgba(45,40,38,.72); margin-top: 6px; text-wrap: balance; }
-.flow { display: grid; margin-top: 22px; position: relative; }
-.flow::before { content: ''; position: absolute; top: 32px; left: 8%; right: 8%; height: 1px; background: #D8CFC6; }
-.flow .st { position: relative; text-align: center; padding: 0 8px; }
-.flow .dot { width: 64px; height: 64px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; margin: 0 auto; position: relative; }
-.flow .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; color: #9B4F4A; margin-top: 8px; letter-spacing: .04em; }
-.flow .t { font-size: 13px; line-height: 1.45; color: #2D2826; margin-top: 4px; }
-.route { margin-top: 24px; background: #EFE8E0; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
-.route .lab { flex: none; font-size: 8.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #9B4F4A; width: 96px; line-height: 1.5; }
-.route ol { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; font-size: 11.5px; color: #2D2826; }
-.route li { display: flex; align-items: center; }
-.route li + li::before { content: '›'; color: #9B4F4A; margin: 0 10px; font-size: 14px; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
-.tile { border: 1px solid #E2D8CE; border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: #fff; }
-.tile .i { color: #9B4F4A; padding-top: 1px; }
-.tile p { font-size: 12px; text-wrap: pretty; line-height: 1.55; color: rgba(45,40,38,.82); }
-.tile b { color: #1a1a1a; font-weight: 600; }
-.feature { margin-top: 22px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; border-top: 1px solid #E2D8CE; padding-top: 22px; }
-.years { display: flex; align-items: center; gap: 14px; font-family: 'Lora', serif; font-weight: 500; font-size: 30px; color: #1a1a1a; letter-spacing: -0.02em; }
-.years i { font-style: normal; color: #9B4F4A; font-size: 18px; }
-.years + p { font-size: 8.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: rgba(45,40,38,.6); margin-top: 10px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; background: #1a1a1a; color: #fff; text-decoration: none; font-size: 9.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; padding: 14px 24px; border-radius: 8px; }
-.small { font-size: 10.5px; color: rgba(45,40,38,.6); margin-top: 8px; }
-.foot { margin-top: auto; border-top: 1px solid #E2D8CE; padding: 16px 56px 22px; display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: rgba(45,40,38,.72); }
-.foot .c { display: flex; gap: 20px; align-items: center; }
-.foot .c span { display: inline-flex; align-items: center; gap: 7px; }
-.foot a { color: inherit; text-decoration: none; }
-.foot .w { font-size: 8px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: #1a1a1a; }
-.bodyend { display: none; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-.fact { background: #fff; border: 1px solid #E2D8CE; border-radius: 12px; padding: 16px 16px 18px; }
-.fact .i { color: #9B4F4A; display: block; margin-bottom: 10px; }
-.fact p { font-size: 12px; line-height: 1.5; color: rgba(45,40,38,.85); }
-.step { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
-.step .dot { width: 56px; height: 56px; border-radius: 50%; background: #EFE8E0; border: 1px solid #D8CFC6; display: grid; place-items: center; color: #1a1a1a; }
-.step .h2 { font-size: 26px; } .step .lede { font-size: 13.5px; line-height: 1.6; max-width: 56ch; }
-.step + .step { border-top: 1px solid #E2D8CE; padding-top: 30px; }
+.cap { font-size: 9px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
+.serif { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; color: #1a1a1a; }
+
+/* top: words on the left, the product's own cover on the right; the cover takes the height the guide has spare */
+.page { justify-content: space-between; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig, 290px); gap: 40px; align-items: center; height: var(--fig, 290px); }
+.head .cap { color: rgba(26,26,26,.62); display: flex; align-items: center; gap: 12px; }
+.head .cap::before { content: ''; width: 28px; height: 2px; background: #E2C0B9; }
+.head .prod { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-top: 12px; }
+.head h1 { font-size: 34px; line-height: 1.14; margin-top: 10px; text-wrap: balance; }
+.head .sub { font-size: 14px; line-height: 1.5; color: rgba(45,40,38,.8); margin-top: 12px; text-wrap: balance; }
+.head figure { width: var(--fig, 290px); height: var(--fig, 290px); border-radius: 6px; overflow: hidden; background: #E7DFD6; }
+.head img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.btn { display: inline-block; margin-top: 16px; background: #1a1a1a; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 6px; font-size: 9px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+.method { background: #F2ECE5; padding: 20px 24px; }
+.method .cap { color: rgba(26,26,26,.6); }
+.method h2 { font-size: 21px; line-height: 1.2; margin-top: 5px; }
+.steps { list-style: none; margin-top: 14px; position: relative; }
+.steps::before { content: ''; position: absolute; left: 21.5px; top: 22px; bottom: 22px; width: 1px; background: #D8CFC6; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; min-height: 44px; position: relative; }
+.steps li + li { margin-top: 9px; }
+.disc { width: 44px; height: 44px; border-radius: 50%; background: #FAF7F2; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; }
+.steps .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; letter-spacing: .04em; color: rgba(26,26,26,.55); line-height: 1; }
+.steps .t { font-size: 13px; line-height: 1.35; color: #2D2826; margin-top: 3px; }
+
+.strip { margin-top: 12px; border: 1px solid #D8CFC6; padding: 0 20px; height: 40px; display: flex; align-items: center; gap: 12px; font-size: 12.5px; white-space: nowrap; color: rgba(45,40,38,.86); }
+.strip svg, .close svg { flex: none; color: #1a1a1a; width: 20px; height: 20px; }
+.strip b, .close b { color: #1a1a1a; font-weight: 600; }
+
+.feat { border: 1px solid #D8CFC6; background: #fff; display: flex; flex-direction: column; }
+.feat .fig { background: #F2ECE5; height: 78px; display: flex; align-items: center; justify-content: center; }
+.feat .txt { padding: 14px 24px 16px; }
+.feat h2 { font-size: 20px; line-height: 1.2; }
+.feat p { font-size: 13px; line-height: 1.5; color: rgba(45,40,38,.82); margin-top: 6px; text-wrap: balance; }
+.weeks { display: flex; gap: 12px; align-items: center; }
+.wk { background: #FAF7F2; border: 1px solid #D8CFC6; padding: 8px 10px 9px; }
+.wk .lab { font-size: 8px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(45,40,38,.7); }
+.wk .row { display: flex; gap: 3px; margin-top: 7px; }
+.wk .row i { font-style: normal; width: 13px; height: 13px; display: grid; place-items: center; font-size: 7.5px; font-weight: 600; color: rgba(45,40,38,.6); border: 1px solid #E2D8CE; background: #fff; }
+.wk .row i.on { background: #E2C0B9; border-color: #E2C0B9; color: #1a1a1a; }
+.weeks .or { font-family: 'Lora', serif; font-weight: 500; font-size: 13px; color: rgba(45,40,38,.6); }
+.years { display: flex; align-items: center; justify-content: center; }
+.years .y { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.02em; font-size: 24px; color: #1a1a1a; line-height: 1.1; }
+.years .ar { width: 44px; height: 1px; background: #1a1a1a; margin: 0 14px; position: relative; top: 1px; }
+.years .ar::after { content: ''; position: absolute; right: 0; top: -3.5px; width: 7px; height: 7px; border-top: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a; transform: rotate(45deg); }
+.years .dot { width: 9px; height: 9px; border-radius: 50%; background: #E2C0B9; }
+
+.close { margin-top: 12px; background: #F2ECE5; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(45,40,38,.86); }
+/* roomier steps on the shorter guides, so every guide fills its page */
+.r1 { --fig: 320px; } .r2 { --fig: 340px; }
+.r1 .head h1 { font-size: 37px; } .r2 .head h1 { font-size: 40px; }
+.r1 .head .sub { font-size: 15px; } .r2 .head .sub { font-size: 16px; }
+.r1 .method { padding: 26px 28px; } .r2 .method { padding: 32px 32px; }
+.r1 .method h2 { font-size: 24px; } .r2 .method h2 { font-size: 27px; }
+.r1 .steps { margin-top: 18px; } .r2 .steps { margin-top: 24px; }
+.r1 .steps li { grid-template-columns: 52px 1fr; min-height: 52px; } .r2 .steps li { grid-template-columns: 60px 1fr; min-height: 60px; gap: 18px; }
+.r1 .steps li + li { margin-top: 16px; } .r2 .steps li + li { margin-top: 24px; }
+.r1 .disc { width: 52px; height: 52px; } .r2 .disc { width: 60px; height: 60px; }
+.r1 .steps::before { left: 25.5px; } .r2 .steps::before { left: 29.5px; }
+.r2 .disc svg { width: 28px; height: 28px; }
+.r1 .steps .t { font-size: 14.5px; } .r2 .steps .t { font-size: 16px; }
+.r1 .steps .n { font-size: 12px; } .r2 .steps .n { font-size: 13px; }
+.r1 .strip, .r1 .close { height: 46px; font-size: 13.5px; } .r2 .strip, .r2 .close { height: 52px; font-size: 14.5px; }
+.strip, .close { margin-top: 0 !important; } .grid { margin-top: 0 !important; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.mark { padding-top: 0; text-align: center; color: #1a1a1a; font-size: 8px; padding-left: .26em; }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="band">
-    <div class="row"><span class="s">Start Here · The Intentional Astrology Report</span><span class="b">The Intentional Tea</span></div>
-    <h1>It’s on its way. <span>Your report is&nbsp;being&nbsp;made.</span></h1>
-    <p class="intro">Your Intentional Astrology Report is created personally for you. Before I can begin, I need a few details. Here’s what to do next.</p>
-  </header>
-  <main class="body">
-
-    <section class="m" style="max-height:none;flex:2 1 auto"><p class="ml">Step 01</p>
-      <h2 class="h2" style="font-size:26px">Complete your intake form</h2>
-      <p class="lede" style="font-size:13.5px">This is how I get the birth data I need to build your report. The more precise your&nbsp;information, the more accurate your report.</p>
-      <div class="flow" style="grid-template-columns: repeat(3, 1fr)"><div class="st"><div class="dot"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><p class="n" style="margin-top:4px"></p><p class="t">Full birth date (month, day, year)</p></div><div class="st"><div class="dot"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><p class="n" style="margin-top:4px"></p><p class="t">Exact birth time, as accurate as possible (check your birth certificate if&nbsp;you’re&nbsp;unsure)</p></div><div class="st"><div class="dot"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><p class="n" style="margin-top:4px"></p><p class="t">Birth city and country</p></div></div>
-      <div style="margin-top:24px;text-align:center"><a class="btn" href="https://theintentionaltea.com/intake/astrology/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>Complete the Intake Form</a></div>
-    </section>
-    <section class="m"><p class="ml">Step 02</p>
-      <div style="display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;margin-top:10px">
-        <div class="flow" style="margin:0"><div class="dot"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></div></div>
-        <div><h2 class="h2" style="font-size:26px;margin-top:0">Wait for your report</h2>
-        <p class="lede" style="font-size:13.5px">Once you’ve submitted the form, your report will be delivered within <b style="color:#1a1a1a;white-space:nowrap">5-7 business days</b> to the email address you used at checkout.</p></div>
-      </div>
-    </section>
-    <div class="tiles" style="grid-template-columns:1fr">
-      <div class="tile"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg></span><p><b>Questions?</b> Reach out at theintentionaltea@gmail.com and I’ll get back to you within 48 hours.</p></div>
+<div class="page r2">
+  <header class="head">
+    <div>
+      <p class="cap">Start Here</p>
+      <p class="prod">The Intentional Astrology Report</p>
+      <h1 class="serif">It’s on its way. Your report is being made.</h1>
+      <p class="sub">One thing I need from you first: your birth details.</p>
+      <a class="btn" href="https://theintentionaltea.com/intake/astrology/">Complete the intake form</a>
     </div>
-    <div class="bodyend"></div>
-  </main>
-  <div class="foot"><span class="w">The Intentional Tea</span><div class="c"><span>Find me at</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><a href="https://theintentionaltea.com">theintentionaltea.com</a></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>@theintentionaltea</span></div></div>
+    <figure><img src="../images/shop/astrology-report.webp" alt="The Intentional Astrology Report cover on an iPad"></figure>
+  </header>
+  <div class="grid">
+    <section class="method"><p class="cap">Step 01</p><h2 class="serif">Fill in your intake form</h2><ol class="steps"><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><div><p class="n">01</p><p class="t">Full birth date</p></div></li><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><p class="n">02</p><p class="t">Exact birth time (check your birth certificate)</p></div></li><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><div><p class="n">03</p><p class="t">Birth city and country</p></div></li></ol></section>
+    <section class="method"><p class="cap">Step 02</p><h2 class="serif">Wait for your report</h2><ol class="steps"><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span><div><p class="n">01</p><p class="t">Submit the form</p></div></li><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m21 8-8 5.2a1.9 1.9 0 0 1-2 0L3 8"/></svg></span><div><p class="n">02</p><p class="t">Your report arrives by email</p></div></li><li><span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><p class="n">03</p><p class="t">5-7 business days, to your checkout email</p></div></li></ol></section>
+  </div>
+  <p class="strip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.3 5 5.2.6-3.9 3.6 1.1 5.3L12 15.8 7.300 18.5l1.100-5.300L4.500 9.600l5.200-.600z"/></svg><span><b>The more exact your birth time,</b> the more accurate your report.</span></p>
+  
+  <p class="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m21 8-8 5.2a1.9 1.9 0 0 1-2 0L3 8"/></svg><span>Questions? <b>theintentionaltea@gmail.com</b>. I reply within 48 hours.</span></p>
+  <p class="mark cap">The Intentional Tea</p>
 </div>
 </body>
 </html>
