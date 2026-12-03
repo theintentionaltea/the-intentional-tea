@@ -122,7 +122,7 @@ body > header, body > footer { flex: none; }
 .pg-plain .sub { margin-left: auto; margin-right: auto; }
 .pg-plain .acts { justify-content: center; }
 /* Welcome: a smaller photo that does not stretch to the text */
-.pg .ph.ph-sm { grid-column: 9 / 13; align-self: start; min-height: 0; aspect-ratio: 3 / 2; margin-top: 34px; }
+.pg .ph.ph-sm { grid-column: 9 / 13; align-self: center; min-height: 0; aspect-ratio: 4 / 3; }
 @media (max-width: 1023px) {
   .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }
@@ -144,12 +144,12 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
         </div>
     </main>` + tail();
 
-const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg" style="--cp:38px; --om:64px">
+const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg" style="--cp:38px; --om:64px">
         <div class="in">
             <div class="msg">
-                <span class="label-text">Payment received</span>
-                <h1 class="h-page">Your booking is confirmed.</h1>
-                <p class="sub">Your payment was received. I’ll be in touch within 48 hours with everything you need to get started.</p>
+                <span class="label-text">Thank you</span>
+                <h1 class="h-page">You’re all set.</h1>
+                <p class="sub">I’ll be in touch within 48 hours with everything you need to get started.</p>
                 <div class="acts">
                     <a class="sb sb-blush btn-press" href="/">Back to home</a>
                     <a class="tl" href="mailto:theintentionaltea@gmail.com">Email me</a>
@@ -157,7 +157,7 @@ const booking = head({ title: 'Booking Confirmed | The Intentional Tea', pin: 'l
             </div>
             <div class="ph" style="background-image:url('/images/pages/confirmed-chair-land.webp');" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
             <ol>
-                <li><div class="bd"><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A payment receipt from Stripe is on its way to you now.</p></div></div></li>
+                <li><div class="bd"><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">A confirmation is on its way to you now.</p></div></div></li>
                 <li><div class="bd"><span class="n" aria-hidden="true">02</span><div><p class="t">I’ll reach out within 48 hours</p><p class="d">Expect your intake form or session details, whichever applies to what you booked.</p></div></div></li>
                 <li><div class="bd"><span class="n" aria-hidden="true">03</span><div><p class="t">Questions in the meantime?</p><p class="d">Email <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll get back to you.</p></div></div></li>
             </ol>

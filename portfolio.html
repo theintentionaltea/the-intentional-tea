@@ -79,12 +79,11 @@ section { scroll-margin-top:72px; }
 .story { padding:var(--pad) 0; }
 .story h2 { grid-column:1 / 7; }
 .story-lead { grid-column:7 / 13; color:var(--ink-2); align-self:end; }
-.line { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; border-top:2px solid var(--ink); }
-.line { position:relative; }
-.line::after { content:""; position:absolute; right:0; top:-9px; width:16px; height:16px; border-radius:50%; background:var(--blush); border:2px solid var(--ink); }
-.line li { position:relative; }
-.line li::before { content:""; position:absolute; left:0; top:-9px; width:16px; height:16px; border-radius:50%; background:var(--blush); border:2px solid var(--ink); }
-.line a { display:block; padding:32px 24px 0 0; text-decoration:none; }
+.line { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:0; margin-top:72px; }
+.line li { position:relative; border-top:2px solid var(--ink); }
+.line li:last-child { border-top-color:transparent; }
+.line li::before { content:""; position:absolute; left:0; top:-10px; width:16px; height:16px; border-radius:50%; background:var(--blush); border:2px solid var(--ink); }
+.line a { display:block; padding:32px 40px 0 0; text-decoration:none; }
 .line .yr { display:block; font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.025em; font-variant-numeric:lining-nums; margin-bottom:20px; }
 .line b { display:block; font-size:20px; font-weight:600; line-height:1.3; margin-bottom:4px; }
 .line a span:last-child { color:var(--ink-2); }
@@ -126,8 +125,9 @@ section { scroll-margin-top:72px; }
 .system .shot { margin-top:64px; }
 
 /* each project is its own white panel on the cream page: clear edges, soft corners, no stacked colour bands */
-.proj { padding:24px 24px; }
-.proj > .w { max-width:1328px; background:#fff; border:1px solid var(--ink-line); border-radius:20px; padding:88px 64px 96px; box-shadow:0 30px 60px -40px rgba(26,26,26,.25); }
+body { background:#fff; }
+.proj { padding:112px 0; background:#fff; border-top:1px solid var(--ink-line); }
+.how { background:var(--cream); border-top:1px solid var(--ink-line); }
 .proj.lt { --cream-line:var(--ink-line); --cream-2:var(--ink-2); }
 .proj.lt .team .cos b { color:var(--ink); }
 .story { padding-bottom:72px; } .how { padding-top:96px; }
@@ -264,6 +264,7 @@ section { scroll-margin-top:72px; }
         <li><a href="#notary"><span class="yr">2022</span><b>Sign and Thrive Notary Services</b><span>My first business, built by hand. Closed in 2025.</span></a></li>
         <li><a href="#tea"><span class="yr">2025</span><b>The Intentional Tea</b><span>My own business, run with an AI team I&nbsp;set&nbsp;up.</span></a></li>
         <li><a href="#snowballs"><span class="yr">2026</span><b>Superior Snowballs</b><span>A client. A family business of ten-plus years; I rebuilt its pricing and booking.</span></a></li>
+        <li><a href="#contact"><span class="yr">2027</span><b>The next build</b><span>Taking on operations projects for small businesses.</span></a></li>
       </ol>
     </div>
   </section>
