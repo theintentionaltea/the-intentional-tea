@@ -99,6 +99,7 @@ const PG_CSS = `
 .pg .num { font-family: 'Lora', serif; font-weight: 500; font-size: 148px; line-height: 126px; letter-spacing: -0.04em; color: #E2C0B9; margin: 0 0 32px; }
 .pg .num.num-w { font-size: clamp(72px, 6.2vw, 120px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 28px; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
+.pg .msg > .label-text { font-size: 13px; letter-spacing: .3em; } /* her 10:50pm call: the pink text a little bigger */
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
 /* 10:40pm call: one set of sizes on every short page (Welcome is the model: blush caps label, 60px heading, 18px text).
    The 404 numerals may stay large; the line under them is the small heading. */
@@ -160,7 +161,7 @@ const intakeDone = head({ title: 'Intake Received | The Intentional Tea', pin: '
                 <p class="sub">Check your inbox. The next email has the link to book your call.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a><a class="tl" href="/services">Back to services</a></div>
             </div>
-            <div class="ph" style="background-image:url('/images/pages/quiz-desk.webp'); background-position:18% center;" role="img" aria-label="A vase, a bowl and an open notebook on a desk"></div>
+            <div class="ph" style="background-image:url('/images/pages/intake-sofa.webp'); background-position:center;" role="img" aria-label="A linen sofa in front of cream curtains"></div>
     </main>` + tail();
 
 const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
