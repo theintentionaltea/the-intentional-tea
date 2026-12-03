@@ -1,3 +1,6 @@
+// RETIRED 3 Dec 2026: this wrote the old long forms. The seven form pages are now built by tools/build-form-pages.mjs
+// and the questions live in /intake/sheet.js (her 2 Dec ~11:10pm call: the forms work like the Find Your Fit quiz).
+console.error('Retired: run node tools/build-form-pages.mjs instead.'); process.exit(1);
 // Her 2 Dec ~4:40pm call: the nav bar is the same on every page. The quote and onboarding forms
 // run on intake.css (no Tailwind), so they get the site header's exact markup with intake.css rules
 // that reproduce its measured values (82px desktop / 66px phone, 9px links, logo 32/48px, Menu + Cart).
@@ -7,7 +10,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const LINKS = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/shop', 'Shop'], ['/resources', 'Freebies']];
+const LINKS = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/shop', 'Shop'], ['/freebies', 'Freebies']];
 
 const header = (active) => {
   const a = (cls) => LINKS.map(([h, t]) =>

@@ -1,166 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request a Quote · Business Audit | The Intentional Tea</title>
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Request a quote for the Business Audit. One recorded call through your business and a written audit you keep.">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/intake/intake.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Quote · Business Audit | The Intentional Tea</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Request a quote for the Business Audit. One recorded call through your business and a written audit you keep.">
+    <!-- Built by tools/build-form-pages.mjs. Do not hand-edit: the questions are in /intake/sheet.js. -->
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://gumroad.com/js/gumroad.js" defer></script>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/fit-quiz.css">
+    <link rel="stylesheet" href="/intake/sheet.css">
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
+    <script src="/form-guard.js" defer></script>
+    <script src="/intake/sheet.js" defer></script>
+    <script src="/events.js" defer></script>
+<style>
+        /* fonts: /fonts/fonts.css (self-hosted) */
 
-  <script src="https://gumroad.com/js/gumroad.js" defer></script>
+        :root {
+            --cream: #FAF7F2;
+            --blush: #E2C0B9;
+            --blush-muted: #C99B92;
+            --ink: #1a1a1a;
+            --text: #2D2826;
+            --shadow-card: 0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-card-hover: 0 16px 40px -8px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.06);
+            --radius: 14px;
+        }
+
+        body { background: var(--cream); color: var(--text); font-family: 'Instrument Sans', sans-serif; }
+
+        .playfair { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .playfair-italic { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; }
+        .lora { font-family: 'Lora', serif; font-weight: 400; }
+        .lora-italic { font-family: 'Lora', serif; font-style: italic; font-weight: 400; }
+        .label-text { font-family: 'Instrument Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.35em; font-size: 10px; font-weight: 700; }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            transition: box-shadow 0.35s ease, transform 0.35s ease;
+        }
+        .card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
+        .card-static { background: white; border-radius: var(--radius); box-shadow: var(--shadow-card); }
+        .card-flat { background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius); }
+
+        /* Reveal animation */
+        @keyframes blurReveal {
+            from { opacity: 0; filter: blur(6px); transform: translateY(16px); }
+            to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+        .reveal { opacity: 0; }
+        .reveal.visible { animation: blurReveal 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
+        .reveal.d1.visible { animation-delay: 0.08s; }
+        .reveal.d2.visible { animation-delay: 0.16s; }
+        .reveal.d3.visible { animation-delay: 0.24s; }
+        .reveal.d4.visible { animation-delay: 0.32s; }
+
+        /* Pills */
+        .pill {
+            display: inline-flex; align-items: center;
+            padding: 9px 20px; border-radius: 100px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em;
+        }
+        .pill-blush { background: rgba(226,192,185,0.18); border: 1px solid rgba(226,192,185,0.45); color: #9B4F4A; }
+        .pill-dark  { background: rgba(226,192,185,0.12); border: 1px solid rgba(226,192,185,0.28); color: #E2C0B9; }
+
+        /* Blurred orbs */
+        .blur-orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); pointer-events: none; z-index: 0;
+        }
+
+        /* Button press state */
+        .btn-press { transition: transform 0.1s ease; }
+        .btn-press:active { transform: scale(0.97); }
+
+        h1, h2, h3, h4 { text-wrap: balance; }
+        p { text-wrap: pretty; }
+
+        /* Arrow reveal on card hover */
+        .arrow-hidden { opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+        .group:hover .arrow-hidden { opacity: 1; transform: translateX(0); }
+
+        /* Nav */
+        .header-link { transition: color 0.3s; text-transform: uppercase; letter-spacing: 0.2em; font-size: 9px; font-weight: 700; color: #1a1a1a; }
+        .header-link:hover { color: #E2C0B9; }
+        #mobile-nav { display: none; flex-direction: column; }
+        #mobile-nav.active { display: flex; }
+
+        /* Large ghost number on philosophy cards */
+        .philo-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 5rem;
+            line-height: 1;
+            color: rgba(226,192,185,0.35);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            position: absolute;
+            top: -8px;
+            right: 16px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Credential tag */
+        .cred-tag {
+            display: inline-block;
+            border: 1px solid rgba(226,192,185,0.55);
+            color: #9B4F4A;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        /* Bullet dot */
+        .bullet-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: #C99B92; flex-shrink: 0; margin-top: 5px;
+        }
+    </style>
+<style>
+/* The sheet fills the window between the header and the footer (sheet.js sets its height); the page is the site black. */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+#main-content.ff-page { flex: 1 0 auto; background: #1a1a1a; }
+</style>
 </head>
-<body>
-<a href="#main-content" class="skip-link">Skip to content</a>
+<body class="antialiased">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest focus:font-bold">Skip to content</a>
 
-<header class="site-std" role="banner">
-        <div class="hin">
-            <div class="mob">
-                <button type="button" onclick="toggleMenu()" class="header-link menu" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                    <span>Menu</span>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-[#FAF7F2] border-b border-black/10" role="banner">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- Mobile menu button -->
+            <div class="xl:hidden w-1/3">
+                <button onclick="toggleMenu()" class="header-link flex items-center gap-2" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+                    <svg class="pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span class="pointer-events-none">Menu</span>
                 </button>
             </div>
-            <nav class="desk" aria-label="Main">
-            <a class='header-link' href='/'>Home</a>
-            <a class='header-link' href='/about'>About</a>
-            <a class='header-link' href='/services' aria-current='page' style='color:#9B4F4A;'>Services</a>
-            <a class='header-link' href='/shop'>Shop</a>
-            <a class='header-link' href='/resources'>Freebies</a>
+
+            <!-- Desktop nav left -->
+            <nav aria-label="Main" class="hidden xl:flex w-2/5 justify-start space-x-6">
+                <a class='header-link' href='/'>Home</a>
+                <a class='header-link' href='/about'>About</a>
+                <a class='header-link' href='/services'>Services</a>
+                <a class='header-link' href='/shop'>Shop</a>
+                <a class='header-link' href='/freebies'>Freebies</a>
             </nav>
-            <div class="logo"><a href="/"><img src="/images/Logo_Main.png" alt="The Intentional Tea Logo"></a></div>
-            <div class="right">
-                <a href="https://gumroad.com/checkout" class="gumroad-scroll cart">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+
+            <!-- Logo center -->
+            <div class="w-1/3 xl:w-1/5 flex justify-center">
+                <a href='/'>
+                    <img src="/images/logo-label.webp" alt="The Intentional Tea Logo" class="h-8 md:h-12 w-auto object-contain">
+                </a>
+            </div>
+
+            <!-- Desktop nav right -->
+            <div class="w-1/3 xl:w-2/5 flex justify-end space-x-6 items-center">
+                <a href="https://gumroad.com/checkout" class="gumroad-scroll flex items-center space-x-2 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-[#9B4F4A] transition-colors"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <span class="header-link">Cart</span>
                 </a>
             </div>
         </div>
-        <nav id="mobile-nav" aria-label="Main">
+
+        <!-- Mobile nav -->
+        <nav id="mobile-nav" aria-label="Mobile menu" class="xl:hidden items-center space-y-4 pb-6 border-t border-black/5 pt-4 bg-[#FAF7F2] px-6">
             <a class='header-link block' href='/'>Home</a>
             <a class='header-link block' href='/about'>About</a>
-            <a class='header-link block' href='/services' aria-current='page' style='color:#9B4F4A;'>Services</a>
+            <a class='header-link block' href='/services'>Services</a>
             <a class='header-link block' href='/shop'>Shop</a>
-            <a class='header-link block' href='/resources'>Freebies</a>
+            <a class='header-link block' href='/freebies'>Freebies</a>
         </nav>
     </header>
 
-<nav class="stepper" aria-label="Form progress">
-  <div class="in">
-    <ol>
-      <li data-step="1" class="is-current"><a href="#s1" aria-current="step"><span class="mk" aria-hidden="true"><b>1</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>The business</span></a></li>
-      <li data-step="2"><a href="#s2"><span class="mk" aria-hidden="true"><b>2</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Right now</span></a></li>
-      <li data-step="3"><a href="#s3"><span class="mk" aria-hidden="true"><b>3</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Scope</span></a></li>
-      <li data-step="4"><a href="#s4"><span class="mk" aria-hidden="true"><b>4</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Where I reply</span></a></li>
-    </ol>
-    <p class="now" aria-hidden="true"><strong>Step <span data-k>1</span> of 4</strong><span class="dot">·</span><span data-name>The business</span></p>
-  </div>
-  <div class="track"><div class="fill" style="width:25.00%"></div></div>
-</nav>
+    <main id="main-content" class="ff-page">
+        <h1 class="sr-only">Request a quote: Business Audit</h1>
+        <div data-form-sheet="quote/clarity"></div>
+        <noscript><div class="ff-noscript"><p>This form needs JavaScript to send. Turn it on and reload, or email your answers to <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and I’ll take it from there.</p></div></noscript>
+    </main>
 
-<div class="ground">
-<main id="main-content" class="sheet">
-    <header class="shead">
-      <div>
-        <p class="label"><span class="eb-long">Business Operations · </span>Request a Quote</p>
-        <h1>Request a quote for the<br>Business <em>Audit.</em></h1>
-        <p class="lede">One recorded call through your business and a written audit you keep. No pricing on this page: every service is quoted from your answers.</p>
-      </div>
-      <aside class="shead-note">
-        <p class="label">Business Audit</p>
-        <h2>A few questions, then I take it from here.</h2>
-        <p>Thanks for your interest. Fill this out and I’ll follow up by email with next steps.</p>
-      </aside>
-    </header>
-
-  <div class="done" role="status" aria-live="polite">
-    <p class="label">Request received</p>
-    <h2 tabindex="-1">Got it.</h2>
-    <p>I’ll review your answers and follow up by email with a recommendation and next steps. If you have anything to add in the meantime, reply to the confirmation email.</p>
-    <a class="btn" href="/services">Back to the site</a>
-  </div>
-
-  <form data-guard data-kind="quote" data-service="audit" data-service-name="Business Audit" novalidate>
-    <section class="grp" id="s1" data-step="1" data-step-name="The business">
-      <div class="grp-h"><p class="label">The business</p><h2>About the business.</h2></div>
-      <div class="fields">
-        <div class="q" data-q="Tell me about your business.">
-          <label class="main" for="q1">Tell me about your business.</label>
-          <p class="help">What do you do, who do you serve, and how long have you been operating?</p>
-          <input type="text" id="q1" name="q1">
-        </div>
-        <div class="q" data-q="What made you reach out now?">
-          <label class="main" for="q2">What made you reach out now?</label>
-          <p class="help">What’s the thing you want to get clear on?</p>
-          <textarea id="q2" name="q2" rows="5"></textarea>
-        </div>
-      </div>
-    </section>
-    <section class="grp" id="s2" data-step="2" data-step-name="Right now">
-      <div class="grp-h"><p class="label">Right now</p><h2>Where things stand.</h2></div>
-      <div class="fields">
-        <div class="q" data-q="How are customers finding you and reaching out right now?">
-          <label class="main" for="q3">How are customers finding you and reaching out right now?</label>
-          <p class="help">Text, DM, referral, Google, social. Be as specific as you can.</p>
-          <input type="text" id="q3" name="q3">
-        </div>
-        <div class="q" data-q="What do you currently tell people you do, in your own words?">
-          <label class="main" for="q4">What do you currently tell people you do, in your own words?</label>
-          <p class="help">Write it the way you’d say it out loud.</p>
-          <input type="text" id="q4" name="q4">
-        </div>
-        <div class="q" data-q="What have you already tried to fix this?">
-          <label class="main" for="q5">What have you already tried to fix this?</label>
-          <p class="help">Courses, templates, a coach, a redesign, nothing yet.</p>
-          <input type="text" id="q5" name="q5">
-        </div>
-        <div class="q" data-q="Do you have a website or a main online presence?">
-          <label class="main" for="q6">Do you have a website or a main online presence?</label>
-          <p class="help">If yes, paste the link.</p>
-          <input type="text" id="q6" name="q6">
-        </div>
-      </div>
-    </section>
-    <section class="grp" id="s3" data-step="3" data-step-name="Scope">
-      <div class="grp-h"><p class="label">Scope</p><h2>One business, or more.</h2></div>
-      <div class="fields">
-        <div class="q" data-q="Is this one business, or more than one?">
-          <label class="main" for="q7">Is this one business, or more than one?</label>
-          <p class="help">If more than one, name them.</p>
-          <input type="text" id="q7" name="q7">
-        </div>
-        <div class="q" data-q="How did you hear about this?">
-          <label class="main" for="q8">How did you hear about this?</label>
-          <input type="text" id="q8" name="q8">
-        </div>
-      </div>
-    </section>
-    <section class="grp grp-close" id="s4" data-step="4" data-step-name="Where I reply">
-      <div class="grp-h"><h2>Where I reply.</h2></div>
-      <div class="fields">
-        <p class="lede">Your name, your business and the email you check, so my reply reaches you. Your answers go to me and are stored in my private Notion workspace and email, used only for your quote or project, and kept up to two years after the work ends. See the <a href="/privacy.html">privacy policy</a>.</p>
-        <div class="pair">
-        <div class="fld"><label class="fld-l" for="f-name">Your name <span class="req">(required)</span></label><input type="text" id="f-name" name="name" placeholder="Your name" required aria-required="true" aria-describedby="f-name-err" autocomplete="name"><p class="fld-err" id="f-name-err"></p></div>
-        <div class="fld"><label class="fld-l" for="f-business">Business name <span class="req">(required)</span></label><input type="text" id="f-business" name="business" placeholder="Business name" required aria-required="true" aria-describedby="f-business-err" autocomplete="organization"><p class="fld-err" id="f-business-err"></p></div>
-        </div>
-        <div class="fld"><label class="fld-l" for="f-email">Best email to reach you <span class="req">(required)</span></label><input type="email" id="f-email" name="email" placeholder="Best email to reach you" required aria-required="true" aria-describedby="f-email-err" autocomplete="email"><p class="fld-err" id="f-email-err"></p></div>
-        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button type="submit" class="btn">Send my request</button>
-        <p class="fine">Sending this commits you to nothing, and any price comes to you in writing.</p>
-        <p class="err" role="alert"></p>
-      </div>
-    </section>
-  </form>
-</main>
-</div>
-
-<footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
+    <!-- Footer -->
+    <footer class="bg-[#FAF7F2] py-5 px-8 border-t border-black/5" role="contentinfo">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-center">
             <div class="flex items-center justify-center md:justify-start gap-5">
                 <a href="https://www.instagram.com/theintentionaltea/" target="_blank" rel="noopener" aria-label="Instagram" class="text-[#1a1a1a]/65 hover:text-[#9B4F4A] transition-colors">
@@ -189,10 +232,13 @@
         </div>
     </footer>
 
-<script src="/form-guard.js"></script>
-<script src="/intake/intake.js"></script>
-<script src="/intake/progress.js"></script>
-<script src="/events.js" defer></script>
-<script>function toggleMenu(){var n=document.getElementById('mobile-nav');n.classList.toggle('active');var b=document.querySelector('[aria-controls="mobile-nav"]');if(b)b.setAttribute('aria-expanded',n.classList.contains('active'));}</script>
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('active');
+            const btn = document.querySelector('[aria-controls="mobile-nav"]');
+            if (btn) btn.setAttribute('aria-expanded', nav.classList.contains('active'));
+        }
+    </script>
 </body>
 </html>

@@ -164,6 +164,18 @@ const intakeDone = head({ title: 'Intake Received | The Intentional Tea', pin: '
             <div class="ph" style="background-image:url('/images/pages/intake-sofa.webp'); background-position:center;" role="img" aria-label="A linen sofa in front of cream curtains"></div>
     </main>` + tail();
 
+// The Astrology Report intake lands here after sending (3 Dec 2026: the intake is the quiz-style sheet; her 2 Dec call:
+// each thank-you page gets its own image). Same family as the quote and intake pages.
+const astroDone = head({ title: 'Intake Received | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
+            <div class="msg">
+                <span class="label-text">Intake received</span>
+                <h1 class="h-page">Your report is underway.</h1>
+                <p class="sub">Your confirmation is on its way to your inbox. Your report arrives as a PDF within 5 to 7 business days.</p>
+                <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a><a class="tl" href="/shop">Back to the shop</a></div>
+            </div>
+            <div class="ph" style="background-image:url('/images/pages/astro-vase.webp'); background-position:center 40%;" role="img" aria-label="A white vase of dried stems and its shadow on a cream wall"></div>
+    </main>` + tail();
+
 const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
             <div class="msg">
                 <span class="label-text">You’re on the list</span>
@@ -176,7 +188,7 @@ const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: '
                 <p class="fine">Use it at checkout on any single product. Bundles are already discounted. It doesn’t expire.</p>
                 <div class="acts">
                     <a class="sb sb-blush btn-press" href="/shop">Shop the collection</a>
-                    <a class="tl" href="/resources">Grab the free resources</a>
+                    <a class="tl" href="/freebies">Grab the free resources</a>
                 </div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/quiz-desk.webp'); background-position:84% center;" role="img" aria-label="A laptop, an open notebook and a pen on a desk"></div>
@@ -197,4 +209,5 @@ writeFileSync(resolve(ROOT, 'thank-you-booking.html'), booking);
 writeFileSync(resolve(ROOT, 'thank-you-newsletter.html'), signup);
 writeFileSync(resolve(ROOT, 'thank-you-quote.html'), quoteDone);
 writeFileSync(resolve(ROOT, 'thank-you-intake.html'), intakeDone);
-console.log('built 404.html, thank-you-booking.html, thank-you-newsletter.html on the about.html shell');
+writeFileSync(resolve(ROOT, 'thank-you-astrology.html'), astroDone);
+console.log('built 404.html and the thank-you pages (booking, newsletter, quote, intake, astrology) on the about.html shell');

@@ -1,3 +1,6 @@
+// RETIRED 3 Dec 2026: this wrote the old long forms. The seven form pages are now built by tools/build-form-pages.mjs
+// and the questions live in /intake/sheet.js (her 2 Dec ~11:10pm call: the forms work like the Find Your Fit quiz).
+console.error('Retired: run node tools/build-form-pages.mjs instead.'); process.exit(1);
 // Her Notion forms on the site (her 20 Nov ~2:15pm call: "these are not the intake forms … I was talking about").
 // Every question, option and description is copied word for word from the Notion form views (read 20 Nov ~5:50pm):
 //   Client Intake (234175b7…): "Full Business Build · Request a Quote", "Custom Operations & Systems Hub · Request a Quote"

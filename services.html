@@ -23,11 +23,15 @@
     <link rel="stylesheet" href="/tailwind.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/fit-quiz.css">
+    <link rel="stylesheet" href="/intake/sheet.css">
     
     <!-- Analytics + Pinterest tag load only after cookie consent (consent.js) -->
     <script src="/consent.js" defer></script>
     <script src="/a11y.js" defer></script>
     <script src="/fit-quiz.js" defer></script>
+    <!-- The quote forms open in place as the quiz's sheet (3 Dec 2026, her call: "a quick little pop-up"); /quote/... still works as a page -->
+    <script src="/form-guard.js" defer></script>
+    <script src="/intake/sheet.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://theintentionaltea.com/#organization","name":"The Intentional Tea","url":"https://theintentionaltea.com","logo":"https://theintentionaltea.com/images/favicon.png","description":"Digital planners, business workbooks and done-with-you Business Operations services for small business owners.","sameAs":["https://www.instagram.com/theintentionaltea/","https://www.tiktok.com/@theintentionaltea_","https://www.pinterest.com/theintentionaltea/","https://www.etsy.com/shop/TheIntentionalTea","https://theintentionaltea.substack.com","https://www.lemon8-app.com/@theintentionaltea_"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://theintentionaltea.com/#website","url":"https://theintentionaltea.com","name":"The Intentional Tea","publisher":{"@id":"https://theintentionaltea.com/#organization"},"inLanguage":"en-US"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://theintentionaltea.com/services#service","name":"Business Operations","serviceType":"Business operations and systems setup","url":"https://theintentionaltea.com/services","description":"Done-with-you business operations for small business owners whose business already has clients: a Business Audit, a custom Notion hub or the Full Business Build.","provider":{"@id":"https://theintentionaltea.com/#organization"},"areaServed":"Worldwide","hasOfferCatalog":{"@type":"OfferCatalog","name":"Business Operations services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business Audit","description":"A recorded call working through the whole business, then a written audit to keep with what to change first at the top."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom Operations & Systems Hub","description":"A custom Notion hub built around how the business runs: clients, content, money and projects, with a recorded walkthrough and a handoff guide."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Full Business Build","description":"A done-with-you business setup: the plan first, then the offers, positioning, customer path and the Notion hub that runs it."}}]}}</script>
@@ -134,7 +138,7 @@
             <a class='header-link' href='/about'>About</a>
             <a class='header-link' href='/services' style='color:#9B4F4A;'>Services</a>
             <a class='header-link' href='/shop'>Shop</a>
-            <a class='header-link' href='/resources'>Freebies</a>
+            <a class='header-link' href='/freebies'>Freebies</a>
         </nav>
         <div class="xl:hidden w-1/3">
             <button onclick="const n=document.getElementById('mobile-nav');n.classList.toggle('active');this.setAttribute('aria-expanded',n.classList.contains('active'))" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="header-link flex items-center gap-2">
@@ -154,7 +158,7 @@
         <a class='header-link block' href='/about'>About</a>
         <a class='header-link block' href='/services' style='color:#9B4F4A;'>Services</a>
         <a class='header-link block' href='/shop'>Shop</a>
-        <a class='header-link block' href='/resources'>Freebies</a>
+        <a class='header-link block' href='/freebies'>Freebies</a>
     </nav>
 </header>
 
@@ -292,7 +296,7 @@
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Business Audit</h3>
                         <p class="lora-italic text-sm" style="color:#1a1a1a;">A written audit of where your business stands.</p>
                         <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">For the owner who has the pieces of a business and wants to see how they fit together. We go through the whole business on one recorded call, including the parts you've been too close to see, and then you get a written audit to keep, with what to change first at the top.</p>
-                        <a href="/quote/clarity" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
+                        <a href="/quote/clarity" data-form-open="quote/clarity" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/80 mb-4">What's included</p>
@@ -317,7 +321,7 @@
                         <p class="lora-italic text-sm" style="color:#1a1a1a;">A Notion hub built around how your business runs.</p>
                         <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">For the owner whose business is clear but running on chaos: the client list in a notes app, the content calendar in your head, the numbers nowhere. You tell me what you run on. I build you one Notion hub with exactly the pieces you need and none you don't, then walk you through it on a recorded call. Your hub is yours. You're the only one in it.</p>
 
-                        <a href="/quote/operations" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
+                        <a href="/quote/operations" data-form-open="quote/operations" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/80 mb-4">What's included</p>
@@ -342,7 +346,7 @@
                         <h3 class="lora-italic text-3xl text-[#1a1a1a]">Full Business Build</h3>
                         <p class="lora-italic text-sm" style="color:#1a1a1a;">Done-with-you business setup, start to finish.</p>
                         <p class="text-sm text-[#2D2826]/80 leading-relaxed font-normal">If you want the whole business set up at once, we start with the plan, so you know what gets built and in what order. Then we build it together: your offers, your positioning, the path a customer takes from finding you to paying you, and the Notion hub that runs it. If your business needs a website, that can be part of this, quoted on its own.</p>
-                        <a href="/quote/build" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
+                        <a href="/quote/build" data-form-open="quote/build" class="btn-press inline-block bg-black text-white px-8 py-3 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#E2C0B9] hover:text-black transition-all duration-300" style="border-radius:8px;">Request a Quote</a>
                     </div>
                     <div class="space-y-2 md:pt-2">
                         <p class="label-text text-[#2D2826]/80 mb-4">What's included</p>
