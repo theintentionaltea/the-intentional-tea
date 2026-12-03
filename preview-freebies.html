@@ -172,7 +172,7 @@
 .pv-sand{background:#F3EDE6!important}.pv-cream{background:#FAF7F2!important}.pv-ink{background:#1a1a1a!important}
 .pv-kick{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px;line-height:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7A5C53;margin:0 0 4px}
 .pv-ink .pv-kick{color:#E2C0B9}
-.pv-pink{display:block;color:#C99B92}.pv-ink .pv-pink{color:#E2C0B9}
+.pv-pink{display:block;color:#C99B92}h2 .pv-pink{display:inline}h2{text-wrap:balance}.pv-ink .pv-pink{color:#E2C0B9}
 .pv-pink.pv-in{display:inline}
 .h-sec{font-size:clamp(30px,3.34vw,48px);line-height:1.15}
 .pv-ink h2,.pv-ink h3:not(.pv-keep){color:#FAF7F2!important}
@@ -191,7 +191,10 @@
 .pv-media.reveal{opacity:1!important;translate:none!important}
 .pv-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 2s cubic-bezier(.16,.8,.24,1)}
 .pv-media.visible>img{transform:scale(1)}
-.pv-media.pv-contain{background:#D8CFC6}.pv-media.pv-contain>img{object-fit:contain}
+/* 3 Dec (her call: "there's like a line of demarcation … on all three"): each picture sits on its own ground, extended outward from
+   its edges (images/shop/*-field.webp: the picture in the middle third). The field is sized 300cqmin, three times the contained
+   picture, so its middle third lands exactly under the picture and the ground runs on with no seam at any panel shape */
+.pv-media.pv-contain{container-type:size;background:#D6CCC4}.pv-media.pv-contain::before{content:"";position:absolute;inset:0;background:var(--field) center/300cqmin 300cqmin no-repeat}.pv-media.pv-contain>img{object-fit:contain;transform:none!important}
 .pv-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:112px clamp(28px,6vw,120px)}
 .pv-copy>*{max-width:560px}
 .pv-body{margin:22px 0 32px;font-size:17px;line-height:1.75;color:rgba(45,40,38,.82);font-weight:300}
@@ -292,7 +295,7 @@
         <!-- RESOURCE 01 · BUSINESS DIAGNOSTIC      -->
         <!-- ═══════════════════════════════════════ -->
         <section class="pv-split" id="diagnostic">
-            <div class="pv-media pv-contain reveal"><img width="800" height="800" loading="lazy" src="images/shop/diagnostic.webp" alt="Business Operations Diagnostic"></div>
+            <div class="pv-media pv-contain reveal" style="--field:url(images/shop/diagnostic-field.webp)"><img width="800" height="800" loading="lazy" src="images/shop/diagnostic.webp" alt="Business Operations Diagnostic"></div>
             <div class="pv-copy pv-sand reveal d1">
                 <p class="pv-kick">Free download</p>
                 <h2 class="lora-italic h-sec text-[#1a1a1a] leading-[1.1]">Business Operations Diagnostic</h2>
@@ -314,11 +317,11 @@
         <!-- RESOURCE 02 · STARTER KIT              -->
         <!-- ═══════════════════════════════════════ -->
         <section class="pv-split pv-flip" id="starter-kit">
-            <div class="pv-media pv-contain reveal"><img width="800" height="800" loading="lazy" src="images/shop/starter-kit.webp" alt="The Intentional Starter Kit, free ebook bundle"></div>
+            <div class="pv-media pv-contain reveal" style="--field:url(images/shop/starter-kit-trio-field.webp)"><img width="1200" height="1200" loading="lazy" src="images/shop/starter-kit-trio.webp" alt="The Intentional Starter Kit: Manifesting With Intention, Journaling With Intention and Rituals Over Rigidity on three tablets"></div>
             <div class="pv-copy pv-ink reveal d1">
                 <p class="pv-kick">Free download</p>
                 <h2 class="lora-italic h-sec text-[#1a1a1a] leading-[1.1]">The Intentional Starter Kit</h2>
-                <p class="pv-body">Three ebooks on manifesting, journaling and daily rituals, plus a four-page start-here guide, 33 pages in all.</p>
+                <p class="pv-body">Three ebooks on manifesting, journaling and daily rituals, plus a four&#8209;page start&#8209;here guide, 33 pages in all.</p>
                 <div class="space-y-2" style="margin-bottom:36px;">
                     <p class="pv-inside text-[9px] uppercase tracking-[0.3em] font-bold text-[#2D2826]/65 mb-3">What's inside</p>
                     <p class="resource-bullet">Build a daily routine that holds when life doesn't cooperate</p>
@@ -336,7 +339,7 @@
         <!-- RESOURCE 03 · FREE STICKER PACK        -->
         <!-- ═══════════════════════════════════════ -->
         <section class="pv-split" id="sticker-book">
-            <div class="pv-media pv-contain reveal"><img width="800" height="800" loading="lazy" src="images/shop/essential-stickers.webp" alt="The Essential Sticker Book, free"></div>
+            <div class="pv-media pv-contain reveal" style="--field:url(images/shop/essential-stickers-field.webp)"><img width="800" height="800" loading="lazy" src="images/shop/essential-stickers.webp" alt="The Essential Sticker Book, free"></div>
             <div class="pv-copy pv-sand reveal d1">
                 <p class="pv-kick">Free download</p>
                 <h2 class="lora-italic h-sec text-[#1a1a1a] leading-[1.1]">The Essential Sticker Book</h2>
@@ -360,7 +363,7 @@
         <section class="pv-band pv-cream px-6">
             <div class="max-w-2xl mx-auto text-center space-y-5 reveal">
                 <p class="pv-kick">Shop</p>
-                <h2 class="lora-italic h-sec text-[#1a1a1a]">See the planners <span class="pv-pink">and workbooks.</span></h2>
+                <h2 class="lora-italic h-sec text-[#1a1a1a]">See the planners and&nbsp;workbooks in the <span class="pv-pink">shop.</span></h2>
                 <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Planners from $8, templates from $5 and three business workbooks at $19 each.</p>
                 <a class='btn-primary btn-press mx-auto' href='/preview-shop.html'>
                     Visit the Shop
