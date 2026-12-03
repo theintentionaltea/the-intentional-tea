@@ -170,6 +170,21 @@ body > header, body > footer { flex: none; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
 .pg .code button:hover { background: #fff; color: #1a1a1a; }
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
+/* Light ground (her 2 Dec ~10pm call: no giant black space around a little text): cream page, ink type */
+.pg.pg-light { background: #FAF7F2; color: #1a1a1a; }
+.pg-light .label-text { color: #1a1a1a; }
+.pg-light .label-text::after { content: ""; display: block; width: 40px; height: 3px; background: #E2C0B9; margin-top: 14px; }
+.pg-plain.pg-light .label-text::after { margin-left: auto; margin-right: auto; }
+.pg-light .h-page { color: #1a1a1a; }
+.pg-light .sub { color: rgba(45,40,38,.82); }
+.pg-light .tl { color: #1a1a1a; } .pg-light .tl:hover { color: #1a1a1a; text-decoration-color: #E2C0B9; }
+.pg-light .sb-blush { background: #1a1a1a; color: #fff; } .pg-light .sb-blush:hover { background: #E2C0B9; color: #1a1a1a; }
+.pg-light .code { border-color: rgba(26,26,26,.25); background: #fff; }
+.pg-light .code .k { color: rgba(45,40,38,.75); }
+.pg-light .code .label-text::after { display: none; }
+.pg-light .code .c { color: #1a1a1a; }
+.pg-light .code button { border-color: #1a1a1a; color: #1a1a1a; } .pg-light .code button:hover { background: #1a1a1a; color: #fff; }
+.pg-light .fine { color: rgba(45,40,38,.75); }
 /* 404: a plain centred message, nothing else */
 .pg-plain .in { display: block; padding: 96px 24px; }
 .pg-plain .msg { text-align: center; }
@@ -242,7 +257,7 @@ body > header, body > footer { flex: none; }
         </nav>
     </header>
 
-    <main id="main-content" class="pg">
+    <main id="main-content" class="pg pg-light">
         <div class="in">
             <div class="msg">
                 <span class="label-text">You’re on the list</span>

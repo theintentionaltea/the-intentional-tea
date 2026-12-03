@@ -103,6 +103,8 @@
         .faq-item { border-bottom: 1px solid rgba(26,26,26,0.08); }
         .faq-dark .faq-item { border-bottom-color: rgba(255,255,255,0.16); }
         .faq-dark .faq-btn { color: #fff; }
+        .faq-lite .faq-btn { padding: 15px 0; }
+        .faq-lite .faq-item { border-bottom-color: rgba(26,26,26,0.14); }
         .faq-btn { width: 100%; text-align: left; padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: none; border: none; }
         .faq-answer { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.4s ease, padding 0.3s ease, visibility 0s linear 0.4s; }
         .faq-answer.open { max-height: 300px; padding-bottom: 18px; visibility: visible; transition: max-height 0.4s ease, padding 0.3s ease, visibility 0s; }
@@ -367,7 +369,7 @@
 <!-- ══════════════════════════════════════ -->
 <!-- FIND YOUR FIT (14 Nov): replaces the Clarity Call section, its photo and copy (her 14 Nov call). Words: the approved 10 Nov strings. -->
 <!-- ══════════════════════════════════════ -->
-<section id="contact" class="relative overflow-hidden" style="background:#fff; border-top:1px solid rgba(26,26,26,.08);">
+<section id="contact" class="relative overflow-hidden" style="background:#F1DDD8;">
 
 
     <div class="max-w-6xl mx-auto px-6 py-24 relative z-10 reveal">
@@ -375,7 +377,7 @@
 
             <!-- Left: copy -->
             <div class="space-y-6 self-start md:sticky md:top-28">
-                <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.2]">Let's build the structure your business needs.</h2>
+                <h2 class="lora-italic text-3xl md:text-4xl text-[#1a1a1a] leading-[1.2]">How to know if this is the right fit.</h2>
                 <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Take Find Your Fit to see which service matches where your business is, then request a quote for that one. If you're still not sure, say so in the quote form and I'll help you choose.</p>
                 <div class="space-y-3 pt-4">
                     <div class="flex items-center gap-3">
@@ -410,55 +412,55 @@
 <!-- ══════════════════════════════════════ -->
 <!-- FAQ -->
 <!-- ══════════════════════════════════════ -->
-<section id="faq" class="faq-dark py-14 px-6" style="background:#1a1a1a;">
-    <div class="max-w-3xl mx-auto space-y-10 reveal">
+<section id="faq" class="faq-lite px-6" style="background:#FAF7F2; padding-top:64px; padding-bottom:64px;">
+    <div class="max-w-3xl mx-auto space-y-6 reveal">
         <div class="text-center space-y-3">
-            <h2 class="lora-italic text-3xl md:text-4xl text-white">Questions before you reach out.</h2>
+            <h2 class="lora-italic text-2xl md:text-3xl text-[#1a1a1a]">Questions before you reach out.</h2>
         </div>
         <div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a1">
-                    <span class="lora text-base text-white text-left pr-6">Do I need to know which service I need before reaching out?</span>
-                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="lora text-base text-[#1a1a1a] text-left pr-6">Do I need to know which service I need before reaching out?</span>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer" id="faq-a1">
-                    <p class="text-sm text-white/80 font-normal leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#fff;text-decoration:underline;text-decoration-color:#E2C0B9;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks, about three minutes, point you to the right next step. You don't need to arrive with a plan.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">No. If you're not sure where to start, take <a href="#find-your-fit" aria-haspopup="dialog" style="color:#1a1a1a;text-decoration:underline;text-decoration-color:#E2C0B9;text-underline-offset:4px;">Find Your Fit</a> on this page, or say so in your inquiry. Six quick checks, about three minutes, point you to the right next step. You don't need to arrive with a plan.</p>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a2">
-                    <span class="lora text-base text-white text-left pr-6">How long does a build take?</span>
-                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="lora text-base text-[#1a1a1a] text-left pr-6">How long does a build take?</span>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer" id="faq-a2">
-                    <p class="text-sm text-white/80 font-normal leading-relaxed">Timeline is scoped at intake for the Custom Operations &amp; Systems Hub and the Full Business Build, and it's confirmed before the deposit.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Timeline is scoped at intake for the Custom Operations &amp; Systems Hub and the Full Business Build, and it's confirmed before the deposit.</p>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a3">
-                    <span class="lora text-base text-white text-left pr-6">What do I need to have ready before starting?</span>
-                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="lora text-base text-[#1a1a1a] text-left pr-6">What do I need to have ready before starting?</span>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer" id="faq-a3">
-                    <p class="text-sm text-white/80 font-normal leading-relaxed">Not much. An existing business, a sense of what's not working, and availability to complete the intake form and attend the kickoff. I don't require brand assets upfront.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Not much. An existing business, a sense of what's not working, and availability to complete the intake form and attend the kickoff. I don't require brand assets upfront.</p>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a4">
-                    <span class="lora text-base text-white text-left pr-6">What industries do you work with?</span>
-                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="lora text-base text-[#1a1a1a] text-left pr-6">What industries do you work with?</span>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer" id="faq-a4">
-                    <p class="text-sm text-white/80 font-normal leading-relaxed">Operations problems don't belong to one industry. What matters more than industry is that you have a real business with real clients and a real need for structure.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">Operations problems don't belong to one industry. What matters more than industry is that you have a real business with real clients and a real need for structure.</p>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-a5">
-                    <span class="lora text-base text-white text-left pr-6">How does payment work?</span>
-                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#E2C0B9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span class="lora text-base text-[#1a1a1a] text-left pr-6">How does payment work?</span>
+                    <svg aria-hidden="true" class="faq-chevron w-4 h-4 text-[#1a1a1a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer" id="faq-a5">
-                    <p class="text-sm text-white/80 font-normal leading-relaxed">A deposit locks your spot. The Custom Operations &amp; Systems Hub and the Full Business Build use a milestone-based payment schedule.</p>
+                    <p class="text-sm text-[#2D2826]/80 font-normal leading-relaxed">A deposit locks your spot. The Custom Operations &amp; Systems Hub and the Full Business Build use a milestone-based payment schedule.</p>
                 </div>
             </div>
         </div>

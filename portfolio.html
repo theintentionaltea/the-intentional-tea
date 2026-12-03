@@ -82,7 +82,11 @@ section { scroll-margin-top:var(--mast); }
 .cv dd { font-size:var(--t-small); line-height:1.45; }
 
 /* every cream section: the same padding, under one ink rule the width of the container */
-.sec > .w { padding:var(--pad) 0; border-top:1px solid var(--ink); }
+.sec > .w { padding:var(--pad) 0; }
+/* each section on its own ground so they read as separate (her 2 Dec ~10pm call) */
+#tea, #notary { background:#fff; }
+#snowballs { background:#F0E9E0; }
+.how { background:#F1DDD8; }
 .sec > .w + .w { border-top:0; padding-top:0; margin-top:calc(72px - var(--pad)); }
 .story > .w:first-child { border-top:0; }
 .story h2, .how h2 { grid-column:1 / -1; }
