@@ -5,13 +5,13 @@
 .pvc-header{position:sticky;top:0;z-index:50;background:#FAF7F2;border-bottom:1px solid rgba(26,26,26,.09);transition:background-color .3s ease,box-shadow .3s ease}
 .pvc-header.is-scrolled{background:rgba(250,247,242,.94);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);box-shadow:0 1px 0 rgba(26,26,26,.04),0 8px 24px -18px rgba(26,26,26,.25)}
 .pvc-bar{max-width:80rem;margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.pvc-nav{display:none;align-items:center;gap:30px}
-.pvc-link{position:relative;font:600 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a1a1a;text-decoration:none;padding:8px 0;transition:color .25s ease}
-.pvc-link::before{content:"";position:absolute;left:0;right:.16em;bottom:1px;height:1px;background:#C99B92;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.16,.8,.24,1)}
+.pvc-nav{display:none;align-items:center;gap:24px}
+.pvc-link{position:relative;font:700 9px/1.5 "Instrument Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#1a1a1a;text-decoration:none;padding:8px 0;transition:color .25s ease}
+.pvc-link::before{content:"";position:absolute;left:0;right:.2em;bottom:1px;height:1px;background:#C99B92;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.16,.8,.24,1)}
 .pvc-link:hover{color:#7A5C53}
 .pvc-link:hover::before,.pvc-link[aria-current="page"]::before{transform:scaleX(1)}
 .pvc-link[aria-current="page"]{color:#7A5C53}
-.pvc-menu{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:10px 0;cursor:pointer;font:600 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1a1a1a}
+.pvc-menu{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:10px 0;cursor:pointer;font:700 9px/1.5 "Instrument Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#1a1a1a}
 .pvc-burger{position:relative;width:20px;height:12px;display:inline-block}
 .pvc-burger i{position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .3s ease,opacity .2s ease,top .3s ease}
 .pvc-burger i:nth-child(1){top:0}.pvc-burger i:nth-child(2){top:5.25px}.pvc-burger i:nth-child(3){top:10.5px}
