@@ -133,8 +133,8 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
 const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg">
             <div class="msg">
                 <p class="num num-w">Thank you.</p>
-                <h1 class="h-page">You’re all set.</h1>
-                <p class="sub">Check your email.</p>
+                <h1 class="h-page">Consider it handled.</h1>
+                <p class="sub">Your confirmation is on its way to your inbox. If it isn’t there in a few minutes, check your spam or promotions folder.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
             <div class="ph" style="background-image:url('/images/pages/confirmed-chair.webp'); background-position:center 40%;" role="img" aria-label="A cream armchair beside a fluted oak wall"></div>
