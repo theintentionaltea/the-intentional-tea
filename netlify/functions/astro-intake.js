@@ -21,6 +21,7 @@
 // email template and intake form). Cormorant Garamond and Montserrat are gone from this flow.
 
 const { gate, cleanEmail, oneLine, para, hasLink, linkCheck, json, quietOk, logDrop } = require('../lib/form-guard');
+const { notify } = require('../lib/notify');
 
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nl = (s) => esc(s).replace(/\n/g, '<br>');
@@ -107,6 +108,7 @@ exports.handler = async (event) => {
         body: JSON.stringify({ parent: { database_id: db }, properties, children }),
       });
       result.notion = r.ok;
+      if (r.ok) { const j = await r.json().catch(() => ({})); if (typeof j.url === 'string') result.notionUrl = j.url; }
       if (!r.ok) result.notionError = 'Notion ' + r.status;
     } catch (e) { result.notionError = 'Notion unreachable'; }
   }
@@ -165,9 +167,25 @@ ${inner}
       if (!result.emailed) result.emailError = `${r1.status}/${r2.status}`;
     } catch (e) { result.emailError = 'Brevo unreachable'; }
   }
-  result.success = result.notion || result.emailed;
+  // ---- 4. Her notification centre (Notion > Notifications, lib/notify.js): one "Needs you" row with every answer.
+  const problems = [
+    result.notion ? '' : `not saved to Astrology Report Intake (${result.notionError || 'not configured'}); every answer is below`,
+    result.emailError ? `an email did not go out (${result.emailError})` : '',
+  ].filter(Boolean);
+  const told = await notify({
+    type: 'Astrology intake',
+    what: `${a.name} · report due ${due.toISOString().slice(0, 10)}`,
+    who: a.name, email: a.email, needsYou: true, source: 'Website', link: result.notionUrl,
+    details: problems.length
+      ? 'Check: ' + problems.join('; ') + '.'
+      : `Saved to Astrology Report Intake. Their "got your intake" email went out. Due ${due.toDateString()} (7 business days).`,
+    lines: [['Name', a.name], ['Email', a.email], ...answers],
+  });
+  result.notified = told.ok;
+
+  result.success = result.notion || result.emailed || result.notified;
   if (!result.success || result.notionError || result.emailError) {
-    console.error(JSON.stringify({ form: 'astro-intake', notion: result.notionError || (result.notion ? 'ok' : 'not configured'), email: result.emailError || 'ok' }));
+    console.error(JSON.stringify({ form: 'astro-intake', notion: result.notionError || (result.notion ? 'ok' : 'not configured'), email: result.emailError || 'ok', notify: told.ok ? 'ok' : (told.skipped || told.status) }));
   }
   return result.success ? json(200, { success: true }) : json(502, { error: 'Could not save or send the intake' });
 };

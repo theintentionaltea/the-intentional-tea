@@ -13,6 +13,14 @@
 // Brevo's own error text or any environment detail back to the browser.
 
 const { gate, cleanEmail, json } = require('../lib/form-guard');
+const { notify } = require('../lib/notify');
+
+// Which page the sign-up came from, from the Referer path only (never the query string), for her notification row.
+function fromPage(headers) {
+  const h = headers || {};
+  const k = Object.keys(h).find((x) => x.toLowerCase() === 'referer');
+  try { const p = new URL(h[k]).pathname.replace(/\.html$/, '').replace(/\/$/, ''); return p || '/'; } catch { return ''; }
+}
 
 const NEWSLETTER_LIST = 7;
 
@@ -45,7 +53,16 @@ exports.handler = async (event) => {
     });
 
     // 201 = created, 204 = updated. Anything else is a real failure and must not read as success.
-    if (res.status === 201 || res.status === 204) return json(200, { success: true });
+    if (res.status === 201 || res.status === 204) {
+      // Her notification centre: one FYI row (201 = a new address; 204 = already on the list, signed up again).
+      // The row is written only after the form guard passed and Brevo accepted the address, so bots never reach it.
+      const page = fromPage(event.headers);
+      await notify({
+        type: 'Sign-up', what: `New sign-up: ${email}`, email, source: 'Website',
+        details: `${res.status === 201 ? 'New to the list' : 'Already on the list, signed up again'}${page ? ` · from ${page === '/' ? 'the home page' : page}` : ''}.`,
+      });
+      return json(200, { success: true });
+    }
 
     console.error(JSON.stringify({ form: 'subscribe', brevo: res.status }));
     return json(502, { error: 'Signup did not go through' });

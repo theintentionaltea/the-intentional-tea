@@ -28,6 +28,7 @@
 const crypto = require('crypto');
 const { brevo, resolveTemplate, getContact, alreadySent, CLIENTS_LIST } = require('../lib/brevo');
 const { tellTiara } = require('../lib/tiara-note');
+const { notify } = require('../lib/notify');
 
 const SERVICES = {
   audit: { name: 'Business Audit', template: 'clarity-00-welcome' },
@@ -94,14 +95,35 @@ exports.handler = async (event) => {
   const type = evt.type;
   const obj = (evt.data && evt.data.object) || {};
   if (type !== 'invoice.paid' && type !== 'checkout.session.completed') return json(200, { skipped: type });
-  if (type === 'checkout.session.completed' && (obj.payment_status !== 'paid' || !(obj.metadata && obj.metadata.service))) return json(200, { skipped: 'checkout without a service' });
+  if (type === 'checkout.session.completed' && obj.payment_status !== 'paid') return json(200, { skipped: 'checkout not paid' });
 
   const email = String(obj.customer_email || (obj.customer_details && obj.customer_details.email) || '').trim().toLowerCase();
   const payerName = String(obj.customer_name || (obj.customer_details && obj.customer_details.name) || '').trim();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(200, { skipped: 'no payer email' });
+
+  // Her notification centre (Notion > Notifications, lib/notify.js): every real payment is one row, written only at the
+  // final 200 outcomes below, never before a 502 (Stripe retries those, and a retry must not make a second row).
+  const cents = type === 'invoice.paid' ? obj.amount_paid : obj.amount_total;
+  const amount = Number.isFinite(cents) && String(obj.currency || 'usd').toLowerCase() === 'usd' ? cents / 100 : undefined;
+  const words = [obj.description, ...(((obj.lines || {}).data) || []).map((l) => l.description)].filter(Boolean).join(' · ').slice(0, 300);
+  const stripeLink = typeof obj.id === 'string' && /^in_[A-Za-z0-9]+$/.test(obj.id) ? `https://dashboard.stripe.com/invoices/${obj.id}`
+    : (typeof obj.payment_intent === 'string' && /^pi_[A-Za-z0-9]+$/.test(obj.payment_intent) ? `https://dashboard.stripe.com/payments/${obj.payment_intent}` : '');
+  const money = amount != null ? ` $${amount.toLocaleString('en-US', { minimumFractionDigits: amount % 1 ? 2 : 0 })}` : '';
+  const tell = (needsYou, what, details) => notify({ type: 'Payment', what, who: payerName || email, email, amount, needsYou, source: 'Stripe', link: stripeLink, details });
+
+  if (type === 'checkout.session.completed' && !(obj.metadata && obj.metadata.service)) {
+    await tell(false, `${payerName || email || 'Someone'} paid${money}`, words || 'A Stripe checkout with no service attached.');
+    return json(200, { skipped: 'checkout without a service' });
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    await tell(true, `Payment${money} with no email on it`, (words ? words + '. ' : '') + 'Stripe gave no payer email, so nothing went to the client.');
+    return json(200, { skipped: 'no payer email' });
+  }
 
   const kind = classify(obj);
-  if (!kind) return json(200, { skipped: 'not a Business Operations payment' }); // a Hub Check-in, the website add-on, anything else
+  if (!kind) { // a Hub Check-in, the website add-on, anything else
+    await tell(false, `${payerName || email} paid${money}`, words || 'A Stripe payment that is not a Business Operations service.');
+    return json(200, { skipped: 'not a Business Operations payment' });
+  }
   const svc = SERVICES[kind.service];
 
   // ---- the contact: on Clients from now on. Names from the quote stay; Stripe's name only fills a new contact.
@@ -113,7 +135,10 @@ exports.handler = async (event) => {
     console.error(JSON.stringify({ fn: 'stripe-paid', brevoContact: c ? c.status : 0 }));
     return json(502, { error: 'brevo contact failed' }); // Stripe retries
   }
-  if (!kind.first) return json(200, { ok: true, service: kind.service, welcome: 'not the first payment' });
+  if (!kind.first) {
+    await tell(false, `${payerName || email} paid${money} · ${svc.name}`, `A later payment${md(obj)}. They are on the Clients list.`);
+    return json(200, { ok: true, service: kind.service, welcome: 'not the first payment' });
+  }
 
   // ---- the welcome, once
   const templateId = await resolveTemplate(svc.template, key);
@@ -121,14 +146,19 @@ exports.handler = async (event) => {
   if (!templateId) {
     await tellTiara(key, { kicker: 'Payment received', who, what: svc.name, lines: [`${email} paid for the ${svc.name}. The welcome email "${svc.template}" is not in Brevo yet, so nothing went to the client.`] });
     console.error(JSON.stringify({ fn: 'stripe-paid', missingTemplate: svc.template }));
+    await tell(true, `${who} paid${money} · ${svc.name}`, `The welcome email "${svc.template}" is not in Brevo yet, so nothing went to the client. Send their intake link.`);
     return json(200, { ok: true, welcome: 'template missing' });
   }
-  if (await alreadySent(email, templateId, key)) return json(200, { ok: true, welcome: 'already sent' });
+  if (await alreadySent(email, templateId, key)) {
+    await tell(false, `${who} paid${money} · ${svc.name}`, 'Their welcome email had already gone out before, so it was not sent twice.');
+    return json(200, { ok: true, welcome: 'already sent' });
+  }
   if (svc.needs) {
     const after = await getContact(email, key);
     const have = after && after.attributes && String(after.attributes[svc.needs] || '').trim();
     if (!have) {
       await tellTiara(key, { kicker: 'Payment received', who, what: svc.name, lines: [`${email} paid the ${svc.name} deposit. The welcome email waits for the client portal: ${svc.needs} is not on the contact yet, so nothing went to the client.`] });
+      await tell(true, `${who} paid${money} · ${svc.name}`, `Their welcome email waits for the client portal: add ${svc.needs} to their Brevo contact and it can go.`);
       return json(200, { ok: true, welcome: `held for ${svc.needs}` });
     }
   }
@@ -142,7 +172,11 @@ exports.handler = async (event) => {
     console.error(JSON.stringify({ fn: 'stripe-paid', brevoSend: send ? send.status : 0, templateId }));
     return json(502, { error: 'brevo send failed' }); // Stripe retries; nothing was sent
   }
+  await tell(false, `${who} paid${money} · ${svc.name}`, 'Their welcome email with the intake link went out. They are on the Clients list.');
   return json(200, { ok: true, service: kind.service, templateId });
 };
+
+// " (payment 2)" from metadata.milestone, for her notification row.
+const md = (obj) => { const m = String((obj.metadata || {}).milestone || ''); return /^d$/.test(m) ? ` (payment ${m})` : ''; };
 
 exports._test = { signatureOk, classify };

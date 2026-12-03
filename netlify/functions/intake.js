@@ -3,6 +3,8 @@
 //    answers written into the page body so the database needs only a few properties.
 // 2. Emails Tiara a copy of the answers through Brevo.
 // 3. Emails the client the confirmation (quote) or the book-your-call email (onboarding).
+// 4. Writes a "Needs you" row, with every answer, to her notification centre (Notion > Notifications, lib/notify.js).
+//    A request now counts as received if ANY of Notion, the emails or the notification row landed.
 // Notion is optional: if NOTION_TOKEN or the database id is missing, the emails still go out
 // and the response says notion:false. Nothing is lost.
 //
@@ -21,6 +23,7 @@
 
 const { gate, cleanEmail, oneLine, para, hasLink, linkCheck, json, quietOk, logDrop } = require('../lib/form-guard');
 const note = require('../lib/tiara-note');
+const { notify } = require('../lib/notify');
 
 const SERVICES = {
   audit: 'Business Audit',
@@ -84,7 +87,8 @@ exports.handler = async (event) => {
           Email: { email },
           Service: { select: { name: serviceName } },
           Status: { select: { name: 'New' } },
-          Submitted: { date: { start: submitted.toISOString() } },
+          // No "Submitted" here: in both Client Intake and Client Onboarding it is a created_time property (checked
+          // 3 Dec 2026 through the API) that Notion fills itself; a written value was silently ignored.
         },
         children: children.slice(0, 100),
       };
@@ -94,6 +98,7 @@ exports.handler = async (event) => {
         body: JSON.stringify(body),
       });
       result.notion = r.ok;
+      if (r.ok) { const j = await r.json().catch(() => ({})); if (typeof j.url === 'string') result.notionUrl = j.url; }
       if (!r.ok) result.notionError = 'Notion ' + r.status;
     } catch (err) {
       result.notionError = 'Notion unreachable';
@@ -207,10 +212,29 @@ exports.handler = async (event) => {
     }
   }
 
-  result.success = result.notion || result.emailed;
+  // ---- 4. Her notification centre ----------------------------------------------------------------
+  // One "Needs you" row in Notion > Notifications with every answer in its body, so the request is never only in a
+  // Gmail she does not read. It also says plainly what did not work, so a failed confirmation email is seen.
+  const problems = [
+    result.notion ? '' : `not saved to ${kind === 'quote' ? 'Client Intake' : 'Client Onboarding'} (${result.notionError || 'not configured'}); every answer is below`,
+    result.emailError ? `an email did not go out (${result.emailError})` : '',
+    result.contactError ? `Brevo contact not saved (${result.contactError})` : '',
+  ].filter(Boolean);
+  const told = await notify({
+    type: kind === 'quote' ? 'Quote request' : 'Onboarding intake',
+    what: `${business} · ${serviceName}`,
+    who: name, email, needsYou: true, source: 'Website', link: result.notionUrl,
+    details: problems.length
+      ? 'Check: ' + problems.join('; ') + '.'
+      : (kind === 'quote' ? 'Saved to Client Intake. Their "request received" email went out. Next: send the quote.' : 'Saved to Client Onboarding. Their "book your first call" email went out.'),
+    lines: answers.map(({ q, a }) => [q, a]),
+  });
+  result.notified = told.ok;
+
+  result.success = result.notion || result.emailed || result.notified;
   // Status codes only in the log; the browser gets success or a plain failure, nothing else.
   if (!result.success || result.notionError || result.contactError || result.emailError) {
-    console.error(JSON.stringify({ form: 'intake', kind, notion: result.notionError || 'ok', contact: result.contactError || 'ok', email: result.emailError || 'ok' }));
+    console.error(JSON.stringify({ form: 'intake', kind, notion: result.notionError || 'ok', contact: result.contactError || 'ok', email: result.emailError || 'ok', notify: told.ok ? 'ok' : (told.skipped || told.status) }));
   }
   return result.success ? json(200, { success: true }) : json(500, { error: 'Could not save or send the request' });
 };

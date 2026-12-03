@@ -58,6 +58,7 @@ const EVENTS = {
 
 const { tellTiara } = require('../lib/tiara-note');
 const { brevo, resolveTemplate, getContact } = require('../lib/brevo');
+const { notify } = require('../lib/notify');
 
 // Is this address already a client (on the Clients list)? true, false, or null when Brevo could not be read.
 const isClient = async (email, key) => { const c = await getContact(email, key); return c ? c.client : null; };
@@ -92,17 +93,30 @@ exports.handler = async (event) => {
 
   const trigger = body.triggerEvent || '';
   const p = body.payload || {};
+  const attendee = (p.attendees && p.attendees[0]) || {};
+  const email = (attendee.email || '').trim().toLowerCase();
+  const name = attendee.name || '';
+  const slug = (p.eventType && p.eventType.slug) || p.type || '';
+  const ev = Object.prototype.hasOwnProperty.call(EVENTS, slug) ? EVENTS[slug] : null;
+  const eventTitle = (p.eventType && p.eventType.title) || p.title || slug;
+  // Her notification centre (Notion > Notifications, lib/notify.js). Opens the Cal.com booking when Cal sends its id.
+  const calLink = typeof p.uid === 'string' && /^[A-Za-z0-9_-]{6,80}$/.test(p.uid) ? `https://app.cal.com/booking/${p.uid}` : '';
+  const tell = (needsYou, what, details, type = 'Booking') =>
+    notify({ type, what, who: name || email, email, needsYou, source: 'Cal.com', link: calLink, details });
+  const when = (tz) => { try { return new Date(p.startTime).toLocaleString('en-US', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: tz || 'America/Chicago' }); } catch { return String(p.startTime || ''); } };
+
+  if (trigger === 'BOOKING_CANCELLED' || trigger === 'BOOKING_RESCHEDULED') {
+    // Nothing goes to the client from here (Cal.com sends its own notice); she only needs to know.
+    const cancelled = trigger === 'BOOKING_CANCELLED';
+    await tell(false, `${name || email || 'A client'} ${cancelled ? 'cancelled' : 'moved'} ${eventTitle}`,
+      cancelled ? 'Cal.com sent its own cancellation notice.' : `New time: ${when(p.organizer && p.organizer.timeZone)}.`);
+    return { statusCode: 200, body: JSON.stringify({ ok: true, noted: trigger, notes }) };
+  }
   if (trigger !== 'BOOKING_CREATED') {
     return { statusCode: 200, body: JSON.stringify({ skipped: `trigger ${trigger}`, notes }) };
   }
 
-  const attendee = (p.attendees && p.attendees[0]) || {};
-  const email = (attendee.email || '').trim().toLowerCase();
-  const name = attendee.name || '';
   if (!email) return { statusCode: 400, body: JSON.stringify({ error: 'no attendee email', notes }) };
-
-  const slug = (p.eventType && p.eventType.slug) || p.type || '';
-  const ev = Object.prototype.hasOwnProperty.call(EVENTS, slug) ? EVENTS[slug] : null;
 
   // A readable date in the attendee's own timezone, because CALL_DATE is printed as written.
   let callDate = '';
@@ -129,6 +143,8 @@ exports.handler = async (event) => {
           'If this is a client who booked with a different email, the booking can stay. If not, cancel it in Cal.com.',
         ],
       });
+      await tell(true, `Booking held: ${name || email} · ${eventTitle}`,
+        `${callDate}. This call is for paying clients only and ${client === false ? 'this email has no intake on file' : 'Brevo could not be checked'}, so no confirmation went out. If it is a client who used another email, keep it. If not, cancel it in Cal.com.`);
       console.error(JSON.stringify({ fn: 'cal-booking', held: slug, check: client === false ? 'not a client' : 'brevo unreadable', told }));
       return { statusCode: 200, body: JSON.stringify({ ok: true, held: true, slug, notes }) };
     }
@@ -152,11 +168,13 @@ exports.handler = async (event) => {
 
   if (![201, 204].includes(contact.status)) {
     console.error(JSON.stringify({ fn: 'cal-booking', brevoContact: contact.status }));
+    await tell(true, `${name || email} booked ${eventTitle}, no confirmation sent`, `${callDate}. Brevo refused the contact (${contact.status}), so the site sent nothing. Cal.com sent its own booking notice.`, 'Problem');
     return { statusCode: 502, body: JSON.stringify({ error: 'brevo contact failed', status: contact.status, notes }) };
   }
 
   // 2. The branded confirmation, if this event type has one.
   if (!ev) {
+    await tell(true, `${name || email} booked ${eventTitle}`, `${callDate}. This event has no branded confirmation on the site, so only Cal.com's own notice went out.`);
     return { statusCode: 200, body: JSON.stringify({ ok: true, contact: 'saved', email: 'none for ' + slug, notes }) };
   }
   const templateId = await resolveTemplate(ev.template, apiKey);
@@ -168,6 +186,7 @@ exports.handler = async (event) => {
       what: slug,
       lines: [`${email} booked ${slug} for ${callDate}. The confirmation email "${ev.template}" is not in Brevo yet, so the site sent nothing. Cal.com sent its own booking notice.`],
     });
+    await tell(true, `${name || email} booked ${eventTitle}, no confirmation sent`, `${callDate}. The confirmation email "${ev.template}" is not in Brevo yet, so the site sent nothing. Cal.com sent its own booking notice.`);
     console.error(JSON.stringify({ fn: 'cal-booking', missingTemplate: ev.template, told }));
     return { statusCode: 200, body: JSON.stringify({ ok: true, contact: 'saved', email: 'template missing', notes }) };
   }
@@ -194,9 +213,11 @@ exports.handler = async (event) => {
 
   if (send.status !== 201) {
     console.error(JSON.stringify({ fn: 'cal-booking', brevoSend: send.status, templateId }));
+    await tell(true, `${name || email} booked ${eventTitle}, confirmation failed`, `${callDate}. Brevo refused the confirmation email (${send.status}). Cal.com sent its own booking notice.`, 'Problem');
     return { statusCode: 502, body: JSON.stringify({ error: 'brevo send failed', status: send.status, notes }) };
   }
 
   const { messageId } = await send.json().catch(() => ({}));
+  await tell(false, `${name || email} booked ${eventTitle}`, `${callDate}. Their confirmation email went out.`);
   return { statusCode: 200, body: JSON.stringify({ ok: true, slug, templateId, messageId, callDate, notes }) };
 };

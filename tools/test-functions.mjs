@@ -26,7 +26,7 @@ const ENV = {
 };
 const SECRETS = [ENV.BREVO_API_KEY, ENV.NOTION_TOKEN, ENV.CAL_WEBHOOK_SECRET, 'sk_test_stripe_key_0123', 'whsec_test_0123456789'];
 function setEnv(over = {}) {
-  for (const k of [...Object.keys(ENV), 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'FORM_GUARD_SECRET', 'NETLIFY_DEV', 'URL', 'DEPLOY_PRIME_URL', 'DEPLOY_URL', 'INTAKE_TO_EMAIL', 'INTAKE_FROM_EMAIL']) delete process.env[k];
+  for (const k of [...Object.keys(ENV), 'NOTION_NOTIFY_DB', 'GUMROAD_PING_KEY', 'GUMROAD_SELLER_ID', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'FORM_GUARD_SECRET', 'NETLIFY_DEV', 'URL', 'DEPLOY_PRIME_URL', 'DEPLOY_URL', 'INTAKE_TO_EMAIL', 'INTAKE_FROM_EMAIL']) delete process.env[k];
   Object.assign(process.env, ENV, over);
   for (const [k, v] of Object.entries(over)) if (v === undefined) delete process.env[k];
 }
@@ -576,6 +576,134 @@ await test('Brevo refuses the send -> 502 (Stripe retries), no Brevo text return
   responder = (c) => (c.url.endsWith('/smtp/email') ? { status: 400, body: { message: 'Template inactive' } } : null);
   const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
   expect(r.statusCode === 502 && !r.body.includes('inactive'), 'status ' + r.statusCode + ' ' + r.body);
+});
+
+// ====================================================================================================
+// Her notification centre (lib/notify.js): with NOTION_NOTIFY_DB set, every event writes one row to Notion > Notifications.
+currentGroup = 'notification centre';
+const NDB = 'db-notify-0004';
+const notifyRows = () => notionPages().filter((c) => c.body.parent.database_id === NDB);
+const prop = (row, k) => row.body.properties[k];
+const gumroad = fn('gumroad-sale');
+const { pageFor } = require('../netlify/lib/notify.js');
+await test('without NOTION_NOTIFY_DB nothing extra is written (old behaviour unchanged)', async () => {
+  await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
+  expect(notionPages().length === 0, 'notion writes ' + notionPages().length);
+});
+await test('sign-up -> one FYI "Sign-up" row after Brevo accepted, page from the referer', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  const r = await subscribe(post('subscribe', { email: 'Reader@Example.com', _t: goodToken() }, { referer: SITE + '/freebies.html?x=1' }));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
+  expect(prop(n[0], 'Type').select.name === 'Sign-up' && prop(n[0], 'Status').status.name === 'FYI', 'type/status');
+  expect(prop(n[0], 'Email').email === 'reader@example.com' && /from \/freebies\./.test(prop(n[0], 'Details').rich_text[0].text.content), 'email/page ' + JSON.stringify(prop(n[0], 'Details')));
+  expect(calls.findIndex((c) => c.url.endsWith('/v3/contacts')) < calls.findIndex((c) => c.url.endsWith('/v1/pages')), 'Brevo first');
+});
+await test('sign-up Brevo refuses -> no row (nothing to celebrate), 502 as before', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url.endsWith('/v3/contacts') ? { status: 400, body: {} } : null);
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
+  expect(r.statusCode === 502 && notifyRows().length === 0, 'status ' + r.statusCode + ' rows ' + notifyRows().length);
+});
+await test('honeypot sign-up -> no row', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  await subscribe(post('subscribe', { email: 'bot@example.com', website: 'http://spam', _t: goodToken() }));
+  expect(notifyRows().length === 0, 'rows');
+});
+await test('quote request -> Client Intake row WITHOUT "Submitted" + "Needs you" row with every answer and the record link', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url === 'https://api.notion.com/v1/pages' && c.body.parent.database_id === ENV.NOTION_QUOTE_DB ? { status: 200, body: { id: 'p1', url: 'https://www.notion.so/Doe-p1' } } : null);
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  const rec = notionPages().find((c) => c.body.parent.database_id === ENV.NOTION_QUOTE_DB);
+  expect(rec && !('Submitted' in rec.body.properties), 'Submitted must not be written (created_time in Notion)');
+  const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
+  expect(prop(n[0], 'Type').select.name === 'Quote request' && prop(n[0], 'Status').status.name === 'Needs you', 'type/status');
+  expect(prop(n[0], 'What').title[0].text.content === 'Doe Snow Cones · Full Business Build', 'what');
+  expect(prop(n[0], 'Open').url === 'https://www.notion.so/Doe-p1', 'link to the Client Intake record');
+  const heads = n[0].body.children.filter((b) => b.type === 'heading_3').map((b) => b.heading_3.rich_text[0].text.content);
+  expect(heads.join('|') === 'Question 1|Question 2|Question 3', 'answers in the body: ' + heads.join('|'));
+});
+await test('quote request with Notion record AND emails failing -> still 200 because the row holds every answer', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => {
+    if (c.url === 'https://api.notion.com/v1/pages' && c.body.parent.database_id === ENV.NOTION_QUOTE_DB) return { status: 400, body: { message: 'Submitted is not a property that exists' } };
+    if (c.url.endsWith('/smtp/email')) return { status: 500, body: {} };
+    return null;
+  };
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const d = prop(notifyRows()[0], 'Details').rich_text[0].text.content;
+  expect(/not saved to Client Intake \(Notion 400\)/.test(d) && /email did not go out/.test(d), 'details say what failed: ' + d);
+  expect(!r.body.includes('Submitted'), 'Notion text never returned');
+});
+await test('onboarding intake -> "Onboarding intake" row', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  await intake(post('intake', intakeBody({ kind: 'onboarding', service: 'operations' })));
+  const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Onboarding intake', 'rows');
+});
+await test('astrology intake -> "Astrology intake" row with due date and answers', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  const r = await astro(post('astro-intake', astroBody()));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
+  expect(prop(n[0], 'Type').select.name === 'Astrology intake' && /report due \d{4}-\d{2}-\d{2}/.test(prop(n[0], 'What').title[0].text.content), 'what');
+  expect(n[0].body.children.some((b) => b.type === 'paragraph' && b.paragraph.rich_text[0].text.content === 'Austin, Texas, USA'), 'birth place in body');
+});
+await test('cal booking -> FYI "Booking" row after the confirmation went out', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  const raw = calPayload(); await cal(calEvent(raw, sig(raw)));
+  const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Booking' && prop(n[0], 'Status').status.name === 'FYI', 'rows ' + n.length);
+  expect(prop(n[0], 'Source').select.name === 'Cal.com', 'source');
+});
+await test('cal held booking (not a client) -> "Needs you" row', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (/\/v3\/contacts\/[^/?]+$/.test(c.url) && c.method === 'GET' ? { status: 404, body: {} } : null);
+  const raw = calPayload('planning-call'); await cal(calEvent(raw, sig(raw)));
+  const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Status').status.name === 'Needs you' && /^Booking held/.test(prop(n[0], 'What').title[0].text.content), 'held row');
+});
+await test('cal cancellation -> FYI row, nothing sent to anyone', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  const raw = calPayload('planning-call', 'BOOKING_CANCELLED'); const r = await cal(calEvent(raw, sig(raw)));
+  expect(r.statusCode === 200 && sent().length === 0 && brevoContacts().length === 0, 'status ' + r.statusCode);
+  expect(notifyRows().length === 1 && /cancelled/.test(prop(notifyRows()[0], 'What').title[0].text.content), 'row');
+});
+await test('Stripe Audit paid -> FYI "Payment" row with the amount', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH, NOTION_NOTIFY_DB: NDB });
+  await stripePaid(stripeEvent(inv({ id: 'in_1Test', amount_paid: 50000, currency: 'usd', metadata: { service: 'audit' } })));
+  const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Amount').number === 500 && prop(n[0], 'Type').select.name === 'Payment', 'row');
+  expect(prop(n[0], 'Open').url === 'https://dashboard.stripe.com/invoices/in_1Test', 'stripe link');
+});
+await test('Stripe Brevo failure (502, Stripe retries) -> no row yet', async () => {
+  setEnv({ STRIPE_WEBHOOK_SECRET: WH, NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url.endsWith('/smtp/email') ? { status: 400, body: {} } : null);
+  const r = await stripePaid(stripeEvent(inv({ metadata: { service: 'audit' } })));
+  expect(r.statusCode === 502 && notifyRows().length === 0, 'status ' + r.statusCode);
+});
+await test('Gumroad ping: no key set -> 503; wrong key -> 401; right key -> "Sale" row $10', async () => {
+  const ping = (key, form) => ({ httpMethod: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, queryStringParameters: key ? { key } : {}, body: new URLSearchParams(form).toString(), isBase64Encoded: false });
+  const form = { sale_id: 'abc123', product_name: 'The Intentional Calendar & Life Planner', price: '1000', email: 'buyer@example.com', full_name: 'Bea Buyer', test: 'false' };
+  let r = await gumroad(ping('x', form)); expect(r.statusCode === 503 && calls.length === 0, '503 ' + r.statusCode);
+  setEnv({ GUMROAD_PING_KEY: 'k'.repeat(32), NOTION_NOTIFY_DB: NDB });
+  r = await gumroad(ping('k'.repeat(31) + 'x', form)); expect(r.statusCode === 401 && calls.length === 0, '401 ' + r.statusCode);
+  r = await gumroad(ping('k'.repeat(32), form)); expect(r.statusCode === 200, '200 ' + r.statusCode);
+  const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Sale' && prop(n[0], 'Amount').number === 10, 'row');
+  expect(prop(n[0], 'What').title[0].text.content === 'Sale: The Intentional Calendar & Life Planner', 'what ' + prop(n[0], 'What').title[0].text.content);
+  calls = []; r = await gumroad(ping('k'.repeat(32), { ...form, price: '0', product_name: 'Starter Kit' }));
+  expect(prop(notifyRows()[0], 'Type').select.name === 'Sign-up' && /^Free download/.test(prop(notifyRows()[0], 'What').title[0].text.content), 'free');
+});
+await test('Notion down -> forms still answer quickly, no throw', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url === 'https://api.notion.com/v1/pages' && c.body.parent.database_id === NDB ? { status: 503, body: {} } : null);
+  const t0 = Date.now(); const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
+  expect(r.statusCode === 200 && Date.now() - t0 < 3000, 'status ' + r.statusCode);
+  expect(notifyRows().length === 2, 'one retry on 5xx: ' + notifyRows().length);
+});
+await test('pageFor caps the body under 100 blocks and drops bad links/emails', async () => {
+  const p = pageFor({ type: 'Quote request', lines: Array.from({ length: 80 }, (_, i) => ['Q' + i, 'a'.repeat(5000)]), link: 'javascript:alert(1)', email: 'not-an-email' }, NDB);
+  expect(p.children.length <= 98, 'blocks ' + p.children.length);
+  expect(!p.properties.Open && !p.properties.Email, 'bad link/email kept');
+  expect(pageFor({ type: 'Nonsense' }, NDB).properties.Type.select.name === 'Problem', 'unknown type');
 });
 
 // ---- report ------------------------------------------------------------------------------------------
