@@ -328,6 +328,9 @@ section{position:relative}
 /* 3 Dec go-live audit: at 360 "IntentionalTeaHQ" (one word, never split) set at 44px is 348px in a 320px column and pushed
    the page 8px sideways. Below 380px the section headings scale with the screen (39.6px at 360); 390 and up unchanged. */
 @media (max-width:379px){.h2,.split .h2,.contact .h2{font-size:clamp(34px,11vw,44px)}}
+/* names never split (MISTAKES -102): on phones the two name headings shrink so "The" stays with the name */
+@media (max-width:430px){.h2.nm-h{font-size:40px}.h2.nm-hq{font-size:34px}}
+@media (max-width:379px){.h2.nm-h{font-size:36px}.h2.nm-hq{font-size:30px}}
 </style>
 </head>
 <body>
@@ -397,7 +400,7 @@ section{position:relative}
 <section class="tea hd" id="tea">
   <div class="w rv">
     <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
-    <h2 class="h2">The Intentional Tea</h2>
+    <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
     <p class="intro">My own business, run on my framework with AI. I took that framework and built an operating system around it, The IntentionalTeaHQ. Website, Notion workspace, Pocket HQ, products and AI agents all work as one connected&nbsp;business.</p>
     <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
   </div>
@@ -435,7 +438,7 @@ section{position:relative}
   <div class="w">
     <div class="top rv">
       <p class="label">Operating system · AI-supported</p>
-      <h2 class="h2" id="hub-h">The IntentionalTeaHQ <span>Project Hub</span></h2>
+      <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
       <p class="body">Everything customers see links to my internal workspace, products, content and repeatable operations, so the whole business runs&nbsp;together.</p>
     </div>
     <div class="gal">
