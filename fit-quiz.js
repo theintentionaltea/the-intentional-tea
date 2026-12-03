@@ -175,7 +175,7 @@
     if (s === 'intro') {
       mode = 'intro';
       sd = '<div class="fq-side__img" role="img" aria-label="A vase, an open journal and a laptop on a desk in soft light"></div>' +
-        '<h2 id="fit-title" class="fq-display" tabindex="-1">What does your business need first?</h2>' +
+        '<h2 id="fit-title" class="fq-display" tabindex="-1">What does your business need?</h2>' +
         '<p class="fq-side__sub">Six quick checks, about three minutes. Your result names the pattern showing up most in your business and the right next step, done with you or on your own.</p>';
       m = '<p class="fq-kicker">The six checks</p>' +
         '<ol class="fq-toc">' + CHECKS.map(function (c, i) {
