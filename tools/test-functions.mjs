@@ -585,7 +585,8 @@ const NDB = 'db-notify-0004';
 const notifyRows = () => notionPages().filter((c) => c.body.parent.database_id === NDB);
 const prop = (row, k) => row.body.properties[k];
 const gumroad = fn('gumroad-sale');
-const { pageFor } = require('../netlify/lib/notify.js');
+const { pageFor, TIARA } = require('../netlify/lib/notify.js');
+const forIds = (row) => (prop(row, 'For') ? prop(row, 'For').people.map((u) => u.id).join(',') : '');
 await test('without NOTION_NOTIFY_DB nothing extra is written (old behaviour unchanged)', async () => {
   await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
   expect(notionPages().length === 0, 'notion writes ' + notionPages().length);
@@ -596,6 +597,7 @@ await test('sign-up -> one FYI "Sign-up" row after Brevo accepted, page from the
   expect(r.statusCode === 200, 'status ' + r.statusCode);
   const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
   expect(prop(n[0], 'Type').select.name === 'Sign-up' && prop(n[0], 'Status').status.name === 'FYI', 'type/status');
+  expect(forIds(n[0]) === '', 'a sign-up must not ping her phone: ' + forIds(n[0]));
   expect(prop(n[0], 'Email').email === 'reader@example.com' && /from \/freebies\./.test(prop(n[0], 'Details').rich_text[0].text.content), 'email/page ' + JSON.stringify(prop(n[0], 'Details')));
   expect(calls.findIndex((c) => c.url.endsWith('/v3/contacts')) < calls.findIndex((c) => c.url.endsWith('/v1/pages')), 'Brevo first');
 });
@@ -619,6 +621,7 @@ await test('quote request -> Client Intake row WITHOUT "Submitted" + "Needs you"
   expect(rec && !('Submitted' in rec.body.properties), 'Submitted must not be written (created_time in Notion)');
   const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
   expect(prop(n[0], 'Type').select.name === 'Quote request' && prop(n[0], 'Status').status.name === 'Needs you', 'type/status');
+  expect(forIds(n[0]) === TIARA, 'a quote pings her phone (For = Tiara): ' + forIds(n[0]));
   expect(prop(n[0], 'What').title[0].text.content === 'Doe Snow Cones · Full Business Build', 'what');
   expect(prop(n[0], 'Open').url === 'https://www.notion.so/Doe-p1', 'link to the Client Intake record');
   const heads = n[0].body.children.filter((b) => b.type === 'heading_3').map((b) => b.heading_3.rich_text[0].text.content);
@@ -641,6 +644,7 @@ await test('onboarding intake -> "Onboarding intake" row', async () => {
   setEnv({ NOTION_NOTIFY_DB: NDB });
   await intake(post('intake', intakeBody({ kind: 'onboarding', service: 'operations' })));
   const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Onboarding intake', 'rows');
+  expect(forIds(n[0]) === TIARA, 'onboarding pings: ' + forIds(n[0]));
 });
 await test('astrology intake -> "Astrology intake" row with due date and answers', async () => {
   setEnv({ NOTION_NOTIFY_DB: NDB });
@@ -649,12 +653,14 @@ await test('astrology intake -> "Astrology intake" row with due date and answers
   const n = notifyRows(); expect(n.length === 1, 'rows ' + n.length);
   expect(prop(n[0], 'Type').select.name === 'Astrology intake' && /report due \d{4}-\d{2}-\d{2}/.test(prop(n[0], 'What').title[0].text.content), 'what');
   expect(n[0].body.children.some((b) => b.type === 'paragraph' && b.paragraph.rich_text[0].text.content === 'Austin, Texas, USA'), 'birth place in body');
+  expect(forIds(n[0]) === TIARA, 'astrology intake pings: ' + forIds(n[0]));
 });
 await test('cal booking -> FYI "Booking" row after the confirmation went out', async () => {
   setEnv({ NOTION_NOTIFY_DB: NDB });
   const raw = calPayload(); await cal(calEvent(raw, sig(raw)));
   const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Booking' && prop(n[0], 'Status').status.name === 'FYI', 'rows ' + n.length);
   expect(prop(n[0], 'Source').select.name === 'Cal.com', 'source');
+  expect(forIds(n[0]) === TIARA, 'a booking pings even when FYI: ' + forIds(n[0]));
 });
 await test('cal held booking (not a client) -> "Needs you" row', async () => {
   setEnv({ NOTION_NOTIFY_DB: NDB });
@@ -673,6 +679,7 @@ await test('Stripe Audit paid -> FYI "Payment" row with the amount', async () =>
   await stripePaid(stripeEvent(inv({ id: 'in_1Test', amount_paid: 50000, currency: 'usd', metadata: { service: 'audit' } })));
   const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Amount').number === 500 && prop(n[0], 'Type').select.name === 'Payment', 'row');
   expect(prop(n[0], 'Open').url === 'https://dashboard.stripe.com/invoices/in_1Test', 'stripe link');
+  expect(forIds(n[0]) === TIARA, 'a payment pings: ' + forIds(n[0]));
 });
 await test('Stripe Brevo failure (502, Stripe retries) -> no row yet', async () => {
   setEnv({ STRIPE_WEBHOOK_SECRET: WH, NOTION_NOTIFY_DB: NDB });
@@ -689,8 +696,10 @@ await test('Gumroad ping: no key set -> 503; wrong key -> 401; right key -> "Sal
   r = await gumroad(ping('k'.repeat(32), form)); expect(r.statusCode === 200, '200 ' + r.statusCode);
   const n = notifyRows(); expect(n.length === 1 && prop(n[0], 'Type').select.name === 'Sale' && prop(n[0], 'Amount').number === 10, 'row');
   expect(prop(n[0], 'What').title[0].text.content === 'Sale: The Intentional Calendar & Life Planner', 'what ' + prop(n[0], 'What').title[0].text.content);
+  expect(forIds(n[0]) === TIARA, 'a sale pings: ' + forIds(n[0]));
   calls = []; r = await gumroad(ping('k'.repeat(32), { ...form, price: '0', product_name: 'Starter Kit' }));
   expect(prop(notifyRows()[0], 'Type').select.name === 'Sign-up' && /^Free download/.test(prop(notifyRows()[0], 'What').title[0].text.content), 'free');
+  expect(forIds(notifyRows()[0]) === '', 'a free download stays quiet');
 });
 await test('Notion down -> forms still answer quickly, no throw', async () => {
   setEnv({ NOTION_NOTIFY_DB: NDB });
@@ -698,6 +707,26 @@ await test('Notion down -> forms still answer quickly, no throw', async () => {
   const t0 = Date.now(); const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }));
   expect(r.statusCode === 200 && Date.now() - t0 < 3000, 'status ' + r.statusCode);
   expect(notifyRows().length === 2, 'one retry on 5xx: ' + notifyRows().length);
+});
+await test('Notion refuses the For person (400) -> the row is written again without For, form still 200', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url === 'https://api.notion.com/v1/pages' && c.body.parent.database_id === NDB && c.body.properties.For ? { status: 400, body: { message: 'person not found' } } : null);
+  const r = await intake(post('intake', intakeBody()));
+  expect(r.statusCode === 200, 'status ' + r.statusCode);
+  const n = notifyRows(); expect(n.length === 2 && !prop(n[1], 'For') && prop(n[1], 'Type').select.name === 'Quote request', 'retry without For: ' + n.length);
+});
+await test('a plain 400 is not retried forever: at most one extra write', async () => {
+  setEnv({ NOTION_NOTIFY_DB: NDB });
+  responder = (c) => (c.url === 'https://api.notion.com/v1/pages' && c.body.parent.database_id === NDB ? { status: 400, body: {} } : null);
+  await intake(post('intake', intakeBody()));
+  expect(notifyRows().length === 2, 'writes ' + notifyRows().length);
+});
+await test('NOTION_NOTIFY_USER overrides the ping user only when it is a real id', async () => {
+  setEnv({ NOTION_NOTIFY_USER: '11111111-2222-3333-4444-555555555555' });
+  expect(pageFor({ type: 'Sale' }, NDB).properties.For.people[0].id === '11111111-2222-3333-4444-555555555555', 'override');
+  setEnv({ NOTION_NOTIFY_USER: 'not an id' });
+  expect(pageFor({ type: 'Sale' }, NDB).properties.For.people[0].id === TIARA, 'bad override ignored');
+  expect(!pageFor({ type: 'Sign-up' }, NDB).properties.For && pageFor({ type: 'Problem', needsYou: true }, NDB).properties.For, 'FYI sign-up quiet, needs-you pings');
 });
 await test('pageFor caps the body under 100 blocks and drops bad links/emails', async () => {
   const p = pageFor({ type: 'Quote request', lines: Array.from({ length: 80 }, (_, i) => ['Q' + i, 'a'.repeat(5000)]), link: 'javascript:alert(1)', email: 'not-an-email' }, NDB);

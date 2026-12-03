@@ -14,11 +14,23 @@
 // Env: NOTION_TOKEN (already set) and NOTION_NOTIFY_DB = 42bf72b69abf815d859fe30d8a293632. The "Website Intake"
 // integration behind NOTION_TOKEN is connected to that database (3 Dec 2026). Without NOTION_NOTIFY_DB this does nothing.
 //
+// Phone ping (4 Dec 2026): a new row alone does not ping her phone. A row that needs her, or brings money or a booking
+// in, also sets the Person property "For" to Tiara's Notion user. Notion sends a person added to a Person property an
+// inbox notification, and the Notion phone app pushes it. Proven 3 Dec night: an API row with For set by the
+// "Website Intake" integration made a "user-mentioned" notification in her Notion inbox. Sign-ups and other FYI rows
+// stay quiet. NOTION_NOTIFY_USER can override the user id (it is an id, not a secret). If Notion refuses the row
+// because of For (a 400), the row is written again without it, so a ping problem never loses a row.
+//
 // Never throws and never holds a form up for long: one write, a 3.5 s limit, one retry only on a quick network failure,
 // 429 or 5xx. Logs carry a status code only, never Notion's text or any value from the event.
 
 const TYPES = ['Quote request', 'Onboarding intake', 'Astrology intake', 'Booking', 'Payment', 'Sale', 'Sign-up', 'Problem'];
 const SOURCES = ['Website', 'Cal.com', 'Stripe', 'Gumroad', 'Etsy', 'Brevo'];
+const PING_TYPES = ['Sale', 'Payment', 'Booking'];
+const TIARA = '339d872b-594c-8111-b304-0002d1ce757a'; // "The Intentional Tea" (theintentionaltea@gmail.com), her Notion user
+const UUID = /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i;
+const pingUser = () => (UUID.test(process.env.NOTION_NOTIFY_USER || '') ? process.env.NOTION_NOTIFY_USER : TIARA);
+const pings = (ev, type) => !!ev.needsYou || PING_TYPES.includes(type);
 
 const cut = (s, n = 1900) => String(s == null ? '' : s).replace(/\s+$/g, '').slice(0, n);
 const rt = (s) => (s ? [{ type: 'text', text: { content: cut(s) } }] : []);
@@ -39,6 +51,7 @@ function pageFor(ev, db, now = new Date()) {
   if (ev.details) properties.Details = { rich_text: rt(ev.details) };
   if (typeof ev.link === 'string' && /^https:\/\/[^\s]+$/.test(ev.link) && ev.link.length <= 1900) properties.Open = { url: ev.link };
   if (typeof ev.amount === 'number' && Number.isFinite(ev.amount)) properties.Amount = { number: Math.round(ev.amount * 100) / 100 };
+  if (pings(ev, type)) properties.For = { people: [{ object: 'user', id: pingUser() }] };
 
   // Body: optional question-and-answer pairs ([q, a]) and plain lines, capped well under Notion's 100-block limit.
   const children = [];
@@ -86,7 +99,10 @@ async function notify(ev, { timeoutMs = 3500 } = {}) {
     try {
       const r = await write(body, token, timeoutMs);
       status = r.status;
-      if (r.ok) return { ok: true, status };
+      if (r.ok) return { ok: true, status, pinged: !!body.properties.For };
+      if (r.status === 400 && body.properties.For) { // the ping must never cost the row: write it again without For
+        delete body.properties.For; attempt--; continue;
+      }
       if (r.status !== 429 && r.status < 500) break; // a 400 will not fix itself
     } catch (e) {
       status = e && e.name === 'AbortError' ? 'timeout' : 'unreachable';
@@ -98,4 +114,4 @@ async function notify(ev, { timeoutMs = 3500 } = {}) {
   return { ok: false, status };
 }
 
-module.exports = { notify, pageFor, TYPES, SOURCES };
+module.exports = { notify, pageFor, TYPES, SOURCES, TIARA };
