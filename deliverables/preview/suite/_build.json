@@ -66,312 +66,264 @@
  "report": [
   {
    "guide": "Website · start-here-templates.pdf",
-   "listBottom": 647,
-   "noteTop": 741,
-   "gap": 94,
+   "listBottom": 757,
+   "noteTop": 886,
+   "gap": 129,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 341,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "astrology-basics-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "essential-templates-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "business-templates-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "business-build-bundle-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · how-to-open.pdf",
-   "listBottom": 647,
-   "noteTop": 741,
-   "gap": 94,
+   "listBottom": 757,
+   "noteTop": 886,
+   "gap": 129,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 341,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "astrology-basics-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "essential-templates-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "business-templates-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "business-build-bundle-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Website · start-here-planner.pdf",
-   "listBottom": 668,
-   "noteTop": 741,
-   "gap": 73,
+   "listBottom": 780,
+   "noteTop": 886,
+   "gap": 106,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 341,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "calendar-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · start-here-planner.pdf",
-   "listBottom": 668,
-   "noteTop": 741,
-   "gap": 73,
+   "listBottom": 780,
+   "noteTop": 886,
+   "gap": 106,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 341,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "calendar-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Website · start-here-stickers.pdf",
-   "listBottom": 710,
-   "noteTop": 741,
-   "gap": 31,
+   "listBottom": 787,
+   "noteTop": 886,
+   "gap": 99,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 315,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "warm-neutral-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "pastel-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "dark-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "essential-stickers-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · start-here-stickers.pdf",
-   "listBottom": 710,
-   "noteTop": 741,
-   "gap": 31,
+   "listBottom": 787,
+   "noteTop": 886,
+   "gap": 99,
    "intro": {
-    "top": 261,
-    "bottom": 311,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 315,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "warm-neutral-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "pastel-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "dark-stickers-1200.webp",
-     "ok": true
-    },
-    {
-     "src": "essential-stickers-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Website · start-here-life-reset.pdf",
-   "listBottom": 655,
-   "noteTop": 722,
-   "gap": 67,
+   "listBottom": 745,
+   "noteTop": 865,
+   "gap": 120,
    "intro": {
-    "top": 274,
-    "bottom": 299,
-    "left": 129,
-    "right": 927
+    "top": 263,
+    "bottom": 315,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "life-reset-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · Intentional_Life_Reset_Download.pdf",
-   "listBottom": 655,
-   "noteTop": 722,
-   "gap": 67,
+   "listBottom": 745,
+   "noteTop": 865,
+   "gap": 120,
    "intro": {
-    "top": 274,
-    "bottom": 299,
-    "left": 129,
-    "right": 927
+    "top": 263,
+    "bottom": 315,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "life-reset-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Website · start-here-astrology.pdf",
-   "listBottom": 655,
-   "noteTop": 741,
-   "gap": 86,
+   "listBottom": 752,
+   "noteTop": 886,
+   "gap": 134,
    "intro": {
-    "top": 274,
-    "bottom": 299,
-    "left": 236,
-    "right": 820
+    "top": 263,
+    "bottom": 289,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "astrology-report-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · Start_Here_Astrology_Report_Intake.pdf",
-   "listBottom": 655,
-   "noteTop": 741,
-   "gap": 86,
+   "listBottom": 752,
+   "noteTop": 886,
+   "gap": 134,
    "intro": {
-    "top": 274,
-    "bottom": 299,
-    "left": 236,
-    "right": 820
+    "top": 263,
+    "bottom": 289,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "astrology-report-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]
   },
   {
    "guide": "Final Products · Start_Here_The_Intentional_Collection.pdf",
-   "listBottom": 697,
-   "noteTop": 741,
-   "gap": 44,
+   "listBottom": 853,
+   "noteTop": 886,
+   "gap": 33,
    "intro": {
-    "top": 249,
-    "bottom": 324,
-    "left": 38,
-    "right": 1018
+    "top": 263,
+    "bottom": 367,
+    "left": 96,
+    "right": 720
    },
    "h1": {
-    "top": 88,
-    "bottom": 160,
-    "left": 0,
-    "right": 1056
+    "top": 116,
+    "bottom": 178,
+    "left": 72,
+    "right": 744
    },
    "imgs": [
     {
-     "src": "intentional-collection-1200.webp",
+     "src": "logo-label.webp",
      "ok": true
     }
    ]

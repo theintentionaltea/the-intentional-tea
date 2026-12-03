@@ -3,8 +3,8 @@
   "file": "deliverables/start-here-astrology.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
@@ -18,9 +18,9 @@
    "https://theintentionaltea.com/intake/astrology/",
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 10.5,
+  "minFont": 11,
   "introLines": 1,
-  "listToNote": 86,
+  "listToNote": 134,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -28,10 +28,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "astrology-report-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -44,8 +44,8 @@
   "file": "deliverables/start-here-life-reset.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
@@ -59,9 +59,9 @@
    "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 10.5,
-  "introLines": 1,
-  "listToNote": 67,
+  "minFont": 11,
+  "introLines": 2,
+  "listToNote": 120,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -69,10 +69,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "life-reset-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -85,20 +85,21 @@
   "file": "deliverables/start-here-planner.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [],
-  "minFont": 12.5,
-  "introLines": 2,
-  "listToNote": 73,
+  "minFont": 12,
+  "introLines": 3,
+  "listToNote": 106,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -106,10 +107,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "calendar-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -122,22 +123,23 @@
   "file": "deliverables/start-here-stickers.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12.5,
+  "minFont": 12,
   "introLines": 2,
-  "listToNote": 31,
+  "listToNote": 99,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -145,34 +147,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "warm-neutral-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "pastel-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "dark-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "essential-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -185,22 +163,23 @@
   "file": "deliverables/start-here-templates.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12.5,
-  "introLines": 2,
-  "listToNote": 94,
+  "minFont": 12,
+  "introLines": 3,
+  "listToNote": 129,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -208,34 +187,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "astrology-basics-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "essential-templates-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "business-templates-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "business-build-bundle-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -248,22 +203,23 @@
   "file": "deliverables/suite/final-how-to-open.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12.5,
-  "introLines": 2,
-  "listToNote": 94,
+  "minFont": 12,
+  "introLines": 3,
+  "listToNote": 129,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -271,34 +227,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "astrology-basics-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "essential-templates-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "business-templates-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "business-build-bundle-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -311,8 +243,8 @@
   "file": "deliverables/suite/final-Intentional_Life_Reset_Download.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
@@ -326,9 +258,9 @@
    "https://drive.google.com/uc?export=download&id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7",
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 10.5,
-  "introLines": 1,
-  "listToNote": 67,
+  "minFont": 11,
+  "introLines": 2,
+  "listToNote": 120,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -336,10 +268,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "life-reset-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -352,20 +284,21 @@
   "file": "deliverables/suite/final-start-here-planner.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [],
-  "minFont": 12.5,
-  "introLines": 2,
-  "listToNote": 73,
+  "minFont": 12,
+  "introLines": 3,
+  "listToNote": 106,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -373,10 +306,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "calendar-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -389,22 +322,23 @@
   "file": "deliverables/suite/final-start-here-stickers.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
    "Lora-Medium",
-   "InstrumentSans-Regular"
+   "InstrumentSans-Regular",
+   "InstrumentSans-SemiBold"
   ],
-  "embeddedFontFiles": 3,
+  "embeddedFontFiles": 4,
   "type3": 0,
   "links": [
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 12.5,
+  "minFont": 12,
   "introLines": 2,
-  "listToNote": 31,
+  "listToNote": 99,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -412,34 +346,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "warm-neutral-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "pastel-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "dark-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
-    "sharp2x": true,
-    "ok": true
-   },
-   {
-    "src": "essential-stickers-1200.webp",
-    "shown": "216x182",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 5.57,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -452,8 +362,8 @@
   "file": "deliverables/suite/final-Start_Here_Astrology_Report_Intake.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
@@ -467,9 +377,9 @@
    "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 10.5,
+  "minFont": 11,
   "introLines": 1,
-  "listToNote": 86,
+  "listToNote": 134,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -477,10 +387,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "astrology-report-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }
@@ -493,8 +403,8 @@
   "file": "deliverables/suite/final-Start_Here_The_Intentional_Collection.pdf",
   "pages": 1,
   "pt": [
-   792,
-   612
+   612,
+   792
   ],
   "fonts": [
    "InstrumentSans-Medium",
@@ -508,9 +418,9 @@
    "https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105",
    "mailto:theintentionaltea@gmail.com"
   ],
-  "minFont": 10.5,
-  "introLines": 3,
-  "listToNote": 44,
+  "minFont": 11,
+  "introLines": 4,
+  "listToNote": 33,
   "breaks": [],
   "quotes": [],
   "over": [],
@@ -518,10 +428,10 @@
   "overlap": [],
   "imgs": [
    {
-    "src": "intentional-collection-1200.webp",
-    "shown": "437x370",
-    "natural": "1200x1200",
-    "srcPxPerCssPx": 2.75,
+    "src": "logo-label.webp",
+    "shown": "185x30",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.5,
     "sharp2x": true,
     "ok": true
    }

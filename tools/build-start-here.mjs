@@ -60,7 +60,7 @@ const guides = [
 
   { key: 'stickers', site: 'start-here-stickers', final: 'start-here-stickers',
     serves: ['The Warm Neutral Sticker Book', 'The Pastel Sticker Book', 'The Dark Sticker Book', 'The Essential Sticker Book'],
-    eyebrow: 'Start here · your sticker book', title: 'You’re all set.',
+    eyebrow: 'Start here · your sticker book', title: 'You’re all set.', steps: 'How to add them',
     intro: 'Your stickers are PNGs with transparent backgrounds, so they sit on any page color. Save them to a GoodNotes collection once and they open from inside any notebook.',
     items: ['Tap the zip once in your Files app to open it', 'In any GoodNotes notebook, tap the Elements tool (the star icon)', 'Tap + at the end of your collections and name a new one',
       'Tap “Import from…” and pick your stickers in the Individual Stickers folder',
@@ -71,7 +71,7 @@ const guides = [
 
   { key: 'life-reset', site: 'start-here-life-reset', final: 'Intentional_Life_Reset_Download',
     serves: ['The Intentional Life Reset (its backup download card: the file is too big for a direct download)'],
-    eyebrow: 'Start here · the Intentional Life Reset', title: 'You’re all set.',
+    eyebrow: 'Start here · the Intentional Life Reset', title: 'You’re all set.', steps: 'How to open it',
     intro: 'Your Life Reset PDF came with your order. This card is your backup if it ever goes missing or won’t open.',
     button: ['Download a backup copy', DRIVE], buttonNote: 'Won’t start? Right-click and choose “Save As.”',
     items: ['On an iPad, save it to Files, long-press it, tap “Share” and open it in GoodNotes, Notability or Acrobat',
@@ -82,7 +82,7 @@ const guides = [
 
   { key: 'astrology', site: 'start-here-astrology', final: 'Start_Here_Astrology_Report_Intake', intake: true,
     serves: ['The Intentional Astrology Report (individual: the birth-details intake)'],
-    eyebrow: 'Start here · the Intentional Astrology Report', title: 'It’s on its way.',
+    eyebrow: 'Start here · the Intentional Astrology Report', title: 'It’s on its way.', steps: 'What the form asks for',
     intro: 'Your report is made for you. Before I can begin, I need a few birth details.',
     button: ['Complete the intake form', '{INTAKE}'],
     items: ['Your full birth date: month, day and year', 'Your exact birth time. Check your birth certificate if you’re unsure: the more exact, the more accurate your report',
@@ -92,7 +92,7 @@ const guides = [
 
   { key: 'collection', final: 'Start_Here_The_Intentional_Collection', intake: true,
     serves: ['The Intentional Collection (routes the buyer to its three parts and the intake form)'],
-    eyebrow: 'Start here · the Intentional Collection', title: 'You’re all set.',
+    eyebrow: 'Start here · the Intentional Collection', title: 'You’re all set.', steps: 'What you have, in order',
     intro: 'Here is what you have, and the order to use it in. On Etsy, your files are under You, then Purchases and reviews, then Download Files. A zip opens with one tap in the iPad Files app (double-click on a Mac, Extract All on Windows): import the PDFs inside, never the zip.',
     button: ['Complete the intake form', '{INTAKE}'],
     items: ['Your report: send your birth date, exact birth time and birth city through the form. It arrives by email in 5-7 business days',
@@ -109,7 +109,7 @@ const CSS = `
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/static/InstrumentSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
-@page { size: 11in 8.5in; margin: 0; }
+@page { size: 8.5in 11in; margin: 0; }
 :root { --ink: #1a1a1a; --text: #2D2826; --taupe: #7A5C53; --pink: #C99B92; --blush: #E2C0B9; --cream: #FAF7F2; --rule: rgba(26,26,26,.38); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #E9E2DA; }
@@ -117,40 +117,26 @@ body { font-family: 'Instrument Sans', sans-serif; color: var(--text); -webkit-p
 @media screen { body { padding: 40px 0; } .page { box-shadow: 0 24px 60px -34px rgba(26,26,26,.45); } }
 @media print { html, body { background: var(--cream); } body { padding: 0; } }
 a { color: inherit; }
-.page { position: relative; width: 1056px; height: 816px; margin: 0 auto; background: var(--cream); overflow: hidden; }
-
-/* head: eyebrow + title, centred (reference: top 53 / cap top 103) */
-.eyebrow { position: absolute; left: 0; right: 0; top: 49px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; color: var(--ink); }
-h1 { position: absolute; left: 0; right: 0; top: 88px; text-align: center; font-family: 'Lora', serif; font-weight: 500; font-size: 56px; line-height: 72px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); font-variant-numeric: lining-nums; }
-
-/* the grid: two full-bleed hairlines and the centre hairline */
-.rule { position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); }
-.r1 { top: 214px; } .r2 { top: 357px; }
-.vrule { position: absolute; left: 528px; top: 357px; bottom: 0; width: 1px; background: var(--rule); }
-
-/* intro row: centred, airy (reference 24 px pitch) */
-.intro { position: absolute; left: 0; right: 0; top: 215px; height: 142px; display: flex; align-items: center; justify-content: center; }
-.intro p { max-width: 980px; padding: 0 48px; text-align: center; font-size: 15px; line-height: 25px; color: var(--text); text-wrap: balance; }
-
-/* left cell: the checklist */
-.left { position: absolute; left: 81px; top: 357px; width: 405px; bottom: 0; }
-.list { list-style: none; margin-top: 59px; }
-.list li { position: relative; padding-left: 25px; font-size: 13px; line-height: 21px; color: var(--text); text-wrap: pretty; }
-.list li + li { margin-top: 21px; }
-.list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border: 1px solid var(--pink); }
-.left.has-btn .list { margin-top: 22px; }
-.btnrow { margin-top: 47px; display: flex; align-items: center; gap: 16px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 26px; border: 1px solid var(--ink); border-radius: 50%; text-decoration: none; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.btnrow small { font-size: 11.5px; line-height: 16px; color: var(--taupe); }
-.note { position: absolute; left: 0; right: 0; bottom: 56px; font-family: 'Lora', serif; font-weight: 500; font-size: 12.5px; line-height: 19px; letter-spacing: -0.005em; color: var(--taupe); }
+/* 3 Dec (her call): regular PDF size, US Letter PORTRAIT 8.5 x 11 in = 816 x 1056 CSS px; no product pictures: the page is the instructions */
+.page { position: relative; width: 816px; height: 1056px; margin: 0 auto; background: var(--cream); overflow: hidden; display: flex; flex-direction: column; }
+.head { padding: 78px 72px 46px; text-align: center; }
+.eyebrow { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; color: var(--ink); }
+h1 { margin-top: 20px; font-family: 'Lora', serif; font-weight: 500; font-size: 50px; line-height: 62px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); font-variant-numeric: lining-nums; }
+.rule { height: 1px; background: var(--rule); flex: none; }
+.intro { padding: 38px 96px; text-align: center; }
+.intro p { font-size: 15.5px; line-height: 26px; color: var(--text); text-wrap: balance; }
+.body { flex: 1; padding: 44px 96px 0; display: flex; flex-direction: column; }
+.label { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); }
+.btnrow { margin-top: 6px; margin-bottom: 30px; display: flex; align-items: center; gap: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 30px; border: 1px solid var(--ink); border-radius: 50%; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.btnrow small { font-size: 12px; line-height: 17px; color: var(--taupe); }
+.list { list-style: none; counter-reset: step; margin-top: 14px; }
+.list li { counter-increment: step; position: relative; display: grid; grid-template-columns: 58px 1fr; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(26,26,26,.14); font-size: 15px; line-height: 23px; color: var(--text); text-wrap: pretty; }
+.list li::before { content: counter(step, decimal-leading-zero); font-family: 'Lora', serif; font-weight: 500; font-size: 22px; line-height: 23px; color: var(--pink); font-variant-numeric: lining-nums; }
+.note { margin-top: auto; padding: 28px 0 34px; text-wrap: balance; font-family: 'Lora', serif; font-weight: 500; font-size: 14px; line-height: 21px; color: var(--taupe); text-align: center; }
 .note a, .note b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-/* right cell: one photo, inset ~46 px (reference 437 x 370 at 574, 404) */
-.photo { position: absolute; left: 574px; top: 404px; width: 437px; height: 370px; overflow: hidden; background: #EDE6DE; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
-.photo.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--cream); }
-.photo.four img { min-height: 0; min-width: 0; }
-.photo.four img { object-position: 50% 52%; }
+.foot { padding: 26px 72px 30px; display: flex; justify-content: center; }
+.foot img { height: 30px; width: auto; display: block; }
 `;
 
 // line-break glue (design-qa rules): a function word never ends a line, "1 of 2" and "5-7 business days" stay whole,
@@ -176,18 +162,18 @@ const page = (g, intake) => `<!DOCTYPE html>
 </head>
 <body>
 <main class="page">
-  <p class="eyebrow">${g.eyebrow}</p>
-  <h1>${g.title}</h1>
-  <div class="rule r1"></div>
+  <header class="head"><p class="eyebrow">${g.eyebrow}</p><h1>${g.title}</h1></header>
+  <div class="rule"></div>
   <section class="intro"><p>${glue(g.intro)}</p></section>
-  <div class="rule r2"></div>
-  <div class="vrule"></div>
-  <section class="left${g.button ? ' has-btn' : ''}">
+  <div class="rule"></div>
+  <section class="body">
     ${g.button ? `<div class="btnrow"><a class="btn" href="${g.button[1].replace('{INTAKE}', intake)}">${g.button[0]}</a>${g.buttonNote ? `<small>${glue(g.buttonNote)}</small>` : ''}</div>` : ''}
-    <ul class="list">${g.items.map((s) => `<li>${glue(s)}</li>`).join('')}</ul>
+    <p class="label">${g.steps || 'How to open it'}</p>
+    <ol class="list">${g.items.map((x) => `<li><span>${glue(x)}</span></li>`).join('')}</ol>
     <p class="note">${glue(g.note)}</p>
   </section>
-  <figure class="photo${g.photos.length === 4 ? ' four' : ''}">${g.photos.map((p) => `<img src="${IMG(p)}" alt="">`).join('')}</figure>
+  <div class="rule"></div>
+  <footer class="foot"><img src="/images/logo-label.webp" alt="The Intentional Tea"></footer>
 </main>
 </body>
 </html>
@@ -202,23 +188,23 @@ for (const g of guides) {
 
 const browser = await puppeteer.launch();
 const tab = await browser.newPage();
-await tab.setViewport({ width: 1056, height: 816, deviceScaleFactor: 2 });
+await tab.setViewport({ width: 816, height: 1056, deviceScaleFactor: 2 });
 const report = [];
 for (const o of outs) {
   writeFileSync(resolve(o.dir, `${o.name}.html`), page(o.g, o.intake));
   await tab.goto(`http://localhost:8080/${o.url}.html`, { waitUntil: 'networkidle0' });
   await tab.evaluate(() => document.fonts.ready);
   await tab.addStyleTag({ content: 'body{padding:0!important}.page{box-shadow:none!important}' });
-  const m = await tab.evaluate(() => {
+  const m0 = 0; const m = await tab.evaluate(() => {
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left), right: Math.round(b.right) }; };
     const list = r('.list'); const note = r('.note'); const intro = r('.intro p');
     return { listBottom: list.bottom, noteTop: note.top, gap: note.top - list.bottom, intro, h1: r('h1'),
       imgs: [...document.images].map((i) => ({ src: i.src.split('/').pop(), ok: i.complete && i.naturalWidth > 0 })) };
   });
   report.push({ guide: o.label, ...m });
-  await tab.screenshot({ path: resolve(SHOTS, `${o.name}.png`), clip: { x: 0, y: 0, width: 1056, height: 816 } });
+  await tab.screenshot({ path: resolve(SHOTS, `${o.name}.png`), clip: { x: 0, y: 0, width: 816, height: 1056 } });
   await tab.emulateMediaType('print');
-  await tab.pdf({ path: resolve(o.dir, `${o.name}.pdf`), width: '11in', height: '8.5in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  await tab.pdf({ path: resolve(o.dir, `${o.name}.pdf`), width: '8.5in', height: '11in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   await tab.emulateMediaType('screen');
 }
 await browser.close();

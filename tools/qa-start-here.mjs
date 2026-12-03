@@ -23,7 +23,7 @@ const list = [...readdirSync(resolve(ROOT, 'deliverables')).filter((f) => /^star
   ...readdirSync(resolve(ROOT, 'deliverables/suite')).filter((f) => /^final-.*\.html$/.test(f)).map((f) => `deliverables/suite/${f}`)];
 
 const b = await puppeteer.launch(); const t = await b.newPage();
-await t.setViewport({ width: 1056, height: 816, deviceScaleFactor: 1 });
+await t.setViewport({ width: 816, height: 1056, deviceScaleFactor: 1 });
 const rows = []; let fails = 0;
 for (const url of list) {
   await t.goto(`http://localhost:8080/${url}`, { waitUntil: 'networkidle0' }); await t.evaluate(() => document.fonts.ready);
@@ -83,7 +83,7 @@ for (const url of list) {
   const name = url.split('/').pop().replace('.html', '');
   writeFileSync(resolve(OUTPNG, `${name}.png`), Buffer.from(res.png.split(',')[1], 'base64'));
   const badC = r.contrast.filter((c) => !c.pass);
-  const pdfBad = (pages !== 1) + (Math.round(width) !== 792 || Math.round(height) !== 612) + (fontFiles < 2) + (type3 > 0);
+  const pdfBad = (pages !== 1) + (Math.round(width) !== 612 || Math.round(height) !== 792) + (fontFiles < 2) + (type3 > 0);
   const bad = r.breaks.length + r.quotes.length + r.over.length + r.off.length + r.overlap.length + pdfBad + badC.length + r.imgs.filter((i) => !i.ok || !i.sharp2x).length;
   fails += bad ? 1 : 0;
   rows.push({ file: url.replace('.html', '.pdf'), pages, pt: [Math.round(width), Math.round(height)], fonts: [...fontNames], embeddedFontFiles: fontFiles, type3, links: res.links, minFont: r.minFont, introLines: r.introLines, listToNote: r.listToNote,
