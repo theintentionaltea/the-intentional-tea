@@ -205,6 +205,9 @@
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;translate:none!important;transition:none!important}.hero-headline,.hero-btn,.pv-h1,.pv-h2{animation:none!important;opacity:1!important;transform:none!important}.pv-media>img,.pv-zoom img{transform:none!important;transition:none!important}}
 .pv-float{position:absolute;right:32px;bottom:32px;z-index:2;padding:20px;max-width:215px}
 #about-bio .cred-tag{background:rgba(250,247,242,.6)}
+/* her note 3 Dec night: the first photo of her was too large. Same photo, same crop: the frame is 85% of its old box in both directions, centred on the sand ground (the inset-photo pattern the services split uses). */
+#about-bio>.pv-media{width:85%;height:85%;min-height:0;align-self:center;justify-self:center}
+@media (max-width:767px){#about-bio>.pv-media{width:calc(100% - 48px);height:auto;aspect-ratio:390/420;margin:40px auto 0}}
 .philo-num{font-weight:500;font-style:normal!important;color:rgba(226,192,185,.45);font-size:3.75rem!important;top:14px!important;right:20px!important}
 .card-flat .label-text{padding-right:72px}
 /* hero: "multi-hyphenate" never splits at its hyphen (3 Dec note); phones step the size down so the word fits */
