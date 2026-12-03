@@ -339,3 +339,8 @@ html.fq-lock { overflow: hidden; }
 .fq-lines + .fq-picks { margin-top: 28px; }
 /* Desktop: while a long result scrolls, the fade sits on the footer edge (it sat 40px above it, across the text). */
 @media (min-width: 821px) { .fq-main::after { bottom: -40px; } }
+
+/* Opening question on the side panel (her no-lone-word rule, 3 Dec night): two clean lines, "What does your / business need?".
+   Within 10% of the old size at 1280-1920; the line may run 46px into the panel's right padding so it never strands "What". */
+@media (min-width: 821px) { #fit-title { font-size: clamp(38px, 4.15vw, 61px); width: calc(100% + 32px); max-width: none; } }
+@media (min-width: 1101px) { #fit-title { width: calc(100% + 46px); } }

@@ -76,7 +76,7 @@
 .pvc-news-copy>form{grid-column:2;grid-row:1 / span 3;align-self:center}
 .pvc-news .pv-kick{color:#E2C0B9}
 .pvc-news h2{margin:6px 0 0;font:500 clamp(30px,2.6vw,38px)/1.2 "Lora",serif;letter-spacing:-.025em;color:#FAF7F2}
-.pvc-news-lede{margin:14px 0 0;font:400 16px/1.65 "Instrument Sans",system-ui,sans-serif;color:rgba(250,247,242,.74);max-width:440px}
+.pvc-news-lede{margin:14px 0 0;font:400 16px/1.65 "Instrument Sans",system-ui,sans-serif;color:rgba(250,247,242,.74);max-width:440px;text-wrap:pretty}
 .pvc-news form{margin:0;width:100%}
 .pvc-field{display:flex;align-items:stretch;border:1px solid rgba(250,247,242,.28);transition:border-color .3s ease,box-shadow .3s ease}
 .pvc-field:focus-within{border-color:#E2C0B9;box-shadow:0 0 0 3px rgba(226,192,185,.18)}

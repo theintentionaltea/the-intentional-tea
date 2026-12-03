@@ -81,7 +81,7 @@
         .lib-link .txt { flex:1; min-width:0; }
         .lib-link .t1 { display:block; font-size:12px; font-weight:700; letter-spacing:0.12em;
                         text-transform:uppercase; }
-        .lib-link .t2 { display:block; font-size:12px; color:#6E675C; margin-top:3px; line-height:1.45; }
+        .lib-link .t2 { display:block; font-size:12px; color:#6E675C; margin-top:3px; line-height:1.45; text-wrap:pretty; }
         .lib-link .arw { font-size:14px; color:#7A5C53; flex:none; }
 
         /* The free row: the easiest yes on the page, so it gets the only dark treatment. */
@@ -214,9 +214,9 @@ body{background:#FAF7F2}
     <!-- ── Where else to buy ───────────────────────────────────────────── -->
     <p class="lib-label">Also find me on</p>
 
-    <a href="https://www.amazon.com/shop/tiarastewart" target="_blank" rel="noopener" class="lib-link pv-r">
+    <a href="https://www.amazon.com/shop/tiarastewart" target="_blank" rel="sponsored noopener" class="lib-link pv-r">
         <span class="thumb flat"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5C53" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c4 3 14 3 18 0"/><path d="M19 17c1-1 1.5-2.5 1.5-4"/><path d="M4 7h16l-1 6H5z"/></svg></span>
-        <span class="txt"><span class="t1">Amazon Storefront</span><span class="t2">Things I use myself</span></span>
+        <span class="txt"><span class="t1">Amazon Storefront</span><span class="t2">Things I use myself</span><span class="t2">As an Amazon Associate I earn from qualifying&nbsp;purchases.</span></span>
         <span class="arw">&#8599;</span>
     </a>
 
@@ -315,7 +315,7 @@ body{background:#FAF7F2}
     <!-- ── Email ───────────────────────────────────────────────────────── -->
     <div class="lib-mail">
         <h2>Get a 20% off code.</h2>
-        <p>Your code arrives in the welcome email, then one email a month after that.</p>
+        <p>Your code arrives in the welcome email. It works on everything except&nbsp;bundles.</p>
         <form data-guard onsubmit="return handleNewsletterSubmit(event)">
                     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <label for="lib-email" class="sr-only">Your email address</label>
