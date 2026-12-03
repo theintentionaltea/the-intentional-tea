@@ -170,6 +170,13 @@ body > header, body > footer { flex: none; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
 .pg .code button:hover { background: #fff; color: #1a1a1a; }
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
+/* 404: a plain centred message, nothing else */
+.pg-plain .in { display: block; padding: 96px 24px; }
+.pg-plain .msg { text-align: center; }
+.pg-plain .sub { margin-left: auto; margin-right: auto; }
+.pg-plain .acts { justify-content: center; }
+/* Welcome: a smaller photo that does not stretch to the text */
+.pg .ph.ph-sm { grid-column: 9 / 13; align-self: start; min-height: 0; aspect-ratio: 3 / 2; margin-top: 34px; }
 @media (max-width: 1023px) {
   .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }

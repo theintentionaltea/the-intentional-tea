@@ -99,34 +99,33 @@ const CSS = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #E9E2DA; }
 body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { width: 816px; height: 1056px; margin: 0 auto; background: #FAF7F2; padding: 48px 56px 30px; display: flex; flex-direction: column; overflow: hidden; }
+.page { width: 816px; height: 1056px; margin: 0 auto; background: #fff; padding: 48px 56px 30px; display: flex; flex-direction: column; overflow: hidden; }
 .page > * { flex: none; }
 @media screen { body { padding: 32px 0; } .page { box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); } }
-@media print { html, body { background: #FAF7F2; } body { padding: 0; } }
+@media print { html, body { background: #fff; } body { padding: 0; } }
 .cap { font-size: 9px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
 .serif { font-family: 'Lora', serif; font-weight: 500; letter-spacing: -0.025em; color: #1a1a1a; }
 
 /* top: words on the left, the product's own cover on the right; the cover takes the height the guide has spare */
 .page { justify-content: space-between; }
-.head { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig, 290px); gap: 40px; align-items: center; height: var(--fig, 290px); }
-.head .cap { color: rgba(26,26,26,.62); display: flex; align-items: center; gap: 12px; }
-.head .cap::before { content: ''; width: 28px; height: 2px; background: #E2C0B9; }
-.head .prod { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-top: 12px; }
-.head h1 { font-size: 34px; line-height: 1.14; margin-top: 10px; text-wrap: balance; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig, 290px); gap: 40px; align-items: start; height: var(--fig, 290px); }
+.head .cap { color: #1a1a1a; font-size: 14px; letter-spacing: .32em; line-height: 1; display: inline-block; padding-bottom: 12px; border-bottom: 3px solid #E2C0B9; }
+.head .prod { font-size: 13px; font-weight: 600; color: rgba(26,26,26,.7); margin-top: 18px; }
+.head h1 { font-size: 34px; line-height: 1.14; margin-top: 12px; text-wrap: balance; }
 .head .sub { font-size: 14px; line-height: 1.5; color: rgba(45,40,38,.8); margin-top: 12px; text-wrap: balance; }
 .head figure { width: var(--fig, 290px); height: var(--fig, 290px); border-radius: 6px; overflow: hidden; background: #E7DFD6; }
 .head img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .btn { display: inline-block; margin-top: 16px; background: #1a1a1a; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 6px; font-size: 9px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; }
-.method { background: #F2ECE5; padding: 20px 24px; }
+.method { background: #FAF7F2; border: 1px solid #E6DDD3; padding: 20px 24px; }
 .method .cap { color: rgba(26,26,26,.6); }
 .method h2 { font-size: 21px; line-height: 1.2; margin-top: 5px; }
 .steps { list-style: none; margin-top: 14px; position: relative; }
 .steps::before { content: ''; position: absolute; left: 21.5px; top: 22px; bottom: 22px; width: 1px; background: #D8CFC6; }
 .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; min-height: 44px; position: relative; }
 .steps li + li { margin-top: 9px; }
-.disc { width: 44px; height: 44px; border-radius: 50%; background: #FAF7F2; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; }
+.disc { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid #D8CFC6; color: #1a1a1a; display: grid; place-items: center; }
 .steps .n { font-family: 'Lora', serif; font-weight: 500; font-size: 11px; letter-spacing: .04em; color: rgba(26,26,26,.55); line-height: 1; }
 .steps .t { font-size: 13px; line-height: 1.35; color: #2D2826; margin-top: 3px; }
 
@@ -135,12 +134,12 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .strip b, .close b { color: #1a1a1a; font-weight: 600; }
 
 .feat { border: 1px solid #D8CFC6; background: #fff; display: flex; flex-direction: column; }
-.feat .fig { background: #F2ECE5; height: 78px; display: flex; align-items: center; justify-content: center; }
+.feat .fig { background: #FAF7F2; height: 78px; display: flex; align-items: center; justify-content: center; }
 .feat .txt { padding: 14px 24px 16px; }
 .feat h2 { font-size: 20px; line-height: 1.2; }
 .feat p { font-size: 13px; line-height: 1.5; color: rgba(45,40,38,.82); margin-top: 6px; text-wrap: balance; }
 .weeks { display: flex; gap: 12px; align-items: center; }
-.wk { background: #FAF7F2; border: 1px solid #D8CFC6; padding: 8px 10px 9px; }
+.wk { background: #fff; border: 1px solid #D8CFC6; padding: 8px 10px 9px; }
 .wk .lab { font-size: 8px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(45,40,38,.7); }
 .wk .row { display: flex; gap: 3px; margin-top: 7px; }
 .wk .row i { font-style: normal; width: 13px; height: 13px; display: grid; place-items: center; font-size: 7.5px; font-weight: 600; color: rgba(45,40,38,.6); border: 1px solid #E2D8CE; background: #fff; }
@@ -152,7 +151,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .years .ar::after { content: ''; position: absolute; right: 0; top: -3.5px; width: 7px; height: 7px; border-top: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a; transform: rotate(45deg); }
 .years .dot { width: 9px; height: 9px; border-radius: 50%; background: #E2C0B9; }
 
-.close { margin-top: 12px; background: #F2ECE5; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(45,40,38,.86); }
+.close { margin-top: 12px; background: #E2C0B9; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(45,40,38,.86); }
 /* roomier steps on the shorter guides, so every guide fills its page */
 .r1 { --fig: 320px; } .r2 { --fig: 340px; }
 .r1 .head h1 { font-size: 37px; } .r2 .head h1 { font-size: 40px; }

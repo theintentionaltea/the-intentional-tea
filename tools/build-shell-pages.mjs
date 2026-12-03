@@ -116,6 +116,13 @@ body > header, body > footer { flex: none; }
 .pg .code button { border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; padding: 12px 20px; flex: none; }
 .pg .code button:hover { background: #fff; color: #1a1a1a; }
 .pg .fine { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin: 16px 0 0; max-width: 520px; }
+/* 404: a plain centred message, nothing else */
+.pg-plain .in { display: block; padding: 96px 24px; }
+.pg-plain .msg { text-align: center; }
+.pg-plain .sub { margin-left: auto; margin-right: auto; }
+.pg-plain .acts { justify-content: center; }
+/* Welcome: a smaller photo that does not stretch to the text */
+.pg .ph.ph-sm { grid-column: 9 / 13; align-self: start; min-height: 0; aspect-ratio: 3 / 2; margin-top: 34px; }
 @media (max-width: 1023px) {
   .pg { display: block; min-height: 0; }
   .pg .in { display: block; padding: 48px 24px 56px; }
@@ -126,7 +133,7 @@ body > header, body > footer { flex: none; }
 }
 `;
 
-const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg" style="--th:196px">
+const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain">
         <div class="in">
             <div class="msg">
                 <span class="label-text">404</span>
@@ -134,12 +141,6 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
                 <p class="sub">The rest of the site still does.</p>
                 <div class="acts"><a class="sb sb-blush btn-press" href="/">Back to home</a></div>
             </div>
-            <div class="ph" style="background-image:url('/images/pages/notfound-vases.webp'); background-position:center 60%;" role="img" aria-label="Clay vases on a stone floor in soft light"></div>
-            <ol>
-                <li><span class="th" style="background-image:url('/images/suite/audit-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">01</span><div><p class="t"><a href="/shop">Shop the collection</a></p><p class="d">Planners, workbooks, templates and sticker books.</p></div></div></li>
-                <li><span class="th" style="background-image:url('/images/suite/hub-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">02</span><div><p class="t"><a href="/resources">Free resources</a></p><p class="d">The Starter Kit, the Diagnostic and the Essential Sticker Book.</p></div></div></li>
-                <li><span class="th" style="background-image:url('/images/suite/build-band.webp')" aria-hidden="true"></span><div class="bd"><span class="n" aria-hidden="true">03</span><div><p class="t"><a href="/services">Business Operations</a></p><p class="d">Done-for-you systems for a small business.</p></div></div></li>
-            </ol>
         </div>
     </main>` + tail();
 
@@ -179,7 +180,7 @@ const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: '
                     <a class="tl" href="/resources">Grab the free resources</a>
                 </div>
             </div>
-            <div class="ph" style="background-image:url('/images/pages/welcome-folder-land.webp');" role="img" aria-label="A linen folder resting on a linen seat"></div>
+            <div class="ph ph-sm" style="background-image:url('/images/pages/quiz-desk.webp');" role="img" aria-label="A laptop, an open notebook and a pen on a desk"></div>
             <ol>
                 <li><div class="bd"><span class="n" aria-hidden="true">01</span><div><p class="t">Check your inbox</p><p class="d">Your welcome email is on its way to you now.</p></div></div></li>
                 <li><div class="bd"><span class="n" aria-hidden="true">02</span><div><p class="t">Use your code</p><p class="d">INTENTIONAL20 takes 20% off any single product.</p></div></div></li>
