@@ -91,8 +91,10 @@ const PG_CSS = `
 html, body { height: 100%; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 body > header, body > footer { flex: none; }
-.pg { flex: 1 0 auto; background: #1a1a1a; color: #fff; display: flex; align-items: center; }
-.pg .in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 64px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
+/* 2 Dec late call ("why do you keep adding all this extra black space above and below, it just needs to be like a small
+   cushion"): the black is a panel that hugs the message (72px cushion), centred on the site's cream page. */
+.pg { flex: 1 0 auto; background: #FAF7F2; color: #fff; display: flex; align-items: center; justify-content: center; padding: 40px 64px; }
+.pg .in { width: 100%; max-width: 1232px; margin: 0 auto; padding: 72px 80px; background: #1a1a1a; border-radius: 12px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; align-items: stretch; }
 .pg .msg { grid-column: 1 / 8; text-align: left; min-width: 0; align-self: center; }
 .pg .label-text { color: #E2C0B9; display: block; margin-bottom: 24px; }
 .pg .h-page { color: #fff; font-size: 60px; line-height: 64px; }
@@ -132,23 +134,24 @@ body > header, body > footer { flex: none; }
 .pg-light .code button { border-color: #1a1a1a; color: #1a1a1a; } .pg-light .code button:hover { background: #1a1a1a; color: #fff; }
 .pg-light .fine { color: rgba(45,40,38,.75); }
 /* 404: a plain centred message, nothing else */
-.pg-plain .in { display: block; padding: 96px 24px; }
+.pg-plain .in { display: block; max-width: 880px; padding: 88px 48px 96px; }
+.pg-plain .h-page { font-size: 72px; line-height: 76px; }
 .pg-plain .msg { text-align: center; }
 .pg-plain .sub { margin-left: auto; margin-right: auto; }
 .pg-plain .acts { justify-content: center; }
 /* Welcome: a smaller photo that does not stretch to the text */
 .pg .ph.ph-sm { grid-column: 9 / 13; align-self: center; min-height: 0; aspect-ratio: 4 / 3; }
 @media (max-width: 1023px) {
-  .pg { display: block; min-height: 0; }
+  .pg { display: block; min-height: 0; padding: 24px 16px 32px; }
   .pg .in { display: block; padding: 48px 24px 56px; }
-  .pg .h-page { font-size: 40px; line-height: 44px; }
+  .pg .h-page, .pg-plain .h-page { font-size: 40px; line-height: 44px; }
   .pg .ph { margin-top: 40px; aspect-ratio: 4 / 3; }
   .pg ol { grid-template-columns: 1fr; margin-top: 40px; row-gap: 16px; }
   .pg .acts .sb { width: 100%; }
 }
 `;
 
-const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain pg-light">
+const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain">
         <div class="in">
             <div class="msg">
                 <span class="label-text">404</span>
@@ -159,7 +162,7 @@ const p404 = head({ title: 'Page not found | The Intentional Tea', css: PG_CSS }
         </div>
     </main>` + tail();
 
-const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain pg-light">
+const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', css: PG_CSS }) + `    <main id="main-content" class="pg pg-plain">
         <div class="in">
             <div class="msg">
                 <span class="label-text">Thank you</span>
@@ -169,7 +172,7 @@ const booking = head({ title: 'Thank You | The Intentional Tea', pin: 'lead', cs
         </div>
     </main>` + tail();
 
-const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg pg-light">
+const signup = head({ title: 'Welcome to the List | The Intentional Tea', pin: 'signup', css: PG_CSS }) + `    <main id="main-content" class="pg">
         <div class="in">
             <div class="msg">
                 <span class="label-text">You’re on the list</span>
