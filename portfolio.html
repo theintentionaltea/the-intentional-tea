@@ -132,7 +132,8 @@ section { scroll-margin-top:72px; }
 
 /* 6 · how I work */
 .how { padding:var(--pad) 0; }
-.how h2 { grid-column:1 / 7; }
+.how h2 { grid-column:1 / -1; text-wrap:nowrap; }
+@media (max-width:1100px) { .how h2 { text-wrap:balance; } }
 .how-lead { grid-column:7 / 13; color:var(--ink-2); align-self:end; }
 .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:72px; }
 .steps li { border-top:1px solid var(--ink-line); padding:32px 40px 0 0; }
@@ -234,7 +235,7 @@ section { scroll-margin-top:72px; }
       <div class="hero-text">
         <p class="label">Business operations + AI implementation</p>
         <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
-        <p class="lead">I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first (I still take signings) and The Intentional Tea since 2025. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
+        <p class="lead">I’m Tiara, and I work in business operations out of Austin. I’ve run my own businesses since 2022, a notary practice first and The Intentional Tea since 2025. The notary work wasn’t my passion. What I liked was starting the business and setting up its operations, so that’s what I leaned into. Now I set up the same kind of structure for other small businesses, with AI as one of my tools.</p>
         <p class="lead bio2">Before I worked for myself, I spent six and a half years at Dell Financial Services in the small and medium business segment. I coached sales teams there and rebuilt how new hires got trained.</p>
         <div class="cta"><a class="btn btn-fill" href="#work">See the work</a><a class="btn btn-line" href="#contact">Contact me</a></div>
       </div>
