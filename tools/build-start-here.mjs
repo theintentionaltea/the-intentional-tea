@@ -44,7 +44,7 @@ const help = ['mail', 'Questions? <b>theintentionaltea@gmail.com</b>'];
 
 const guides = [
   { slug: 'planner', product: 'The Intentional Calendar & Life Planner', img: 'calendar.webp', alt: 'The Intentional Calendar and Life Planner cover on an iPad',
-    h1: 'You’re all set. Let’s get you in.', sub: 'Two ways to open your planner in GoodNotes. Pick one.',
+    h1: 'You’re all set.<br>Let’s get you in.', sub: 'Two ways to open your planner in GoodNotes. Pick one.',
     panels: [{ cap: 'Method 01', title: 'Direct import', steps: gnDirect }, { cap: 'Method 02', title: 'Files app', steps: gnFiles }],
     strips: [otherApp],
     feats: [
@@ -53,11 +53,11 @@ const guides = [
     ],
     close: tagMe },
   { slug: 'templates', roomy: 2, product: 'Planning Templates', img: 'essential-templates.webp', alt: 'Essential Planning Templates shown on iPads',
-    h1: 'You’re all set. Let’s get you in.', sub: 'Two ways to open your templates in GoodNotes. Pick one.',
+    h1: 'You’re all set.<br>Let’s get you in.', sub: 'Two ways to open your templates in GoodNotes. Pick one.',
     panels: [{ cap: 'Method 01', title: 'Direct import', steps: gnDirect }, { cap: 'Method 02', title: 'Files app', steps: gnFiles }],
     strips: [otherApp], close: help },
   { slug: 'stickers', product: 'Your Sticker Book', img: 'warm-neutral-stickers.webp', alt: 'The Warm Neutral Sticker Book pages shown on iPads',
-    h1: 'You’re all set. Let’s add your stickers.', sub: 'Two ways to use them in GoodNotes. Method 01 keeps them in your library.',
+    h1: 'You’re all set.<br>Let’s add your stickers.', sub: 'Two ways to use them in GoodNotes. Method 01 keeps them in your library.',
     panels: [
       { cap: 'Method 01', title: 'Sticker library', steps: [['folder', 'Save the PNGs to your Files app'], ['book', 'Open any GoodNotes notebook'], ['smile', 'Tap the sticker icon'], ['plus', 'Tap + and “New Collection”'], ['tag', 'Name it, then “Add Images”'], ['check', 'Select your stickers from Files']] },
       { cap: 'Method 02', title: 'Insert as image', steps: [['folder', 'Save the PNGs to your Files app'], ['book', 'Open your GoodNotes notebook'], ['plus', 'Tap the Insert icon'], ['image', 'Choose “Image” and pick a sticker'], ['resize', 'Resize and place it on the page']] },
@@ -65,7 +65,7 @@ const guides = [
     strips: [['tablet', '<b>Using Notability?</b> Add each sticker as an image from Files, then resize and place it.'], ['star', '<b>Good to know:</b> the PNGs have transparent backgrounds, so they sit on any page color.']],
     close: help },
   { slug: 'life-reset', roomy: 1, product: 'The Intentional Life Reset', img: 'life-reset.webp', alt: 'The Intentional Life Reset cover on an iPad',
-    h1: 'You’re all set. Your reset starts here.', sub: 'Open it on your iPad or your computer, whichever you’ll actually use.',
+    h1: 'You’re all set.<br>Your reset starts here.', sub: 'Open it on your iPad or your computer, whichever you’ll actually use.',
     panels: [
       { cap: 'iPad or iPhone', title: 'In a notes app', steps: [['folder', 'Save the PDF to your Files app'], ['share', 'Long-press it and tap “Share”'], ['book', 'Open in GoodNotes, Notability or Acrobat'], ['pen', 'Write, type or print as you go']] },
       { cap: 'Desktop', title: 'On your computer', steps: [['save', 'Save the PDF to your computer'], ['screen', 'Open in Acrobat or Preview (Mac)'], ['print', 'Print it, or work through it on screen']] },
@@ -77,7 +77,7 @@ const guides = [
     button: ['Download a backup copy', 'https://drive.google.com/uc?export=download&amp;id=12YP3fAC-9A7j6oUZFQ9bJT-ch8GYsOn7'],
     close: help },
   { slug: 'astrology', roomy: 2, product: 'The Intentional Astrology Report', img: 'astrology-report.webp', alt: 'The Intentional Astrology Report cover on an iPad',
-    h1: 'It’s on its way. Your report is being made.', sub: 'One thing I need from you first: your birth details.',
+    h1: 'It’s on its way.<br>Your report is being made.', sub: 'One thing I need from you first: your birth details.',
     panels: [
       { cap: 'Step 01', title: 'Fill in your intake form', steps: [['cal', 'Full birth date'], ['clock', 'Exact birth time (check your birth certificate)'], ['pin', 'Birth city and country']] },
       { cap: 'Step 02', title: 'Wait for your report', steps: [['check', 'Submit the form'], ['mail', 'Your report arrives by email'], ['clock', '5-7 business days, to your checkout email']] },
@@ -111,7 +111,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .head { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig, 290px); gap: 40px; align-items: start; height: var(--fig, 290px); }
 .head .cap { color: #1a1a1a; font-size: 14px; letter-spacing: .32em; line-height: 1; display: inline-block; padding-bottom: 12px; border-bottom: 3px solid #E2C0B9; }
 .head .prod { font-size: 13px; font-weight: 600; color: rgba(26,26,26,.7); margin-top: 18px; }
-.head h1 { font-size: 34px; line-height: 1.14; margin-top: 12px; text-wrap: balance; }
+.head h1 { font-size: 30px; line-height: 1.16; margin-top: 12px; white-space: nowrap; }
 .head .sub { font-size: 14px; line-height: 1.5; color: rgba(45,40,38,.8); margin-top: 12px; text-wrap: balance; }
 .head figure { width: var(--fig, 290px); height: var(--fig, 290px); border-radius: 6px; overflow: hidden; background: #E7DFD6; }
 .head img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -153,9 +153,6 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 
 .close { margin-top: 12px; background: #E2C0B9; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(45,40,38,.86); }
 /* roomier steps on the shorter guides, so every guide fills its page */
-.r1 { --fig: 320px; } .r2 { --fig: 340px; }
-.r1 .head h1 { font-size: 37px; } .r2 .head h1 { font-size: 40px; }
-.r1 .head .sub { font-size: 15px; } .r2 .head .sub { font-size: 16px; }
 .r1 .method { padding: 26px 28px; } .r2 .method { padding: 32px 32px; }
 .r1 .method h2 { font-size: 24px; } .r2 .method h2 { font-size: 27px; }
 .r1 .steps { margin-top: 18px; } .r2 .steps { margin-top: 24px; }
@@ -220,7 +217,7 @@ for (const g of guides) {
   const m = await tab.evaluate(() => {
     const pg = document.querySelector('.page').getBoundingClientRect();
     const mark = document.querySelector('.mark').getBoundingClientRect();
-    const wide = [...document.querySelectorAll('.strip, .close, .steps .t')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 40));
+    const wide = [...document.querySelectorAll('.strip, .close, .steps .t, .head h1')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 40));
     return { spare: Math.round(pg.bottom - 30 - mark.bottom), head: Math.round(document.querySelector('.head').getBoundingClientRect().height), overflow: wide };
   });
   console.log(g.slug, JSON.stringify(m));

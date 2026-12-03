@@ -24,7 +24,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 .head { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig, 290px); gap: 40px; align-items: start; height: var(--fig, 290px); }
 .head .cap { color: #1a1a1a; font-size: 14px; letter-spacing: .32em; line-height: 1; display: inline-block; padding-bottom: 12px; border-bottom: 3px solid #E2C0B9; }
 .head .prod { font-size: 13px; font-weight: 600; color: rgba(26,26,26,.7); margin-top: 18px; }
-.head h1 { font-size: 34px; line-height: 1.14; margin-top: 12px; text-wrap: balance; }
+.head h1 { font-size: 30px; line-height: 1.16; margin-top: 12px; white-space: nowrap; }
 .head .sub { font-size: 14px; line-height: 1.5; color: rgba(45,40,38,.8); margin-top: 12px; text-wrap: balance; }
 .head figure { width: var(--fig, 290px); height: var(--fig, 290px); border-radius: 6px; overflow: hidden; background: #E7DFD6; }
 .head img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -66,9 +66,6 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
 
 .close { margin-top: 12px; background: #E2C0B9; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(45,40,38,.86); }
 /* roomier steps on the shorter guides, so every guide fills its page */
-.r1 { --fig: 320px; } .r2 { --fig: 340px; }
-.r1 .head h1 { font-size: 37px; } .r2 .head h1 { font-size: 40px; }
-.r1 .head .sub { font-size: 15px; } .r2 .head .sub { font-size: 16px; }
 .r1 .method { padding: 26px 28px; } .r2 .method { padding: 32px 32px; }
 .r1 .method h2 { font-size: 24px; } .r2 .method h2 { font-size: 27px; }
 .r1 .steps { margin-top: 18px; } .r2 .steps { margin-top: 24px; }
@@ -91,7 +88,7 @@ body { font-family: 'Instrument Sans', sans-serif; color: #2D2826; -webkit-print
     <div>
       <p class="cap">Start Here</p>
       <p class="prod">Planning Templates</p>
-      <h1 class="serif">You’re all set. Let’s get you in.</h1>
+      <h1 class="serif">You’re all set.<br>Let’s get you in.</h1>
       <p class="sub">Two ways to open your templates in GoodNotes. Pick one.</p>
       
     </div>
