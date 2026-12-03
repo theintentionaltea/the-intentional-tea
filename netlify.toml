@@ -44,6 +44,23 @@
   to = "/services"
   status = 301
 
+# The free products page is /freebies (her 2 Dec 2026 ~11:10pm call: "that needs to say /freebies. Like /resources
+# sounds kind of stupid"). Old emails, pins and saved links to /resources land on the new address.
+[[redirects]]
+  from = "/resources"
+  to = "/freebies"
+  status = 301
+
+[[redirects]]
+  from = "/resources.html"
+  to = "/freebies"
+  status = 301
+
+[[redirects]]
+  from = "/resources/"
+  to = "/freebies"
+  status = 301
+
 # The Business Clarity Call is no longer offered (her 14 Nov 2026 call: "we don't need the clarity call anymore").
 # 28 Nov 2026: /quote/clarity and /onboarding/clarity now hold the Business Audit quote and onboarding forms
 # (data-service="audit"), so neither path is redirected any more (a forced rule hid the Audit onboarding form).

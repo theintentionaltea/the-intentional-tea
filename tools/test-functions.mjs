@@ -145,7 +145,7 @@ await test('Origin "null" -> 403', async () => dropped(await subscribe(post('sub
 await test('http (not https) origin -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'http://theintentionaltea.com' })), 403));
 await test('look-alike host theintentionaltea.com.evil.example -> 403', async () => dropped(await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://theintentionaltea.com.evil.example' })), 403));
 await test('Referer only, from her site -> accepted', async () => {
-  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: null, referer: SITE + '/resources' }));
+  const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: null, referer: SITE + '/freebies' }));
   expect(r.statusCode === 200 && brevoContacts().length === 1, 'status ' + r.statusCode);
 });
 await test('www host -> accepted', async () => { const r = await subscribe(post('subscribe', { email: 'a@example.com', _t: goodToken() }, { origin: 'https://www.theintentionaltea.com' })); expect(r.statusCode === 200 && calls.length === 1, 'status ' + r.statusCode); });

@@ -25,12 +25,13 @@ module.exports = function(eleventyConfig) {
     "services.html",
     "shop.html",
     "social.html",
-    "resources.html",
+    "freebies.html",
     "404.html",
     "thank-you-newsletter.html",
     "thank-you-booking.html",
     "thank-you-quote.html",
     "thank-you-intake.html",
+    "thank-you-astrology.html",
     // Legal pages. These were NOT in this list, so eleventy turned each into its own folder and
     // published them at /privacy/ while every page footer links to /privacy.html. All four legal
     // links 404 on every page, live (checked 2026-09-27). Flat output matches the links.
