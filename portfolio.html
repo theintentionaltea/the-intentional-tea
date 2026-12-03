@@ -23,7 +23,7 @@
   --ink-2:rgba(26,26,26,.74); --ink-line:rgba(26,26,26,.18); --ink-rule:rgba(26,26,26,.9);
   --cream-2:rgba(250,247,242,.76); --cream-line:rgba(250,247,242,.18); --cream-rule:rgba(250,247,242,.5);
   --serif:'Lora',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
-  --gap:32px; --bar:72px; --sec:80px;
+  --gap:32px; --bar:0px; --sec:80px;
   --bleed:max(0px, min(120px, (100vw - 1280px) / 2 - 24px));
 }
 *, *::before, *::after { box-sizing:border-box; }
@@ -71,12 +71,7 @@ p, dd { text-wrap:pretty; }
 }
 
 /* top bar */
-.mast { background:var(--cream); color:var(--ink); position:sticky; top:0; z-index:20; border-bottom:1px solid var(--ink-line); }
-.mast-in { display:flex; justify-content:space-between; align-items:center; height:calc(var(--bar) - 1px); }
 .name { font-family:var(--serif); font-weight:500; font-size:24px; letter-spacing:-0.02em; text-decoration:none; }
-.mast nav { display:flex; align-items:center; gap:36px; }
-.mast nav a:not(.btn) { font-size:15px; line-height:24px; font-weight:500; text-decoration:none; color:var(--ink-2); padding:8px 0; background:linear-gradient(var(--ink),var(--ink)) 0 100% / 0 1px no-repeat; transition:color .2s ease, background-size .25s ease; }
-.mast nav a:not(.btn):hover, .mast nav a[aria-current="true"] { color:var(--ink); background-size:100% 1px; }
 section { scroll-margin-top:var(--bar); }
 
 /* 1 · hero */
@@ -471,7 +466,6 @@ section { scroll-margin-top:var(--bar); }
   .contact-cta { justify-content:flex-start; margin-top:36px; }
 }
 @media (max-width:640px) {
-  .mast nav a:not(.btn) { display:none; }
 }
 @media (max-width:520px) {
   .w { padding:0 20px; }
@@ -479,7 +473,7 @@ section { scroll-margin-top:var(--bar); }
   h2 { font-size:32px; }
   h3 { font-size:24px; }
   .lead { font-size:18px; line-height:28px; }
-  .mast-in { height:64px; } :root { --bar:64px; }
+  
   .name { font-size:22px; }
   .hero { padding:48px 0 64px; }
   .hero-side { margin-top:48px; }
@@ -592,12 +586,6 @@ section { scroll-margin-top:var(--bar); }
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
-<header class="mast">
-  <div class="w mast-in">
-    <a class="name" href="#top">Tiara Stewart</a>
-    <nav aria-label="Sections"><a href="#framework">Sign and Thrive</a><a href="#hq">The Intentional Tea</a><a href="#snowballs">Superior Snowballs</a><a href="#contact">Contact</a></nav>
-  </div>
-</header>
 
 <main id="top">
 
@@ -888,18 +876,6 @@ section { scroll-margin-top:var(--bar); }
   var more = document.querySelector('.n-more');
   function sync() { if (more.scrollWidth - more.clientWidth > 8) more.setAttribute('tabindex', '0'); else more.removeAttribute('tabindex'); }
   if (more) { sync(); window.addEventListener('resize', sync); }
-  // mark the section in view in the top bar
-  var map = { framework: 'framework', hq: 'hq', notion: 'hq', snowballs: 'snowballs', contact: 'contact' };
-  var links = {}, secs = [].slice.call(document.querySelectorAll('main section[id], main .stage[id]')), queued = false;
-  document.querySelectorAll('.mast nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  function spy() {
-    queued = false;
-    var line = window.innerHeight * 0.4, cur = '';
-    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = map[s.id] || ''; });
-    Object.keys(links).forEach(function (k) { if (k === cur) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); });
-  }
-  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
-  spy();
 })();
 </script>
 
