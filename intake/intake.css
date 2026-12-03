@@ -7,7 +7,7 @@
   --cream: #FAF7F2;
   --blush: #E2C0B9;
   --blush-muted: #C99B92;
-  --blush-deep: #9B4F4A;
+  --blush-deep: #1a1a1a;
   --ink: #1A1A1A;
   --text: #2D2826;
   --radius: 14px;
@@ -41,7 +41,7 @@ header.site .right { display: flex; justify-content: flex-end; }
 .hin .menu { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; }
 .hin .menu svg { pointer-events: none; }
 .hin .cart { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1a1a1a; }
-.hin .cart:hover svg { color: #9B4F4A; }
+.hin .cart:hover svg { color: #C99B92; }
 header.site-std #mobile-nav { display: none; flex-direction: column; align-items: center; gap: 16px; padding: 16px 24px 24px; border-top: 1px solid rgba(0,0,0,0.05); background: var(--cream); }
 header.site-std #mobile-nav.active { display: flex; }
 @media (min-width: 1280px) { header.site-std #mobile-nav { display: none !important; } }
@@ -52,7 +52,7 @@ footer { background: var(--cream); padding: 20px 32px; border-top: 1px solid rgb
 footer > div { max-width: 1024px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 16px; text-align: center; align-items: center; }
 footer > div > div:nth-child(1) { display: flex; align-items: center; justify-content: center; gap: 20px; }
 footer > div > div:nth-child(1) a { color: rgba(26,26,26,0.65); transition: color 0.3s; display: inline-flex; }
-footer > div > div:nth-child(1) a:hover { color: #9B4F4A; }
+footer > div > div:nth-child(1) a:hover { color: #C99B92; }
 footer > div > div:nth-child(1) svg { width: 14px; height: 14px; }
 footer > div > div:nth-child(2) p:first-child { font-size: 9px; text-transform: uppercase; letter-spacing: 0.35em; font-weight: 700; color: rgba(26,26,26,0.7); }
 footer > div > div:nth-child(2) p:last-child { font-size: 8px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(26,26,26,0.65); margin-top: 4px; }
@@ -75,7 +75,7 @@ footer > div > div:nth-child(3) a:hover { color: #000; }
   --stone: #EDE6DE;
   --muted: rgba(45, 40, 38, 0.68);
   --faint: rgba(45, 40, 38, 0.5);
-  --rose: #9B4F4A;
+  --rose: #1a1a1a;
   --hair: rgba(26, 26, 26, 0.09);
   --line: rgba(26, 26, 26, 0.17);
   --sheet: 960px;
