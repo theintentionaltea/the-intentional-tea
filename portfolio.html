@@ -329,7 +329,7 @@ section { scroll-margin-top:var(--bar); }
 .trail a:hover b { text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
 .proj.first { padding-top:112px; }
 .proj.first > .w > .inner { border-top:0; padding-top:0; }
-.logo-sage { background:#999C87; padding:24px; }
+.logo-sage { background:#999C87; padding:0; min-height:0; align-self:center; overflow:hidden; }
 .logo-sage img { width:100%; }
 .built { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:40px; row-gap:8px; }
 .built li { border-top:1px solid var(--cream-line); padding:14px 0 16px; }
@@ -356,6 +356,10 @@ section { scroll-margin-top:var(--bar); }
 .fw span { display:block; font-family:var(--serif); font-weight:500; font-size:40px; line-height:1; color:var(--blush); margin-bottom:12px; font-variant-numeric:lining-nums; }
 .fw b { display:block; font-family:var(--serif); font-weight:500; font-size:24px; line-height:30px; letter-spacing:-0.015em; }
 .sn-two { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; }
+.flow3 { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:40px; }
+.built4 { grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:32px; }
+.nt-price td:nth-child(2) { text-align:left; color:var(--cream-2); } .nt-price th:nth-child(2) { text-align:left; }
+.site { margin-bottom:0; }
 
 /* 6 · contact + footer (ink) */
 .contact { padding:144px 0 128px; }
@@ -423,7 +427,7 @@ section { scroll-margin-top:var(--bar); }
   .hub > li.core { order:-1; }
   .pocket, .ba, .rules, .split, .start-row { grid-template-columns:1fr; }
   .books, .sn-top, .flow, .sn-bottom, .built, .trail, .site, .site-more, .nt-top, .nt-more, .fw, .sn-two { grid-template-columns:1fr; }
-  .nt-more, .fw { row-gap:24px; } .nt-top { row-gap:28px; }
+  .nt-more, .fw { row-gap:24px; } .flow3, .built4 { grid-template-columns:1fr; } .nt-price td:nth-child(2) { display:none; } .nt-price th:nth-child(2) { display:none; } .nt-top { row-gap:28px; }
   .hero { padding-top:56px; } .hero h1 { font-size:40px; }
   .trail { margin-top:56px; } .trail a { padding:16px 0 18px; border-bottom:1px solid var(--cream-line); }
   .site-phone { grid-column:1; width:min(240px,70%); margin:24px auto 0; } .site-more { row-gap:24px; }
@@ -540,27 +544,41 @@ section { scroll-margin-top:var(--bar); }
       </header>
 
       <div class="stage reveal">
-        <div class="st-top nt-top">
-          <figure class="nt-shot"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-home.webp" alt="The Sign and Thrive homepage: Trusted Independent Online Notary Services, with Book an Appointment and What to Expect buttons over a photo of a signing at a desk." width="1600" height="1000" loading="lazy" decoding="async"></div></figure>
+        <div class="st-top">
+          <div class="logo-box logo-sage"><img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Online Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async"></div>
           <div class="st-intro">
-            <img class="nt-logo" src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Online Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async">
             <p class="st-lead">I was commissioned as a Texas notary in 2022 and added remote online notarization and loan signings in 2023. Sign and Thrive notarized documents for clients across Texas over secure video, and I built every part of the business&nbsp;myself.</p>
             <p class="st-note">Certified Remote Online Notary Signing Agent. NNA certified, background screened, licensed, bonded and&nbsp;insured.</p>
           </div>
         </div>
-        <div class="nt-more">
-          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-how.webp" alt="The How It Works page: a guide to remote online notarization, what a signer needs and how to prepare." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>How It Works: the client guide</figcaption></figure>
-          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-book.webp" alt="The Book An Appointment page: each service with its price and a link to the booking calendar." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Book An Appointment: every service, priced and bookable</figcaption></figure>
+        <div class="st-body">
+          <p class="d-label">The services and the pricing I set</p>
+          <table class="price nt-price">
+            <thead><tr><th scope="col">Service</th><th scope="col">What it covered</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">General notarizations</th><td>Affidavits, acknowledgments, identity forms and other everyday documents</td><td class="new">From $35</td></tr>
+              <tr><th scope="row">Legal documents</th><td>Powers of attorney, medical directives and financial authorizations</td><td class="new">From $75</td></tr>
+              <tr><th scope="row">Loan signings</th><td>Buyer and seller packages, refinances and HELOCs</td><td class="new">From $150</td></tr>
+              <tr><th scope="row">Same-day appointments</th><td>Added to any service</td><td class="new">+$25</td></tr>
+            </tbody>
+          </table>
+          <p class="p-note">Every session included identity verification, a secure video meeting and immediate delivery of the notarized documents for one&nbsp;signer.</p>
         </div>
         <div class="st-body">
-          <p class="d-label">What I built</p>
-          <ul class="built">
-            <li><b>Brand and website</b><span>The name, the logo and a website that explained the service and took bookings.</span></li>
-            <li><b>Pricing</b><span>General notarizations from $35, legal documents from $75, loan signings from $150, and a $25 same-day fee.</span></li>
-            <li><b>Booking</b><span>A three-step flow. Book a time, upload the documents, meet online for the secure video session.</span></li>
-            <li><b>Client education</b><span>A guide to remote online notarization, what a signer needs and how to prepare for the session.</span></li>
-            <li><b>Quote form</b><span>One form for pricing and document questions.</span></li>
-            <li><b>Social</b><span>Instagram and Facebook.</span></li>
+          <p class="d-label">The client flow I designed</p>
+          <ol class="flow flow3">
+            <li><span class="fl-no">01</span><b>Book a time</b><span>The client picked a time on my calendar and got a confirmation email with the next steps.</span></li>
+            <li><span class="fl-no">02</span><b>Upload the documents</b><span>PDFs sent ahead, with a valid, unexpired ID ready for verification.</span></li>
+            <li><span class="fl-no">03</span><b>Meet online</b><span>A secure video session to sign, then the notarized files delivered right away.</span></li>
+          </ol>
+        </div>
+        <div class="st-body">
+          <p class="d-label">Everything else I built</p>
+          <ul class="built built4">
+            <li><b>Brand</b><span>The name and a full logo suite.</span></li>
+            <li><b>Website</b><span>Home, How It Works and Book Appointment pages, plus a link in bio.</span></li>
+            <li><b>Client education</b><span>What remote online notarization is, what a signer needs and how to prepare.</span></li>
+            <li><b>Quote form and social</b><span>One form for pricing and document questions. Instagram and Facebook.</span></li>
           </ul>
         </div>
         <div class="st-body wrote">
@@ -716,10 +734,6 @@ section { scroll-margin-top:var(--bar); }
       <div class="site reveal">
         <figure class="site-desk"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-1.webp" alt="Superior Snowballs homepage on desktop: the headline The sweetest treat at your next event, a rainbow header bar and the palm-tree island logo." width="1600" height="1000" loading="lazy" decoding="async"></div></figure>
         <figure class="site-phone phone"><img src="/images/portfolio/next/snow-site-phone-2.webp" alt="Superior Snowballs packages on a phone: the pink Sweet Starter card with its checklist and Book button." width="780" height="1688" loading="lazy" decoding="async"></figure>
-        <div class="site-more">
-          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-2.webp" alt="The Packages section: three colour-coded cards, Sweet Starter, The Classic and Superior Event, each with its inclusions and a Book button." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Five packages, one menu</figcaption></figure>
-          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-3.webp" alt="The booking section, Ready to make it a Superior day?, with the Get a Custom Quote form." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Quote requests and online booking</figcaption></figure>
-        </div>
       </div>
 
       <div class="stage reveal">
