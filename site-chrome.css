@@ -59,6 +59,8 @@
 .pvc-legal a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#C99B92;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.16,.8,.24,1)}
 .pvc-legal a:hover{color:#1a1a1a}.pvc-legal a:hover::before{transform:scaleX(1)}
 @media (min-width:1024px){.pvc-legal{flex-wrap:nowrap}}
+/* 3 Dec night: at 768-1023 the copyright broke one word per line ("© 2026 / The / Intentional / Tea"); it now sits whole above the icons */
+@media (min-width:768px) and (max-width:1023px){.pvc-foot-left{flex-direction:column;align-items:flex-start;gap:10px}.pvc-copy{white-space:nowrap}}
 @media (max-width:767px){
   .pvc-foot-top{padding:44px 24px 32px}.pvc-foot-line{font-size:18px}
   .pvc-foot-bar{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:14px;padding:20px 24px 22px}
@@ -91,6 +93,12 @@
 .pvc-fine a{color:rgba(250,247,242,.82);text-decoration:underline;text-underline-offset:3px}
 .pvc-fine a:hover{color:#E2C0B9}
 .pvc-news .form-error{color:#E2C0B9!important}
+/* 3 Dec night: tablet (768-1023). Two columns left the offer 179px wide at 768 (heading on 2 lines, text on 4, the field's placeholder cut);
+   the offer now sits on top and the boxed field (button inside) runs under it, the same pieces in the same order. */
+@media (min-width:768px) and (max-width:1023px){
+  .pvc-news-copy{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .pvc-news-copy>form{grid-column:1;grid-row:auto;margin-top:28px;max-width:560px}
+}
 @media (max-width:767px){
   .pvc-news-copy{grid-template-columns:1fr;padding:40px 24px;row-gap:0}
   .pvc-news-copy>form{grid-column:1;grid-row:auto;margin-top:28px}
