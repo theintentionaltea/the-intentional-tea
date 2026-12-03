@@ -40,8 +40,8 @@ const guides = [
   { key: 'shared', site: 'start-here-templates', final: 'how-to-open',
     serves: ['Essential Planning Templates', 'Business Planning Templates', 'Astrology Basics Booklet', 'Idea to Income', 'Open For Business', 'Built to Run', 'The Intentional Business Build (the three workbooks)'],
     eyebrow: 'Start here · your new download', title: 'You’re all set.',
-    intro: 'Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer.',
-    items: ['Save the PDF to your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. It opens as a new notebook',
+    intro: 'Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer. A zip, like the Business Build, opens with one tap in the iPad Files app: import the PDFs inside, never the zip.',
+    items: ['Save the PDF to the Files app on your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. It opens as a new notebook',
       'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
       'On a computer, open it in Acrobat, or Preview on a Mac. Type into it, write on it or print it'],
     note: `Questions about setup? ${EMAIL}`,
@@ -52,19 +52,19 @@ const guides = [
     serves: ['The Intentional Calendar & Life Planner', 'The Intentional Financial Planner', 'The 2027 dated editions of both'],
     eyebrow: 'Start here · your planner', title: 'You’re all set.',
     intro: 'Your download has two planners: one starts the week on Monday, the other on Sunday. Use the one that fits; you never need both. Every tab and index entry is a link, and an undated planner never expires: reimport the same file for a fresh start.',
-    items: ['Save the PDF to your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. GoodNotes makes it a new notebook',
+    items: ['Save the PDF to the Files app on your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. GoodNotes makes it a new notebook',
       'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
-      'Your bonus stickers are the zip in your download, with their own Start Here card: Warm Neutral with the Calendar (two zips on Etsy, open 1 of 2), Essential with the Financial Planner'],
+      'Your bonus sticker book is a zip with its own Start Here card. The Calendar & Life Planner comes with Warm Neutral (on Etsy, open zip 1 of 2), the Financial Planner with Essential'],
     note: 'Tag me if you share it. <b>@theintentionaltea</b>',
     photos: ['calendar'] },
 
   { key: 'stickers', site: 'start-here-stickers', final: 'start-here-stickers',
     serves: ['The Warm Neutral Sticker Book', 'The Pastel Sticker Book', 'The Dark Sticker Book', 'The Essential Sticker Book'],
     eyebrow: 'Start here · your sticker book', title: 'You’re all set.',
-    intro: 'Your stickers are PNGs with transparent backgrounds, so they sit on any page colour. Save them to a GoodNotes collection once and they open from inside any notebook.',
-    items: ['Save the PNGs to your Files app', 'Open any GoodNotes notebook and tap the sticker icon', 'Tap +, choose “New Collection” and name it',
-      'Tap “Add Images” and select your stickers from Files',
-      'One at a time, or in Notability? Insert it as an image from Files, then resize and place it',
+    intro: 'Your stickers are PNGs with transparent backgrounds, so they sit on any page color. Save them to a GoodNotes collection once and they open from inside any notebook.',
+    items: ['Tap the zip once in your Files app to open it', 'In any GoodNotes notebook, tap the Elements tool (the star icon)', 'Tap + at the end of your collections and name a new one',
+      'Tap “Import from…” and pick your stickers in the Individual Stickers folder',
+      'One at a time, or in Notability? Insert it as an image from Files',
       'Warm Neutral on Etsy comes as two zips: 1 of 2 holds the book and full sheets, 2 of 2 the single PNGs. Open both'],
     note: `Questions about setup? ${EMAIL}`,
     photos: ['warm-neutral-stickers', 'pastel-stickers', 'dark-stickers', 'essential-stickers'] },
@@ -76,7 +76,7 @@ const guides = [
     button: ['Download a backup copy', DRIVE], buttonNote: 'Won’t start? Right-click and choose “Save As.”',
     items: ['On an iPad, save it to Files, long-press it, tap “Share” and open it in GoodNotes, Notability or Acrobat',
       'On a computer, open it in Acrobat, or Preview on a Mac. Print it, or work through it on screen',
-      'Can’t find your download? Etsy: You, then Purchases and reviews, then Download Files. Gumroad: your receipt email'],
+      'Can’t find your download? On Etsy, go to You, then Purchases and reviews, and tap Download Files. On Gumroad, open your receipt email and tap “View content.”'],
     note: `For your personal use, so please don’t share the file or the link. Questions? ${EMAIL}`,
     photos: ['life-reset'] },
 
@@ -158,7 +158,7 @@ h1 { position: absolute; left: 0; right: 0; top: 88px; text-align: center; font-
 const FUNC = 'a an the of to in on for and or but nor so yet is are was were be been am at by with as from into onto then than if it its your you my me i our their this that these those any each every no not'.split(' ');
 const NB = '\u00A0';
 const FW = new RegExp('(^|[\\s\\u00A0])(' + FUNC.join('|') + ') (?=\\S)', 'gi');
-const PHRASES = ['Extract All', 'Download Files', 'Start Here', 'Save As', 'Warm Neutral', 'Sticker Book', 'Files app', 'New Collection', 'Add Images', 'Life Reset', 'Purchases and reviews'];
+const PHRASES = ['Individual Stickers', 'Elements tool', 'View content', 'Import from…', 'receipt email', 'Extract All', 'Download Files', 'Start Here', 'Save As', 'Warm Neutral', 'Sticker Book', 'Files app', 'New Collection', 'Add Images', 'Life Reset', 'Purchases and reviews'];
 const glueText = (t) => PHRASES.reduce((o, p) => o.split(p).join(p.replaceAll(' ', NB)), t)
   .replace(/(\d) (of|to) (\d)/g, '$1' + NB + '$2' + NB + '$3').replace(/(\d) (business|pages|modules|sheets|stickers|hours)/g, '$1' + NB + '$2')
   .replace(FW, '$1$2' + NB).replace(FW, '$1$2' + NB);
