@@ -228,11 +228,10 @@ section { scroll-margin-top:var(--bar); }
 .hub > li .tag { display:block; font-size:12px; line-height:18px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blush); margin-bottom:8px; }
 .hub > li b { display:block; font-family:var(--serif); font-weight:500; font-size:22px; line-height:28px; letter-spacing:-0.015em; margin-bottom:8px; }
 .hub > li span:last-child { display:block; font-size:15px; line-height:23px; color:var(--cream-2); }
-.hub > li.core { background:var(--white); color:var(--ink); border-color:var(--white); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px 18px 18px; }
-.hub > li.core img { width:auto; height:118px; margin-bottom:12px; }
+.hub > li.core { background:var(--ink); color:var(--cream); border:1px solid var(--blush); display:flex; align-items:center; justify-content:center; text-align:center; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .hub > li.core .tag { color:var(--ink-2); }
-.hub > li.core b { font-size:30px; line-height:36px; }
+.hub > li.core b { font-size:28px; line-height:34px; margin:0; }
 .hub > li.core span:last-child { color:var(--ink-2); }
 
 /* HQ · Pocket HQ: phone + words */
@@ -317,6 +316,47 @@ section { scroll-margin-top:var(--bar); }
 .sn-side .split { grid-template-columns:1fr; margin-top:36px; }
 .sn-side .tools { justify-content:flex-start; border-top:0; padding-top:0; margin-top:20px; }
 
+/* 3 Dec night: smaller hero, the three projects as a quiet row in the hero, no thin rule into 01 */
+.hero { min-height:0; padding:72px 0 0; flex-direction:column; align-items:stretch; }
+.hero h1 { font-size:48px; line-height:1.1; }
+.hero .lead { font-size:18px; line-height:30px; }
+.hero-side { padding-left:56px; }
+.hero-photo { aspect-ratio:1 / 1; }
+.trail { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); margin-top:96px; border-top:1px solid var(--cream-line); }
+.trail a { display:block; padding:22px 24px 30px 0; text-decoration:none; }
+.trail b { display:block; font-family:var(--serif); font-weight:500; font-size:22px; line-height:28px; letter-spacing:-0.015em; }
+.trail span { display:block; margin-top:4px; font-size:14px; line-height:22px; color:var(--cream-2); }
+.trail a:hover b { text-decoration:underline; text-decoration-color:var(--blush); text-decoration-thickness:2px; text-underline-offset:6px; }
+.proj.first { padding-top:112px; }
+.proj.first > .w > .inner { border-top:0; padding-top:0; }
+.logo-sage { background:#999C87; padding:24px; }
+.logo-sage img { width:100%; }
+.built { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:40px; row-gap:8px; }
+.built li { border-top:1px solid var(--cream-line); padding:14px 0 16px; }
+.built b { display:block; font-family:var(--serif); font-weight:500; font-size:20px; line-height:26px; letter-spacing:-0.015em; margin-bottom:6px; }
+.built span { display:block; font-size:15px; line-height:23px; color:var(--cream-2); }
+.wrote { text-align:center; padding-bottom:24px; }
+.wrote-h { font-family:var(--serif); font-weight:500; font-size:34px; line-height:42px; letter-spacing:-0.02em; }
+.wrote-p { max-width:720px; margin:16px auto 0; font-size:17px; line-height:28px; color:var(--cream-2); text-wrap:pretty; }
+.site { position:relative; margin-top:64px; display:grid; grid-template-columns:minmax(0,1fr) 260px; column-gap:40px; align-items:end; }
+.site-desk { grid-column:1; }
+.site-phone { grid-column:2; width:100%; }
+.site-more { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gap); margin-top:32px; }
+.site-more figcaption { margin-top:12px; font-size:14px; line-height:22px; font-weight:600; color:var(--ink-2); }
+.contact { padding:72px 0 64px; }
+.contact h2 { font-size:32px; line-height:1.2; }
+.contact-row { margin-top:16px; }
+
+.nt-top { grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:center; }
+.nt-logo { width:min(300px,80%); border-radius:4px; margin-bottom:24px; }
+.nt-more { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--gap); margin:40px 0 8px; }
+.nt-more figcaption, .stage .site-more figcaption { margin-top:12px; font-size:14px; line-height:22px; font-weight:600; color:var(--cream-2); }
+.fw { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap); max-width:960px; margin:32px auto 8px; text-align:left; }
+.fw li { border-top:1px solid var(--blush); padding-top:16px; }
+.fw span { display:block; font-family:var(--serif); font-weight:500; font-size:40px; line-height:1; color:var(--blush); margin-bottom:12px; font-variant-numeric:lining-nums; }
+.fw b { display:block; font-family:var(--serif); font-weight:500; font-size:24px; line-height:30px; letter-spacing:-0.015em; }
+.sn-two { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; }
+
 /* 6 · contact + footer (ink) */
 .contact { padding:144px 0 128px; }
 .contact h2 { font-size:60px; line-height:1.08; }
@@ -382,7 +422,12 @@ section { scroll-margin-top:var(--bar); }
   .hub-lines { display:none; }
   .hub > li.core { order:-1; }
   .pocket, .ba, .rules, .split, .start-row { grid-template-columns:1fr; }
-  .books, .sn-top, .flow, .sn-bottom { grid-template-columns:1fr; }
+  .books, .sn-top, .flow, .sn-bottom, .built, .trail, .site, .site-more, .nt-top, .nt-more, .fw, .sn-two { grid-template-columns:1fr; }
+  .nt-more, .fw { row-gap:24px; } .nt-top { row-gap:28px; }
+  .hero { padding-top:56px; } .hero h1 { font-size:40px; }
+  .trail { margin-top:56px; } .trail a { padding:16px 0 18px; border-bottom:1px solid var(--cream-line); }
+  .site-phone { grid-column:1; width:min(240px,70%); margin:24px auto 0; } .site-more { row-gap:24px; }
+  .wrote-h { font-size:26px; line-height:34px; } .contact h2 { font-size:28px; }
   .books { row-gap:40px; }
   .books img { max-width:420px; }
   .bridge { font-size:22px; line-height:30px; margin-top:40px; text-align:left; }
@@ -448,7 +493,7 @@ section { scroll-margin-top:var(--bar); }
 <header class="mast">
   <div class="w mast-in">
     <a class="name" href="#top">Tiara Stewart</a>
-    <nav aria-label="Sections"><a href="#framework">Framework</a><a href="#hq">HQ</a><a href="#notion">Notion</a><a href="#snowballs">Snowballs</a><a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ink" href="mailto:theintentionaltea@gmail.com">Email me</a></nav>
+    <nav aria-label="Sections"><a href="#framework">Sign and Thrive</a><a href="#hq">The IntentionalTeaHQ</a><a href="#snowballs">Superior Snowballs</a><a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ink" href="mailto:theintentionaltea@gmail.com">Email me</a></nav>
   </div>
 </header>
 
@@ -460,9 +505,9 @@ section { scroll-margin-top:var(--bar); }
       <div class="hero-text">
         <p class="label">Business operations + AI implementation</p>
         <h1>I build the <span class="acc">systems</span> a small business runs&nbsp;on.</h1>
-        <p class="lead">I’m Tiara. I built my business framework by hand at my first business, then wrote it down as three workbooks. Now I run my own business on it with AI, through a system I built called The&nbsp;IntentionalTeaHQ.</p>
+        <p class="lead">I built my first business by hand and wrote the whole process down. That became my framework. Now I run my own business on it with AI, through a system I designed called The IntentionalTeaHQ, and I’ve used it on a client’s&nbsp;business.</p>
         <p class="bio2">Before that I spent six and a half years at Dell Financial Services in the small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
-        <div class="cta"><a class="btn btn-blush" href="#work">See the work</a><a class="btn btn-line" href="#contact">Contact me</a></div>
+        <div class="cta"><a class="btn btn-blush" href="#framework">See the work</a><a class="btn btn-line" href="mailto:theintentionaltea@gmail.com">Email me</a></div>
       </div>
       <div class="hero-side">
         <figure class="hero-photo"><img src="/images/portfolio/portrait.webp" alt="Tiara Stewart, seated on a grey sofa, smiling at the camera." width="1200" height="1200" fetchpriority="high"></figure>
@@ -473,57 +518,60 @@ section { scroll-margin-top:var(--bar); }
         </dl>
       </div>
     </div>
-  </section>
-
-  <!-- 2 · The story in one glance (cream) -->
-  <section class="story" id="work">
-    <div class="w g12 reveal">
-      <h2>One framework. Built by hand, then run with&nbsp;AI.</h2>
-      <p class="lead story-lead">I built my first business with no AI. That is where my framework comes from. I wrote it down, ran my own business on it with AI, then used it to fix a client’s&nbsp;business.</p>
-    </div>
-    <div class="w reveal">
-      <ol class="line">
-        <li><a href="#framework"><span class="yr">2022</span><b>Sign and Thrive</b><span>My first business, built with no AI. The framework I wrote down as three&nbsp;workbooks.</span></a></li>
-        <li><a href="#hq"><span class="yr">2025</span><b>The IntentionalTeaHQ</b><span>My own business, run on the framework with&nbsp;AI.</span></a></li>
-        <li><a href="#snowballs"><span class="yr">2026</span><b>Superior Snowballs</b><span>A ten-year family business, from six price lists to one booking&nbsp;site.</span></a></li>
+    <div class="w">
+      <ol class="trail" id="work" aria-label="The work">
+        <li><a href="#framework"><b>Sign and Thrive Notary Services</b><span>Remote online notary&nbsp;· 2022 to 2025</span></a></li>
+        <li><a href="#hq"><b>The IntentionalTeaHQ</b><span>My own business, run with AI&nbsp;· 2025 to now</span></a></li>
+        <li><a href="#snowballs"><b>Superior Snowballs</b><span>Client&nbsp;· 2026</span></a></li>
       </ol>
     </div>
   </section>
 
-  <!-- 3 · 01 · The framework: built by hand at Sign and Thrive, written down as three workbooks -->
-  <section class="proj" id="framework">
+  <!-- 3 · 01 · Sign and Thrive: an entire remote online notary business, then the process written down -->
+  <section class="proj first" id="framework">
     <div class="w"><div class="inner">
       <header class="p-head g12 reveal">
         <span class="p-no" aria-hidden="true">01</span>
         <div class="p-ttl">
-          <h2 class="p-name">My business framework</h2>
-          <p class="label">Sign and Thrive Notary Services&nbsp;· Texas&nbsp;· 2022 to 2025</p>
-          <p class="p-title">Built by hand. Written down as three&nbsp;workbooks.</p>
+          <h2 class="p-name">Sign and Thrive Notary Services</h2>
+          <p class="label">My first business, built with no AI&nbsp;· Remote online notary&nbsp;· Texas&nbsp;· 2022 to 2025</p>
+          <p class="p-title">An entire remote online notary business, built from&nbsp;scratch.</p>
         </div>
       </header>
 
       <div class="stage reveal">
-        <div class="st-top">
-          <div class="logo-box"><img class="logo-seal" src="/images/portfolio/next/logo-sign-and-thrive.webp" alt="Sign and Thrive Online Notary Services logo: a round seal with a gold notary stamp." width="720" height="720" loading="lazy" decoding="async"></div>
+        <div class="st-top nt-top">
+          <figure class="nt-shot"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-home.webp" alt="The Sign and Thrive homepage: Trusted Independent Online Notary Services, with Book an Appointment and What to Expect buttons over a photo of a signing at a desk." width="1600" height="1000" loading="lazy" decoding="async"></div></figure>
           <div class="st-intro">
-            <p class="d-label">Where it started</p>
-            <p class="st-lead">Sign and Thrive Notary Services was my first business. I built it from scratch, with no&nbsp;AI.</p>
-            <ul class="runs">
-              <li><b>Website</b><span>Three pages, with every price in the open</span></li>
-              <li><b>Booking</b><span>A Book Now button on every service, straight into my calendar</span></li>
-              <li><b>Service</b><span>Signer prep before every session</span></li>
-            </ul>
-            <p class="st-note">Doing every task by hand is where my framework was built. It is how I know which jobs to give AI, and which ones need&nbsp;me.</p>
+            <img class="nt-logo" src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Online Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async">
+            <p class="st-lead">I was commissioned as a Texas notary in 2022 and added remote online notarization and loan signings in 2023. Sign and Thrive notarized documents for clients across Texas over secure video, and I built every part of the business&nbsp;myself.</p>
+            <p class="st-note">Certified Remote Online Notary Signing Agent. NNA certified, background screened, licensed, bonded and&nbsp;insured.</p>
           </div>
         </div>
+        <div class="nt-more">
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-how.webp" alt="The How It Works page: a guide to remote online notarization, what a signer needs and how to prepare." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>How It Works: the client guide</figcaption></figure>
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/notary-site-book.webp" alt="The Book An Appointment page: each service with its price and a link to the booking calendar." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Book An Appointment: every service, priced and bookable</figcaption></figure>
+        </div>
         <div class="st-body">
-          <p class="d-label">Then I wrote it down</p>
-          <ol class="books">
-            <li><img src="/images/shop/idea-to-income.webp" alt="Idea to Income: A Brand Clarity Workbook, cover on a tablet." width="800" height="800" loading="lazy" decoding="async"><div><span class="bk-no">01</span><b>Idea to Income</b><span class="bk-sub">A Brand Clarity Workbook</span><p>Taking an idea out of your head and turning it into a clear brand, ready to&nbsp;launch.</p></div></li>
-            <li><img src="/images/shop/open-for-business.webp" alt="Open For Business: A Business Build Workbook, cover on a tablet." width="800" height="800" loading="lazy" decoding="async"><div><span class="bk-no">02</span><b>Open For Business</b><span class="bk-sub">A Business Build Workbook</span><p>Creating, pricing and launching an offer, and landing the first paying&nbsp;customers.</p></div></li>
-            <li><img src="/images/shop/built-to-run.webp" alt="Built to Run: An Operations and Systems Workbook, cover on a tablet." width="800" height="800" loading="lazy" decoding="async"><div><span class="bk-no">03</span><b>Built to Run</b><span class="bk-sub">An Operations and Systems Workbook</span><p>Building the backend that keeps a business running without the&nbsp;owner.</p></div></li>
+          <p class="d-label">What I built</p>
+          <ul class="built">
+            <li><b>Brand and website</b><span>The name, the logo and a website that explained the service and took bookings.</span></li>
+            <li><b>Pricing</b><span>General notarizations from $35, legal documents from $75, loan signings from $150, and a $25 same-day fee.</span></li>
+            <li><b>Booking</b><span>A three-step flow. Book a time, upload the documents, meet online for the secure video session.</span></li>
+            <li><b>Client education</b><span>A guide to remote online notarization, what a signer needs and how to prepare for the session.</span></li>
+            <li><b>Quote form</b><span>One form for pricing and document questions.</span></li>
+            <li><b>Social</b><span>Instagram and Facebook.</span></li>
+          </ul>
+        </div>
+        <div class="st-body wrote">
+          <p class="d-label">My framework</p>
+          <p class="wrote-h">Then I wrote down the whole&nbsp;process.</p>
+          <ol class="fw">
+            <li><span>01</span><b>The brand</b></li>
+            <li><span>02</span><b>The offer and its pricing</b></li>
+            <li><span>03</span><b>The operations behind it</b></li>
           </ol>
-          <p class="bridge">Every stage I worked through by hand became a workbook. Then I took the framework further with AI, and built The IntentionalTeaHQ to run my own business on&nbsp;it.</p>
+          <p class="wrote-p">Every step of building Sign and Thrive went on paper. That write-up became my business framework. Doing every job by hand is how I know which ones to give AI and which ones need&nbsp;me.</p>
         </div>
       </div>
     </div></div>
@@ -565,7 +613,7 @@ section { scroll-margin-top:var(--bar); }
             <li><span class="tag">Visual layer</span><b>Notion dashboard</b><span>Every finished piece is logged here, and logged again when it is scheduled.</span></li>
             <li><span class="tag">On my phone</span><b>Pocket HQ</b><span>Questions for me with yes and no buttons, the week’s posts, ideas I capture.</span></li>
             <li><span class="tag">Project</span><b>The Astrology Report</b><span>Its own pipeline: chart, Human Design, writing, fill and a final voice edit.</span></li>
-            <li class="core"><img src="/images/portfolio/next/logo-butterfly.webp" alt="The Intentional Tea butterfly mark: a butterfly resting on a tablet." width="480" height="507" loading="lazy" decoding="async"><span class="sr">The IntentionalTeaHQ</span><span>Routes every job, holds every rule, logs every hand-off.</span></li>
+            <li class="core"><b>The IntentionalTeaHQ</b></li>
             <li><span class="tag">The team</span><b>37 AI roles</b><span>11 departments, each with a lead and a written job description.</span></li>
             <li><span class="tag">Project</span><b>Products and design</b><span>Product files, covers, listing images and the content bank.</span></li>
             <li><span class="tag">Connected</span><b>Shops</b><span>Etsy and Gumroad listings, checked against one pricing table.</span></li>
@@ -665,9 +713,17 @@ section { scroll-margin-top:var(--bar); }
         <a class="link p-visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
       </header>
 
+      <div class="site reveal">
+        <figure class="site-desk"><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-1.webp" alt="Superior Snowballs homepage on desktop: the headline The sweetest treat at your next event, a rainbow header bar and the palm-tree island logo." width="1600" height="1000" loading="lazy" decoding="async"></div></figure>
+        <figure class="site-phone phone"><img src="/images/portfolio/next/snow-site-phone-2.webp" alt="Superior Snowballs packages on a phone: the pink Sweet Starter card with its checklist and Book button." width="780" height="1688" loading="lazy" decoding="async"></figure>
+        <div class="site-more">
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-2.webp" alt="The Packages section: three colour-coded cards, Sweet Starter, The Classic and Superior Event, each with its inclusions and a Book button." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Five packages, one menu</figcaption></figure>
+          <figure><div class="browser"><div class="chrome" aria-hidden="true"><span></span><span></span><span></span></div><img src="/images/portfolio/next/snow-site-desktop-3.webp" alt="The booking section, Ready to make it a Superior day?, with the Get a Custom Quote form." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>Quote requests and online booking</figcaption></figure>
+        </div>
+      </div>
+
       <div class="stage reveal">
-        <div class="sn-top">
-          <div class="logo-box"><img class="logo-snow" src="/images/portfolio/next/logo-snowballs-island.webp" alt="Superior Snowballs logo: the name in pink script with a gold crown, above a smiling snow cone on a palm-tree island." width="800" height="809" loading="lazy" decoding="async"></div>
+        <div class="sn-top sn-two">
           <div class="sn-col">
             <p class="d-label">The problem</p>
             <p class="sn-big">The owner had the cart, the product and repeat customers. Running it had become&nbsp;stressful.</p>
@@ -730,7 +786,7 @@ section { scroll-margin-top:var(--bar); }
   <!-- 6 · Contact (ink) -->
   <section class="contact on-ink" id="contact">
     <div class="w reveal">
-      <h2>Get in&nbsp;touch.</h2>
+      <h2>Get in touch</h2>
       <div class="contact-row g12">
         <p class="lead">Email is the fastest way to reach me. My work history is on&nbsp;LinkedIn.</p>
         <div class="contact-cta"><a class="btn btn-blush" href="mailto:theintentionaltea@gmail.com">Email me</a><a class="btn btn-line" href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a></div>
@@ -768,7 +824,7 @@ section { scroll-margin-top:var(--bar); }
   function sync() { if (more.scrollWidth - more.clientWidth > 8) more.setAttribute('tabindex', '0'); else more.removeAttribute('tabindex'); }
   if (more) { sync(); window.addEventListener('resize', sync); }
   // mark the section in view in the top bar
-  var map = { framework: 'framework', hq: 'hq', notion: 'notion', snowballs: 'snowballs', contact: '' };
+  var map = { framework: 'framework', hq: 'hq', notion: 'hq', snowballs: 'snowballs', contact: '' };
   var links = {}, secs = [].slice.call(document.querySelectorAll('main section[id], main .stage[id]')), queued = false;
   document.querySelectorAll('.mast nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
   function spy() {
