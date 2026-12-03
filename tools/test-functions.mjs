@@ -44,6 +44,10 @@ globalThis.fetch = async (url, init = {}) => {
   if (call.url === 'https://api.notion.com/v1/pages') return resp(200, { id: 'page-1' });
   if (/^https:\/\/api\.brevo\.com\/v3\/contacts\/lists\/9\/contacts/.test(call.url)) return resp(200, { contacts: [] });
   if (/^https:\/\/api\.brevo\.com\/v3\/contacts\//.test(call.url) && call.method === 'PUT') return resp(204, null);
+  // cal-booking's client check (GET one contact): by default the booker is a client on list 9.
+  if (/^https:\/\/api\.brevo\.com\/v3\/contacts\/[^/?]+$/.test(call.url) && call.method === 'GET') return resp(200, { email: decodeURIComponent(call.url.split('/').pop()), listIds: [9] });
+  // cal-booking's template-by-name lookup: the template the push-day swap creates for the Build review call.
+  if (/^https:\/\/api\.brevo\.com\/v3\/smtp\/templates\?/.test(call.url) && call.method === 'GET') return resp(200, { count: 2, templates: [{ id: 24, name: 'ops-02-call-confirmation' }, { id: 44, name: 'build-review-01-confirmation' }] });
   return resp(404, { error: 'unmocked ' + call.url });
 };
 
@@ -251,6 +255,12 @@ await test('HTML in answers is escaped in Tiara\'s copy', async () => {
   const t = sent().find((x) => x.body.to[0].email === 'theintentionaltea@gmail.com');
   expect(t && !t.body.htmlContent.includes('<script>') && t.body.htmlContent.includes('&lt;script&gt;'), 'escaping');
 });
+await test('Tiara\'s copy uses black, cream and blush only (no old rose red), with the label logo', async () => {
+  await intake(post('intake', intakeBody({ answers: [{ q: 'Q', a: '' }] })));
+  const t = sent().find((x) => x.body.to[0].email === 'theintentionaltea@gmail.com');
+  const h = t ? t.body.htmlContent : '';
+  expect(h && !/9B4F4A/i.test(h) && /#1A1A1A/.test(h) && /#E2C0B9/.test(h) && /#FAF7F2/.test(h) && h.includes('images/email/logo-label.png') && h.includes('(left blank)'), 'palette');
+});
 await test('Notion fails -> still 200 (emails out), Notion text never in the response', async () => {
   responder = (c) => (c.url.includes('notion') ? { status: 400, body: { message: 'Could not find database with ID: db-quote-0001. ' + ENV.NOTION_TOKEN } } : null);
   const r = await intake(post('intake', intakeBody()));
@@ -349,6 +359,60 @@ await test('Brevo refuses the contact -> 502, no Brevo text in the response', as
   const raw = calPayload(); const r = await cal(calEvent(raw, sig(raw)));
   expect(r.statusCode === 502 && !r.body.includes('Key not found') && sent().length === 0, 'status ' + r.statusCode + ' ' + r.body);
 });
+// 3 Dec 2026 (services lead): paid clients book $0 client-only calls; nothing they book after paying carries a price.
+const freshCal = () => { delete require.cache[require.resolve('../netlify/functions/cal-booking.js')]; return fn('cal-booking'); };
+const book = async (slug, handler = cal) => { const raw = calPayload(slug); return handler(calEvent(raw, sig(raw))); };
+const tiaraSends = () => sent().filter((s) => s.body.to[0].email === 'theintentionaltea@gmail.com');
+const clientSends = () => sent().filter((s) => s.body.to[0].email === 'client@example.com');
+await test('business-audit-call (paid client) -> template 18, SERVICE Business Audit, after the client check', async () => {
+  const r = await book('business-audit-call');
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  expect(calls.some((c) => c.method === 'GET' && c.url.endsWith('/contacts/client%40example.com')), 'checked the Clients list');
+  const s = clientSends(); expect(s.length === 1 && s[0].body.templateId === 18 && s[0].body.params.SERVICE === 'Business Audit', 'sent ' + JSON.stringify(s.map((x) => x.body.params)));
+});
+await test('build-audit-call (Build client) -> template 18, SERVICE Full Business Build', async () => {
+  await book('build-audit-call');
+  const s = clientSends(); expect(s.length === 1 && s[0].body.templateId === 18 && s[0].body.params.SERVICE === 'Full Business Build', 'sent ' + JSON.stringify(s.map((x) => x.body)));
+});
+await test('build-review-call -> its own confirmation (found by name), never the Hub planning call (24)', async () => {
+  const h = freshCal(); const r = await book('build-review-call', h);
+  expect(r.statusCode === 200, 'status ' + r.statusCode + ' ' + r.body);
+  const s = clientSends(); expect(s.length === 1 && s[0].body.templateId === 44 && s[0].body.templateId !== 24 && s[0].body.params.SERVICE === 'Full Business Build', 'sent ' + JSON.stringify(s.map((x) => x.body.templateId)));
+});
+await test('client-only call booked by a non-client -> held: no contact on Clients, no client email, a note to Tiara', async () => {
+  responder = (c) => (c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url) ? { status: 404, body: { code: 'document_not_found' } } : null);
+  const r = await book('business-audit-call');
+  expect(r.statusCode === 200 && body(r).held === true, 'status ' + r.statusCode + ' ' + r.body);
+  expect(brevoContacts().length === 0 && clientSends().length === 0, 'nothing written or sent to the booker');
+  const t = tiaraSends(); expect(t.length === 1 && /Booking held/.test(t[0].body.subject) && !/9B4F4A/i.test(t[0].body.htmlContent), 'Tiara note ' + JSON.stringify(t.map((x) => x.body.subject)));
+  expect(!t[0].body.htmlContent.includes('<script') && t[0].body.htmlContent.includes('client@example.com'), 'note names the booker');
+});
+await test('client-only call, a client on another list only (Leads, 10) -> held', async () => {
+  responder = (c) => (c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url) ? { status: 200, body: { listIds: [10] } } : null);
+  const r = await book('planning-call'); expect(body(r).held === true && clientSends().length === 0, 'held');
+});
+await test('client-only call, Brevo unreadable -> held, Tiara told, no client email', async () => {
+  responder = (c) => (c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url) ? { status: 503, body: {} } : null);
+  const r = await book('build-review-call'); expect(body(r).held === true && clientSends().length === 0 && tiaraSends().length === 1, 'held');
+});
+await test('booker name with markup is escaped in Tiara\'s note', async () => {
+  responder = (c) => (c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url) ? { status: 404, body: {} } : null);
+  const raw = JSON.stringify({ triggerEvent: 'BOOKING_CREATED', payload: { eventType: { slug: 'walkthrough' }, startTime: '2026-12-02T16:00:00Z', attendees: [{ email: 'x@example.com', name: '<img src=x onerror=alert(1)>' }] } });
+  await cal(calEvent(raw, sig(raw)));
+  const t = tiaraSends(); expect(t.length === 1 && !t[0].body.htmlContent.includes('<img src=x') && t[0].body.htmlContent.includes('&lt;img'), 'escaped');
+});
+await test('build-review-call before the swap made its template -> contact saved, no client email, Tiara told', async () => {
+  const h = freshCal();
+  responder = (c) => (/\/smtp\/templates\?/.test(c.url) ? { status: 200, body: { count: 1, templates: [{ id: 24, name: 'ops-02-call-confirmation' }] } } : null);
+  const r = await book('build-review-call', h);
+  expect(r.statusCode === 200 && brevoContacts().length === 1 && clientSends().length === 0 && tiaraSends().length === 1, 'status ' + r.statusCode + ' ' + r.body);
+  freshCal();
+});
+await test('public paid business-clarity-call -> template 18 with no client check (Cal.com takes the payment)', async () => {
+  responder = (c) => (c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url) ? { status: 404, body: {} } : null);
+  const r = await book('business-clarity-call');
+  expect(r.statusCode === 200 && clientSends().length === 1 && clientSends()[0].body.templateId === 18 && !calls.some((c) => c.method === 'GET' && /\/contacts\/[^/?]+$/.test(c.url)), 'status ' + r.statusCode);
+});
 
 // ====================================================================================================
 currentGroup = 'scheduled-reminders';
@@ -376,7 +440,7 @@ await test('daily run: reminder (20), two-week follow-up (22), 30-day check-in (
   expect(byTo['tomorrow@example.com'] === 20 && byTo['report@example.com'] === 22 && byTo['checkin@example.com'] === 29, 'templates ' + JSON.stringify(byTo));
   expect(Object.keys(byTo).length === 3, 'only three sends, got ' + Object.keys(byTo).join());
   const puts = calls.filter((c) => c.method === 'PUT');
-  expect(puts.length === 3 && puts.some((p) => p.url.endsWith('tomorrow%40example.com') && p.body.attributes.REMINDED_AT === day(0)), 'marks ' + puts.length);
+  expect(puts.length === 3 && puts.some((p) => p.url.endsWith('tomorrow%40example.com') && p.body.attributes.REMINDED_AT === day(1)), 'marks ' + puts.length);
   expect(calls[0].url.endsWith('contacts/lists/9/contacts?limit=100&offset=0'), 'reads the Clients list (9)');
 });
 await test('a failed send is reported (207) and not marked; the rest still go', async () => {
@@ -395,6 +459,16 @@ await test('pages past 100 contacts', async () => {
   responder = (c) => (/offset=0$/.test(c.url) ? { status: 200, body: { contacts: many } } : /offset=100$/.test(c.url) ? { status: 200, body: { contacts: fixture.slice(0, 1) } } : null);
   const r = await reminders(SCHED);
   expect(r.statusCode === 200 && calls.some((c) => /offset=100$/.test(c.url)) && body(r).scanned === 101, 'scanned ' + body(r).scanned);
+});
+await test('a second call gets its own reminder (Build: audit call, then review call); the same call never twice', async () => {
+  const people = [
+    { email: 'second@example.com', attributes: { CALL_AT: day(1), REMINDED_AT: day(-9) } },  // reminded for an earlier call
+    { email: 'same@example.com', attributes: { CALL_AT: day(1), REMINDED_AT: day(1) } },     // already reminded for this one
+  ];
+  responder = (c) => (/lists\/9\/contacts/.test(c.url) ? { status: 200, body: { contacts: people } } : null);
+  await reminders(SCHED);
+  const to = sent().map((s) => s.body.to[0].email);
+  expect(to.length === 1 && to[0] === 'second@example.com' && sent()[0].body.templateId === 20, 'sent ' + to.join());
 });
 await test('a retry the same day sends nothing twice', async () => {
   const marked = fixture.map((c) => ({ ...c, attributes: { ...c.attributes, REMINDED_AT: day(0), FOLLOWED_UP_AT: day(0), CHECKED_IN_AT: day(0) } }));

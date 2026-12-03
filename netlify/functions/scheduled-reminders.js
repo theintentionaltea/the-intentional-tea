@@ -22,7 +22,7 @@ const CLIENTS_LIST = 9;
 
 // Brevo template ids, matching EMAILS/_build/content.mjs.
 const T = {
-  clarityReminder: 20, // clarity-03-call-confirmation — "Your call is tomorrow"
+  clarityReminder: 20, // clarity-03-call-confirmation: "Your call is tomorrow" (every booked call)
   clarityFollowUp: 22, // clarity-05-follow-up — "Checking in, two weeks on"
   hubCheckIn: 29,      // ops-07-30-day-check-in
 };
@@ -86,10 +86,13 @@ exports.handler = async (event) => {
     // A contact can qualify for at most one of these on a given day; they are different stages.
     const rules = [
       {
-        name: 'clarity call reminder',
-        due: a.CALL_AT === tomorrow && !a.REMINDED_AT,
+        // REMINDED_AT holds the call date it reminded for, so every call gets its reminder: a Build client books the audit
+        // call, then the review call, and the second used to get none because REMINDED_AT was already set (3 Dec 2026).
+        // A REMINDED_AT of today is an older mark (the run date), honoured so a same-day rerun never sends twice.
+        name: 'call reminder',
+        due: a.CALL_AT === tomorrow && a.REMINDED_AT !== a.CALL_AT && a.REMINDED_AT !== today,
         templateId: T.clarityReminder,
-        mark: { REMINDED_AT: today },
+        mark: { REMINDED_AT: tomorrow },
       },
       {
         name: 'two-week follow-up',

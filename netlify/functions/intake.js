@@ -20,6 +20,7 @@
 // only and never returned to the browser.
 
 const { gate, cleanEmail, oneLine, para, hasLink, linkCheck, json, quietOk, logDrop } = require('../lib/form-guard');
+const note = require('../lib/tiara-note');
 
 const SERVICES = {
   audit: 'Business Audit',
@@ -28,8 +29,6 @@ const SERVICES = {
   build: 'Full Business Build',
 };
 
-const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const nl = (s) => esc(s).replace(/\n/g, '<br>');
 
 exports.handler = async (event) => {
   // Origin, size (the longest real form is 17 questions), honeypot and the time trap.
@@ -109,47 +108,18 @@ exports.handler = async (event) => {
   // and is edited there, which also means changing it needs no deploy. The env var can be removed
   // from Netlify once this is live.
 
-  const answersHtml = answers.map(({ q, a }) =>
-    `<p style="margin:18px 0 4px;font-family:'Lora',Georgia,serif;font-style:normal;font-size:17px;color:#1A1A1A;">${esc(q)}</p>` +
-    `<p style="margin:0;font-family:'Instrument Sans',Arial,sans-serif;font-size:14.5px;line-height:1.7;color:#2D2826;">${a ? nl(a) : '<span style="color:#9B4F4A;">(left blank)</span>'}</p>`
-  ).join('');
-
-  // The layout below is the CURRENT email design: Lora + Instrument Sans, #FAF7F2 ground, white
-  // card, blush pill eyebrow, dark footer band. It is a deliberate copy of the layout in
-  // EMAILS/_build/build-emails.mjs, because this function lives in the website repo and cannot
-  // import from the IntentionalTeaHQ folder.
-  //
-  // EMAILS/ IS THE SOURCE OF TRUTH FOR THE DESIGN. If that layout changes, this has to be brought
-  // across by hand. It is used for ONE email only: Tiara's internal notification, which carries a
-  // variable-length list of the client's answers and so cannot be a fixed Brevo template. Every
-  // client-facing email is a real Brevo template (16 for quotes, 38 for onboarding intakes).
-  //
-  // This replaced an older design (Georgia, #EDE3DD) that was frozen here on 2026-09-19 and never
-  // migrated, so these emails arrived visibly off-brand next to the templated ones.
-  const SERIF = "'Lora',Georgia,'Times New Roman',serif";
-  const SANS = "'Instrument Sans',Arial,Helvetica,sans-serif";
-
-  const shell = (inner) => `<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet"></head>
-<body style="margin:0;padding:0;background:#FAF7F2;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF7F2;"><tr><td align="center" style="padding:36px 16px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
-<tr><td align="center" style="padding:0 0 22px;"><a href="https://theintentionaltea.com" style="font-family:${SERIF};font-size:15px;letter-spacing:0.28em;text-transform:uppercase;color:#1A1A1A;text-decoration:none;">The Intentional Tea</a></td></tr>
-<tr><td style="background:#FFFFFF;border-radius:14px;padding:40px 44px;">${inner}</td></tr>
-<tr><td align="center" style="background:#1A1A1A;border-radius:14px;margin-top:18px;padding:26px 40px;">
-  <p style="margin:0 0 8px;font-family:${SERIF};font-style:normal;font-size:20px;color:#FFFFFF;">The Intentional Tea</p>
-  <p style="margin:0;font-family:${SANS};font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#E2C0B9;">Business Operations &middot; <a href="https://theintentionaltea.com/services" style="color:#E2C0B9;">theintentionaltea.com</a></p>
-</td></tr>
-</table></td></tr></table></body></html>`;
-
-  const eyebrow = (t) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr><td style="background:rgba(226,192,185,0.18);border:1px solid rgba(226,192,185,0.45);border-radius:100px;padding:6px 14px;font-family:${SANS};font-size:11px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#9B4F4A;">${esc(t)}</td></tr></table>`;
-  const h1 = (t) => `<h1 style="margin:0 0 22px;font-family:${SERIF};font-style:normal;font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-0.01em;color:#1A1A1A;">${t}</h1>`;
-  const p = (t) => `<p style="margin:0 0 18px;font-family:${SANS};font-size:15px;line-height:1.75;color:#2D2826;">${t}</p>`;
-
-  const tiaraHtml = shell(eyebrow(kind === 'quote' ? 'New quote request' : 'New onboarding intake') +
-    h1(`${esc(business)}<br><span style="color:#9B4F4A;">${esc(serviceName)}</span>`) +
-    p(`<strong>${esc(name)}</strong> · <a href="mailto:${esc(email)}" style="color:#9B4F4A;">${esc(email)}</a><br><span style="font-size:12px;color:#6E675C;">${submitted.toUTCString()} · ${result.notion ? 'Saved to Notion' : 'Not saved to Notion (' + esc(result.notionError || 'not configured') + ')'}</span>`) +
-    answersHtml);
+  // Tiara's own copy of the answers: the one email here that is not a Brevo template, because it carries a
+  // variable-length list of answers. Its layout lives in netlify/lib/tiara-note.js (the 3 Dec email look: ink band,
+  // cream, blush, square corners; never the old rose red, her 2 Dec palette call). Every client-facing email is a real Brevo
+  // template (16 for quotes, 38 for onboarding intakes). Every value is escaped inside tiara-note.js.
+  const tiaraHtml = note.shell({
+    kicker: kind === 'quote' ? 'New quote request' : 'New onboarding intake',
+    line1: business,
+    line2: serviceName,
+    body: note.who(name, email) +
+      note.small(`${submitted.toUTCString()} · ${result.notion ? 'Saved to Notion' : 'Not saved to Notion (' + (result.notionError || 'not configured') + ')'}`) +
+      answers.map(({ q, a }) => note.qa(q, a)).join(''),
+  });
 
   // ---- 2. Brevo contact ---------------------------------------------------------------------
   // Written BEFORE anything is sent, and the ordering is load-bearing. The branded quote
