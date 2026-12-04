@@ -168,6 +168,8 @@
 :is(main,#download-gate,#tit-consent) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"],.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn,.step-badge,.resource-bullet){font-size:12px!important}
 :is(main,#download-gate) :is([class*="text-[8px]"],[class*="text-[9px]"],[class*="text-[10px]"],[class*="text-[11px]"]).uppercase,:is(main,#download-gate) :is(.label-text,.pill,.cred-tag,.price-tag,.service-num,.card-category-pill,.badge-free,.btn-primary,.filter-btn){letter-spacing:.2em!important}
 #download-gate [style*="font-size:9px"]{font-size:12px!important;letter-spacing:.2em!important}
+/* 3 Dec night (her call 37: the home hero is one white line, one pink line): on phones the 48px heading broke into three lines with the pink starting mid-line; it now scales with the screen so it reads "Run your life like a" / "business you love." */
+@media (max-width:767px){#hero-copy h1{font-size:clamp(28px,9.6vw,48px)}#hero-copy h1 span{display:block}}
 /* utilities the compiled tailwind.css does not carry (it was built before the taupe swap) */
 .text-\[\#7A5C53\]{color:#7A5C53}.hover\:text-\[\#7A5C53\]:hover{color:#7A5C53}.group:hover .group-hover\:text-\[\#7A5C53\]{color:#7A5C53}
 </style>
