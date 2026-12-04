@@ -179,11 +179,9 @@ section{position:relative}
 .gal figure{display:flex;flex-direction:column}
 .gal .mat{aspect-ratio:4/3;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden;position:relative}
 .gal .mat .browser{width:100%;height:100%;display:flex;flex-direction:column} .gal .mat .browser img{flex:1;min-height:0;object-fit:cover;object-position:top center}
-.gal .mat .phone{height:100%;width:auto;aspect-ratio:780/1688;align-self:center;margin:0;flex:none;border-radius:15px;padding:4px}
-.gal .mat .phone img{height:100%;width:100%;object-fit:cover;border-radius:12px}
-/* Pocket HQ tile: a thin black bezel like an iPhone, to sit with the black-bezel iPad on the Astrology Report tile (her call) */
-.gal .mat .phone.bezel{background:#111;padding:5px;border-radius:20px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 18px 34px -14px rgba(40,30,20,.45)}
-.gal .mat .phone.bezel img{border-radius:15px}
+/* the page phone frame scaled to the tile: iPhone corners = 12.5% of the width (as a % of height: 12.5/2.16), not a pill */
+.gal .mat .phone{height:100%;width:auto;aspect-ratio:780/1688;align-self:center;margin:0;flex:none;border-radius:12.5% / 5.8%;padding:3px}
+.gal .mat .phone img{height:100%;width:100%;object-fit:cover;border-radius:10% / 4.6%}
 .gal .mat img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal .mat.ink{background:var(--ink);color:var(--cream);flex-direction:column;text-align:center}
 .gal .mat.ink b{font-family:var(--serif);font-weight:500;font-size:72px;line-height:1;letter-spacing:-.04em}
@@ -514,7 +512,7 @@ section{position:relative}
         <figcaption><b>Website</b><span>The website is the customer-facing layer, with the shop, services, a fit quiz and client&nbsp;forms.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard with five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
         <figcaption><b>Notion dashboard</b><span>Notion is the central workspace for operations, content, products and recurring&nbsp;work.</span></figcaption></figure>
-      <figure class="rv"><div class="mat"><div class="phone bezel"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: questions with Yes, Go and Wait buttons." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+      <figure class="rv"><div class="mat"><div class="phone"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: questions with Yes, Go and Wait buttons." width="780" height="1688" loading="lazy" decoding="async"></div></div>
         <figcaption><b>Pocket HQ</b><span>Pocket HQ is where I review decisions, upcoming activity, captured ideas and work awaiting&nbsp;approval.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/astrology-report-1200.webp" alt="The Intentional Astrology Report cover." width="1200" height="1200" loading="lazy" decoding="async"></div>
         <figcaption><b>Personalized reports</b><span>Each report moves through one production workflow, from chart data and Human Design to writing, document design and a final editorial&nbsp;review.</span></figcaption></figure>
@@ -544,7 +542,7 @@ section{position:relative}
   </div>
 </section>
 
-<section class="notion split rev" id="notion">
+<section class="notion split" id="notion">
   <div class="media"><div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
   <div class="copy rv">
     <p class="label">What HQ looks like</p>
