@@ -1,0 +1,1 @@
+Old version, never use. Current Start Here guides are built by tools/build-start-here.mjs (then tools/qa-start-here.mjs) into deliverables/*.pdf and deliverables/suite/final-*.pdf. Archived 4 Dec 2026.
