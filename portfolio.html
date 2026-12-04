@@ -343,6 +343,40 @@ section{position:relative}
 /* names never split (MISTAKES -102): on phones the two name headings shrink so "The" stays with the name */
 @media (max-width:430px){.h2.nm-h{font-size:40px}.h2.nm-hq{font-size:34px}}
 @media (max-width:379px){.h2.nm-h{font-size:36px}.h2.nm-hq{font-size:30px}}
+
+/* 4 Dec · story copy (call 109). Long intros never sit as a centred block (call 82): the head (kicker + h2) holds the
+   left column and the story reads left-aligned in the right column, on the split-row heading size. */
+.ht{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.top.ht,.hd .ht{text-align:left}
+.ht .h2{font-size:clamp(40px,3.4vw,60px);margin-left:0;margin-right:0}
+.ht .txt{padding-top:38px}
+.hd .ht .txt{padding-top:43px}
+.ht .txt>p,.hd .ht .txt>p.intro,.hub .ht .txt>p.body,.agents .ht .txt>p.body{max-width:640px;margin:0;font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty}
+.on-dark .ht .txt>p,.agents .ht .txt>p.body{color:rgba(250,247,242,.8)}
+.ht .txt>p+p,.hd .ht .txt>p.intro+p.intro{margin-top:16px}
+.hd .ht .visit{margin-top:30px}
+.ht.wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end}
+.ht>div:first-child{position:sticky;top:48px}
+.ht.wide>div:first-child{position:static}
+.ht.wide .txt{padding-top:0}
+/* the common thread: the Snowballs step row, on cream with sand tiles */
+.steps.thread{background:var(--cream)}
+.steps.thread li{background:var(--sand)}
+/* Notion: three ways to put it to work */
+.ways{margin-top:26px}
+.ways li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px 0;border-top:1px solid rgba(26,26,26,.14);font-size:17px;line-height:1.7;color:var(--text)}
+.ways li:last-child{border-bottom:1px solid rgba(26,26,26,.14)}
+.ways .n{font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.9;color:var(--pink)}
+.ways b{font-weight:600;color:var(--ink)}
+.notion .copy p.body+.ways+p.body{margin-top:22px}
+@media (max-width:1100px){
+  .ht,.ht.wide{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+  .ht>div:first-child{position:static}
+  .ht .txt,.hd .ht .txt{padding-top:0}
+}
+@media (max-width:1100px) and (min-width:821px){.steps.thread li:last-child{grid-column:1/-1}}
+@media (max-width:430px){.ht .h2.nm-h{font-size:40px}.ht .h2.nm-hq{font-size:34px}.thread .ht .h2{font-size:34px}}
+@media (max-width:379px){.ht .h2{font-size:clamp(34px,11vw,44px)}.ht .h2.nm-h{font-size:36px}.ht .h2.nm-hq{font-size:30px}}
 </style>
 </head>
 <body>
@@ -390,6 +424,28 @@ section{position:relative}
   </div>
 </section>
 
+<!-- 3 · THE COMMON THREAD (4 Dec, call 109) -->
+<section class="steps thread" aria-labelledby="th-h">
+  <div class="w">
+    <div class="top ht wide rv">
+      <div>
+        <p class="label">The common thread</p>
+        <h2 class="h2" id="th-h">I learn how a business works, find what isn’t working, <span>and build the systems and resources that fix&nbsp;it.</span></h2>
+      </div>
+      <div class="txt">
+        <p>I learned to solve business problems by hand before I started using AI to speed up the&nbsp;solutions.</p>
+      </div>
+    </div>
+    <ol>
+      <li class="rv"><span class="n">01</span><b>Corporate operations</b><span>For six and a half years at Dell, I turned complicated financial products, systems and processes into training and workflows other people could&nbsp;follow.</span></li>
+      <li class="rv"><span class="n">02</span><b>My own business</b><span>Sign and Thrive taught me firsthand what it takes to research, set up and run a specialized service&nbsp;business.</span></li>
+      <li class="rv"><span class="n">03</span><b>Systems thinking</b><span>Along the way, I started seeing how the processes, technology, documentation and customer experience in a business&nbsp;connect.</span></li>
+      <li class="rv"><span class="n">04</span><b>AI-assisted implementation</b><span>With The Intentional Tea, I put all of that to work, building connected systems, products and workflows with&nbsp;AI.</span></li>
+      <li class="rv"><span class="n">05</span><b>Helping other businesses</b><span>Superior Snowballs was my chance to bring that thinking to an established small business and its real operational&nbsp;needs.</span></li>
+    </ol>
+  </div>
+</section>
+
 <!-- 4 · 01 THE FOUNDATION -->
 <section class="found split rev" id="foundation">
   <div class="media">
@@ -401,20 +457,27 @@ section{position:relative}
   </div>
   <div class="copy rv">
     <p class="no">01 · <span class="label" style="color:inherit">The foundation</span></p>
-    <h2 class="h2">Built through <span class="il">doing,</span> not theory.</h2>
-    <p class="body">I founded Sign&nbsp;and&nbsp;Thrive, a notary business, in 2022 and ran it alongside my role at Dell. When I was laid off in 2024, I committed to building it into a full business. The guides and workbooks available to me explained individual steps, but none showed how those steps fit together into a business that runs day to&nbsp;day.</p>
-    <p class="body">I built the process I needed. Keeping what worked, I filled the gaps and sequenced the work the way a project manager would: define the scope, organize the moving parts and make sure each step leads to the next. That framework became three workbooks: Idea to Income, Open For Business and Built to&nbsp;Run.</p>
-    <p class="body">Along the way, I realized that the work I enjoyed most was building the business itself: its systems, processes and customer experience. In 2025, I closed Sign and Thrive and moved into business operations and strategic implementation, bringing a framework I had developed, tested and proven in my own&nbsp;business.</p>
+    <h2 class="h2">The business that taught me <span>how to build a business.</span></h2>
+    <p class="body">Back in 2022, while I was still working at Dell, I got my notary commission and loan signing certification so I could do notary work as a side hustle. When I was laid off in 2024, I decided to turn that side hustle into a full&nbsp;business.</p>
+    <p class="body">It wasn’t a basic notary business. Remote online notarization and loan signing meant figuring out a lot of different platforms and tools, keeping track of clients in a CRM, and getting privacy and security right. I started with every how-to-start-a-business ebook and workbook I could find. They helped, but none of them put it all together, so I mapped out the rest by hand on my&nbsp;iPad.</p>
+    <p class="body">What surprised me was how much I loved that part. I wasn’t passionate about doing signings. I was interested in everything behind the scenes: what the business needed, how to organize it, and how to build systems that made it run. That’s what got me into backend&nbsp;systems.</p>
+    <p class="body">I took everything I’d learned and wrote it down as my own three-part framework, which became my workbooks: Idea to Income, Open For Business and Built to Run. Sign&nbsp;and&nbsp;Thrive closed in 2025, but it gave me the foundation for everything I do now, including knowing exactly what I needed from&nbsp;AI.</p>
   </div>
 </section>
 
 <!-- 5 · 02 THE INTENTIONAL TEA -->
 <section class="tea hd" id="tea">
-  <div class="w rv">
-    <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
-    <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
-    <p class="intro">The Intentional Tea is where I put that framework into practice. It runs as one connected business, and I designed every part of its structure, from the Notion workspace to the AI agents and Pocket&nbsp;HQ.</p>
-    <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
+  <div class="w ht rv">
+    <div>
+      <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
+      <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
+      <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
+    </div>
+    <div class="txt">
+      <p class="intro">I already knew how much goes into starting a business: the research, the documentation, the technology decisions, and getting a dozen moving pieces to work together. With Sign and Thrive, I hired a designer for my logo and went to Fiverr for help with other pieces. Paying a different person for every role wasn’t practical, and doing it all myself took a long&nbsp;time.</p>
+      <p class="intro">As AI tools got better, I started seeing what I could build on my own. I didn’t stop at content or a website. I built the infrastructure behind the&nbsp;business.</p>
+      <p class="intro">That became The Intentional Tea. I wanted people to have options: digital products and workbooks for owners who want to learn to do it themselves, and done-for-you services for owners who’d rather have it built. I like doing all the bits and pieces, and I meet a lot of people who feel the same way. They don’t want to depend on someone else for every part of their business, and AI makes it possible for them not&nbsp;to.</p>
+    </div>
   </div>
 </section>
 
@@ -448,10 +511,14 @@ section{position:relative}
 
 <section class="hub" aria-labelledby="hub-h">
   <div class="w">
-    <div class="top rv">
-      <p class="label">Operating system · AI-supported</p>
-      <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
-      <p class="body">The IntentionalTeaHQ is the operating environment behind the business. It brings together a structured Notion workspace, specialized AI agents, documented workflows and a mobile companion for decisions and&nbsp;approvals.</p>
+    <div class="top ht rv">
+      <div>
+        <p class="label">Operating system · AI-supported</p>
+        <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
+      </div>
+      <div class="txt">
+        <p class="body">I didn’t want another business where everything lived in separate tools and I had to remember how all the pieces connected. I wanted the website, products, services, content and back-end operations working together. That became The&nbsp;IntentionalTeaHQ. I took the framework I’d built by hand and extended it with AI for research, planning, development, design review, documentation and implementation, with defined roles and review steps. It lets me run every part of the business without hiring a separate specialist for each&nbsp;one.</p>
+      </div>
     </div>
     <div class="gal">
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-services.webp" alt="The services page of theintentionaltea.com: Where strategy meets intention, Notion hubs and automations for small businesses, with a Find your fit button in the header." width="1440" height="900" loading="lazy" decoding="async"></div></div>
@@ -493,11 +560,17 @@ section{position:relative}
   <div class="copy rv">
     <p class="label">What HQ looks like</p>
     <h2 class="h2">Notion is where <span>I run it all.</span></h2>
-    <p class="body">This is my content and monetization system, designed to treat content as a real business. Five hubs, covering content, monetization, business, productivity and finance, hold my ideas, resources and performance data in one place, with trackers for content, sales, launches, habits and finances. I designed the system and built it with&nbsp;AI.</p>
+    <p class="body">Notion became a big part of how I built The Intentional Tea. I didn’t want a place to keep notes and tasks. I wanted somewhere the different parts of a business could be&nbsp;run.</p>
+    <ol class="ways">
+      <li><span class="n">01</span><p><b>My own HQ.</b> The workspace I use to run The Intentional Tea as a monetized creator and business owner: a content and monetization system with five hubs for content, monetization, business, productivity and finance, keeping my ideas, resources and performance data in one place instead of scattered&nbsp;everywhere.</p></li>
+      <li><span class="n">02</span><p><b>A shared client operations HQ.</b> A client portal for Full Business Build clients, where we can both log in, review the work, track changes and keep deliverables&nbsp;organized.</p></li>
+      <li><span class="n">03</span><p><b>Custom client hubs.</b> Notion workspaces I build around how each client’s business runs, instead of handing everyone the same&nbsp;template.</p></li>
+    </ol>
+    <p class="body">They all come from the same approach: understand how the business works first, then build the workspace around it. What started as a way to organize my own business became a framework I use to help other owners organize&nbsp;theirs.</p>
     <ul class="calls">
       <li><b>5</b><span>Business<br>hubs</span></li>
       <li><b>27</b><span>Connected<br>databases</span></li>
-      <li><b>1</b><span>Central<br>workspace</span></li>
+      <li><b>3</b><span>Notion<br>layers</span></li>
     </ul>
   </div>
 </section>
@@ -511,9 +584,14 @@ section{position:relative}
 
 <section class="agents on-dark" aria-labelledby="ag-h">
   <div class="w">
-    <div class="top rv">
-      <p class="label">Agent map</p>
-      <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
+    <div class="top ht rv">
+      <div>
+        <p class="label">Agent map</p>
+        <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
+      </div>
+      <div class="txt">
+        <p class="body">As The Intentional Tea grew, I stopped thinking about AI as one conversation and started thinking about how the different parts of the business could work together. I built a team of 37 specialized AI agents across 11 departments, from research and strategy to content, design, web and quality. Each one has a written job description, and work moves between them with review steps built in. AI handles a lot of the research and execution, but I set the direction, make the decisions and do the final&nbsp;review.</p>
+      </div>
     </div>
     <div class="chain" role="group" aria-label="Agent map: Tiara, the chief of staff session, and 11 departments of AI agents, every agent named">
       <div class="node rv"><b>Tiara · System owner</b><span>I set priorities, define requirements, review the work and make every final decision.</span></div>
@@ -573,11 +651,18 @@ section{position:relative}
 
 <!-- 6 · 03 CLIENT SHOWCASE -->
 <section class="snow-hd hd" id="snowballs">
-  <div class="w rv">
-    <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
-    <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
-    <p class="intro">Superior Snowballs is a family-run mobile shaved ice business that has served Richmond, Texas, for more than ten years. Its bookings were spread across multiple forms and handled by hand, so I led the redesign of its customer experience, using AI for the research, planning and&nbsp;website.</p>
-    <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
+  <div class="w ht rv">
+    <div>
+      <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
+      <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
+      <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
+    </div>
+    <div class="txt">
+      <p class="intro">Superior Snowballs is a family-run mobile shaved ice business in Richmond, Texas, that’s been operating for more than ten years. When I started looking at it, I could see that a lot of its information had grown up separately over time: different versions of pricing and booking forms, inconsistent quotes, and no website where customers could learn about the business or request an&nbsp;event.</p>
+      <p class="intro">I started by reviewing what already existed. I went through eight Google Forms, compared six different price lists and researched six local competitors. I wanted to understand the business as it really ran before recommending&nbsp;anything.</p>
+      <p class="intro">I put what I found into a Business Elevation Report covering the current operations, competitor research, pricing, event packages, staffing and technology, and wrote an 18-question questionnaire so the owner could help shape the direction. Then I brought the customer-facing pieces together: one pricing structure, clear packages and add-ons, and a website where customers can explore services, see flavors, request a quote and book an event. I also made pricing guides and brand materials the business can keep&nbsp;using.</p>
+      <p class="intro">What made this project meaningful was getting to take the operational thinking from my own businesses and apply it to an established business. It wasn’t about pushing new technology on the owner. It was about understanding what she already had and building something that made sense for&nbsp;her.</p>
+    </div>
   </div>
 </section>
 <section class="snow-site" aria-label="The Superior Snowballs website">
