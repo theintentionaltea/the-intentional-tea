@@ -73,7 +73,7 @@
 .pvc-news{background:#1a1a1a;color:#FAF7F2}
 /* 3 Dec (her call): the ORIGINAL box, refined: same two columns (offer left, form right), same 1280 width, same 56px padding, same height; no photo, not centred */
 .pvc-news-in{max-width:1280px;margin:0 auto;padding:0}
-.pvc-news-copy{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:112px;align-items:center;padding:56px}
+.pvc-news-copy{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:112px;align-items:center;padding:64px 56px}
 .pvc-news-copy>.pv-kick,.pvc-news-copy>h2,.pvc-news-copy>.pvc-news-lede{grid-column:1}
 .pvc-news-copy>form{grid-column:2;grid-row:1 / span 3;align-self:center}
 .pvc-news .pv-kick{color:#E2C0B9}
@@ -100,7 +100,7 @@
   .pvc-news-copy>form{grid-column:1;grid-row:auto;margin-top:28px;max-width:560px}
 }
 @media (max-width:767px){
-  .pvc-news-copy{grid-template-columns:1fr;padding:40px 24px;row-gap:0}
+  .pvc-news-copy{grid-template-columns:1fr;padding:64px 24px;row-gap:0}
   .pvc-news-copy>form{grid-column:1;grid-row:auto;margin-top:28px}
   .pvc-field{flex-direction:column;border:0;gap:12px}
   .pvc-field input{border:1px solid rgba(250,247,242,.28);padding:18px 18px}
@@ -120,7 +120,7 @@
 
 /* ---------- PAGE HEADERS (3 Dec, her call: About, Services, Shop and Freebies share ONE header: same height, same heading size,
    a small blush label above, one sentence-case line below; the home hero stays bigger) ---------- */
-section[data-pv-hero]{min-height:440px;display:flex;flex-direction:column;justify-content:center;padding-top:88px!important;padding-bottom:88px!important}
+section[data-pv-hero]{min-height:clamp(440px,46vh,540px);display:flex;flex-direction:column;justify-content:center;padding-top:88px!important;padding-bottom:88px!important}
 section[data-pv-hero] [data-pv-hero-copy]{margin-top:0!important}
 section[data-pv-hero] [data-pv-hero-copy]>*+*{margin-top:0}
 .pvh-kick{margin:0 0 20px;font:600 12px/20px "Instrument Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E2C0B9}

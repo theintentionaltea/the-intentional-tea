@@ -273,6 +273,10 @@
 .product-img-wrap img,.sticker-img-wrap img{transition:transform .9s cubic-bezier(.16,.8,.24,1)!important}
 .filter-btn{padding:10px 20px}
 .pv-ink .product-card{background:#fff}
+/* sizing pass 4 Dec (her calls 91-92): under 1024px the product rows wrap and centre, so an odd last card sits in the middle (3 cards on a phone, 7 planners in threes on an iPad) instead of alone on the left; planners go from 4 to 3 across on iPad portrait; the three sticker books fill one row of 3 (was 3 of 4 with an empty slot) */
+@media (max-width:1023px){.shop-grid{display:flex;flex-wrap:wrap;justify-content:center}.shop-grid>*{flex:0 0 calc(50% - 10px);min-width:0}}
+@media (min-width:768px) and (max-width:1023px){.shop-grid>*{flex-basis:calc((100% - 40px) / 3)}}
+@media (min-width:1024px){.shop-grid7{display:flex;flex-wrap:wrap;justify-content:center}.shop-grid7>*{flex:0 0 calc((100% - 60px) / 4);min-width:0}}
 </style>
 <link rel="stylesheet" href="/site-chrome.css">
 </head>
@@ -375,7 +379,7 @@
                 </div>
 
                 <!-- 4-column bundle grid -->
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 shop-grid">
 
                     <!-- The Intentional Business Build (bundle) -->
                     <article id="the-intentional-business-build" class="product-card group card-flat flex flex-col reveal d1" data-category="bundles">
@@ -442,7 +446,7 @@
                 </div>
 
                 <!-- 3-column workbook grid -->
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 shop-grid">
 
 
 
@@ -515,7 +519,7 @@
                 </div>
 
                 <!-- 2-row grid of 4 -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 reveal">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 reveal shop-grid shop-grid7">
 
                     <!-- Calendar Planner -->
                     <article id="calendar-life-planner" class="product-card group card-flat flex flex-col" data-category="planning">
@@ -633,7 +637,7 @@
                 </div>
 
                 <!-- 4-column compact sticker grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 shop-grid">
 
                     <!-- Warm Neutrals -->
                     <article id="the-warm-neutral-sticker-book" class="product-card group sticker-card flex flex-col reveal d1" data-category="stickers">

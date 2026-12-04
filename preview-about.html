@@ -216,7 +216,9 @@
 /* 3 Dec (her calls: "something similar to like link in bio" … "do 6 even boxes" … "match the level of like elevation that
    we've got going on in the website"): the heading on the left, six even cards on the right in the cards' own language from the
    section above (big blush Lora numeral, caps label, Lora name); each card turns ink on hover and the grid rises in on arrival */
-.cx-band{padding-top:96px!important;padding-bottom:96px!important}
+.cx-band{padding-top:128px!important;padding-bottom:128px!important}
+/* sizing pass 4 Dec (her calls 91-92): iPad portrait (768-899) gave each rule card ~225px; the three cards now stack as one column, photo left at its 4:5 shape, words right */
+@media (min-width:768px) and (max-width:899px){.philo-grid{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}.philo-grid>div{display:grid;grid-template-columns:2fr 3fr}.philo-grid>div>div:first-child{aspect-ratio:4/5!important;height:auto;align-self:stretch}.philo-grid>div>.p-8{align-self:center}}
 .cx{display:grid;grid-template-columns:1fr;gap:44px}
 .cx-head{text-align:center}
 .cx-head .h-sec{margin-top:14px}
@@ -241,7 +243,7 @@
 @media (prefers-reduced-motion:reduce){.cx-t{opacity:1;transform:none;transition:background-color .3s ease}}
 @media (max-width:767px){.cx{gap:32px}}
 @media (max-width:767px){
-  .cx-band{padding-top:64px!important;padding-bottom:64px!important}
+  .cx-band{padding-top:88px!important;padding-bottom:88px!important}
   .cx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cx-t{min-height:168px;padding:20px 12px 18px}
   .cx-ic{width:46px;height:46px}.cx-ic svg{width:19px;height:19px}
@@ -361,7 +363,7 @@
                 </div>
 
                 <!-- Three pillars -->
-                <div class="grid md:grid-cols-3 gap-6">
+                <div class="grid md:grid-cols-3 gap-6 philo-grid">
 
                     <!-- Pillar 01 -->
                     <div class="card-flat pv-zoom relative overflow-hidden reveal d1">
