@@ -52,7 +52,7 @@ const guides = [
   { key: 'shared', site: 'start-here-templates', final: 'how-to-open',
     serves: ['Essential Planning Templates', 'Business Planning Templates', 'Astrology Basics Booklet', 'Idea to Income', 'Open For Business', 'Built to Run', 'The Intentional Business Build (the three workbooks)'],
     eyebrow: 'Start here · your new download', title: 'You’re all set.',
-    intro: 'Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer. A zip, like the Business Build, opens with one tap in the iPad Files app: import the PDFs inside, never the zip.',
+    intro: 'Your file is a PDF. Open it in GoodNotes on your iPad, or in the PDF app you already use on your computer. If your download is a zip, open it in the iPad Files app and import the PDFs inside.',
     items: ['Save the PDF to the Files app on your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. It opens as a new notebook',
       'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
       'On a computer, open it in Acrobat, or Preview on a Mac. Type into it, write on it or print it'],
