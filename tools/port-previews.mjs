@@ -1,7 +1,7 @@
 // Port the approved local previews into the real, published pages (3 Dec 2026, her go-live call 45:
 // "I'm almost ready for the website to be live. And the portfolio to be live").
 //
-// The previews (preview-*.html, portfolio-new.html) are what she reviewed at localhost:8080. Eleventy ignores them, so a
+// The previews (preview-*.html; the portfolio is never ported, see 2. below) are what she reviewed at localhost:8080. Eleventy ignores them, so a
 // deploy would have published the OLD pages. This copies each preview over its real page, word for word and class for
 // class, and changes only what has to change for a public page:
 //   - the noindex line the review copies carry comes off (the portfolio keeps its noindex: it is a hidden page);
@@ -23,7 +23,10 @@ const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // unsaved edits never gets ported by accident. Default: the files on disk.
 const STAGED = process.argv.includes('--staged');
 const rdPreview = (f) => STAGED ? execFileSync('git', ['show', ':' + f], { cwd: ROOT, maxBuffer: 1 << 26 }).toString('utf8') : rd(f);
-const wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
+const wr = (f, s) => {
+  if (/(^|[\\/])portfolio\.html$/i.test(f)) throw new Error("port-previews never writes portfolio.html (4 Dec 2026): edit portfolio.html directly");
+  fs.writeFileSync(path.join(ROOT, f), s);
+};
 
 // preview file -> [real file, real address, canonical]
 const PAGES = [
@@ -62,15 +65,11 @@ for (const [prev, real, , canon] of PAGES) {
   report.push(`${prev} -> ${real} (${before} -> ${s.length} chars)`);
 }
 
-// 2. the portfolio: portfolio-new.html is the approved redesign; /portfolio serves portfolio.html (netlify.toml 200 rewrite)
-{
-  let s = rdPreview('portfolio-new.html');
-  s = fixLinks(s);
-  if (!/noindex/.test(s)) throw new Error('portfolio-new.html: expected its noindex (hidden page) to stay');
-  s = s.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://theintentionaltea.com/portfolio">');
-  wr('portfolio.html', s);
-  report.push('portfolio-new.html -> portfolio.html');
-}
+// 2. the portfolio: NEVER ported (archive sweep, 4 Dec 2026). portfolio.html is now edited directly and is the only
+// portfolio source; the old review copy portfolio-new.html went stale (no Snowballs packages shot, the old Gmail address)
+// and was archived to _archive-2026-12-04/. Copying it would have reverted the live /portfolio. This tool never writes
+// portfolio.html; edit portfolio.html itself.
+report.push('portfolio.html: SKIPPED on purpose (edited directly; this tool never touches the portfolio)');
 
 // 3. one nav bar + one footer on every page that still has the old site header/footer
 const about = rd('about.html');

@@ -103,6 +103,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("portfolio-spreads.html");
   eleventyConfig.ignores.add("portfolio-next.html");
   eleventyConfig.ignores.add("portfolio-6pm.html");
+  // Archive sweep 4 Dec 2026: old portfolio builds (incl. portfolio-new.html) and other leftovers live here, never published.
+  eleventyConfig.ignores.add("_archive-2026-12-04/**");
   // portfolio-new.html is the portfolio redesign under review at localhost:8080 (3 Dec 2026). It was NOT ignored, so
   // the build published it at /portfolio-new/. It stays the review copy; tools/port-previews.mjs copies it into portfolio.html (/portfolio).
   eleventyConfig.ignores.add("portfolio-new.html");
