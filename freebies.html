@@ -213,6 +213,8 @@
 .btn-primary{padding:14px 30px}
 /* 4 Dec site pass: the download buttons stay on one line; in the narrower split columns (768-1023) a little less side padding and tracking */
 .btn-primary{white-space:nowrap}
+/* sizing pass 4 Dec: at 360 the one-line Download the Diagnostic button was 312.5px in a 312px column and pushed the page 1px sideways; a little less side padding on the smallest phones */
+@media (max-width:380px){.pv-copy .btn-primary{padding-left:24px!important;padding-right:24px!important}}
 @media (min-width:768px) and (max-width:1023px){#main-content .pv-copy .btn-primary{padding:14px 20px;letter-spacing:.14em!important}}
 </style>
 <style id="fb-open">

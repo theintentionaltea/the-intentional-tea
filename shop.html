@@ -275,6 +275,8 @@
 /* sizing pass 4 Dec (her calls 91-92): under 1024px the product rows wrap and centre, so an odd last card sits in the middle (3 cards on a phone, 7 planners in threes on an iPad) instead of alone on the left; planners go from 4 to 3 across on iPad portrait; the three sticker books fill one row of 3 (was 3 of 4 with an empty slot) */
 @media (max-width:1023px){.shop-grid{display:flex;flex-wrap:wrap;justify-content:center}.shop-grid>*{flex:0 0 calc(50% - 10px);min-width:0}}
 @media (min-width:768px) and (max-width:1023px){.shop-grid>*{flex-basis:calc((100% - 40px) / 3)}}
+/* sizing pass 4 Dec: on iPad (768-1023) the six filter chips wrapped 5 + 1; a 560px row makes them an even 3 + 3 (one row from 1024) */
+@media (min-width:768px) and (max-width:1023px){.shop-filters{max-width:560px}}
 @media (min-width:1024px){.shop-grid7{display:flex;flex-wrap:wrap;justify-content:center}.shop-grid7>*{flex:0 0 calc((100% - 60px) / 4);min-width:0}}
 </style>
 <link rel="stylesheet" href="/site-chrome.css">
@@ -354,7 +356,7 @@
         <!-- 03 · FILTER BAR                        -->
         <!-- ═══════════════════════════════════════ -->
         <section class="bg-[#FAF7F2] border-b border-black/8 py-6 px-6">
-            <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-2">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-2 shop-filters">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="business">Business</button>
                 <button class="filter-btn" data-filter="life">Life + Wellness</button>
