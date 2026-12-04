@@ -8,7 +8,7 @@
 //
 // Env vars (Netlify → Site configuration → Environment variables):
 //   BREVO_API_KEY       already set
-//   INTAKE_FROM_EMAIL   verified Brevo sender, default theintentionaltea@gmail.com
+//   INTAKE_FROM_EMAIL   verified Brevo sender, default hello@theintentionaltea.com (domain authenticated in Brevo 4 Dec 2026)
 //   INTAKE_TO_EMAIL     where Tiara's copy goes, default theintentionaltea@gmail.com
 //   NOTION_TOKEN        already set (the business intake uses it)
 //   NOTION_ASTRO_DB     70fc91be9c6643039b9a5c49381648fb  (Astrology Report Intake). The Notion
@@ -115,7 +115,7 @@ exports.handler = async (event) => {
 
   // ---- 2 + 3. Brevo emails, in the report's look ----------------------------------------------
   const apiKey = process.env.BREVO_API_KEY;
-  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'theintentionaltea@gmail.com' };
+  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'hello@theintentionaltea.com' };
   const toTiara = process.env.INTAKE_TO_EMAIL || 'theintentionaltea@gmail.com';
   const SERIF = "'Lora',Georgia,'Times New Roman',serif";
   const SANS = "'Instrument Sans',Arial,Helvetica,sans-serif";

@@ -201,6 +201,7 @@ await test('quote (build) -> Notion quote DB + Brevo list 10 + Tiara copy + temp
   expect(c[0].body.attributes.FIRSTNAME === 'Jane' && c[0].body.attributes.BUSINESS === 'Doe Snow Cones', 'attributes');
   const s = sent(); expect(s.length === 2, 'emails ' + s.length);
   expect(s.some((x) => x.body.to[0].email === 'theintentionaltea@gmail.com' && /Quote request: Doe Snow Cones · Full Business Build/.test(x.body.subject)), 'Tiara copy');
+  expect(s.every((x) => !x.body.sender || x.body.sender.email === 'hello@theintentionaltea.com'), 'sender is hello@ (domain sender)');
   expect(s.some((x) => x.body.to[0].email === 'jane@example.com' && x.body.templateId === 16), 'client template 16');
   // the contact is written before the emails (template 16 merges contact attributes)
   const iContact = calls.findIndex((x) => x.url.endsWith('/v3/contacts')); const iMail = calls.findIndex((x) => x.url.endsWith('/smtp/email'));
@@ -294,6 +295,7 @@ await test('valid intake -> Notion astrology DB + Tiara copy + client confirmati
   const s = sent(); expect(s.length === 2, 'emails ' + s.length);
   const client = s.find((x) => x.body.to[0].email === 'ada@example.com');
   expect(client && client.body.replyTo.email === 'theintentionaltea@gmail.com', 'client email + reply-to');
+  expect(s.every((x) => x.body.sender.email === 'hello@theintentionaltea.com'), 'astro sender is hello@ (domain sender)');
   expect(/'Lora'/.test(client.body.htmlContent) && /'Instrument Sans'/.test(client.body.htmlContent), 'Lora + Instrument Sans');
   expect(!/Cormorant|Montserrat|font-style:italic/.test(client.body.htmlContent), 'old fonts or italic in the email');
   expect(brevoContacts().length === 0, 'astrology intake adds no marketing contact');
