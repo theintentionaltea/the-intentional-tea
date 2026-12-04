@@ -10,7 +10,7 @@
 //
 // Env vars (Netlify → Site configuration → Environment variables):
 //   BREVO_API_KEY            already set (newsletter uses it)
-//   INTAKE_FROM_EMAIL        verified Brevo sender, default theintentionaltea@gmail.com
+//   INTAKE_FROM_EMAIL        verified Brevo sender, default hello@theintentionaltea.com (domain authenticated in Brevo 4 Dec 2026)
 //   INTAKE_TO_EMAIL          where Tiara's copy goes, default theintentionaltea@gmail.com
 //   NOTION_TOKEN             internal integration token (secret_...)
 //   NOTION_QUOTE_DB          Client Intake database id
@@ -107,7 +107,7 @@ exports.handler = async (event) => {
 
   // ---- 2 + 3. Brevo emails ------------------------------------------------------------------
   const apiKey = process.env.BREVO_API_KEY;
-  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'theintentionaltea@gmail.com' };
+  const from = { name: 'The Intentional Tea', email: process.env.INTAKE_FROM_EMAIL || 'hello@theintentionaltea.com' };
   const toTiara = process.env.INTAKE_TO_EMAIL || 'theintentionaltea@gmail.com';
   // INTAKE_BOOKING_LINK is no longer read: the onboarding booking button lives in Brevo template 38
   // and is edited there, which also means changing it needs no deploy. The env var can be removed
