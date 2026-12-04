@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiara Stewart | Portfolio</title>
+<meta name="description" content="Tiara Stewart. Business operations and AI implementation. I build the systems that make businesses run, and I put AI to work inside them.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Tiara Stewart · portfolio, v2 (3 Dec 2026).
+   Presentation modelled on the Etsy template she picked (CheraDesignStudio, "UGC Portfolio Website Template"):
+   full-photo hero with the name over it and the only navigation; tone-on-tone bands (cream, sand, stone, taupe, ink)
+   instead of thin lines; photos running to the page edge beside the text; the work shown as framed screens with captions;
+   fact cells; a photo close. Her house rules kept: Lora upright 500 + Instrument Sans, no italics, blush as the accent,
+   the second line of a heading in a softer tone (the site's own move). */
+:root{
+  --cream:#FAF7F2; --sand:#F3EDE6; --stone:#EADFD6; --taupe:#8A6A60; --ink:#1a1a1a; --blush:#E2C0B9; --pink:#C99B92;
+  --text:#4F4642; --soft:#C99B92; --line:rgba(26,26,26,.12); --cline:rgba(250,247,242,.28);
+  --serif:'Lora',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+  --w:1280px; --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;font-style:normal;letter-spacing:-0.025em;font-variant-numeric:lining-nums}
+.tone{color:var(--soft)} .on-dark .tone{color:var(--blush)}
+.w{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.label{font-family:var(--sans);font-size:13px;line-height:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+.on-dark .label{color:rgba(250,247,242,.72)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:50;background:var(--cream);padding:8px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-cream{background:var(--cream);color:var(--ink)} .btn-cream:hover{background:var(--blush)}
+.btn-line{border-color:rgba(250,247,242,.7);color:var(--cream)} .btn-line:hover{background:rgba(250,247,242,.12)}
+.btn-ink{border-color:var(--ink);color:var(--ink)} .btn-ink:hover{background:var(--ink);color:var(--cream)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+section{position:relative}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,.8,.24,1);transition-delay:var(--d,0s)}
+.js .split .media img.fill{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.16,.8,.24,1)}
+.js .split .media.in img.fill{transform:scale(1)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1)}}
+.js .hero-copy>*{animation:up 1s cubic-bezier(.16,.8,.24,1) both}
+.js .hero-copy>*:nth-child(2){animation-delay:.12s}.js .hero-copy>*:nth-child(3){animation-delay:.24s}.js .hero-copy>*:nth-child(4){animation-delay:.34s}.js .hero-copy>*:nth-child(5){animation-delay:.44s}.js .hero-copy>*:nth-child(6){animation-delay:.54s}.js .hero-copy>*:nth-child(7){animation-delay:.64s}
+.js .hero-bg img{animation:settle 2.4s cubic-bezier(.16,.8,.24,1) both}
+.js .nav{animation:up .9s ease both}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .hero-copy>*,.js .hero-bg img,.js .nav{animation:none}.js .split .media img.fill{transform:none;transition:none}}
+
+/* device frames */
+.browser{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(40,30,20,.08),0 18px 40px -12px rgba(40,30,20,.28)}
+.browser .bar{height:26px;background:#EFE6E1;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:var(--blush)}
+.browser img{width:100%}
+.phone{border-radius:34px;padding:7px;background:#F7F3EE;box-shadow:0 1px 2px rgba(40,30,20,.1),0 24px 44px -14px rgba(40,30,20,.38)}
+.phone img{border-radius:28px;width:100%}
+
+/* 1 · HERO */
+.hero{min-height:100vh;min-height:100svh;color:var(--cream);display:flex;flex-direction:column;overflow:hidden;background:#2a241f}
+.hero{background:var(--ink)}
+.hero-bg{position:absolute;top:0;right:0;bottom:0;width:50%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.62) 0,rgba(26,26,26,0) 24%),linear-gradient(90deg,rgba(26,26,26,.28) 0,rgba(26,26,26,0) 18%)}
+.nav{position:relative;z-index:2;width:100%}
+.nav ul{display:flex;justify-content:space-between;align-items:center;height:96px;border-bottom:1px solid var(--cline)}
+.nav a{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--cream);opacity:.92;justify-self:center;padding:8px 0;background:linear-gradient(var(--blush),var(--blush)) 0 100%/0 1px no-repeat;transition:background-size .25s ease,opacity .2s}
+.nav a:hover{opacity:1;background-size:100% 1px}
+.nav .dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--cream);opacity:.6}
+.nav .mono{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.04em;text-transform:none;background:none;line-height:1}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;align-items:center;width:100%}
+.hero-copy{max-width:min(600px,calc(50vw - max((100vw - var(--w)) / 2, 0px) - var(--pad) - 48px));padding:48px 0 64px}
+.hero h1{font-size:clamp(52px,4.6vw,84px);line-height:1;letter-spacing:-.035em}
+.hero h1 span{color:var(--blush)}
+.hero .stmt{margin-top:28px;padding-top:28px;border-top:1px solid var(--cline);font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.5vw,25px);line-height:1.45;letter-spacing:-.015em;color:var(--cream)}
+.hero .bio{margin-top:16px;font-size:17px;line-height:1.7;color:rgba(250,247,242,.78)}
+.hero .stmt+.bio{margin-top:22px}
+.hero .role{margin-top:20px;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hero .pos{margin-top:26px;padding-top:26px;border-top:1px solid var(--cline);font-size:19px;line-height:1.6;color:rgba(250,247,242,.86);max-width:520px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero .soc{display:flex;gap:22px;margin-top:26px}
+.soc a{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;opacity:.9}
+.soc a:hover{opacity:1;color:var(--blush)}
+.soc svg{width:24px;height:24px}
+
+/* 2 · FACTS (sand) */
+.facts{background:var(--stone);padding:64px 0}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.facts div{text-align:center}
+.facts dt{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3vw,44px);line-height:1.1;letter-spacing:-.03em;padding-bottom:18px;border-bottom:1px solid rgba(26,26,26,.16)}
+.facts dd{margin-top:16px;font-size:13px;line-height:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-wrap:balance}
+
+/* split rows: photo to the page edge + text */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.split .media{position:relative;min-height:640px;overflow:hidden}
+.split .media>img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .copy{display:flex;flex-direction:column;justify-content:center;padding:112px clamp(28px,6vw,120px)}
+.split .copy>*{max-width:620px}
+.split .h2{font-size:clamp(40px,3.4vw,60px)}
+.split.rev .media{order:2}
+.h2{font-size:clamp(44px,4.6vw,72px);line-height:1.12;letter-spacing:-.03em;margin-top:18px;text-wrap:balance}
+.h2 span{display:block;color:var(--soft)} .h2 span.il{display:inline}
+.on-dark .h2 span{color:var(--blush)}
+.copy p.body{margin-top:26px;font-size:18px;line-height:1.75;color:var(--text)}
+.copy p.body+p.body{margin-top:16px}
+.on-dark .copy p.body,.on-dark p.body{color:rgba(250,247,242,.8)}
+.copy .btn{margin-top:36px;align-self:flex-start}
+
+/* 3 · ABOUT */
+
+/* 4 · 01 FOUNDATION (sand) */
+.found{background:var(--sand)}
+.found .no,.hd .no{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.02em;color:var(--taupe)}
+.built{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;margin-top:30px}
+.built li{position:relative;padding-left:20px;font-size:18px;color:var(--text)}
+.built li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.tagline{margin-top:34px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+.found .media{overflow:clip;background:var(--stone)} .found .media .fill{position:absolute} .framed{position:sticky;top:0;height:100vh;max-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+.framed .card{background:var(--cream);padding:14px;box-shadow:0 20px 50px -18px rgba(40,30,20,.4);width:min(78%,500px)}
+.framed .card .in{border:1px solid var(--line);padding:56px 40px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.framed .card img{width:100%;max-width:340px}
+.framed .card p{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+
+/* project header band */
+.hd{padding:128px 0 64px;text-align:center}
+.hd .h2{margin-left:auto;margin-right:auto}
+.hd .intro{max-width:720px;margin:26px auto 0;font-size:18px;line-height:1.75;color:var(--text)}
+.on-dark.hd .intro{color:rgba(250,247,242,.8)}
+.hd .visit{display:inline-block;margin-top:26px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.hd .visit:hover{color:var(--taupe)}
+
+/* 5 · 02 THE INTENTIONAL TEA */
+.tea{background:var(--cream)}
+.brand-row{background:var(--cream)}
+.brand-row .media{background:var(--stone)}
+/* 4 Dec v2: the website on one side, the story on the other (her call). The two devices sit in one 3:2 box centred in
+   the media column, so they keep their overlap however tall the story makes the row. */
+.stack{position:absolute;left:50%;top:50%;width:min(86%,640px);aspect-ratio:3/2;transform:translate(-50%,-50%)}
+.stack .browser{position:absolute;width:84%;left:0;top:3%}
+.stack .phone{position:absolute;width:24%;right:0;bottom:0}
+.brand-row .copy{text-align:left}
+.brand-row .line{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2vw,30px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);padding-left:22px;border-left:2px solid var(--blush)}
+.brand-row .line+p.body{margin-top:32px}
+.brand-row p.body{text-wrap:pretty}
+
+.runs{background:var(--ink);color:var(--cream);padding:72px 0 80px}
+.runs h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.runs ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:40px}
+.runs li{background:var(--cream);color:var(--ink);padding:34px 26px 30px;text-align:center}
+.runs b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-.015em}
+.runs span{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:var(--text)}
+
+.hub{background:var(--stone);padding:120px 0}
+.hub .top{text-align:center}
+.hub .top p.body{max-width:700px;margin:22px auto 0;font-size:18px;line-height:1.75;color:var(--text)}
+.hub .top p.body+p.body{margin-top:14px}
+.agents .top p.body,.rules .top p.body,.steps .top p.body{max-width:700px;margin:22px auto 0;font-size:18px;line-height:1.75;color:var(--text)}
+.agents .top p.body{color:rgba(250,247,242,.8)}
+.agents .top p.body+p.body,.rules .top p.body+p.body{margin-top:14px}
+.hd .intro+.intro{margin-top:14px}
+.gal .mat.ink b.num{font-size:58px} .gal .mat.ink small.long{font-size:14px;line-height:1.45;max-width:250px;margin-top:10px}
+.gal .mat.ink b.word{font-size:34px;line-height:1.15;letter-spacing:-.02em;max-width:240px}
+.tabs figcaption b{display:block;font-weight:600;color:var(--ink)}
+.tabs figcaption span{display:block;margin-top:6px;font-size:14px;line-height:1.55}
+.pb .cost{margin-top:24px;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.4;color:var(--blush)}
+.who p.sub{margin-top:16px;font-size:17px;line-height:1.7;color:rgba(250,247,242,.78)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;margin-top:64px}
+.gal figure{display:flex;flex-direction:column}
+.gal .mat{aspect-ratio:4/3;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden;position:relative}
+.gal .mat .browser{width:100%;height:100%;display:flex;flex-direction:column} .gal .mat .browser img{flex:1;min-height:0;object-fit:cover;object-position:top center}
+/* the page phone frame scaled to the tile: iPhone corners = 12.5% of the width (as a % of height: 12.5/2.16), not a pill */
+.gal .mat .phone{height:100%;width:auto;aspect-ratio:780/1688;align-self:center;margin:0;flex:none;border-radius:12.5% / 5.8%;padding:3px}
+.gal .mat .phone img{height:100%;width:100%;object-fit:cover;border-radius:10% / 4.6%}
+.gal .mat img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .mat.ink{background:var(--ink);color:var(--cream);flex-direction:column;text-align:center}
+.gal .mat.ink b{font-family:var(--serif);font-weight:500;font-size:72px;line-height:1;letter-spacing:-.04em}
+.gal .mat.ink span{margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blush)}
+.gal .mat.ink small{margin-top:12px;font-size:15px;line-height:1.5;color:rgba(250,247,242,.75);max-width:220px}
+.gal .mat>*{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover .mat>*{transform:translateY(-6px)}
+.gal figcaption{text-align:center;padding-top:20px}
+.gal figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.gal figcaption span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--text);max-width:280px;margin-left:auto;margin-right:auto}
+
+.practice{background:var(--ink);color:var(--cream);padding:112px 0}
+.practice .top{text-align:center}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--cline)}
+.pr li{padding:40px 36px 8px;border-left:1px solid var(--cline)}
+.pr li:first-child{border-left:0}
+.pr .n{font-family:var(--serif);font-weight:500;font-size:56px;line-height:1;color:var(--blush);letter-spacing:-.03em}
+.pr b{display:block;margin-top:22px;font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.015em}
+.pr p{margin-top:12px;color:rgba(250,247,242,.78);font-size:17px;line-height:1.7}
+
+.notion{background:var(--sand)}
+.notion .media{background:url('/images/portfolio/v2/still-clay-vases.webp') center/cover;display:flex;align-items:center;justify-content:center;padding:64px 7%}
+.notion .media .browser{width:100%}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.calls li{border:1px solid rgba(26,26,26,.16);padding:24px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0}
+.calls b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.calls span{display:block;margin-top:8px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.tabs{background:var(--cream);padding:72px 0 96px}
+.tabs .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tabs figure{background:var(--stone)}
+.tabs figure .shot{aspect-ratio:16/10;overflow:hidden}
+.tabs figure .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tabs figure:hover .shot img{transform:scale(1.03)}
+.tabs figcaption{background:var(--sand);text-align:center;padding:18px 12px;font-size:16px;color:var(--text);border-top:4px solid var(--cream)}
+
+.agents{background:var(--ink);color:var(--cream);padding:120px 0}
+.agents .top{text-align:center}
+.chain{display:flex;flex-direction:column;align-items:center;margin-top:72px}
+.node{border:1px solid var(--cline);padding:20px 36px;text-align:center;min-width:320px}
+.node b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.02em}
+.node span{display:block;margin-top:4px;font-size:15px;color:rgba(250,247,242,.72)}
+.node.cos{background:var(--blush);color:var(--ink);border-color:var(--blush)} .node.cos span{color:rgba(26,26,26,.72)}
+.stem{width:1px;height:34px;background:var(--cline)}
+.depts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:34px;width:100%}
+.depts.r5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:2px}
+.depts li{background:#252321;padding:24px 20px 26px}
+.depts h4{margin:0;font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.3;letter-spacing:-.01em;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--cline)}
+.depts ul li{background:none;padding:0;font-size:14px;line-height:1.5;color:rgba(250,247,242,.74);margin-top:6px}
+.depts ul li.lead{color:var(--blush);font-weight:600}
+
+.rules{background:var(--cream);padding:120px 0}
+.rules .top{text-align:center}
+.rules ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}
+.rules li{background:var(--sand);padding:38px 34px 36px}
+.rules li .n{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--pink)}
+.rules b{display:block;margin-top:14px;font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.3;letter-spacing:-.015em}
+.rules li>span:not(.n){display:block;margin-top:10px;font-size:16px;line-height:1.65;color:var(--text)}
+
+.pocket{background:var(--stone)}
+.pocket .media{background:url('/images/portfolio/v2/still-boucle-chair.webp') center/cover}
+.pocket .media{display:flex;align-items:center;justify-content:center;padding:72px 24px}
+.pocket .media .phone{width:min(46%,300px)}
+.pk{margin-top:30px;display:grid;gap:0}
+.pk li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(26,26,26,.14);font-size:17px;color:var(--text)}
+.pk li:last-child{border-bottom:1px solid rgba(26,26,26,.14)}
+.pk b{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+
+/* 6 · 03 CLIENT SHOWCASE */
+.snow-hd{background:var(--sand)}
+.snow-site{background:var(--sand);padding:0 0 120px}
+.snow-site .frame{position:relative;max-width:1100px;margin:0 auto}
+.snow-site .browser{width:86%}
+.snow-site .phone{position:absolute;width:22%;right:0;bottom:-48px}
+.pb{background:var(--cream);padding:120px 0}
+.pb .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pb .col{padding:48px 44px 44px;background:var(--sand)}
+.pb .col.after{background:var(--ink);color:var(--cream)}
+.pb .big{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.3;letter-spacing:-.02em;margin-top:16px}
+.pb ul{margin-top:26px}
+.pb ul li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line);font-size:17px;color:var(--text)}
+.pb .after ul li{border-color:var(--cline);color:rgba(250,247,242,.82)}
+.pb ul li::before{content:"";position:absolute;left:0;top:1.35em;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.pb .after ul li::before{background:var(--blush)}
+.pb .after .label{color:var(--blush)}
+.steps{background:var(--stone);padding:112px 0}
+.steps .top{text-align:center}
+.steps ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:56px}
+.steps li{background:var(--cream);padding:36px 26px 34px}
+.steps .n{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;color:var(--soft);letter-spacing:-.03em}
+.steps b{display:block;margin-top:22px;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.015em}
+.steps li>span:not(.n){display:block;margin-top:10px;font-size:15px;line-height:1.6;color:var(--text)}
+.who{background:var(--ink);color:var(--cream);padding:96px 0}
+.who .grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.who .label{color:var(--blush)}
+.who p.q{margin-top:16px;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,32px);line-height:1.35;letter-spacing:-.02em}
+.who .me p.q{color:var(--cream)}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:64px;padding-top:40px;border-top:1px solid var(--cline)}
+.tools li{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border:1px solid rgba(250,247,242,.5)}
+
+/* 7 · CONTACT */
+.contact{background:var(--sand)}
+.contact .media{min-height:560px}
+.contact .media img.fill{object-position:50% 45%}
+.contact .h2{font-size:clamp(40px,3.6vw,56px)} .ct-links{margin-top:30px}
+.ct-links li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(26,26,26,.14);align-items:baseline}
+.ct-links li:last-child{border-bottom:1px solid rgba(26,26,26,.14)}
+.ct-links span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.ct-links a{font-size:18px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.ct-links a:hover{border-color:currentColor}
+.foot{background:var(--ink);color:rgba(250,247,242,.7);font-size:14px;padding:26px 0}
+.foot .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--cream)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .runs ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .depts{grid-template-columns:repeat(3,minmax(0,1fr))} .depts.r5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .nav ul{height:72px}
+  .nav ul li:not(.keep){display:none}
+  .nav .mono{font-size:26px}
+  .hero-bg{position:relative;width:100%;height:62svh;min-height:380px;order:1;top:auto;right:auto;bottom:auto}
+  .hero-bg img{object-position:50% 15%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(26,26,26,.55) 0,rgba(26,26,26,0) 22%,rgba(26,26,26,0) 78%,var(--ink) 100%)}
+  .nav{position:absolute;top:0;left:0;right:0}
+  .hero-in{order:2}
+  .hero-copy{max-width:none}
+  .hero-copy{padding:40px 0 48px}
+  .facts dl{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .facts dd{font-size:12px;letter-spacing:.1em}
+  .split{grid-template-columns:1fr}
+  .split.rev .media{order:0}
+  .split .media{min-height:420px}
+  .split .copy{padding:64px var(--pad)}
+  .built{grid-template-columns:1fr}
+  .hd{padding:88px 0 48px}
+  .runs ul,.pr,.calls,.tabs .grid,.pb .two,.who .grid,.rules ul,.steps ol{grid-template-columns:1fr}
+  .pr li{border-left:0;border-top:1px solid var(--cline);padding:32px 0 8px}
+  .pr li:first-child{border-top:0}
+  .gal{grid-template-columns:1fr;gap:36px}
+  .depts,.depts.r5{grid-template-columns:1fr 1fr}
+  .node{min-width:0;width:100%}
+  .hub,.agents,.rules,.pb,.steps,.practice{padding:80px 0}
+  .who{padding:72px 0} .who .grid{gap:36px}
+  .snow-site{padding-bottom:88px} .snow-site .browser{width:100%} .snow-site .phone{width:34%;right:-4px;bottom:-40px}
+  .pb .col{padding:36px 24px}
+  .stack{width:92%} .brand-row .media{min-height:min(340px,80vw)}
+  .pocket .media .phone{width:min(60%,250px)}
+  .calls{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .depts,.depts.r5{grid-template-columns:1fr}
+  .calls{grid-template-columns:1fr}
+  .pk li{grid-template-columns:1fr;gap:4px}
+  .ct-links li{grid-template-columns:1fr;gap:4px}
+}
+/* 3 Dec go-live audit: at 360 "IntentionalTeaHQ" (one word, never split) set at 44px is 348px in a 320px column and pushed
+   the page 8px sideways. Below 380px the section headings scale with the screen (39.6px at 360); 390 and up unchanged. */
+@media (max-width:379px){.h2,.split .h2,.contact .h2{font-size:clamp(34px,11vw,44px)}}
+/* names never split (MISTAKES -102): on phones the two name headings shrink so "The" stays with the name */
+@media (max-width:430px){.h2.nm-h{font-size:40px}.h2.nm-hq{font-size:34px}}
+@media (max-width:379px){.h2.nm-h{font-size:36px}.h2.nm-hq{font-size:30px}}
+
+/* 4 Dec v2 · long stories under a section head (hub, agent map, Snowballs). The head stays the page's centred section
+   top (kicker + h2 at the page's own h2 size); the story runs left-aligned in two balanced columns across the full
+   content width, so no heading sits beside an empty column and no long text is centred (calls 82 + fill the page).
+   One column, max 640px, from 1100 down. */
+.story{column-count:2;column-gap:64px;margin-top:48px;text-align:left}
+.story>p{margin:0 0 16px;font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty;break-inside:avoid-column}
+.story>p:last-child{margin-bottom:0}
+.on-dark .story>p{color:rgba(250,247,242,.8)}
+.hd .story{margin-top:56px}
+/* the common thread head stands alone, centred like the other section tops (her call: no side line) */
+.thread .top .h2{max-width:22ch;margin-left:auto;margin-right:auto}
+/* the common thread: the Snowballs step row, on cream with sand tiles */
+.steps.thread{background:var(--cream)}
+.steps.thread li{background:var(--sand)}
+/* Notion: three ways to put it to work */
+.ways{margin-top:26px}
+.ways li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px 0;border-top:1px solid rgba(26,26,26,.14);font-size:17px;line-height:1.7;color:var(--text)}
+.ways li:last-child{border-bottom:1px solid rgba(26,26,26,.14)}
+.ways .n{font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.9;color:var(--pink)}
+.ways b{font-weight:600;color:var(--ink)}
+.notion .copy p.body+.ways+p.body{margin-top:22px}
+@media (max-width:1100px){
+  .story{column-count:1;max-width:640px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:820px){.story,.hd .story{margin-top:36px}}
+@media (max-width:1100px) and (min-width:821px){.steps.thread li:last-child{grid-column:1/-1}}
+@media (max-width:430px){.thread .top .h2{font-size:34px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#foundation">Skip to my work</a>
+
+<!-- 1 · HERO: her photo, the name, the only navigation -->
+<section class="hero on-dark" id="top">
+  <div class="hero-bg"><img src="/images/portfolio/v2/tiara-black-sweater.webp" alt="Tiara Stewart in a black sweater with a white collar, seated on a grey sofa, smiling at the camera." width="1080" height="1350" fetchpriority="high"></div>
+  <nav class="nav w" aria-label="Portfolio">
+    <ul>
+      <li><a href="#foundation">Foundation</a></li>
+      <li aria-hidden="true"><span class="dot"></span></li>
+      <li><a href="#tea">The Intentional Tea</a></li>
+      <li class="keep"><a class="mono" href="#top" aria-label="Tiara Stewart, back to top">TS</a></li>
+      <li><a href="#snowballs">Client showcase</a></li>
+      <li aria-hidden="true"><span class="dot"></span></li>
+      <li class="keep"><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hero-in w">
+    <div class="hero-copy">
+      <h1>Tiara <span>Stewart</span></h1>
+      <p class="role">Business operations and AI implementation</p>
+      <p class="stmt">I build the systems that make businesses run, and I put AI to work inside&nbsp;them.</p>
+      <p class="bio">Building a business comes with a lot of moving pieces. I’ve spent years figuring out how those pieces fit together, from the systems behind the business to the tools and resources that make it easier to&nbsp;run.</p>
+      <p class="bio">The Intentional Tea brings that experience together through practical business resources, digital tools and hands-on implementation services designed to help you build something that&nbsp;works.</p>
+      <div class="cta"><a class="btn btn-cream" href="#foundation">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
+        <a href="mailto:tiara@theintentionaltea.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · FACTS -->
+<section class="facts" aria-label="At a glance">
+  <div class="w">
+    <dl>
+      <div class="rv"><dt>Austin</dt><dd>Based in Texas</dd></div>
+      <div class="rv"><dt>BBA</dt><dd>Computer Information Systems</dd></div>
+      <div class="rv"><dt>CAPM</dt><dd>Project Management Institute</dd></div>
+      <div class="rv"><dt>6½ years</dt><dd>Dell Technologies</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3 · THE COMMON THREAD (4 Dec, call 109) -->
+<section class="steps thread" aria-labelledby="th-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">The common thread</p>
+      <h2 class="h2" id="th-h">I figure out how a business really works, <span>then build what it’s&nbsp;missing.</span></h2>
+    </div>
+    <ol>
+      <li class="rv"><span class="n">01</span><b>Corporate operations</b><span>For six and a half years at Dell, I turned complicated financial products, systems and processes into training and workflows other people could&nbsp;follow.</span></li>
+      <li class="rv"><span class="n">02</span><b>My own business</b><span>Sign and Thrive taught me firsthand what it takes to research, set up and run a specialized service&nbsp;business.</span></li>
+      <li class="rv"><span class="n">03</span><b>Systems thinking</b><span>Along the way, I started seeing how the processes, technology, documentation and customer experience in a business&nbsp;connect.</span></li>
+      <li class="rv"><span class="n">04</span><b>AI-assisted implementation</b><span>With The Intentional Tea, I put all of that to work, building connected systems, products and workflows with&nbsp;AI.</span></li>
+      <li class="rv"><span class="n">05</span><b>Helping other businesses</b><span>Superior Snowballs was my chance to bring that thinking to an established small business and its real operational&nbsp;needs.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · 01 THE FOUNDATION -->
+<section class="found split rev" id="foundation">
+  <div class="media">
+    <img class="fill" src="/images/portfolio/v2/still-laptop-desk.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+    <div class="framed"><div class="card rv"><div class="in">
+      <img src="/images/portfolio/next/logo-sign-and-thrive-wide.webp" alt="Sign and Thrive Notary Services logo: a gold notary stamp beside the name." width="792" height="237" loading="lazy" decoding="async">
+      <p>First&nbsp;business&nbsp;· 2022&nbsp;to&nbsp;2025</p>
+    </div></div></div>
+  </div>
+  <div class="copy rv">
+    <p class="no">01 · <span class="label" style="color:inherit">The foundation</span></p>
+    <h2 class="h2">The business that taught me <span>how to build a business.</span></h2>
+    <p class="body">Back in 2022, while I was still working at Dell, I got my notary commission and loan signing certification so I could do notary work as a side hustle. When I was laid off in 2024, I decided to pivot and turn that side hustle into a full&nbsp;business.</p>
+    <p class="body">It wasn’t a basic notary business. Remote online notarization and loan signing meant figuring out a lot of different platforms and tools, keeping track of clients in a CRM, and getting privacy and security right. I started with every how-to-start-a-business ebook and workbook I could find. They helped, but none of them put it all together, so I mapped out the rest by hand on my&nbsp;iPad.</p>
+    <p class="body">What surprised me was how much I loved that part. I wasn’t passionate about doing signings. I was interested in everything behind the scenes: what the business needed, how to organize it, and how to build systems that made it run. That’s what got me into backend&nbsp;systems.</p>
+    <p class="body">I took everything I’d learned and wrote it down as my own three-part framework, which became my workbooks: Idea to Income, Open For Business and Built to Run. Sign&nbsp;and&nbsp;Thrive closed in 2025, but it gave me the foundation for everything I do now, including knowing exactly what I needed from&nbsp;AI.</p>
+  </div>
+</section>
+
+<!-- 5 · 02 THE INTENTIONAL TEA -->
+<section class="tea hd" id="tea">
+  <div class="w rv">
+    <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
+    <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
+    <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
+  </div>
+</section>
+
+<section class="brand-row split" aria-label="The Intentional Tea story">
+  <div class="media">
+    <div class="stack">
+      <div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-home.webp" alt="The Intentional Tea website home page: Run your life like a business you love, with Work with me and Shop the collection buttons over a dark photo of a woman working at a laptop." width="1440" height="900" loading="lazy" decoding="async"></div>
+      <div class="phone rv"><img src="/images/portfolio/v2/site-home-phone.webp" alt="The same home page on a phone: Run your life like a business you love, with the Work with me and Shop the collection buttons stacked full width." width="780" height="1688" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="copy rv">
+    <p class="line">Run your life like a business you&nbsp;love.</p>
+    <p class="body">I already knew how much goes into starting a business: the research, the documentation, the technology decisions, and getting a dozen moving pieces to work together. With Sign and Thrive, I hired independent designers and freelancers to help with different pieces of the business. Paying a different person for every role wasn’t practical, and doing it all myself took a long&nbsp;time.</p>
+    <p class="body">As AI tools got better, I started seeing what I could build on my own. I didn’t stop at content or a website. I built the infrastructure behind the&nbsp;business.</p>
+    <p class="body">That became The Intentional Tea. I wanted people to have options: digital products and workbooks for owners who want to learn to do it themselves, and done-for-you services for owners who’d rather have it&nbsp;built.</p>
+    <p class="body">I like doing all the bits and pieces, and I meet a lot of people who feel the same way. They don’t want to depend on someone else for every part of their business, and AI makes it possible for them not&nbsp;to.</p>
+  </div>
+</section>
+
+<section class="runs" aria-labelledby="runs-h">
+  <div class="w">
+    <h3 id="runs-h">The Intentional Tea ecosystem</h3>
+    <ul>
+      <li class="rv"><b>Digital products</b><span>Business workbooks, planners, templates and digital sticker collections are sold on the website, Etsy and Gumroad.</span></li>
+      <li class="rv"><b>Astrology Report</b><span>Each personalized report combines a natal chart with Human Design through a structured research, writing and review process.</span></li>
+      <li class="rv"><b>Services</b><span>I offer business operations support, including business audits, custom Notion workspaces and systems implementation.</span></li>
+      <li class="rv"><b>Shops</b><span>The website, Etsy and Gumroad all draw on one central source of product and pricing information.</span></li>
+      <li class="rv"><b>Content and email</b><span>Content planning, publishing and email run on documented workflows and connected tools.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hub" aria-labelledby="hub-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">Operating system · AI-supported</p>
+      <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
+      <div class="story">
+        <p>I didn’t want another business where everything lived in separate tools and I had to remember how all the pieces connected. I wanted the website, products, services, content and back-end operations working together. That became The&nbsp;IntentionalTeaHQ.</p>
+        <p>I took the framework I’d built by hand and extended it with AI for research, planning, development, design review, documentation and implementation, with defined roles and review steps. It lets me run every part of the business without hiring a separate specialist for each&nbsp;one.</p>
+      </div>
+    </div>
+    <div class="gal">
+      <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-services.webp" alt="The services page of theintentionaltea.com: Where strategy meets intention, Notion hubs and automations for small businesses, with a Find your fit button in the header." width="1440" height="900" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Website</b><span>The website is the customer-facing layer, with the shop, services, a fit quiz and client&nbsp;forms.</span></figcaption></figure>
+      <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard with five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Notion dashboard</b><span>Notion is the central workspace for operations, content, products and recurring&nbsp;work.</span></figcaption></figure>
+      <figure class="rv"><div class="mat"><div class="phone"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: questions with Yes, Go and Wait buttons." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Pocket HQ</b><span>Pocket HQ is where I review decisions, upcoming activity, captured ideas and work awaiting&nbsp;approval.</span></figcaption></figure>
+      <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/astrology-report-1200.webp" alt="The Intentional Astrology Report cover." width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <figcaption><b>Personalized reports</b><span>Each report moves through one production workflow, from chart data and Human Design to writing, document design and a final editorial&nbsp;review.</span></figcaption></figure>
+      <figure class="rv"><div class="mat ink"><b class="num">37</b><span>AI agents</span><small class="long">Every agent, across eleven departments, has a defined role and a written job description.</small></div>
+        <figcaption><b>Agent map</b><span>The map documents every agent, its responsibilities and the lead it reports&nbsp;to.</span></figcaption></figure>
+      <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/business-build-bundle-1200.webp" alt="The Intentional Business Build: three business workbooks." width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <figcaption><b>Products and design</b><span>This library holds the product files, covers, listing images and content bank behind every&nbsp;product.</span></figcaption></figure>
+      <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-shop.webp" alt="The shop page of theintentionaltea.com: Tools to run your life and business, with filter buttons for Business, Life + Wellness, Digital Planning, Bundles, and Freebies + Stickers." width="1440" height="900" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Shops</b><span>Every Etsy and Gumroad listing is checked against one central pricing&nbsp;table.</span></figcaption></figure>
+      <figure class="rv"><div class="mat ink"><b class="word">Scheduling and email</b><small>Metricool handles posting and analytics, and Brevo runs the email flows.</small></div>
+        <figcaption><b>Scheduling and email</b><span>Publishing and email workflows connect to the same&nbsp;hub.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="practice on-dark" aria-labelledby="pr-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">Framework in practice</p>
+      <h2 class="h2" id="pr-h">Three parts <span>of one business.</span></h2>
+    </div>
+    <ol class="pr">
+      <li class="rv"><span class="n">01</span><b>Brand</b><p>The website, brand assets, messaging and content form the customer-facing identity. Each channel follows one brand direction while serving its own role in the customer&nbsp;experience.</p></li>
+      <li class="rv"><span class="n">02</span><b>Offer and pricing</b><p>Planners, workbooks, the Astrology Report and services make up the offer, and one central structure manages their information and pricing across every&nbsp;storefront.</p></li>
+      <li class="rv"><span class="n">03</span><b>Operations behind it</b><p>Notion, Pocket HQ and the AI agents support the work behind the business. Responsibilities are defined, decisions and hand-offs are documented, and nothing goes live without my&nbsp;approval.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="notion split" id="notion">
+  <div class="media"><div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
+  <div class="copy rv">
+    <p class="label">What HQ looks like</p>
+    <h2 class="h2">Notion is where <span>I run it all.</span></h2>
+    <p class="body">Notion became a big part of how I built The Intentional Tea. I didn’t want a place to keep notes and tasks. I wanted somewhere the different parts of a business could be&nbsp;run.</p>
+    <ol class="ways">
+      <li><span class="n">01</span><p><b>My own HQ.</b> The workspace I use to run The Intentional Tea as a monetized creator and business owner: a content and monetization system with five hubs for content, monetization, business, productivity and finance, keeping my ideas, resources and performance data in one place instead of scattered&nbsp;everywhere.</p></li>
+      <li><span class="n">02</span><p><b>A shared client operations HQ.</b> A client portal for Full Business Build clients, where we can both log in, review the work, track changes and keep deliverables&nbsp;organized.</p></li>
+      <li><span class="n">03</span><p><b>Custom client hubs.</b> Notion workspaces I build around how each client’s business runs, instead of handing everyone the same&nbsp;template.</p></li>
+    </ol>
+    <p class="body">They all come from the same approach: understand how the business works first, then build the workspace around it. What started as a way to organize my own business became a framework I use to help other owners organize&nbsp;theirs.</p>
+    <ul class="calls">
+      <li><b>5</b><span>Business<br>hubs</span></li>
+      <li><b>27</b><span>Connected<br>databases</span></li>
+      <li><b>3</b><span>Notion<br>layers</span></li>
+    </ul>
+  </div>
+</section>
+<section class="tabs" aria-label="More pages from the Notion dashboard">
+  <div class="w"><div class="grid">
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-all-content.webp" alt="The All Content database in calendar view for December 2026, with posts tagged by platform and status." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Upcoming content</b><span>One content database tracks every piece from development through scheduling and publication.</span></figcaption></figure>
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-social-platforms.webp" alt="The Social Platforms page in Notion: a card for each platform, Lemon8, TikTok and Pinterest in view, with its handle, posting days and published count." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Social platforms</b><span>Each platform has its own page for publishing schedules, handles and activity.</span></figcaption></figure>
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-monetization.webp" alt="The Monetization hub in Notion: Products and Services, with a card for each live product and its price." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Monetization</b><span>Every product and service is organized within the monetization hub.</span></figcaption></figure>
+  </div></div>
+</section>
+
+<section class="agents on-dark" aria-labelledby="ag-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">Agent map</p>
+      <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
+      <div class="story">
+        <p>As The Intentional Tea grew, I stopped thinking about AI as one conversation and started thinking about how the different parts of the business could work together. I built a team of 37 specialized AI agents across 11 departments, from research and strategy to content, design, web and&nbsp;quality.</p>
+        <p>Each one has a written job description, and work moves between them with review steps built in. AI handles a lot of the research and execution, but I set the direction, make the decisions and do the final&nbsp;review.</p>
+      </div>
+    </div>
+    <div class="chain" role="group" aria-label="Agent map: Tiara, the chief of staff session, and 11 departments of AI agents, every agent named">
+      <div class="node rv"><b>Tiara · System owner</b><span>I set priorities, define requirements, review the work and make every final decision.</span></div>
+      <div class="stem" aria-hidden="true"></div>
+      <div class="node cos rv"><b>Chief of Staff</b><span>The central AI session receives each request and routes it to the right department.</span></div>
+      <div class="stem" aria-hidden="true"></div>
+      <ul class="depts">
+        <li class="rv"><h4>Strategy and&nbsp;Revenue</h4><ul><li class="lead">Strategist</li><li>Growth strategist</li><li>Launch and seasonal planner</li></ul></li>
+        <li class="rv"><h4>Research</h4><ul><li class="lead">Researcher</li><li>Comment miner</li><li>Competitor tracker</li><li>Remix scout</li><li>Video analyzer</li></ul></li>
+        <li class="rv"><h4>Content</h4><ul><li class="lead">Content lead</li><li>Copywriter</li><li>Social strategist</li><li>Pinterest specialist</li><li>Substack editor</li><li>Hook finder</li><li>Script tightener</li><li>Video producer</li><li>Community manager</li></ul></li>
+        <li class="rv"><h4>Design</h4><ul><li class="lead">Creative director</li><li>Brand designer</li><li>Production designer</li><li>Design QA</li></ul></li>
+        <li class="rv"><h4>Products and&nbsp;Shops</h4><ul><li class="lead">Product manager</li><li>Product designer</li><li>Shop manager</li></ul></li>
+        <li class="rv"><h4>Services</h4><ul><li class="lead">Services lead</li><li>Client experience</li><li>Report producer</li></ul></li>
+      </ul>
+      <ul class="depts r5">
+        <li class="rv"><h4>Web and Tech</h4><ul><li class="lead">Web developer</li><li>Conversion copywriter</li><li>SEO specialist</li><li>Automation engineer</li></ul></li>
+        <li class="rv"><h4>Email</h4><ul><li class="lead">Email marketer</li></ul></li>
+        <li class="rv"><h4>Quality</h4><ul><li class="lead">Editor and fact-checker</li><li>Compliance</li></ul></li>
+        <li class="rv"><h4>Partnerships</h4><ul><li>Affiliate manager</li><li>Brand deal scout</li></ul></li>
+        <li class="rv"><h4>Leadership</h4><ul><li>Executive assistant</li></ul></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rules" aria-labelledby="ru-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">How HQ keeps me in charge</p>
+      <h2 class="h2" id="ru-h">Six rules <span>HQ runs on.</span></h2>
+    </div>
+    <ul>
+      <li class="rv"><span class="n">01</span><b>My calls, in my words.</b><span>Decisions are recorded using my original wording and dated. When instructions conflict, the most recent decision takes precedence.</span></li>
+      <li class="rv"><span class="n">02</span><b>A mistakes log.</b><span>Every correction is documented with what went wrong, why it happened and the process change that prevents it from happening again.</span></li>
+      <li class="rv"><span class="n">03</span><b>Two quality gates.</b><span>Written work and visual work have separate review processes. Copy goes through editorial review, while visual work receives design review before it reaches me.</span></li>
+      <li class="rv"><span class="n">04</span><b>Nothing goes live without my yes.</b><span>Publishing content, updating the live website, sending emails, and changing live product listings require my approval.</span></li>
+      <li class="rv"><span class="n">05</span><b>Hand-offs on record.</b><span>When work moves between agents or departments, the hand-off is documented so the next agent has the full context.</span></li>
+      <li class="rv"><span class="n">06</span><b>Every message saved.</b><span>Conversation history and standing instructions are retained, so each new session picks up from existing work.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pocket split rev" aria-labelledby="pk-h">
+  <div class="media"><div class="phone rv"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: the Needs you list with questions for Tiara and Yes, Go and Wait buttons, and a bottom bar for Today, Week, Capture and Look." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+  <div class="copy rv">
+    <p class="label">Pocket HQ</p>
+    <h2 class="h2" id="pk-h">Decisions come <span>to my phone.</span></h2>
+    <p class="body">Pocket HQ is the mobile companion I designed for The&nbsp;IntentionalTeaHQ. When an agent needs a decision, it sends me a question, and I review and respond from my phone so the work moves forward within the rules I have&nbsp;set.</p>
+    <ul class="pk">
+      <li><b>Needs you</b><span>Questions and requests that need my decision appear here.</span></li>
+      <li><b>Week</b><span>This view shows scheduled content and upcoming activity.</span></li>
+      <li><b>Capture</b><span>I record ideas here and send them into the right workflow.</span></li>
+      <li><b>Look</b><span>Pages and work awaiting my review collect here.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · 03 CLIENT SHOWCASE -->
+<section class="snow-hd hd" id="snowballs">
+  <div class="w rv">
+    <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
+    <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
+    <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
+    <div class="story">
+      <p>Superior Snowballs is a family-run mobile shaved ice business in Richmond, Texas, that’s been operating for more than ten years. When I started looking at it, I could see that a lot of its information had grown up separately over time: different versions of pricing and booking forms, inconsistent quotes, and no website where customers could learn about the business or request an&nbsp;event.</p>
+      <p>I started by reviewing what already existed. I went through eight Google Forms, compared six different price lists and researched six local competitors. I wanted to understand the business as it really ran before recommending&nbsp;anything.</p>
+      <p>I put what I found into a Business Elevation Report covering the current operations, competitor research, pricing, event packages, staffing and technology, and wrote an 18-question questionnaire so the owner could help shape the&nbsp;direction.</p>
+      <p>Then I brought the customer-facing pieces together: one pricing structure, clear packages and add-ons, and a website where customers can explore services, see flavors, request a quote and book an event. I also made pricing guides and brand materials the business can keep&nbsp;using.</p>
+      <p>What made this project meaningful was getting to take the operational thinking from my own businesses and apply it to an established business. It wasn’t about pushing new technology on the owner. It was about understanding what she already had and building something that made sense for&nbsp;her.</p>
+    </div>
+  </div>
+</section>
+<section class="snow-site" aria-label="The Superior Snowballs website">
+  <div class="w"><div class="frame">
+    <div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v3/snow-site-desktop.webp" alt="Superior Snowballs homepage on desktop: The sweetest treat at your next event, with See packages and Get a quote buttons beside a photo of the truck and a 10+ years badge." width="1600" height="892" loading="lazy" decoding="async"></div>
+    <div class="phone rv"><img src="/images/portfolio/v3/snow-site-phone.webp" alt="Superior Snowballs packages on a phone: Pick a package, we will do the rest, with the Sweet Starter card for 50 snow cones." width="780" height="1688" loading="lazy" decoding="async"></div>
+  </div></div>
+</section>
+
+<section class="pb" aria-label="Before and after">
+  <div class="w"><div class="two">
+    <div class="col rv">
+      <p class="label">Before</p>
+      <p class="big">The business had a recognizable product and a loyal customer base, but its booking process depended on manual&nbsp;coordination.</p>
+      <ul>
+        <li>Six booking forms were in circulation, each with its own price list.</li>
+        <li>The business had no website and no Google Business Profile.</li>
+        <li>Every quote, confirmation, deposit and reminder was handled by text or&nbsp;phone.</li>
+        <li>Family members who helped at events had no set rate of&nbsp;pay.</li>
+      </ul>
+    </div>
+    <div class="col after rv">
+      <p class="label">After</p>
+      <p class="big">The project created one clear path from inquiry to confirmed booking, supported by a dedicated website and consistent&nbsp;processes.</p>
+      <ul>
+        <li>Customers now choose from one consistent menu of&nbsp;packages.</li>
+        <li>A mobile-first website includes a dedicated quote request&nbsp;form.</li>
+        <li>Online booking feeds the owner’s calendar, so customers can book at any&nbsp;hour.</li>
+        <li>Family members who work events are paid a written flat&nbsp;rate.</li>
+      </ul>
+      <p class="cost">The only direct cost to the business was the&nbsp;domain.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="steps" aria-labelledby="st-h">
+  <div class="w">
+    <div class="top rv">
+      <p class="label">How I solved it with AI</p>
+      <h2 class="h2" id="st-h">Five steps, <span>start to launch.</span></h2>
+    </div>
+    <ol>
+      <li class="rv"><span class="n">01</span><b>Reviewed the existing process</b><span>I reviewed the eight Google Forms in the business’s Drive to see how bookings were collected and where they&nbsp;conflicted.</span></li>
+      <li class="rv"><span class="n">02</span><b>Researched the market</b><span>A study of six local competitors showed how they present their packages and take&nbsp;bookings.</span></li>
+      <li class="rv"><span class="n">03</span><b>Developed the implementation plan</b><span>I wrote an eight-part plan covering the market, the offer, the website and the tools to run the&nbsp;business.</span></li>
+      <li class="rv"><span class="n">04</span><b>Kept the owner in control</b><span>An 18-question questionnaire gave the owner the final say on the menu and&nbsp;policies.</span></li>
+      <li class="rv"><span class="n">05</span><b>Built and launched the website</b><span>I directed the build of a mobile-first website with a quote form and online booking, which launched in June&nbsp;2026.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="who on-dark" aria-label="What AI did and what I did">
+  <div class="w">
+    <div class="grid">
+      <div class="rv"><p class="label">What AI did</p><p class="q">AI supported the market research, analysis, report drafting and website&nbsp;code.</p></div>
+      <div class="me rv"><p class="label">What I did</p><p class="q">I led the project from discovery to launch, worked through each decision with the owner and reviewed the work before&nbsp;delivery.</p></div>
+    </div>
+    <ul class="tools" aria-label="Tools used">
+      <li>Google Workspace</li><li>Claude Code</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 · CONTACT: small, two ways to reach her -->
+<section class="contact split" id="contact">
+  <div class="media"><img class="fill" src="/images/portfolio/v2/tiara-sofa-reading.webp" alt="Tiara on a grey sofa in a black sweater and jeans, reading on her phone." width="1080" height="1350" loading="lazy" decoding="async"></div>
+  <div class="copy rv">
+    <p class="label">Contact</p>
+    <h2 class="h2">Get in <span class="il">touch.</span></h2>
+    <p class="body">Tiara Stewart · Austin, Texas · Business operations and AI implementation</p>
+    <ul class="ct-links">
+      <li><span>Email</span><a href="mailto:tiara@theintentionaltea.com">tiara@theintentionaltea.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener">linkedin.com/in/tiarastewart</a></li>
+    </ul>
+  </div>
+</section>
+<footer class="foot"><div class="w"><span>© 2026 Tiara Stewart</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+(function () {
+  document.querySelectorAll('.split .media').forEach(function (m) { m.classList.add('rv-media'); });
+  var els = document.querySelectorAll('.rv, .rv-media');
+  els.forEach(function (e) { var sib = e.parentElement ? [].filter.call(e.parentElement.children, function (c) { return c.classList.contains('rv'); }) : []; var i = sib.indexOf(e); if (i > 0 && sib.length > 2) e.style.setProperty('--d', Math.min(i, 7) * 0.09 + 's'); });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
