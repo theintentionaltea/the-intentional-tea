@@ -99,7 +99,7 @@ section{position:relative}
 .facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .facts div{text-align:center}
 .facts dt{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3vw,44px);line-height:1.1;letter-spacing:-.03em;padding-bottom:18px;border-bottom:1px solid rgba(26,26,26,.16)}
-.facts dd{margin-top:16px;font-size:13px;line-height:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+.facts dd{margin-top:16px;font-size:13px;line-height:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-wrap:balance}
 
 /* split rows: photo to the page edge + text */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
@@ -144,12 +144,15 @@ section{position:relative}
 .tea{background:var(--cream)}
 .brand-row{background:var(--cream)}
 .brand-row .media{background:var(--stone)}
-.stack{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.stack .browser{position:absolute;width:78%;left:6%;top:16%}
-.stack .phone{position:absolute;width:22%;right:7%;bottom:10%}
-.brand-row .copy{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.brand-row .copy .body{max-width:30em}
-.brand-row .logo{width:240px;margin:14px auto 0;display:block}
-.brand-row .line{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.25;letter-spacing:-.02em;margin-top:22px}
+/* 4 Dec v2: the website on one side, the story on the other (her call). The two devices sit in one 3:2 box centred in
+   the media column, so they keep their overlap however tall the story makes the row. */
+.stack{position:absolute;left:50%;top:50%;width:min(86%,640px);aspect-ratio:3/2;transform:translate(-50%,-50%)}
+.stack .browser{position:absolute;width:84%;left:0;top:3%}
+.stack .phone{position:absolute;width:24%;right:0;bottom:0}
+.brand-row .copy{text-align:left}
+.brand-row .line{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2vw,30px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);padding-left:22px;border-left:2px solid var(--blush)}
+.brand-row .line+p.body{margin-top:32px}
+.brand-row p.body{text-wrap:pretty}
 
 .runs{background:var(--ink);color:var(--cream);padding:72px 0 80px}
 .runs h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:center}
@@ -311,6 +314,7 @@ section{position:relative}
   .hero-copy{max-width:none}
   .hero-copy{padding:40px 0 48px}
   .facts dl{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .facts dd{font-size:12px;letter-spacing:.1em}
   .split{grid-template-columns:1fr}
   .split.rev .media{order:0}
   .split .media{min-height:420px}
@@ -327,7 +331,7 @@ section{position:relative}
   .who{padding:72px 0} .who .grid{gap:36px}
   .snow-site{padding-bottom:88px} .snow-site .browser{width:100%} .snow-site .phone{width:34%;right:-4px;bottom:-40px}
   .pb .col{padding:36px 24px}
-  .stack .browser{width:84%;left:4%;top:12%} .stack .phone{width:28%;right:4%}
+  .stack{width:92%} .brand-row .media{min-height:min(340px,80vw)}
   .pocket .media .phone{width:min(60%,250px)}
   .calls{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -344,21 +348,20 @@ section{position:relative}
 @media (max-width:430px){.h2.nm-h{font-size:40px}.h2.nm-hq{font-size:34px}}
 @media (max-width:379px){.h2.nm-h{font-size:36px}.h2.nm-hq{font-size:30px}}
 
-/* 4 Dec · story copy (call 109). Long intros never sit as a centred block (call 82): the head (kicker + h2) holds the
-   left column and the story reads left-aligned in the right column, on the split-row heading size. */
-.ht{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
-.top.ht,.hd .ht{text-align:left}
+/* 4 Dec v2 · long stories under a section head (hub, agent map, Snowballs). The head stays the page's centred section
+   top (kicker + h2 at the page's own h2 size); the story runs left-aligned in two balanced columns across the full
+   content width, so no heading sits beside an empty column and no long text is centred (calls 82 + fill the page).
+   One column, max 640px, from 1100 down. */
+.story{column-count:2;column-gap:64px;margin-top:48px;text-align:left}
+.story>p{margin:0 0 16px;font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty;break-inside:avoid-column}
+.story>p:last-child{margin-bottom:0}
+.on-dark .story>p{color:rgba(250,247,242,.8)}
+.hd .story{margin-top:56px}
+/* the common thread head: wide heading left, one short line right, both on the bottom line */
+.ht{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 72px;align-items:end}
+.top.ht{text-align:left}
 .ht .h2{font-size:clamp(40px,3.4vw,60px);margin-left:0;margin-right:0}
-.ht .txt{padding-top:38px}
-.hd .ht .txt{padding-top:43px}
-.ht .txt>p,.hd .ht .txt>p.intro,.hub .ht .txt>p.body,.agents .ht .txt>p.body{max-width:640px;margin:0;font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty}
-.on-dark .ht .txt>p,.agents .ht .txt>p.body{color:rgba(250,247,242,.8)}
-.ht .txt>p+p,.hd .ht .txt>p.intro+p.intro{margin-top:16px}
-.hd .ht .visit{margin-top:30px}
-.ht.wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end}
-.ht>div:first-child{position:sticky;top:48px}
-.ht.wide>div:first-child{position:static}
-.ht.wide .txt{padding-top:0}
+.ht .txt>p{max-width:640px;margin:0;font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty}
 /* the common thread: the Snowballs step row, on cream with sand tiles */
 .steps.thread{background:var(--cream)}
 .steps.thread li{background:var(--sand)}
@@ -370,13 +373,13 @@ section{position:relative}
 .ways b{font-weight:600;color:var(--ink)}
 .notion .copy p.body+.ways+p.body{margin-top:22px}
 @media (max-width:1100px){
-  .ht,.ht.wide{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-  .ht>div:first-child{position:static}
-  .ht .txt,.hd .ht .txt{padding-top:0}
+  .ht{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+  .story{column-count:1;max-width:640px;margin-left:auto;margin-right:auto}
 }
+@media (max-width:820px){.story,.hd .story{margin-top:36px}}
 @media (max-width:1100px) and (min-width:821px){.steps.thread li:last-child{grid-column:1/-1}}
-@media (max-width:430px){.ht .h2.nm-h{font-size:40px}.ht .h2.nm-hq{font-size:34px}.thread .ht .h2{font-size:34px}}
-@media (max-width:379px){.ht .h2{font-size:clamp(34px,11vw,44px)}.ht .h2.nm-h{font-size:36px}.ht .h2.nm-hq{font-size:30px}}
+@media (max-width:430px){.thread .ht .h2{font-size:34px}}
+@media (max-width:379px){.ht .h2{font-size:clamp(34px,11vw,44px)}}
 </style>
 </head>
 <body>
@@ -401,8 +404,8 @@ section{position:relative}
       <h1>Tiara <span>Stewart</span></h1>
       <p class="role">Business operations and AI implementation</p>
       <p class="stmt">I build the systems that make businesses run, and I put AI to work inside&nbsp;them.</p>
-      <p class="bio">My work began with a business of my own. Building it from the ground up, I developed a framework for the decisions, processes and infrastructure a business needs, and that framework now runs The Intentional Tea through a connected Notion workspace, a team of specialized AI agents and documented&nbsp;workflows.</p>
-      <p class="bio">Before going out on my own, I spent six and a half years at Dell Technologies, where I coached inside sales teams, redesigned new-hire onboarding and improved how complex products and processes were&nbsp;taught.</p>
+      <p class="bio">I spent six and a half years at Dell Technologies coaching sales teams and building training. In 2022 I started a notary business on the side, and when I was laid off in 2024, I pivoted and made it a full business. Building it by hand taught me what a business really needs to&nbsp;run.</p>
+      <p class="bio">That’s the framework behind The Intentional Tea, where I run every part of the business with Notion and a team of AI agents, and it’s what I bring to the businesses I work&nbsp;with.</p>
       <div class="cta"><a class="btn btn-cream" href="#foundation">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
       <div class="soc">
         <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
@@ -417,8 +420,8 @@ section{position:relative}
   <div class="w">
     <dl>
       <div class="rv"><dt>Austin</dt><dd>Based in Texas</dd></div>
-      <div class="rv"><dt>BBA</dt><dd>Computer Information Systems,<br>Texas State</dd></div>
-      <div class="rv"><dt>CAPM</dt><dd>Project Management<br>Institute</dd></div>
+      <div class="rv"><dt>BBA</dt><dd>Computer Information Systems</dd></div>
+      <div class="rv"><dt>CAPM</dt><dd>Project Management Institute</dd></div>
       <div class="rv"><dt>6½ years</dt><dd>Dell Technologies</dd></div>
     </dl>
   </div>
@@ -430,10 +433,10 @@ section{position:relative}
     <div class="top ht wide rv">
       <div>
         <p class="label">The common thread</p>
-        <h2 class="h2" id="th-h">I learn how a business works, find what isn’t working, <span>and build the systems and resources that fix&nbsp;it.</span></h2>
+        <h2 class="h2" id="th-h">I figure out how a business really works, <span>then build what it’s&nbsp;missing.</span></h2>
       </div>
       <div class="txt">
-        <p>I learned to solve business problems by hand before I started using AI to speed up the&nbsp;solutions.</p>
+        <p>I was solving business problems by hand long before AI made the work&nbsp;faster.</p>
       </div>
     </div>
     <ol>
@@ -458,7 +461,7 @@ section{position:relative}
   <div class="copy rv">
     <p class="no">01 · <span class="label" style="color:inherit">The foundation</span></p>
     <h2 class="h2">The business that taught me <span>how to build a business.</span></h2>
-    <p class="body">Back in 2022, while I was still working at Dell, I got my notary commission and loan signing certification so I could do notary work as a side hustle. When I was laid off in 2024, I decided to turn that side hustle into a full&nbsp;business.</p>
+    <p class="body">Back in 2022, while I was still working at Dell, I got my notary commission and loan signing certification so I could do notary work as a side hustle. When I was laid off in 2024, I decided to pivot and turn that side hustle into a full&nbsp;business.</p>
     <p class="body">It wasn’t a basic notary business. Remote online notarization and loan signing meant figuring out a lot of different platforms and tools, keeping track of clients in a CRM, and getting privacy and security right. I started with every how-to-start-a-business ebook and workbook I could find. They helped, but none of them put it all together, so I mapped out the rest by hand on my&nbsp;iPad.</p>
     <p class="body">What surprised me was how much I loved that part. I wasn’t passionate about doing signings. I was interested in everything behind the scenes: what the business needed, how to organize it, and how to build systems that made it run. That’s what got me into backend&nbsp;systems.</p>
     <p class="body">I took everything I’d learned and wrote it down as my own three-part framework, which became my workbooks: Idea to Income, Open For Business and Built to Run. Sign&nbsp;and&nbsp;Thrive closed in 2025, but it gave me the foundation for everything I do now, including knowing exactly what I needed from&nbsp;AI.</p>
@@ -467,21 +470,14 @@ section{position:relative}
 
 <!-- 5 · 02 THE INTENTIONAL TEA -->
 <section class="tea hd" id="tea">
-  <div class="w ht rv">
-    <div>
-      <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
-      <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
-      <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
-    </div>
-    <div class="txt">
-      <p class="intro">I already knew how much goes into starting a business: the research, the documentation, the technology decisions, and getting a dozen moving pieces to work together. With Sign and Thrive, I hired a designer for my logo and went to Fiverr for help with other pieces. Paying a different person for every role wasn’t practical, and doing it all myself took a long&nbsp;time.</p>
-      <p class="intro">As AI tools got better, I started seeing what I could build on my own. I didn’t stop at content or a website. I built the infrastructure behind the&nbsp;business.</p>
-      <p class="intro">That became The Intentional Tea. I wanted people to have options: digital products and workbooks for owners who want to learn to do it themselves, and done-for-you services for owners who’d rather have it built. I like doing all the bits and pieces, and I meet a lot of people who feel the same way. They don’t want to depend on someone else for every part of their business, and AI makes it possible for them not&nbsp;to.</p>
-    </div>
+  <div class="w rv">
+    <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
+    <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
+    <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
   </div>
 </section>
 
-<section class="brand-row split" aria-label="Brand statement">
+<section class="brand-row split" aria-label="The Intentional Tea story">
   <div class="media">
     <div class="stack">
       <div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-home.webp" alt="The Intentional Tea website home page: Run your life like a business you love, with Work with me and Shop the collection buttons over a dark photo of a woman working at a laptop." width="1440" height="900" loading="lazy" decoding="async"></div>
@@ -489,16 +485,17 @@ section{position:relative}
     </div>
   </div>
   <div class="copy rv">
-    <p class="label">Brand statement</p>
-    <img class="logo" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async">
     <p class="line">Run your life like a business you&nbsp;love.</p>
-    <p class="body">The Intentional Tea offers planners, workbooks, systems and personal resources, and it brings business operations and intentional living together under one&nbsp;brand.</p>
+    <p class="body">I already knew how much goes into starting a business: the research, the documentation, the technology decisions, and getting a dozen moving pieces to work together. With Sign and Thrive, I hired independent designers and freelancers to help with different pieces of the business. Paying a different person for every role wasn’t practical, and doing it all myself took a long&nbsp;time.</p>
+    <p class="body">As AI tools got better, I started seeing what I could build on my own. I didn’t stop at content or a website. I built the infrastructure behind the&nbsp;business.</p>
+    <p class="body">That became The Intentional Tea. I wanted people to have options: digital products and workbooks for owners who want to learn to do it themselves, and done-for-you services for owners who’d rather have it&nbsp;built.</p>
+    <p class="body">I like doing all the bits and pieces, and I meet a lot of people who feel the same way. They don’t want to depend on someone else for every part of their business, and AI makes it possible for them not&nbsp;to.</p>
   </div>
 </section>
 
 <section class="runs" aria-labelledby="runs-h">
   <div class="w">
-    <h3 id="runs-h">What it runs</h3>
+    <h3 id="runs-h">The Intentional Tea ecosystem</h3>
     <ul>
       <li class="rv"><b>Digital products</b><span>Business workbooks, planners, templates and digital sticker collections are sold on the website, Etsy and Gumroad.</span></li>
       <li class="rv"><b>Astrology Report</b><span>Each personalized report combines a natal chart with Human Design through a structured research, writing and review process.</span></li>
@@ -511,13 +508,12 @@ section{position:relative}
 
 <section class="hub" aria-labelledby="hub-h">
   <div class="w">
-    <div class="top ht rv">
-      <div>
-        <p class="label">Operating system · AI-supported</p>
-        <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
-      </div>
-      <div class="txt">
-        <p class="body">I didn’t want another business where everything lived in separate tools and I had to remember how all the pieces connected. I wanted the website, products, services, content and back-end operations working together. That became The&nbsp;IntentionalTeaHQ. I took the framework I’d built by hand and extended it with AI for research, planning, development, design review, documentation and implementation, with defined roles and review steps. It lets me run every part of the business without hiring a separate specialist for each&nbsp;one.</p>
+    <div class="top rv">
+      <p class="label">Operating system · AI-supported</p>
+      <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
+      <div class="story">
+        <p>I didn’t want another business where everything lived in separate tools and I had to remember how all the pieces connected. I wanted the website, products, services, content and back-end operations working together. That became The&nbsp;IntentionalTeaHQ.</p>
+        <p>I took the framework I’d built by hand and extended it with AI for research, planning, development, design review, documentation and implementation, with defined roles and review steps. It lets me run every part of the business without hiring a separate specialist for each&nbsp;one.</p>
       </div>
     </div>
     <div class="gal">
@@ -555,7 +551,7 @@ section{position:relative}
   </div>
 </section>
 
-<section class="notion split" id="notion">
+<section class="notion split rev" id="notion">
   <div class="media"><div class="browser rv"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard, TheIntentionalTea HQ: a collage banner with the business name, and five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
   <div class="copy rv">
     <p class="label">What HQ looks like</p>
@@ -584,13 +580,12 @@ section{position:relative}
 
 <section class="agents on-dark" aria-labelledby="ag-h">
   <div class="w">
-    <div class="top ht rv">
-      <div>
-        <p class="label">Agent map</p>
-        <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
-      </div>
-      <div class="txt">
-        <p class="body">As The Intentional Tea grew, I stopped thinking about AI as one conversation and started thinking about how the different parts of the business could work together. I built a team of 37 specialized AI agents across 11 departments, from research and strategy to content, design, web and quality. Each one has a written job description, and work moves between them with review steps built in. AI handles a lot of the research and execution, but I set the direction, make the decisions and do the final&nbsp;review.</p>
+    <div class="top rv">
+      <p class="label">Agent map</p>
+      <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
+      <div class="story">
+        <p>As The Intentional Tea grew, I stopped thinking about AI as one conversation and started thinking about how the different parts of the business could work together. I built a team of 37 specialized AI agents across 11 departments, from research and strategy to content, design, web and&nbsp;quality.</p>
+        <p>Each one has a written job description, and work moves between them with review steps built in. AI handles a lot of the research and execution, but I set the direction, make the decisions and do the final&nbsp;review.</p>
       </div>
     </div>
     <div class="chain" role="group" aria-label="Agent map: Tiara, the chief of staff session, and 11 departments of AI agents, every agent named">
@@ -651,17 +646,16 @@ section{position:relative}
 
 <!-- 6 · 03 CLIENT SHOWCASE -->
 <section class="snow-hd hd" id="snowballs">
-  <div class="w ht rv">
-    <div>
-      <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
-      <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
-      <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
-    </div>
-    <div class="txt">
-      <p class="intro">Superior Snowballs is a family-run mobile shaved ice business in Richmond, Texas, that’s been operating for more than ten years. When I started looking at it, I could see that a lot of its information had grown up separately over time: different versions of pricing and booking forms, inconsistent quotes, and no website where customers could learn about the business or request an&nbsp;event.</p>
-      <p class="intro">I started by reviewing what already existed. I went through eight Google Forms, compared six different price lists and researched six local competitors. I wanted to understand the business as it really ran before recommending&nbsp;anything.</p>
-      <p class="intro">I put what I found into a Business Elevation Report covering the current operations, competitor research, pricing, event packages, staffing and technology, and wrote an 18-question questionnaire so the owner could help shape the direction. Then I brought the customer-facing pieces together: one pricing structure, clear packages and add-ons, and a website where customers can explore services, see flavors, request a quote and book an event. I also made pricing guides and brand materials the business can keep&nbsp;using.</p>
-      <p class="intro">What made this project meaningful was getting to take the operational thinking from my own businesses and apply it to an established business. It wasn’t about pushing new technology on the owner. It was about understanding what she already had and building something that made sense for&nbsp;her.</p>
+  <div class="w rv">
+    <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
+    <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
+    <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
+    <div class="story">
+      <p>Superior Snowballs is a family-run mobile shaved ice business in Richmond, Texas, that’s been operating for more than ten years. When I started looking at it, I could see that a lot of its information had grown up separately over time: different versions of pricing and booking forms, inconsistent quotes, and no website where customers could learn about the business or request an&nbsp;event.</p>
+      <p>I started by reviewing what already existed. I went through eight Google Forms, compared six different price lists and researched six local competitors. I wanted to understand the business as it really ran before recommending&nbsp;anything.</p>
+      <p>I put what I found into a Business Elevation Report covering the current operations, competitor research, pricing, event packages, staffing and technology, and wrote an 18-question questionnaire so the owner could help shape the&nbsp;direction.</p>
+      <p>Then I brought the customer-facing pieces together: one pricing structure, clear packages and add-ons, and a website where customers can explore services, see flavors, request a quote and book an event. I also made pricing guides and brand materials the business can keep&nbsp;using.</p>
+      <p>What made this project meaningful was getting to take the operational thinking from my own businesses and apply it to an established business. It wasn’t about pushing new technology on the owner. It was about understanding what she already had and building something that made sense for&nbsp;her.</p>
     </div>
   </div>
 </section>
