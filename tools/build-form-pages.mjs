@@ -27,7 +27,8 @@ const header = cut('<!-- Header -->', '</header>')
   .replace('src="images/', 'src="/images/');
 const footer = cut('<!-- Footer -->', '</footer>');
 const skip = cut('<a href="#main-content"', '</a>');
-if (!/href=['"]\/freebies['"]>Freebies</.test(header)) throw new Error('about.html header: Freebies must link to /freebies');
+// 4 Dec 2026: the nav item reads "Free Downloads" (was "Freebies"); the address stays /freebies
+if (!/href=['"]\/freebies['"]>Free Downloads</.test(header)) throw new Error('about.html header: Free Downloads must link to /freebies');
 
 const PAGES = [
   { key: 'quote/build', title: 'Full Business Build · Request a Quote', h1: 'Request a quote: Full Business Build',
