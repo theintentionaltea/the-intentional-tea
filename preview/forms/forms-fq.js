@@ -153,7 +153,7 @@
       })
       .catch(function (e3) {
         sendBtn.disabled = false; label.textContent = old;
-        showError(e3 && e3.fix ? e3.message : 'That did not go through. Try once more, or email your answers to theintentionaltea@gmail.com and I will take it from there.');
+        showError(e3 && e3.fix ? e3.message : 'That did not go through. Try once more, or email your answers to hello@theintentionaltea.com and I will take it from there.');
       });
   });
 

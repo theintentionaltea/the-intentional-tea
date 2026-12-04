@@ -46,7 +46,7 @@ const PAGES = [
     desc: 'The intake for your Intentional Astrology Report: your birth data and what you want the report to focus on.' },
 ];
 
-const NOSCRIPT = (astro) => `<noscript><div class="ff-noscript"><p>This form needs JavaScript to send. Turn it on and reload, or email your answers to <a href="mailto:theintentionaltea@gmail.com">theintentionaltea@gmail.com</a> and ${astro ? 'I’ll start your report from there' : 'I’ll take it from there'}.</p></div></noscript>`;
+const NOSCRIPT = (astro) => `<noscript><div class="ff-noscript"><p>This form needs JavaScript to send. Turn it on and reload, or email your answers to <a href="mailto:hello@theintentionaltea.com">hello@theintentionaltea.com</a> and ${astro ? 'I’ll start your report from there' : 'I’ll take it from there'}.</p></div></noscript>`;
 
 const headTop = (p) => `<!DOCTYPE html>
 <html lang="en">

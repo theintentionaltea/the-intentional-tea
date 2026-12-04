@@ -53,7 +53,7 @@
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = old;
-        fail(e && e.fix ? e.message : 'Something went wrong sending this. Your answers are still here, so try once more. If it keeps happening, email theintentionaltea@gmail.com.');
+        fail(e && e.fix ? e.message : 'Something went wrong sending this. Your answers are still here, so try once more. If it keeps happening, email hello@theintentionaltea.com.');
       });
   });
 })();

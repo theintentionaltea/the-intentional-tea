@@ -160,7 +160,7 @@
           { t: 'long', name: 'hd', label: 'Your Human Design, if you know it', rows: 3, help: 'Type, Strategy, Authority and Profile. If you don’t know it, leave this blank and I’ll pull it.' },
           { t: 'long', name: 'extra', label: 'Anything else you want me to know', rows: 3 }] },
         { name: 'Your details', title: 'Where should your report go?', kicker: 'Your full name and the email your report goes to.',
-          fine: ['Your birth details and answers are used only to write your report. They’re stored in my private Notion workspace and email, handled by the services listed in the <a href="/privacy.html">privacy policy</a>, kept for 12 months after delivery and then deleted, and never sold or used for marketing. Ask for a copy or for deletion any time at theintentionaltea@gmail.com.',
+          fine: ['Your birth details and answers are used only to write your report. They’re stored in my private Notion workspace and email, handled by the services listed in the <a href="/privacy.html">privacy policy</a>, kept for 12 months after delivery and then deleted, and never sold or used for marketing. Ask for a copy or for deletion any time at hello@theintentionaltea.com.',
             'You’ll get a confirmation email right away. Your report arrives within 5 to 7 business days.'],
           fields: [
             { t: 'text', name: 'name', label: 'Full name', req: true, auto: 'name', msg: 'Add your full name.' },
@@ -449,7 +449,7 @@
         })
         .catch(function (x) {
           sending = false; if (btn) btn.disabled = false; if (label) label.textContent = old;
-          gerr.textContent = x && x.fix ? x.message : 'That didn’t go through. Try once more, or email your answers to theintentionaltea@gmail.com and I’ll take it from there.';
+          gerr.textContent = x && x.fix ? x.message : 'That didn’t go through. Try once more, or email your answers to hello@theintentionaltea.com and I’ll take it from there.';
         });
     });
 

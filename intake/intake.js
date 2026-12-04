@@ -90,7 +90,7 @@
       })
       .catch(function (e) {
         btn.disabled = false; btn.textContent = old;
-        showError(e && e.fix ? e.message : 'That did not go through. Try once more, or email your answers to theintentionaltea@gmail.com and I will take it from there.');
+        showError(e && e.fix ? e.message : 'That did not go through. Try once more, or email your answers to hello@theintentionaltea.com and I will take it from there.');
       });
   });
 })();
