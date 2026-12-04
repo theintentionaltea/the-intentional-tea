@@ -264,6 +264,9 @@
 .hero-headline,.pv-h1{animation:pvUp 1.1s cubic-bezier(.16,.8,.24,1) both!important}
 .hero-btn,.pv-h2{animation:pvUp 1.1s cubic-bezier(.16,.8,.24,1) .15s both!important}
 @media (max-width:767px){.pv-band{padding-top:88px;padding-bottom:88px}.pv-split{grid-template-columns:1fr}.pv-split.pv-flip>.pv-media{order:0}.pv-copy{padding:64px 24px}.pv-media.pv-contain{min-height:0;aspect-ratio:1/1}}
+/* 4 Dec site pass: See Business Operations stays on one line; in the narrower split column (768-1023) a little less side padding and tracking */
+.shop-ops-btn{white-space:nowrap}
+@media (min-width:768px) and (max-width:1023px){#main-content .pv-copy a.shop-ops-btn.uppercase{padding-left:20px;padding-right:20px;letter-spacing:.14em!important}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;translate:none!important;transition:none!important}.hero-headline,.hero-btn,.pv-h1,.pv-h2{animation:none!important;opacity:1!important;transform:none!important}.pv-media>img,.pv-zoom img{transform:none!important;transition:none!important}}
 .pv-ink .product-img-wrap{border-bottom-color:rgba(0,0,0,.06)}
 .product-img-wrap img,.sticker-img-wrap img{transition:transform .9s cubic-bezier(.16,.8,.24,1)!important}
@@ -686,7 +689,7 @@
                 <p class="pv-kick">Business Operations</p>
                 <h2 class="lora-italic h-sec text-[#1a1a1a] leading-[1.15]">For a business that’s already running, <span class="pv-pink">start with a Business Audit.</span></h2>
                 <p class="pv-body">One recorded call and a written audit show you what to build and in what order. From there, I quote the build that fits your business.</p>
-                <a class='btn-press inline-block bg-[#1a1a1a] text-white px-10 py-3.5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#C99B92] transition-all duration-300' href='/services'>See Business Operations</a>
+                <a class='btn-press inline-block bg-[#1a1a1a] text-white px-10 py-3.5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-[#C99B92] transition-all duration-300 shop-ops-btn' href='/services'>See Business Operations</a>
             </div>
         </section>
 

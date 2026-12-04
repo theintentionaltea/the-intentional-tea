@@ -212,6 +212,9 @@
 .pv-ink .resource-bullet{color:#FAF7F2}.pv-ink .resource-bullet::before{background:#E2C0B9}.pv-ink .pv-inside{color:#E2C0B9!important}
 .pv-ink .btn-primary{background:#E2C0B9;color:#1a1a1a}.pv-ink .btn-primary:hover{background:#FAF7F2}
 .btn-primary{padding:14px 30px}
+/* 4 Dec site pass: the download buttons stay on one line; in the narrower split columns (768-1023) a little less side padding and tracking */
+.btn-primary{white-space:nowrap}
+@media (min-width:768px) and (max-width:1023px){#main-content .pv-copy .btn-primary{padding:14px 20px;letter-spacing:.14em!important}}
 </style>
 <style id="fb-open">
 /* opening (3 Dec note: the black hero and a second cream header read as two headers): one opening that carries the intro and points to the three downloads */
@@ -235,22 +238,22 @@
     <header class="pvc-header" data-pvc-header role="banner">
     <div class="pvc-bar">
         <nav aria-label="Main" class="pvc-nav">
-            <a class="pvc-link" href="/preview-home-square.html">Home</a>
-            <a class="pvc-link" href="/preview-about.html">About</a>
-            <a class="pvc-link" href="/preview-services.html">Services</a>
-            <a class="pvc-link" href="/preview-shop.html">Shop</a>
-            <a class="pvc-link" href="/preview-freebies.html" aria-current="page">Freebies</a>
+            <a class="pvc-link" href="/">Home</a>
+            <a class="pvc-link" href="/about">About</a>
+            <a class="pvc-link" href="/services">Services</a>
+            <a class="pvc-link" href="/shop">Shop</a>
+            <a class="pvc-link" href="/freebies" aria-current="page">Free Downloads</a>
         </nav>
         <button type="button" class="pvc-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span class="pvc-burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-        <a class="pvc-logo" href="/preview-home-square.html"><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195"></a>
+        <a class="pvc-logo" href="/"><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195"></a>
         <div class="pvc-right"><a href="https://gumroad.com/checkout" class="gumroad-scroll pvc-link pvc-cart"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Cart</span></a></div>
     </div>
     <nav id="mobile-nav" class="pvc-mobile" aria-label="Mobile menu">
-        <a href="/preview-home-square.html">Home</a>
-        <a href="/preview-about.html">About</a>
-        <a href="/preview-services.html">Services</a>
-        <a href="/preview-shop.html">Shop</a>
-        <a href="/preview-freebies.html" aria-current="page">Freebies</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/shop">Shop</a>
+        <a href="/freebies" aria-current="page">Free Downloads</a>
     </nav>
 </header>
 
@@ -365,7 +368,7 @@
                 <p class="pv-kick">Shop</p>
                 <h2 class="lora-italic h-sec text-[#1a1a1a]">Liked the freebies? There&#8217;s more in the <span class="pv-pink">shop.</span></h2>
                 <p class="text-sm text-[#2D2826]/65 font-light leading-relaxed">Planners from $8, templates from $5 and three business workbooks at $19 each.</p>
-                <a class='btn-primary btn-press mx-auto' href='/preview-shop.html'>
+                <a class='btn-primary btn-press mx-auto' href='/shop'>
                     Visit the Shop
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -408,7 +411,7 @@
         </div>
             <p class="pvc-copy">&copy; 2026 The Intentional Tea</p>
         </div>
-        <a class="pvc-foot-logo" href="/preview-home-square.html">The Intentional Tea</a>
+        <a class="pvc-foot-logo" href="/">The Intentional Tea</a>
         <nav class="pvc-legal" aria-label="Legal">
             <a href="/terms">Terms</a>
             <a href="/privacy">Privacy</a>

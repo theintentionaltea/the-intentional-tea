@@ -183,6 +183,13 @@
 [data-pv-svc]{transition:transform .35s ease,box-shadow .35s ease}[data-pv-svc]:hover{transform:translateY(-4px);box-shadow:0 22px 48px -18px rgba(45,40,38,.28)!important}
 [data-pv-svc] .svc-photo img{transition:transform .9s cubic-bezier(.16,.8,.24,1)}[data-pv-svc]:hover .svc-photo img{transform:scale(1.045)}
 .pv-ink .step-circle{box-shadow:none;border-color:rgba(226,192,185,.5)}.pv-line{background:rgba(226,192,185,.35)!important}
+/* 4 Dec site pass: Request a Quote stays on one line (under 900px the card text and its list stack so the button has room); the card icons in taupe at full strength (the pale pinks disappeared on white); subtitles wrap naturally on phones */
+[data-pv-svc] a[href^="/quote/"]{white-space:nowrap}
+@media (max-width:899px){[data-pv-svc] .svc-row>.grid{grid-template-columns:1fr}}
+[data-pv-svc]>div:first-child svg{opacity:1!important}
+[data-pv-svc]>div:first-child svg [stroke="#C99B92"],[data-pv-svc]>div:first-child svg [stroke="#E2C0B9"]{stroke:#7A5C53}
+[data-pv-svc]>div:first-child svg [fill="#C99B92"]{fill:#7A5C53}
+@media (max-width:639px){[data-pv-svc] p.lora-italic{text-wrap:pretty}}
 </style>
 <link rel="stylesheet" href="/site-chrome.css">
 </head>
@@ -193,22 +200,22 @@
 <header class="pvc-header" data-pvc-header role="banner">
     <div class="pvc-bar">
         <nav aria-label="Main" class="pvc-nav">
-            <a class="pvc-link" href="/preview-home-square.html">Home</a>
-            <a class="pvc-link" href="/preview-about.html">About</a>
-            <a class="pvc-link" href="/preview-services.html" aria-current="page">Services</a>
-            <a class="pvc-link" href="/preview-shop.html">Shop</a>
-            <a class="pvc-link" href="/preview-freebies.html">Freebies</a>
+            <a class="pvc-link" href="/">Home</a>
+            <a class="pvc-link" href="/about">About</a>
+            <a class="pvc-link" href="/services" aria-current="page">Services</a>
+            <a class="pvc-link" href="/shop">Shop</a>
+            <a class="pvc-link" href="/freebies">Free Downloads</a>
         </nav>
         <button type="button" class="pvc-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span class="pvc-burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-        <a class="pvc-logo" href="/preview-home-square.html"><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195"></a>
+        <a class="pvc-logo" href="/"><img src="/images/logo-label.webp" alt="The Intentional Tea" width="1200" height="195"></a>
         <div class="pvc-right"><button type="button" data-fit-open aria-haspopup="dialog" class="pvc-fit">Find Your Fit</button></div>
     </div>
     <nav id="mobile-nav" class="pvc-mobile" aria-label="Mobile menu">
-        <a href="/preview-home-square.html">Home</a>
-        <a href="/preview-about.html">About</a>
-        <a href="/preview-services.html" aria-current="page">Services</a>
-        <a href="/preview-shop.html">Shop</a>
-        <a href="/preview-freebies.html">Freebies</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services" aria-current="page">Services</a>
+        <a href="/shop">Shop</a>
+        <a href="/freebies">Free Downloads</a>
     </nav>
 </header>
 
@@ -333,7 +340,7 @@
         <div class="text-center space-y-3 mb-14 reveal">
             <p class="pv-kick">Services</p>
             <h2 class="lora-italic h-sec text-[#1a1a1a]">Three ways to <span class="pv-pink">work together.</span></h2>
-            <p class="text-sm text-[#2D2826]/80 mx-auto font-normal leading-relaxed" style="max-width:420px;">Each one starts with a quote request. My reply gives you the scope, timeline and price, then you pay to lock your spot, fill in a short intake and book your first call.</p>
+            <p class="text-base text-[#2D2826]/80 mx-auto font-normal leading-relaxed" style="max-width:520px;">Each one starts with a quote request. My reply gives you the scope, timeline and price, then you pay to lock your spot, fill in a short intake and book your first call.</p>
         </div>
 
         <div class="space-y-5">
@@ -537,7 +544,7 @@
         </div>
             <p class="pvc-copy">&copy; 2026 The Intentional Tea</p>
         </div>
-        <a class="pvc-foot-logo" href="/preview-home-square.html">The Intentional Tea</a>
+        <a class="pvc-foot-logo" href="/">The Intentional Tea</a>
         <nav class="pvc-legal" aria-label="Legal">
             <a href="/terms">Terms</a>
             <a href="/privacy">Privacy</a>
