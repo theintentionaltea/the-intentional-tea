@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tiara Stewart | Portfolio</title>
-<meta name="description" content="Tiara Stewart. Business operations and AI implementation. I build the operations small businesses run on, and I put AI to work inside them.">
+<meta name="description" content="Tiara Stewart. Business operations and AI implementation. I build the systems that make businesses work, and put AI to work inside them.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -161,6 +161,17 @@ section{position:relative}
 .hub{background:var(--stone);padding:120px 0}
 .hub .top{text-align:center}
 .hub .top p.body{max-width:700px;margin:22px auto 0;font-size:18px;line-height:1.75;color:var(--text)}
+.hub .top p.body+p.body{margin-top:14px}
+.agents .top p.body,.rules .top p.body,.steps .top p.body{max-width:700px;margin:22px auto 0;font-size:18px;line-height:1.75;color:var(--text)}
+.agents .top p.body{color:rgba(250,247,242,.8)}
+.agents .top p.body+p.body,.rules .top p.body+p.body{margin-top:14px}
+.hd .intro+.intro{margin-top:14px}
+.gal .mat.ink b.num{font-size:58px} .gal .mat.ink small.long{font-size:14px;line-height:1.45;max-width:250px;margin-top:10px}
+.gal .mat.ink b.word{font-size:34px;line-height:1.15;letter-spacing:-.02em;max-width:240px}
+.tabs figcaption b{display:block;font-weight:600;color:var(--ink)}
+.tabs figcaption span{display:block;margin-top:6px;font-size:14px;line-height:1.55}
+.pb .cost{margin-top:24px;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.4;color:var(--blush)}
+.who p.sub{margin-top:16px;font-size:17px;line-height:1.7;color:rgba(250,247,242,.78)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;margin-top:64px}
 .gal figure{display:flex;flex-direction:column}
 .gal .mat{aspect-ratio:4/3;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden;position:relative}
@@ -190,7 +201,7 @@ section{position:relative}
 .notion .media{background:url('/images/portfolio/v2/still-clay-vases.webp') center/cover;display:flex;align-items:center;justify-content:center;padding:64px 7%}
 .notion .media .browser{width:100%}
 .calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
-.calls li{border:1px solid rgba(26,26,26,.16);padding:22px 12px 20px;text-align:center}
+.calls li{border:1px solid rgba(26,26,26,.16);padding:24px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0}
 .calls b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em}
 .calls span{display:block;margin-top:8px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
 .tabs{background:var(--cream);padding:72px 0 96px}
@@ -354,9 +365,11 @@ section{position:relative}
     <div class="hero-copy">
       <h1>Tiara <span>Stewart</span></h1>
       <p class="role">Business operations and AI implementation</p>
-      <p class="stmt">I build the operations small businesses run on, and I put AI to work inside&nbsp;them.</p>
-      <p class="bio">I built my first business by hand, and what I learned became my business framework. For the past two years I’ve built my own business on it with AI, through a system I designed called The IntentionalTeaHQ. Inside it, 37 AI agents handle research, content, design, email and shop work, and every call is still mine. I’ve used the same method on a client’s&nbsp;business.</p>
-      <p class="bio">I also spent six and a half years at Dell Technologies, until 2024, in its small and medium business segment, coaching sales teams and rebuilding how new hires got&nbsp;trained.</p>
+      <p class="stmt">I build the systems that make businesses work, and put AI to work inside&nbsp;them.</p>
+      <p class="bio">I started by building a business myself. When the resources I found didn’t reflect what running a real business actually required, I developed my own framework: a practical way to organize the decisions, processes, and infrastructure behind a&nbsp;business.</p>
+      <p class="bio">That framework became the foundation for The Intentional Tea, where I now use it to operate a business supported by a connected Notion workspace, specialized AI agents, and documented&nbsp;workflows.</p>
+      <p class="bio">I also spent six and a half years at Dell Technologies, coaching sales teams, developing training, and improving how complex products and processes were taught and&nbsp;executed.</p>
+      <p class="bio">Across both environments, my work has centered on the same thing: understanding how work gets done, identifying what needs to change, and building a better way to do&nbsp;it.</p>
       <div class="cta"><a class="btn btn-cream" href="#foundation">See my work</a><a class="btn btn-line" href="#contact">Get in touch</a></div>
       <div class="soc">
         <a href="https://www.linkedin.com/in/tiarastewart" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
@@ -390,9 +403,15 @@ section{position:relative}
   <div class="copy rv">
     <p class="no">01 · <span class="label" style="color:inherit">The foundation</span></p>
     <h2 class="h2">Built through <span class="il">doing,</span> not theory.</h2>
-    <p class="body">I started Sign&nbsp;and&nbsp;Thrive, a notary business, in 2022 as a side hustle while I worked at Dell. When I was laid off in 2024, I decided to make it a real business and built it from scratch, with no&nbsp;AI.</p>
-    <p class="body">That’s when I worked through several <span style="white-space:nowrap">start-a-business</span> ebooks and workbooks. Each one fell short the moment I had a real business to run, so I kept the steps that held up, filled the gaps myself and put it all in the order a project manager would. That became my framework, and writing it down gave me my three business&nbsp;workbooks.</p>
-    <p class="body">Building the business turned out to be the part I loved, more than the notary work. So in 2025 I closed Sign&nbsp;and&nbsp;Thrive and moved into business operations and strategic consulting, backed by my project management certification. By then I’d built The Intentional Tea on the same framework and brought AI into how I run&nbsp;it.</p>
+    <p class="body">I started Sign&nbsp;and&nbsp;Thrive, my notary business, in 2022 as a side hustle while I was at Dell. When I was laid off in 2024 and decided to make it a real business, I did what most new business owners do: I looked for resources that could walk me through starting a&nbsp;business.</p>
+    <p class="body">But the workbooks and guides I found didn’t go far enough. They explained individual steps without showing how those decisions connected to the day-to-day operation of an actual&nbsp;business.</p>
+    <p class="body">So I built the process I&nbsp;needed.</p>
+    <p class="body">I kept what worked, filled in what was missing, and organized the work into a sequence that connected business planning with practical execution. My project management background shaped the way I approached it: define the work, organize the moving pieces, establish a process, and make sure each step leads&nbsp;somewhere.</p>
+    <p class="body">I originally intended to turn that framework into one workbook. But as I continued developing it, the material evolved into three distinct resources: Idea to Income, Open For Business, and Built to Run, eventually brought together as The Intentional Business&nbsp;Build.</p>
+    <p class="body">By then, I had also started applying the framework to my next business, The Intentional Tea, and incorporating AI into the way I managed and executed the&nbsp;work.</p>
+    <p class="body">I realized that the part I was most interested in wasn’t providing notary services. It was building the business infrastructure itself: the systems, processes, customer experience, and decisions that make a business&nbsp;function.</p>
+    <p class="body">In 2025, I closed Sign&nbsp;and&nbsp;Thrive and shifted my focus to business operations and strategic&nbsp;implementation.</p>
+    <p class="body">The experience didn’t just give me a business idea. It gave me a framework I had developed, tested, and used&nbsp;myself.</p>
   </div>
 </section>
 
@@ -401,7 +420,11 @@ section{position:relative}
   <div class="w rv">
     <p class="no">02 · <span class="label" style="color:inherit">Main body of work · 2025 to now</span></p>
     <h2 class="h2 nm-h">The&nbsp;Intentional&nbsp;Tea</h2>
-    <p class="intro">My own business, run on my framework with AI. ChatGPT came first, in 2025, as the place I organized my brain dumps into products, platform plans and a content system. In April and May 2026 I wrote the whole operating system down: strategy, brand voice, content rules and product plans. Then I built it with Claude into The IntentionalTeaHQ, so my website, Notion workspace, Pocket HQ, products and AI agents run as one&nbsp;business.</p>
+    <p class="intro">The Intentional Tea is where I took that framework beyond business planning and put it into&nbsp;practice.</p>
+    <p class="intro">I built the business around a connected operating environment that brings together its website, products, services, customer experience, internal workspace, and AI-supported&nbsp;workflows.</p>
+    <p class="intro">Each part has a defined role. The website serves as the customer-facing experience. The Notion workspace organizes the information and recurring work behind the business. Specialized AI agents support execution across different functions. Pocket HQ gives me a way to review decisions and direct work without managing every task&nbsp;manually.</p>
+    <p class="intro">I designed the structure, defined how the pieces should work together, and used AI as an implementation partner across research, writing, design, development, and&nbsp;operations.</p>
+    <p class="intro">The result is a business that I don’t simply run with AI tools. I designed an operating environment in which AI has defined responsibilities, documented processes, and clear boundaries for what it can&nbsp;execute.</p>
     <a class="visit" href="https://theintentionaltea.com" target="_blank" rel="noopener">Visit The Intentional Tea</a>
   </div>
 </section>
@@ -417,7 +440,7 @@ section{position:relative}
     <p class="label">Brand statement</p>
     <img class="logo" src="/images/portfolio/next/logo-tea.webp" alt="The Intentional Tea logo: a butterfly resting on a tablet, above the name." width="800" height="303" loading="lazy" decoding="async">
     <p class="line">Run your life like a business you&nbsp;love.</p>
-    <p class="body">Planners, systems, and resets for women building their own thing, with business operations and intentional living under one&nbsp;brand.</p>
+    <p class="body">A business built around planners, workbooks, systems, and personal resources, with business operations and intentional living brought together under one&nbsp;brand.</p>
   </div>
 </section>
 
@@ -425,11 +448,11 @@ section{position:relative}
   <div class="w">
     <h3 id="runs-h">What it runs</h3>
     <ul>
-      <li class="rv"><b>Digital products</b><span>Planners, business workbooks, templates and sticker books</span></li>
-      <li class="rv"><b>Astrology Report</b><span>A personal report built from a natal chart and Human Design</span></li>
-      <li class="rv"><b>Services</b><span>Business operations work for small businesses</span></li>
-      <li class="rv"><b>Shops</b><span>Website, Etsy and Gumroad, all priced from one table</span></li>
-      <li class="rv"><b>Content and email</b><span>Instagram, TikTok, Pinterest, Threads, Lemon8, Substack and a newsletter</span></li>
+      <li class="rv"><b>Digital products</b><span>Business workbooks, planners, templates, and digital sticker collections, developed and distributed across the business’s storefronts.</span></li>
+      <li class="rv"><b>Astrology Report</b><span>A personalized report combining natal chart and Human Design information through a structured research, writing, and review process.</span></li>
+      <li class="rv"><b>Services</b><span>Business operations support, including business audits, custom Notion workspaces, and business infrastructure implementation.</span></li>
+      <li class="rv"><b>Shops</b><span>A connected product operation across the website, Etsy, and Gumroad, supported by centralized product and pricing information.</span></li>
+      <li class="rv"><b>Content and email</b><span>Content planning, publishing, and email communications supported by documented workflows and connected tools.</span></li>
     </ul>
   </div>
 </section>
@@ -439,25 +462,29 @@ section{position:relative}
     <div class="top rv">
       <p class="label">Operating system · AI-supported</p>
       <h2 class="h2 nm-h nm-hq" id="hub-h">The&nbsp;IntentionalTeaHQ <span>Project Hub</span></h2>
-      <p class="body">Everything a customer sees connects to what runs behind it. My workspace, products, content and operations work as one&nbsp;system.</p>
+      <p class="body">The IntentionalTeaHQ is the internal operating environment behind the&nbsp;business.</p>
+      <p class="body">I designed it to connect the work that would otherwise be spread across separate tools and disconnected processes: business information, content, products, services, customer operations, and recurring&nbsp;administration.</p>
+      <p class="body">The system brings together a structured Notion workspace, specialized AI agents, documented workflows, and a mobile companion for decisions and&nbsp;approvals.</p>
+      <p class="body">Instead of asking one AI assistant to manage everything, I separated responsibilities by function and established a process for work to move between specialized agents while retaining context and human&nbsp;oversight.</p>
+      <p class="body">The result is a working example of how I approach AI implementation: start with the business requirements, design the operating structure, assign the work, establish quality controls, and keep the decision-making authority with the person running the&nbsp;business.</p>
     </div>
     <div class="gal">
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-services.webp" alt="The services page of theintentionaltea.com: Where strategy meets intention, Notion hubs and automations for small businesses, with a Find your fit button in the header." width="1440" height="900" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Website</b><span>Shop, services, fit quiz and client forms.</span></figcaption></figure>
+        <figcaption><b>Website</b><span>The customer-facing layer: website, shop, services, fit quiz, and client&nbsp;forms.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/next/notion-dashboard.webp" alt="Tiara’s Notion dashboard with five folders for Content, Monetization, Business, Productivity and Finance." width="1760" height="1100" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Notion dashboard</b><span>Each post logged here, from finished to scheduled.</span></figcaption></figure>
+        <figcaption><b>Notion dashboard</b><span>The central workspace for organizing business operations, content, products, and recurring work.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="phone"><img src="/images/portfolio/next/pocket-hq.webp" alt="Pocket HQ on a phone: questions with Yes, Go and Wait buttons." width="780" height="1688" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Pocket HQ</b><span>Questions for me with yes and no buttons, this week’s posts and ideas I capture.</span></figcaption></figure>
+        <figcaption><b>Pocket HQ</b><span>A mobile interface for reviewing decisions, upcoming activity, captured ideas, and work awaiting approval.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/astrology-report-1200.webp" alt="The Intentional Astrology Report cover." width="1200" height="1200" loading="lazy" decoding="async"></div>
-        <figcaption><b>Personalized reports</b><span>One pipeline from natal chart to finished PDF, and I read every report before it&nbsp;sends.</span></figcaption></figure>
-      <figure class="rv"><div class="mat ink"><b>37</b><span>AI agents</span><small>11 departments, and every agent has a written job description.</small></div>
-        <figcaption><b>Agent map</b><span>Every agent named, further down.</span></figcaption></figure>
+        <figcaption><b>Personalized reports</b><span>A repeatable production workflow connecting chart information, Human Design, writing, document creation, and final editorial&nbsp;review.</span></figcaption></figure>
+      <figure class="rv"><div class="mat ink"><b class="num">37</b><span>AI agents</span><small class="long">Eleven functional departments, with every agent assigned a defined role and written job description.</small></div>
+        <figcaption><b>Agent map</b><span>A documented view of the agent structure, responsibilities, and reporting relationships.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><img class="cover" src="/images/shop/business-build-bundle-1200.webp" alt="The Intentional Business Build: three business workbooks." width="1200" height="1200" loading="lazy" decoding="async"></div>
-        <figcaption><b>Products and design</b><span>Product files, covers, listing images and my content bank.</span></figcaption></figure>
+        <figcaption><b>Products and design</b><span>The operational library behind product development, including product files, covers, listing images, and the content bank.</span></figcaption></figure>
       <figure class="rv"><div class="mat"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/portfolio/v2/site-shop.webp" alt="The shop page of theintentionaltea.com: Tools to run your life and business, with filter buttons for Business, Life + Wellness, Digital Planning, Bundles, and Freebies + Stickers." width="1440" height="900" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Shops</b><span>Etsy and Gumroad listings, checked against one pricing table.</span></figcaption></figure>
-      <figure class="rv"><div class="mat ink"><b>7</b><span>Platforms</span><small>Metricool for posting and numbers, Brevo for email flows.</small></div>
-        <figcaption><b>Scheduling and email</b><span>Connected to the same hub.</span></figcaption></figure>
+        <figcaption><b>Shops</b><span>Product listings and storefront information across Etsy and Gumroad, checked against centralized pricing&nbsp;information.</span></figcaption></figure>
+      <figure class="rv"><div class="mat ink"><b class="word">Scheduling and email</b><small>Metricool for posting and numbers, Brevo for email flows.</small></div>
+        <figcaption><b>Scheduling and email</b><span>Connected publishing and email workflows supporting the customer and marketing experience.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -469,9 +496,9 @@ section{position:relative}
       <h2 class="h2" id="pr-h">Three parts <span>of one business.</span></h2>
     </div>
     <ol class="pr">
-      <li class="rv"><span class="n">01</span><b>Brand</b><p>Website, brand kit and content across seven platforms, all in one&nbsp;voice.</p></li>
-      <li class="rv"><span class="n">02</span><b>Offer and pricing</b><p>Planners, workbooks and the Astrology Report, priced from one table across my website, Etsy and&nbsp;Gumroad.</p></li>
-      <li class="rv"><span class="n">03</span><b>Operations behind it</b><p>Notion, Pocket HQ and my AI agents. Decisions and hand-offs get logged, and nothing goes live without my&nbsp;yes.</p></li>
+      <li class="rv"><span class="n">01</span><b>Brand</b><p>The customer-facing identity: website, brand assets, messaging, and content. Each channel follows the same brand direction while serving a different role in the customer&nbsp;experience.</p></li>
+      <li class="rv"><span class="n">02</span><b>Offer and pricing</b><p>The products and services the business sells, supported by a centralized structure for product information, pricing, and storefront&nbsp;listings.</p></li>
+      <li class="rv"><span class="n">03</span><b>Operations behind it</b><p>The Notion workspace, Pocket HQ, and AI agents that support the work. Responsibilities are defined, decisions and handoffs are documented, and nothing goes live without my&nbsp;approval.</p></li>
     </ol>
   </div>
 </section>
@@ -481,19 +508,22 @@ section{position:relative}
   <div class="copy rv">
     <p class="label">What HQ looks like</p>
     <h2 class="h2">Notion is where <span>I run it all.</span></h2>
-    <p class="body">My content and monetization system, built to run content like a real business. Five hubs, for content, monetization, business, productivity and finance, keep every idea, resource and performance number in one place, with trackers for posts, sales, launches, habits and money. Nothing is scattered. I designed it and built it with&nbsp;AI.</p>
+    <p class="body">I designed the Notion workspace and its underlying frameworks, then used AI-assisted implementation to build the&nbsp;system.</p>
+    <p class="body">It’s a content and monetization system, built to treat content like a real business. The workspace is organized around five operational hubs, each with a defined purpose. Connected databases keep information organized across those areas rather than duplicated across disconnected pages and&nbsp;lists.</p>
+    <p class="body">It also gives me a central view of the business. My ideas, resources, and performance data live in one place, with trackers for content, sales, launches, habits, and finances, so I can see what is in progress, what is complete, and what still needs&nbsp;attention.</p>
+    <p class="body">This is the operational foundation the rest of The&nbsp;IntentionalTeaHQ is built&nbsp;around.</p>
     <ul class="calls">
-      <li><b>5</b><span>Hubs, one for each part of the&nbsp;business</span></li>
-      <li><b>27</b><span>Connected&nbsp;databases</span></li>
-      <li><b>1</b><span>Place for every idea, resource and performance&nbsp;number</span></li>
+      <li><b>5</b><span>Business<br>hubs</span></li>
+      <li><b>27</b><span>Connected<br>databases</span></li>
+      <li><b>1</b><span>Central<br>workspace</span></li>
     </ul>
   </div>
 </section>
 <section class="tabs" aria-label="More pages from the Notion dashboard">
   <div class="w"><div class="grid">
-    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-all-content.webp" alt="The All Content database in calendar view for December 2026, with posts tagged by platform and status." width="960" height="600" loading="lazy" decoding="async"></div><figcaption>Upcoming content</figcaption></figure>
-    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-social-platforms.webp" alt="The Social Platforms page in Notion: a card for each platform, Lemon8, TikTok and Pinterest in view, with its handle, posting days and published count." width="960" height="600" loading="lazy" decoding="async"></div><figcaption>Social platforms</figcaption></figure>
-    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-monetization.webp" alt="The Monetization hub in Notion: Products and Services, with a card for each live product and its price." width="960" height="600" loading="lazy" decoding="async"></div><figcaption>Monetization</figcaption></figure>
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-all-content.webp" alt="The All Content database in calendar view for December 2026, with posts tagged by platform and status." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Upcoming content</b><span>A centralized content database for tracking work from development through scheduling and publication.</span></figcaption></figure>
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-social-platforms.webp" alt="The Social Platforms page in Notion: a card for each platform, Lemon8, TikTok and Pinterest in view, with its handle, posting days and published count." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Social platforms</b><span>Platform-specific information, publishing schedules, and content activity organized in one place.</span></figcaption></figure>
+    <figure class="rv"><div class="shot"><img src="/images/portfolio/next/notion-monetization.webp" alt="The Monetization hub in Notion: Products and Services, with a card for each live product and its price." width="960" height="600" loading="lazy" decoding="async"></div><figcaption><b>Monetization</b><span>Products and services organized within the business’s monetization hub.</span></figcaption></figure>
   </div></div>
 </section>
 
@@ -502,11 +532,15 @@ section{position:relative}
     <div class="top rv">
       <p class="label">Agent map</p>
       <h2 class="h2" id="ag-h">37 agents, <span>one call-maker.</span></h2>
+      <p class="body">I designed a multi-agent structure that separates work by function rather than relying on one general-purpose assistant to handle every part of the&nbsp;business.</p>
+      <p class="body">The 37 agents are organized across 11 departments, each with a defined responsibility. A central Chief of Staff session routes requests to the appropriate department and coordinates work across the&nbsp;system.</p>
+      <p class="body">I set the direction, establish requirements, and make the final decisions. Agents handle assigned research, development, production, and operational tasks within those&nbsp;boundaries.</p>
+      <p class="body">This structure allows specialized work to happen in parallel while maintaining a clear point of&nbsp;accountability.</p>
     </div>
     <div class="chain" role="group" aria-label="Agent map: Tiara, the chief of staff session, and 11 departments of AI agents, every agent named">
-      <div class="node rv"><b>Tiara</b><span>Sets direction, makes every call.</span></div>
+      <div class="node rv"><b>Tiara · System owner</b><span>Sets priorities, defines requirements, reviews work, and retains final decision-making authority.</span></div>
       <div class="stem" aria-hidden="true"></div>
-      <div class="node cos rv"><b>Chief of staff</b><span>Main AI session. Sends each request to its department.</span></div>
+      <div class="node cos rv"><b>Chief of Staff</b><span>Central AI session responsible for receiving requests, coordinating departments, and directing work to the appropriate agents.</span></div>
       <div class="stem" aria-hidden="true"></div>
       <ul class="depts">
         <li class="rv"><h4>Strategy and&nbsp;Revenue</h4><ul><li class="lead">Strategist</li><li>Growth strategist</li><li>Launch and seasonal planner</li></ul></li>
@@ -532,14 +566,16 @@ section{position:relative}
     <div class="top rv">
       <p class="label">How HQ keeps me in charge</p>
       <h2 class="h2" id="ru-h">Six rules <span>HQ runs on.</span></h2>
+      <p class="body">A multi-agent system needs more than assigned responsibilities. It needs clear rules for how decisions are recorded, how work moves between agents, how mistakes are addressed, and what requires human&nbsp;approval.</p>
+      <p class="body">I established six operating rules to make the system more consistent, traceable, and&nbsp;accountable.</p>
     </div>
     <ul>
-      <li class="rv"><span class="n">01</span><b>My calls, in my words.</b><span>Every decision I make is saved word for word and dated. When two calls disagree, the newer one wins.</span></li>
-      <li class="rv"><span class="n">02</span><b>A mistakes log.</b><span>Each mistake I’ve called out, why it happened and what rule stops it next time.</span></li>
-      <li class="rv"><span class="n">03</span><b>Two quality gates.</b><span>Words pass an editor and visuals pass a design reviewer before anything reaches me.</span></li>
-      <li class="rv"><span class="n">04</span><b>Nothing goes live without my yes.</b><span>Posting, publishing my site, sending email and changing a live listing all wait for me.</span></li>
-      <li class="rv"><span class="n">05</span><b>Hand-offs on record.</b><span>When one agent passes work to another, the hand-off is logged.</span></li>
-      <li class="rv"><span class="n">06</span><b>Every message saved.</b><span>Whatever I type is kept, so each new session starts where the last one stopped.</span></li>
+      <li class="rv"><span class="n">01</span><b>My calls, in my words.</b><span>Decisions are recorded using my original wording and dated. When instructions conflict, the most recent decision takes precedence.</span></li>
+      <li class="rv"><span class="n">02</span><b>A mistakes log.</b><span>Corrections are documented alongside what went wrong, why it happened, and what process change is intended to prevent the same mistake from recurring.</span></li>
+      <li class="rv"><span class="n">03</span><b>Two quality gates.</b><span>Written work and visual work have separate review processes. Copy goes through editorial review, while visual work receives design review before it reaches me.</span></li>
+      <li class="rv"><span class="n">04</span><b>Nothing goes live without my yes.</b><span>Publishing content, updating the live website, sending emails, and changing live product listings require my approval.</span></li>
+      <li class="rv"><span class="n">05</span><b>Hand-offs on record.</b><span>When work moves from one agent or department to another, the handoff is documented so the next person or agent has the relevant context.</span></li>
+      <li class="rv"><span class="n">06</span><b>Every message saved.</b><span>Conversation history and relevant instructions are retained so a new session can continue from the existing work instead of reconstructing the project from scratch.</span></li>
     </ul>
   </div>
 </section>
@@ -549,12 +585,15 @@ section{position:relative}
   <div class="copy rv">
     <p class="label">Pocket HQ</p>
     <h2 class="h2" id="pk-h">Decisions come <span>to my phone.</span></h2>
-    <p class="body">I built Pocket HQ so my business never waits on me sitting at a desk. When an agent needs a call, it lands here as a question with buttons, and the next session acts on whatever I&nbsp;tap.</p>
+    <p class="body">Pocket HQ is the mobile companion I designed for The&nbsp;IntentionalTeaHQ.</p>
+    <p class="body">A connected operating system is only useful if I can interact with it when I need to. Pocket HQ gives me a simplified way to review decisions, check upcoming activity, capture ideas, and see what is waiting for my attention without opening the full Notion&nbsp;workspace.</p>
+    <p class="body">When an agent needs a decision, it sends a question to the interface. I can review the request and respond, allowing the next step to proceed within the rules I’ve&nbsp;established.</p>
+    <p class="body">It keeps me connected to the work while preserving my role as the person directing the&nbsp;business.</p>
     <ul class="pk">
-      <li><b>Needs you</b><span>Questions for me, answered with one tap.</span></li>
-      <li><b>Week</b><span>What’s posting, and where.</span></li>
-      <li><b>Capture</b><span>Ideas on the go, sent straight to the agents to file.</span></li>
-      <li><b>Look</b><span>Pages waiting on my review.</span></li>
+      <li><b>Needs you</b><span>Questions and requests that require my decision or approval.</span></li>
+      <li><b>Week</b><span>A view of scheduled content and upcoming activity.</span></li>
+      <li><b>Capture</b><span>A place to record ideas and send them into the appropriate workflow.</span></li>
+      <li><b>Look</b><span>Work and pages waiting for my review.</span></li>
     </ul>
   </div>
 </section>
@@ -564,7 +603,10 @@ section{position:relative}
   <div class="w rv">
     <p class="no">03 · <span class="label" style="color:inherit">Client showcase · 2026</span></p>
     <h2 class="h2">Superior <span class="il">Snowballs</span></h2>
-    <p class="intro">A family-run mobile shaved ice business that has served Richmond, Texas, for more than ten years. It was losing money and the owners were overwhelmed. I used AI to research their market and review how the business ran, then streamlined it around one menu, online booking and Square&nbsp;invoicing.</p>
+    <p class="intro">Superior Snowballs is a family-run mobile shaved ice business with more than ten years of history in Richmond,&nbsp;Texas.</p>
+    <p class="intro">The business had an established product and repeat customers, but the processes behind its bookings had become fragmented. Information was spread across multiple forms, customer communication happened manually, and there was no dedicated website to guide customers through the booking&nbsp;process.</p>
+    <p class="intro">I led the discovery and implementation of a more organized customer experience, using AI to support the research, planning, and website&nbsp;development.</p>
+    <p class="intro">The project brought the business’s offerings, quote requests, and online booking into a clearer process while keeping the owner involved in the decisions at every&nbsp;stage.</p>
     <a class="visit" href="https://www.superiorsnowballs.com" target="_blank" rel="noopener">Visit superiorsnowballs.com</a>
   </div>
 </section>
@@ -579,23 +621,24 @@ section{position:relative}
   <div class="w"><div class="two">
     <div class="col rv">
       <p class="label">Before</p>
-      <p class="big">Repeat customers and a product people love, but the business was losing money and running it had become&nbsp;overwhelming.</p>
+      <p class="big">The business had a recognizable product and an established customer base, but the booking process relied heavily on manual&nbsp;coordination.</p>
       <ul>
-        <li>Six booking forms in circulation, each one different</li>
-        <li>No website and no Google Business Profile</li>
-        <li>Every booking by text or phone: quote, confirm, deposit and reminder, all by hand</li>
-        <li>No set pay for family who helped at events</li>
+        <li>Six different booking forms were in circulation, each collecting information in a different format.</li>
+        <li>There was no dedicated business website or Google Business Profile.</li>
+        <li>Quotes, confirmations, deposits, and reminders were handled manually through text messages and phone&nbsp;calls.</li>
+        <li>There was no standardized flat rate for family members helping at&nbsp;events.</li>
       </ul>
     </div>
     <div class="col after rv">
       <p class="label">After</p>
-      <p class="big">Customers now book online and pay by invoice, and they love both. The only cost to the business was the&nbsp;domain.</p>
+      <p class="big">The project established one clearer path from customer inquiry to confirmed booking, supported by a dedicated website and more consistent business&nbsp;processes.</p>
       <ul>
-        <li>One clear menu, the same for every customer</li>
-        <li>A mobile-first website with online booking that lands on the owner’s calendar at any hour</li>
-        <li>Square invoicing, so nobody chases a payment</li>
-        <li>A written flat rate for anyone who works an event</li>
+        <li>One standardized menu and package structure for&nbsp;customers.</li>
+        <li>A mobile-first website with a dedicated quote request&nbsp;form.</li>
+        <li>Online booking connected directly to the owner’s calendar, allowing customers to submit requests at any&nbsp;time.</li>
+        <li>A written flat-rate arrangement for family members working&nbsp;events.</li>
       </ul>
+      <p class="cost">The only direct business expense for the implementation was the&nbsp;domain.</p>
     </div>
   </div></div>
 </section>
@@ -605,13 +648,14 @@ section{position:relative}
     <div class="top rv">
       <p class="label">How I solved it with AI</p>
       <h2 class="h2" id="st-h">Five steps, <span>start to launch.</span></h2>
+      <p class="body">I approached the project as an implementation problem, not simply a website design request. Before building anything, I needed to understand how bookings were handled, what customers needed to know, and which changes would make the process easier for the owner to&nbsp;manage.</p>
     </div>
     <ol>
-      <li class="rv"><span class="n">01</span><b>Read every form</b><span>Eight Google Forms in her business Drive, six of them for bookings, each with its own price&nbsp;list.</span></li>
-      <li class="rv"><span class="n">02</span><b>Researched the market</b><span>Six local competitors and how they take bookings.</span></li>
-      <li class="rv"><span class="n">03</span><b>Wrote a report</b><span>An eight-part plan covering her market, offer, website and the tools to run it.</span></li>
-      <li class="rv"><span class="n">04</span><b>Kept her in charge</b><span>An 18-question questionnaire, so every decision about her business stayed hers.</span></li>
-      <li class="rv"><span class="n">05</span><b>Built and launched her site</b><span>A mobile-first website with a quote form and online booking, live in June.</span></li>
+      <li class="rv"><span class="n">01</span><b>Reviewed the existing process</b><span>Reviewed eight Google Forms in the business’s Google Drive to understand how booking information was collected and where inconsistencies&nbsp;existed.</span></li>
+      <li class="rv"><span class="n">02</span><b>Researched the market</b><span>Examined six local competitors to understand how similar businesses presented their packages and handled customer&nbsp;bookings.</span></li>
+      <li class="rv"><span class="n">03</span><b>Developed the implementation plan</b><span>Created an eight-part report covering the local market, offer structure, website requirements, and recommended tools for operating the&nbsp;business.</span></li>
+      <li class="rv"><span class="n">04</span><b>Kept the owner in control</b><span>Developed an 18-question questionnaire to understand the owner’s preferences and requirements. Business decisions remained with the owner throughout the&nbsp;process.</span></li>
+      <li class="rv"><span class="n">05</span><b>Built and launched the website</b><span>Directed the implementation of a mobile-first website with a quote request form and online booking functionality. The website launched in June&nbsp;2026.</span></li>
     </ol>
   </div>
 </section>
@@ -619,8 +663,8 @@ section{position:relative}
 <section class="who on-dark" aria-label="What AI did and what I did">
   <div class="w">
     <div class="grid">
-      <div class="rv"><p class="label">What AI did</p><p class="q">Researched, drafted the report and wrote the website&nbsp;code.</p></div>
-      <div class="me rv"><p class="label">What I did</p><p class="q">Directed the work, made every call with the owner and checked everything before she saw&nbsp;it.</p></div>
+      <div class="rv"><p class="label">What AI did</p><p class="q">Supported the market research, analysis, report drafting, and website code&nbsp;development.</p></div>
+      <div class="me rv"><p class="label">What I did</p><p class="q">Led the project from discovery through launch. I reviewed the existing business processes, defined the requirements, directed the research and implementation, worked through decisions with the owner, and reviewed the final work before&nbsp;delivery.</p><p class="sub">AI supported the execution. I remained responsible for the direction, business decisions, and quality of the&nbsp;implementation.</p></div>
     </div>
     <ul class="tools" aria-label="Tools used">
       <li>Google Workspace</li><li>Claude Code</li><li>Google Forms</li><li>Square</li><li>Cal.com</li><li>Netlify</li>
