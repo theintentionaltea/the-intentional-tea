@@ -146,54 +146,6 @@
    ]
   },
   {
-   "guide": "Website · start-here-templates.pdf",
-   "listBottom": 861,
-   "noteTop": 902,
-   "gap": 41,
-   "intro": {
-    "top": 183,
-    "bottom": 279,
-    "left": 64,
-    "right": 482
-   },
-   "h1": {
-    "top": 107,
-    "bottom": 165,
-    "left": 64,
-    "right": 482
-   },
-   "imgs": [
-    {
-     "src": "logo-label.webp",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "guide": "Final Products · how-to-open.pdf",
-   "listBottom": 861,
-   "noteTop": 902,
-   "gap": 41,
-   "intro": {
-    "top": 183,
-    "bottom": 279,
-    "left": 64,
-    "right": 482
-   },
-   "h1": {
-    "top": 107,
-    "bottom": 165,
-    "left": 64,
-    "right": 482
-   },
-   "imgs": [
-    {
-     "src": "logo-label.webp",
-     "ok": true
-    }
-   ]
-  },
-  {
    "guide": "Website · start-here-stickers.pdf",
    "listBottom": 855,
    "noteTop": 902,
@@ -351,6 +303,54 @@
    "h1": {
     "top": 95,
     "bottom": 153,
+    "left": 64,
+    "right": 482
+   },
+   "imgs": [
+    {
+     "src": "logo-label.webp",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "guide": "Website · start-here-templates.pdf",
+   "listBottom": 861,
+   "noteTop": 902,
+   "gap": 41,
+   "intro": {
+    "top": 183,
+    "bottom": 279,
+    "left": 64,
+    "right": 482
+   },
+   "h1": {
+    "top": 107,
+    "bottom": 165,
+    "left": 64,
+    "right": 482
+   },
+   "imgs": [
+    {
+     "src": "logo-label.webp",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "guide": "Final Products · how-to-open.pdf",
+   "listBottom": 861,
+   "noteTop": 902,
+   "gap": 41,
+   "intro": {
+    "top": 183,
+    "bottom": 279,
+    "left": 64,
+    "right": 482
+   },
+   "h1": {
+    "top": 107,
+    "bottom": 165,
     "left": 64,
     "right": 482
    },
