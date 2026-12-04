@@ -40,7 +40,7 @@ const SUITE = resolve(ROOT, 'deliverables/suite');
 const SHOTS = resolve(ROOT, 'deliverables/preview/suite');
 mkdirSync(SUITE, { recursive: true }); mkdirSync(SHOTS, { recursive: true });
 
-const MAIL = 'theintentionaltea@gmail.com';
+const MAIL = 'hello@theintentionaltea.com'; // 4 Dec 2026: hello@ is the main address (her calls 83 + 90); was theintentionaltea@gmail.com
 const EMAIL = `<a href="mailto:${MAIL}">${MAIL}</a>`;
 const SITE_INTAKE = 'https://theintentionaltea.com/intake/astrology/';
 const NOTION_INTAKE = 'https://insidious-ski-77b.notion.site/274db7e3cb1843ceb8e1864ebbaa9606?pvs=105';
