@@ -158,10 +158,16 @@ ${inner}
       method: 'POST', headers: { 'api-key': apiKey, 'Content-Type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ sender: from, to: [to], subject, htmlContent, ...(replyTo ? { replyTo } : {}), tags: ['astrology-intake'] }),
     });
+    // 3 Dec 2026 (email cleanup): the buyer gets Brevo template 34, astrology-01-intake-received, built in
+    // IntentionalTeaHQ/EMAILS/_build/content.mjs in the site's look. Subject and words live in the template.
+    const sendTemplate = (to, replyTo) => fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST', headers: { 'api-key': apiKey, 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ templateId: 34, to: [to], replyTo, params: { FIRSTNAME: first }, tags: ['astrology-intake'] }),
+    });
     try {
       const [r1, r2] = await Promise.all([
         send({ email: toTiara, name: 'Tiara' }, `Astrology intake: ${a.name} (due ${due.toISOString().slice(0, 10)})`, tiaraHtml, { email: a.email, name: a.name }),
-        send({ email: a.email, name: a.name }, 'Got your intake. Your report is next.', clientHtml, { email: toTiara, name: 'Tiara' }),
+        sendTemplate({ email: a.email, name: a.name }, { email: toTiara, name: 'Tiara' }),
       ]);
       result.emailed = r1.ok && r2.ok;
       if (!result.emailed) result.emailError = `${r1.status}/${r2.status}`;
