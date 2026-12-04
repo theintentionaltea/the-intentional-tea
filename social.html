@@ -166,7 +166,7 @@ body{background:#FAF7F2}
 .lib-link .t2,.lib-card .cname{font-size:12px}
 .lib-link .thumb img,.lib-card .cover img{transition:transform .9s cubic-bezier(.16,.8,.24,1)}
 .lib-link:hover .thumb img,.lib-card:hover .cover img{transform:scale(1.06)}
-.lib-card .cprice{color:#C99B92;font-size:15px}
+.lib-card .cprice{color:#7A5C53;font-size:15px}
 .lib-link .arw{color:#C99B92}
 .lib-socials{grid-template-columns:repeat(3,1fr)}
 .lib-soc span{font-size:12px;letter-spacing:.08em}
@@ -174,6 +174,12 @@ body{background:#FAF7F2}
 .lib-mail{border-radius:0;margin:0;padding:56px 0}
 .lib-mail h2{font-size:26px;font-weight:500;letter-spacing:-.01em}
 .lib-mail p,.lib-mail small{font-size:12px;letter-spacing:.16em}
+/* 4 Dec site pass: the blurb reads as a sentence (no caps, no tracking); air under the header band; the footer line as a centred row that wraps whole */
+.lib-mail p{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.7)}
+.pv-lib-top+.lib-wrap{padding-top:20px}
+.lib-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 10px}
+.lib-foot .lf-dot{display:none}@media (min-width:520px){.lib-foot .lf-dot{display:inline}}
+.lib-foot .lf-links{white-space:nowrap}
 .lib-mail input{font-size:16px;letter-spacing:.02em;text-transform:none;padding:14px 16px}
 .lib-mail button{font-size:12px;letter-spacing:.2em;padding:16px}
 .lib-foot{font-size:12px;letter-spacing:.14em;margin:0;padding:24px 0 32px}
@@ -328,9 +334,8 @@ body{background:#FAF7F2}
 </div>
 <div class="lib-wrap">
     <p class="lib-foot">
-        &copy; 2026 The Intentional Tea &nbsp;&middot;&nbsp;
-        <a href='/privacy'>Privacy</a> &nbsp;&middot;&nbsp;
-        <a href='/terms'>Terms</a>
+        <span>&copy; 2026 The Intentional Tea</span><span class="lf-dot" aria-hidden="true">&middot;</span>
+        <span class="lf-links"><a href='/privacy'>Privacy</a> &nbsp;&middot;&nbsp; <a href='/terms'>Terms</a></span>
     </p>
 
 </div>

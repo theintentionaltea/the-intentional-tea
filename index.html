@@ -152,6 +152,9 @@
 #hero-pin>img{animation:pvSettle 2.6s cubic-bezier(.16,.8,.24,1) both}
 @media (max-width:767px){.pv-band{padding-top:88px;padding-bottom:88px}.pv-split{grid-template-columns:1fr}.pv-copy{padding:64px 24px}}
 @media (prefers-reduced-motion:reduce){#hero-copy>*,#hero-pin>img{animation:none}.pv-media img{transform:none;transition:none}}
+/* 4 Dec site pass: under 900px the three service cards were ~195px columns and Request a Quote wrapped; stack them, and show the bundle mockup whole */
+.home-svc-grid .mt-auto>span{white-space:nowrap}
+@media (max-width:899px){.home-svc-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}.pv-split{grid-template-columns:1fr}.pv-split .pv-media{min-height:0;aspect-ratio:1720/975}}
 </style>
 <style id="pv-square">.filter-btn,.modal-content,button:not(.header-link),input,textarea,select,a[class*=gumroad-scroll],div.shadow-2xl,.pill,.pp-cover,.pp-peek-grid img,.card,.card-static,[style*="border-radius:12px"]{border-radius:0!important}</style>
 <style id="pv-site">
@@ -338,7 +341,7 @@
             <p class="text-lg text-[#2D2826]/75 max-w-xl mx-auto font-light leading-relaxed">Three services, each quoted to your business. Your Business Audit fee comes off a Full Business Build.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-10 items-stretch">
+        <div class="grid md:grid-cols-3 gap-10 items-stretch home-svc-grid">
 
             <a class='group card flex flex-col reveal d1' href='/services#audit' onmouseout='this.style.transform=\'translateY(0)\'; this.style.boxShadow=\''' onmouseover='this.style.transform=\'translateY(-6px)\'; this.style.boxShadow=\'0 24px 48px -8px rgba(0,0,0,0.18)\'' style='border-radius:0; transition:box-shadow 0.35s ease, transform 0.35s ease;'>
                 <div class="overflow-hidden relative" style="border-radius:0; aspect-ratio:3/2; background:#141210; border-bottom:2px solid #C99B92;">
