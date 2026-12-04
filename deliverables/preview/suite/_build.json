@@ -18,13 +18,22 @@
    "final": "start-here-planner.pdf",
    "site": "start-here-planner.pdf",
    "replaces": [
-    "start-here-financial.pdf",
-    "how-to-open-2027.pdf"
+    "start-here-financial.pdf"
    ],
    "serves": [
     "The Intentional Calendar & Life Planner",
-    "The Intentional Financial Planner",
-    "The 2027 dated editions of both"
+    "The Intentional Financial Planner"
+   ]
+  },
+  {
+   "final": "start-here-planner-2027.pdf",
+   "site": null,
+   "replaces": [
+    "how-to-open-2027.pdf"
+   ],
+   "serves": [
+    "The Intentional Calendar & Life Planner 2027",
+    "The Intentional Financial Planner 2027"
    ]
   },
   {
@@ -102,54 +111,6 @@
    "h1": {
     "top": 107,
     "bottom": 165,
-    "left": 64,
-    "right": 482
-   },
-   "imgs": [
-    {
-     "src": "logo-label.webp",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "guide": "Website · start-here-planner.pdf",
-   "listBottom": 862,
-   "noteTop": 902,
-   "gap": 40,
-   "intro": {
-    "top": 171,
-    "bottom": 291,
-    "left": 64,
-    "right": 482
-   },
-   "h1": {
-    "top": 95,
-    "bottom": 153,
-    "left": 64,
-    "right": 482
-   },
-   "imgs": [
-    {
-     "src": "logo-label.webp",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "guide": "Final Products · start-here-planner.pdf",
-   "listBottom": 862,
-   "noteTop": 902,
-   "gap": 40,
-   "intro": {
-    "top": 171,
-    "bottom": 291,
-    "left": 64,
-    "right": 482
-   },
-   "h1": {
-    "top": 95,
-    "bottom": 153,
     "left": 64,
     "right": 482
    },
@@ -318,6 +279,78 @@
    "h1": {
     "top": 95,
     "bottom": 153,
+    "left": 64,
+    "right": 482
+   },
+   "imgs": [
+    {
+     "src": "logo-label.webp",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "guide": "Website · start-here-planner.pdf",
+   "listBottom": 862,
+   "noteTop": 902,
+   "gap": 40,
+   "intro": {
+    "top": 171,
+    "bottom": 291,
+    "left": 64,
+    "right": 482
+   },
+   "h1": {
+    "top": 95,
+    "bottom": 153,
+    "left": 64,
+    "right": 482
+   },
+   "imgs": [
+    {
+     "src": "logo-label.webp",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "guide": "Final Products · start-here-planner.pdf",
+   "listBottom": 862,
+   "noteTop": 902,
+   "gap": 40,
+   "intro": {
+    "top": 171,
+    "bottom": 291,
+    "left": 64,
+    "right": 482
+   },
+   "h1": {
+    "top": 95,
+    "bottom": 153,
+    "left": 64,
+    "right": 482
+   },
+   "imgs": [
+    {
+     "src": "logo-label.webp",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "guide": "Final Products · start-here-planner-2027.pdf",
+   "listBottom": 854,
+   "noteTop": 902,
+   "gap": 48,
+   "intro": {
+    "top": 183,
+    "bottom": 279,
+    "left": 64,
+    "right": 482
+   },
+   "h1": {
+    "top": 107,
+    "bottom": 165,
     "left": 64,
     "right": 482
    },

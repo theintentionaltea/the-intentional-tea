@@ -93,7 +93,9 @@
   ],
   "embeddedFontFiles": 3,
   "type3": 0,
-  "links": [],
+  "links": [
+   "https://www.instagram.com/theintentionaltea/"
+  ],
   "minFont": 11,
   "introLines": 5,
   "listToNote": 40,
@@ -274,6 +276,45 @@
   "pass": true
  },
  {
+  "file": "deliverables/suite/final-start-here-planner-2027.pdf",
+  "pages": 1,
+  "pt": [
+   612,
+   792
+  ],
+  "fonts": [
+   "InstrumentSans-SemiBold",
+   "InstrumentSans-Regular",
+   "Lora-Medium"
+  ],
+  "embeddedFontFiles": 3,
+  "type3": 0,
+  "links": [
+   "https://www.instagram.com/theintentionaltea/"
+  ],
+  "minFont": 11,
+  "introLines": 4,
+  "listToNote": 48,
+  "breaks": [],
+  "quotes": [],
+  "over": [],
+  "off": [],
+  "overlap": [],
+  "imgs": [
+   {
+    "src": "logo-label.webp",
+    "shown": "172x28",
+    "natural": "1200x195",
+    "srcPxPerCssPx": 6.96,
+    "sharp2x": true,
+    "ok": true
+   }
+  ],
+  "lowContrast": [],
+  "minContrast": 5.19,
+  "pass": true
+ },
+ {
   "file": "deliverables/suite/final-start-here-planner.pdf",
   "pages": 1,
   "pt": [
@@ -287,7 +328,9 @@
   ],
   "embeddedFontFiles": 3,
   "type3": 0,
-  "links": [],
+  "links": [
+   "https://www.instagram.com/theintentionaltea/"
+  ],
   "minFont": 11,
   "introLines": 5,
   "listToNote": 40,

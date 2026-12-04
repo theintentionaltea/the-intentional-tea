@@ -17,7 +17,7 @@
 // THE SET (her 3 Dec call 33: most guides are shared; the Astrology Report is individual; the Life Reset card exists because the
 // file is too big to download). Six guides; the five website PDFs are the same documents under their site names.
 // Run with the preview server up on :8080:   node tools/build-start-here.mjs
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
@@ -27,6 +27,7 @@ import { icon } from './start-here-icons.mjs';
 const ART = {
   shared: { hero: ['ipad', 'book', 'sparkle'], icons: ['folder', 'plus', 'book', 'share', 'laptop'] },
   planner: { hero: ['calendar', 'ipad', 'sparkle'], icons: ['folder', 'plus', 'tabs', 'share', 'sticker'] },
+  'planner-2027': { hero: ['calendar', 'ipad', 'sparkle'], icons: ['folder', 'plus', 'tabs', 'share', 'sticker'] },
   stickers: { hero: ['sticker', 'star', 'ipad'], icons: ['zip', 'star', 'plus', 'import', 'image', 'folder'] },
   'life-reset': { hero: ['book', 'teacup', 'sparkle'], icons: ['ipad', 'laptop', 'receipt'] },
   astrology: { hero: ['moon', 'sparkle', 'butterfly'], icons: ['calendar', 'clock', 'pin', 'check'] },
@@ -59,14 +60,29 @@ const guides = [
     photos: ['astrology-basics', 'essential-templates', 'business-templates', 'business-build-bundle'] },
 
   { key: 'planner', site: 'start-here-planner', final: 'start-here-planner',
-    replaces: ['start-here-financial.pdf', 'how-to-open-2027.pdf'],
-    serves: ['The Intentional Calendar & Life Planner', 'The Intentional Financial Planner', 'The 2027 dated editions of both'],
+    replaces: ['start-here-financial.pdf'],
+    serves: ['The Intentional Calendar & Life Planner', 'The Intentional Financial Planner'],
     eyebrow: 'Start here · your planner', title: 'You’re all set.',
     intro: 'Your download has two planners: one starts the week on Monday, the other on Sunday. Use the one that fits; you never need both. Every tab and index entry is a link, and an undated planner never expires: reimport the same file for a fresh start.',
     items: ['Save the PDF to the Files app on your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. GoodNotes makes it a new notebook',
       'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
       'Your bonus sticker book is a zip with its own Start Here card. The Calendar & Life Planner comes with Warm Neutral (on Etsy, open zip 1 of 2), the Financial Planner with Essential'],
-    note: 'Tag me if you share it. <b>@theintentionaltea</b>',
+    // 3 Dec night: a real link (was <b>, underlined by .note b but not clickable); same styling via .note a
+    note: 'Tag me if you share it. <a href="https://www.instagram.com/theintentionaltea/">@theintentionaltea</a>',
+    photos: ['calendar'] },
+
+  // 3 Dec night: the 2027 dated editions' card = the planner card with two lines changed (no undated claim in the intro; 2027 names in step 05).
+  // Bonus stickers per ship-manifest held2027: Calendar 2027 = Warm Neutral (2 zips on Etsy), Financial 2027 = Essential. Final Products only (no site page sells 2027).
+  { key: 'planner-2027', final: 'start-here-planner-2027',
+    replaces: ['how-to-open-2027.pdf'],
+    serves: ['The Intentional Calendar & Life Planner 2027', 'The Intentional Financial Planner 2027'],
+    eyebrow: 'Start here · your planner', title: 'You’re all set.',
+    intro: 'Your download has two planners: one starts the week on Monday, the other on Sunday. Use the one that fits; you never need both. Every tab and index entry is a link, and every month of 2027 is already set up.',
+    items: ['Save the PDF to the Files app on your iPad', 'Open GoodNotes, tap + and choose “Import”', 'Pick your file. GoodNotes makes it a new notebook',
+      'Notability or another app? In Files, long-press the PDF, tap “Share” and choose it',
+      // the two 2027 product names never break across lines (no-break spaces inside each name)
+      'Your bonus sticker book is a zip with its own Start Here card. The Calendar & Life Planner 2027 comes with Warm Neutral (on Etsy, open zip 1 of 2), the Financial Planner 2027 with Essential'],
+    note: 'Tag me if you share it. <a href="https://www.instagram.com/theintentionaltea/">@theintentionaltea</a>',
     photos: ['calendar'] },
 
   { key: 'stickers', site: 'start-here-stickers', final: 'start-here-stickers',
@@ -202,8 +218,11 @@ const page = (g, intake, pad = 11, A = ART[g.key]) => `<!DOCTYPE html>
 `;
 
 // every output: the website copy (site name) and the Final Products copy (suite/final-<name>)
+// --only planner,planner-2027 rebuilds just those guides (the others' PDFs stay byte for byte); their earlier report rows are kept in _build.json
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
 const outs = [];
 for (const g of guides) {
+  if (ONLY && !ONLY.includes(g.key)) continue;
   if (g.site) outs.push({ g, dir: SITE, name: g.site, url: `deliverables/${g.site}`, intake: SITE_INTAKE, label: `Website · ${g.site}.pdf` });
   outs.push({ g, dir: SUITE, name: `final-${g.final}`, url: `deliverables/suite/final-${g.final}`, intake: NOTION_INTAKE, label: `Final Products · ${g.final}.pdf` });
 }
@@ -235,5 +254,6 @@ for (const o of outs) {
   await tab.emulateMediaType('screen');
 }
 await browser.close();
-writeFileSync(resolve(SHOTS, '_build.json'), JSON.stringify({ guides: guides.map((g) => ({ final: g.final + '.pdf', site: g.site ? g.site + '.pdf' : null, replaces: g.replaces || [], serves: g.serves })), report }, null, 1));
+const kept = ONLY && existsSync(resolve(SHOTS, '_build.json')) ? JSON.parse(readFileSync(resolve(SHOTS, '_build.json'), 'utf8')).report.filter((r) => !report.some((n) => n.guide === r.guide)) : [];
+writeFileSync(resolve(SHOTS, '_build.json'), JSON.stringify({ guides: guides.map((g) => ({ final: g.final + '.pdf', site: g.site ? g.site + '.pdf' : null, replaces: g.replaces || [], serves: g.serves })), report: [...kept, ...report] }, null, 1));
 for (const r of report) console.log(r.guide.padEnd(56), 'list->note gap', r.gap, r.gap < 24 ? 'TOO TIGHT' : '', r.imgs.filter((i) => !i.ok).length ? 'IMG MISSING' : '');
