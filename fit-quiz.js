@@ -44,7 +44,7 @@
     hub: { name: 'Custom Operations & Systems Hub', href: '#operations' }
   };
   var BOOK = {
-    iti: { name: 'Idea to Income', href: '/shop#idea-to-income', img: '/images/shop/idea-to-income.webp', desc: 'A brand workbook that leaves you with a one-page brief and a cheatsheet.' },
+    iti: { name: 'Idea to Income', href: '/shop#idea-to-income', img: '/images/shop/idea-to-income.webp', desc: 'A guided workbook that takes an idea to a tested plan on one page and a brand direction.' },
     ofb: { name: 'Open For Business', href: '/shop#open-for-business', img: '/images/shop/open-for-business.webp', desc: 'A business build workbook with the pricing math, legal checklist and launch plan.' },
     btr: { name: 'Built to Run', href: '/shop#built-to-run', img: '/images/shop/built-to-run.webp', desc: 'An operations workbook that gets the business off your memory and onto documented systems.' }
   };
@@ -73,7 +73,7 @@
         'List every tool you’re paying for and what it costs. You’ll find at least one thing worth cutting before you finish the list.',
         'Put one date on your calendar, ninety days out, for a real look at what happened, and keep it even if nothing else is set up by then.'],
       dwy: ['hub', 'Your money sits in the same hub as your clients and projects, so you see it every week without digging.'],
-      diy: ['ofb', ''] },
+      diy: ['btr', ''] },
     { name: 'The Invisible Business', lines: ['The work is good and nobody outside your circle knows.', 'You need a channel you control alongside word of mouth.'],
       steps: ['Write down where your last ten clients came from. If eight of them are referrals, that’s your only channel, and it isn’t one you control.',
         'Pick the one place your client already spends time and show up there twice a week for a month, before you add a second place.',
